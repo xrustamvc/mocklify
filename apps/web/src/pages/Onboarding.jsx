@@ -2,17 +2,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import { useI18n } from "../lib/i18n";
 import AuthShell from "../components/AuthShell";
 import { RoleOption } from "./Auth";
 
-const GOALS = [
-  { id: "exam", title: "Sertifikatga tayyorlanish", text: "IELTS, CEFR, Milliy sertifikat, SAT, DTM" },
-  { id: "language", title: "Til o'rganish", text: "Ingliz, rus va koreys tillari" },
-  { id: "subject", title: "Fanlarni o'rganish", text: "Matematika, fizika, kimyo va boshqalar" },
-];
+const GOALS = ["exam", "language", "subject"];
 
 export default function Onboarding() {
   const { session, profile, refreshProfile } = useAuth();
+  const { t } = useI18n();
   const [picked, setPicked] = useState(["exam"]);
   const [role, setRole] = useState(profile?.role === "teacher" ? "teacher" : "student");
   const [busy, setBusy] = useState(false);
@@ -35,38 +33,33 @@ export default function Onboarding() {
 
   return (
     <AuthShell>
-      <h2 className="auth-title">{firstName ? `Salom, ${firstName}` : "Salom"}</h2>
-      <p className="auth-sub">Ikki savol, keyin darslarni boshlaysiz.</p>
+      <h2 className="auth-title">{firstName ? t("ob.hi", { name: firstName }) : t("ob.hi.anon")}</h2>
+      <p className="auth-sub">{t("ob.sub")}</p>
 
       <fieldset className="role">
-        <legend>Siz kimsiz?</legend>
-        <RoleOption value="student" current={role} onPick={setRole} title="O'quvchi"
-                    text="O'rganaman va imtihonga tayyorlanaman" disabled={profile?.role === "teacher"} />
-        <RoleOption value="teacher" current={role} onPick={setRole} title="O'qituvchi"
-                    text="Guruh ochaman va vazifa beraman" />
+        <legend>{t("auth.role")}</legend>
+        <RoleOption value="student" current={role} onPick={setRole} title={t("auth.student")}
+                    text={t("auth.student.text")} disabled={profile?.role === "teacher"} />
+        <RoleOption value="teacher" current={role} onPick={setRole} title={t("auth.teacher")} text={t("auth.teacher.text")} />
       </fieldset>
-      {role === "teacher" && (
-        <div className="alert ok">
-          O'qituvchi hisobi admin tasdiqlagach faollashadi. Ungacha platformadan o'quvchi sifatida foydalanasiz.
-        </div>
-      )}
+      {role === "teacher" && <div className="alert ok note">{t("ob.teacher.note")}</div>}
 
       <fieldset className="goals">
-        <legend>Nimaga tayyorlanyapsiz? <small>Bir nechtasini tanlash mumkin</small></legend>
+        <legend>{t("ob.goals")} <small>{t("ob.goals.hint")}</small></legend>
         {GOALS.map((g) => {
-          const on = picked.includes(g.id);
+          const on = picked.includes(g);
           return (
-            <label key={g.id} className={`goal-opt ${on ? "on" : ""}`}>
-              <input type="checkbox" checked={on} onChange={() => toggle(g.id)} />
+            <label key={g} className={`goal-opt ${on ? "on" : ""}`}>
+              <input type="checkbox" checked={on} onChange={() => toggle(g)} />
               <span className="check" aria-hidden="true" />
-              <span><b>{g.title}</b><small>{g.text}</small></span>
+              <span><b>{t(`ob.${g}`)}</b><small>{t(`ob.${g}.text`)}</small></span>
             </label>
           );
         })}
       </fieldset>
 
       <button className="submit-btn" disabled={!picked.length || busy} onClick={finish}>
-        {busy ? "Saqlanmoqda..." : "Boshlash"}
+        {busy ? t("ob.saving") : t("ob.cta")}
       </button>
     </AuthShell>
   );

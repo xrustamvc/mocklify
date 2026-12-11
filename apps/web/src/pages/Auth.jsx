@@ -2,22 +2,18 @@ import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
-import AuthShell from "../components/AuthShell";
+import { useI18n } from "../lib/i18n";
+import AuthShell, { TrackStrip } from "../components/AuthShell";
 
 const ERRORS = {
-  "Invalid login credentials": "Email yoki parol noto'g'ri. Qaytadan tekshirib ko'ring.",
-  "Email not confirmed": "Email hali tasdiqlanmagan. Pochtangizdagi xatni oching va havolani bosing.",
-  "User already registered": "Bu email bilan hisob bor. Kirish orqali davom eting.",
-};
-
-const COPY = {
-  signin: { title: "Xush kelibsiz", sub: "Hisobingizga kiring va davom eting.", cta: "Kirish" },
-  signup: { title: "Hisob yaratish", sub: "Bepul, bir daqiqa vaqt oladi.", cta: "Hisob yaratish" },
-  reset: { title: "Parolni tiklash", sub: "Emailingizni yozing, yangi parol o'rnatish havolasini yuboramiz.", cta: "Havolani yuborish" },
+  "Invalid login credentials": "err.credentials",
+  "Email not confirmed": "err.unconfirmed",
+  "User already registered": "err.exists",
 };
 
 export default function Auth() {
   const { session } = useAuth();
+  const { t } = useI18n();
   const [mode, setMode] = useState("signin");
   const [role, setRole] = useState("student");
   const [form, setForm] = useState({ name: "", email: "", password: "" });
@@ -28,6 +24,7 @@ export default function Auth() {
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const go = (m) => { setMode(m); setMsg(null); };
+  const errText = (e) => (ERRORS[e.message] ? t(ERRORS[e.message]) : e.message);
 
   async function submit(e) {
     e.preventDefault();
@@ -40,9 +37,7 @@ export default function Auth() {
         redirectTo: `${window.location.origin}/reset-password`,
       });
       setBusy(false);
-      return setMsg(error
-        ? { type: "error", text: error.message }
-        : { type: "ok", text: "Havola yuborildi. Pochtangizni tekshiring." });
+      return setMsg(error ? { type: "error", text: errText(error) } : { type: "ok", text: t("auth.sent.reset") });
     }
 
     const res = mode === "signin"
@@ -53,12 +48,9 @@ export default function Auth() {
         });
     setBusy(false);
     if (res.error) {
-      return setMsg({ type: "error", text: ERRORS[res.error.message] || res.error.message,
-                      resend: res.error.message === "Email not confirmed" });
+      return setMsg({ type: "error", text: errText(res.error), resend: res.error.message === "Email not confirmed" });
     }
-    if (mode === "signup" && !res.data.session) {
-      setMsg({ type: "ok", text: `Tasdiqlash xati ${email} manziliga yuborildi. Havolani bosing va shu yerga qayting.` });
-    }
+    if (mode === "signup" && !res.data.session) setMsg({ type: "ok", text: t("auth.sent.confirm", { email }) });
   }
 
   async function google() {
@@ -67,7 +59,7 @@ export default function Auth() {
       provider: "google",
       options: { redirectTo: window.location.origin },
     });
-    if (error) setMsg({ type: "error", text: error.message });
+    if (error) setMsg({ type: "error", text: errText(error) });
   }
 
   async function resend() {
@@ -75,22 +67,21 @@ export default function Auth() {
     const { error } = await supabase.auth.resend({ type: "signup", email: form.email,
       options: { emailRedirectTo: window.location.origin } });
     setBusy(false);
-    setMsg(error ? { type: "error", text: error.message } : { type: "ok", text: "Xat qayta yuborildi." });
+    setMsg(error ? { type: "error", text: errText(error) } : { type: "ok", text: t("auth.resent") });
   }
-
-  const c = COPY[mode];
 
   return (
     <AuthShell>
-      <h2 className="auth-title">{c.title}</h2>
-      <p className="auth-sub">{c.sub}</p>
+      <h2 className="auth-title">{t(`auth.${mode}.title`)}</h2>
+      <p className="auth-sub">{t(`auth.${mode}.sub`)}</p>
+      {mode === "signin" && <TrackStrip />}
 
       {mode !== "reset" && (
         <>
           <button type="button" className="google-btn" onClick={google}>
-            <GoogleLogo /> Google bilan davom etish
+            <GoogleLogo /> {t("auth.google")}
           </button>
-          <div className="or"><span>yoki email orqali</span></div>
+          <div className="or"><span>{t("auth.or")}</span></div>
         </>
       )}
 
@@ -98,45 +89,43 @@ export default function Auth() {
         {mode === "signup" && (
           <>
             <fieldset className="role">
-              <legend>Siz kimsiz?</legend>
-              <RoleOption value="student" current={role} onPick={setRole} title="O'quvchi"
-                          text="O'rganaman va imtihonga tayyorlanaman" />
-              <RoleOption value="teacher" current={role} onPick={setRole} title="O'qituvchi"
-                          text="Guruh ochaman va vazifa beraman" />
+              <legend>{t("auth.role")}</legend>
+              <RoleOption value="student" current={role} onPick={setRole} title={t("auth.student")} text={t("auth.student.text")} />
+              <RoleOption value="teacher" current={role} onPick={setRole} title={t("auth.teacher")} text={t("auth.teacher.text")} />
             </fieldset>
-            <Field label="Ism va familiya">
+            <Field label={t("auth.name")}>
               <input required autoComplete="name" value={form.name} onChange={set("name")} placeholder="Ali Valiyev" />
             </Field>
           </>
         )}
-        <Field label="Email">
+        <Field label={t("auth.email")}>
           <input required type="email" autoComplete="email" inputMode="email" value={form.email}
-                 onChange={set("email")} placeholder="siz@gmail.com" />
+                 onChange={set("email")} placeholder="you@gmail.com" />
         </Field>
         {mode !== "reset" && (
-          <Field label="Parol" aside={mode === "signin" && (
-            <button type="button" className="text-link" onClick={() => go("reset")}>Unutdingizmi?</button>
+          <Field label={t("auth.password")} aside={mode === "signin" && (
+            <button type="button" className="text-link" onClick={() => go("reset")}>{t("auth.forgot")}</button>
           )}>
             <input required type="password" minLength={6}
                    autoComplete={mode === "signin" ? "current-password" : "new-password"}
-                   value={form.password} onChange={set("password")} placeholder="Kamida 6 ta belgi" />
+                   value={form.password} onChange={set("password")} placeholder={t("auth.password.ph")} />
           </Field>
         )}
 
         {msg && (
           <div className={`alert ${msg.type}`} role={msg.type === "error" ? "alert" : "status"}>
             {msg.text}
-            {msg.resend && <button type="button" className="text-link" onClick={resend}>Xatni qayta yuborish</button>}
+            {msg.resend && <button type="button" className="text-link" onClick={resend}>{t("auth.resend")}</button>}
           </div>
         )}
 
-        <button className="submit-btn" disabled={busy}>{busy ? "Kuting..." : c.cta}</button>
+        <button className="submit-btn" disabled={busy}>{busy ? t("auth.wait") : t(`auth.${mode}.cta`)}</button>
       </form>
 
       <p className="switch">
-        {mode === "signin" && <>Hisobingiz yo'qmi? <button className="text-link" onClick={() => go("signup")}>Ro'yxatdan o'ting</button></>}
-        {mode === "signup" && <>Hisobingiz bormi? <button className="text-link" onClick={() => go("signin")}>Kiring</button></>}
-        {mode === "reset" && <button className="text-link" onClick={() => go("signin")}>Kirish sahifasiga qaytish</button>}
+        {mode === "signin" && <>{t("auth.toSignup")} <button className="text-link" onClick={() => go("signup")}>{t("auth.toSignup.link")}</button></>}
+        {mode === "signup" && <>{t("auth.toSignin")} <button className="text-link" onClick={() => go("signin")}>{t("auth.toSignin.link")}</button></>}
+        {mode === "reset" && <button className="text-link" onClick={() => go("signin")}>{t("auth.back")}</button>}
       </p>
     </AuthShell>
   );

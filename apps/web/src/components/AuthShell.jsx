@@ -1,53 +1,81 @@
-// Kirish, ro'yxatdan o'tish va onboarding sahifalari uchun umumiy karkas.
-// Noutbukda: chapda forma, o'ngda dars ekranining namunasi. Telefonda: faqat forma.
+// Kirish, ro'yxatdan o'tish va onboarding uchun umumiy karkas.
+// Noutbuk: chapda forma, o'ngda platformaning namunasi. Telefon: ixcham sarlavha + forma, ortiqcha narsasiz.
+import { LangSwitch, useI18n } from "../lib/i18n";
 
 export function Logo({ size = 40 }) {
   return <img src="/logo.svg" alt="" width={size} height={size} className="logo-mark" />;
 }
 
-function LessonPreview() {
-  const options = ["Goodbye", "Hello", "Thanks", "Sorry"];
+function Preview() {
+  const { t } = useI18n();
   return (
-    <div className="preview" aria-hidden="true">
-      <div className="pv-card">
-        <div className="pv-top">
-          <span className="pv-bar"><i style={{ width: "40%" }} /></span>
-          <span className="pv-count">4 / 10</span>
-        </div>
-        <p className="pv-q">"Salom" ingliz tilida qanday bo'ladi?</p>
+    <div className="pv" aria-hidden="true">
+      <div className="pv-card pv-lang">
+        <span className="pv-tag">{t("pv.lang")}</span>
+        <p className="pv-q">{t("pv.lang.q")}</p>
         <div className="pv-opts">
-          {options.map((o) => (
+          {["Goodbye", "Hello", "Thanks", "Sorry"].map((o) => (
             <span key={o} className={`pv-opt ${o === "Hello" ? "right" : ""}`}>{o}</span>
           ))}
         </div>
-        <div className="pv-feedback">To'g'ri. "Hello" salomlashganda aytiladi.</div>
       </div>
-      <div className="pv-stats">
-        <span><b>12 kun</b> ketma-ket</span>
-        <span><b>IELTS 6.5</b> maqsad</span>
+      <div className="pv-row">
+        <div className="pv-card">
+          <span className="pv-tag">{t("pv.math")}</span>
+          <p className="pv-eq">2x + 6 = 14</p>
+          <span className="pv-answer">x = 4 <i>{t("pv.correct")}</i></span>
+        </div>
+        <div className="pv-card">
+          <span className="pv-tag">{t("pv.exam")}</span>
+          <p className="pv-eq">{t("pv.exam.score")}</p>
+          <span className="pv-bands">
+            {[["L", 7], ["R", 6.5], ["W", 6], ["S", 6.5]].map(([k, v]) => (
+              <span key={k}><b>{k}</b>{v}</span>
+            ))}
+          </span>
+        </div>
       </div>
     </div>
   );
 }
 
 export default function AuthShell({ children }) {
+  const { t } = useI18n();
   return (
     <div className="auth">
       <main className="auth-main">
-        <a href="/" className="auth-brand">
-          <Logo size={34} />
-          <span className="wordmark">Mocklify</span>
-        </a>
-        <div className="auth-panel">{children}</div>
-        <p className="auth-legal">Davom etish orqali foydalanish shartlariga rozilik bildirasiz.</p>
+        <header className="auth-head">
+          <a href="/" className="auth-brand">
+            <Logo size={32} />
+            <span className="wordmark">Mocklify</span>
+          </a>
+          <LangSwitch />
+        </header>
+        <div className="auth-panel">
+          {children}
+          <p className="auth-legal">{t("auth.legal")}</p>
+        </div>
       </main>
       <aside className="auth-side">
         <div className="side-inner">
-          <h1>Har kuni 10 daqiqa. Imtihonda yuqori natija.</h1>
-          <p>IELTS, CEFR, Milliy sertifikat va DTM'ga tayyorlaning, tillar va fanlarni o'rganing.</p>
-          <LessonPreview />
+          <h1>{t("side.title")}</h1>
+          <p className="side-text">{t("side.text")}</p>
+          <Preview />
+          <ul className="tracks">
+            {t("tracks").map((x) => <li key={x}>{x}</li>)}
+          </ul>
         </div>
       </aside>
     </div>
+  );
+}
+
+// Telefonda sarlavha ostida ko'rinadigan yo'nalishlar qatori
+export function TrackStrip() {
+  const { t } = useI18n();
+  return (
+    <ul className="tracks strip" aria-label="Subjects">
+      {t("tracks").map((x) => <li key={x}>{x}</li>)}
+    </ul>
   );
 }
