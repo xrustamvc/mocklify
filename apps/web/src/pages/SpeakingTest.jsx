@@ -114,7 +114,7 @@ function Intro({ items, stream, setStream, onStart }) {
 
   return (
     <div className="rt-intro sx-intro">
-      <div className="sx-intro-face"><Examiner state={stream ? "listening" : "idle"} level={level} size={120} /></div>
+      <div className="sx-intro-face"><Examiner state={stream ? "listening" : "idle"} level={level} size={130} /></div>
       <p>{t("sx.intro")}</p>
       <ul className="sx-rules">
         <li><b>Part 1</b> {t("sx.r1")}</li>
@@ -335,7 +335,7 @@ function LiveExam({ test, data, engine, onExit, onFinish }) {
       </div>
 
       <div className={`sx-stage ${ui.card ? "with-card" : ""}`}>
-        <div className="sx-face"><Examiner state={ui.mode} level={level} size={ui.card ? 104 : 184} /></div>
+        <div className="sx-face"><Examiner state={ui.mode} level={level} size={ui.card ? 110 : 200} /></div>
         <div className="sx-status" aria-live="polite">
           <span className={`st-dot ${ui.mode === "listening" ? "rec" : ui.mode === "speaking" ? "listen" : ""}`} />
           {status}{ui.left != null && (ui.mode === "listening" || ui.mode === "thinking") ? ` · ${fmt(ui.left)}` : ""}

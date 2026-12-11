@@ -1,38 +1,35 @@
-// AI imtihonchi yuzi. state: idle | speaking | listening | thinking. level: 0..1 (ovoz balandligi)
+// AI imtihonchi "Book buddy": Mocklify logosidagi ochiq kitob, ramkasiz.
+// state: idle | speaking | listening | thinking. level: 0..1 (ovoz balandligi)
 export default function Examiner({ state = "idle", level = 0, size = 200 }) {
   const lv = Math.max(0, Math.min(1, level));
-  const bars = [0.55, 0.85, 1, 0.8, 0.5];
-  const ring = state === "listening" ? 1 + lv * 0.08 : state === "speaking" ? 1 + lv * 0.04 : 1;
+  const speaking = state === "speaking", listening = state === "listening";
+  const flap = speaking ? lv * 2.5 : 0;
+  const lift = speaking ? -lv * 3 : listening ? -lv * 4 : 0;
+  const h = 3 + lv * 16;
   return (
     <svg className={`ex ex-${state}`} viewBox="0 0 200 200" width={size} height={size} role="img"
-         aria-label={state === "speaking" ? "Examiner is speaking" : state === "listening" ? "Examiner is listening" : "Examiner"}>
-      <defs>
-        <linearGradient id="exBody" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#4A76FF" />
-          <stop offset="1" stopColor="#2343C8" />
-        </linearGradient>
-      </defs>
-      <circle className="ex-ring" cx="100" cy="100" r="94" style={{ transform: `scale(${ring})`, opacity: state === "idle" || state === "thinking" ? 0 : 0.35 + lv * 0.65 }} />
-      <rect x="22" y="22" width="156" height="156" rx="58" fill="url(#exBody)" />
-      <path d="M48 56c10-14 26-22 44-22" stroke="#fff" strokeOpacity=".22" strokeWidth="8" strokeLinecap="round" fill="none" />
-      <g className="ex-eyes">
-        <rect x="66" y="76" width="22" height="34" rx="11" fill="#fff" />
-        <rect x="112" y="76" width="22" height="34" rx="11" fill="#fff" />
+         aria-label={speaking ? "Examiner is speaking" : listening ? "Examiner is listening" : "Examiner"}>
+      <ellipse className="ex-shadow" cx="100" cy="166" ry="7"
+               rx={state === "thinking" ? 48 : 50 + lv * (listening ? 18 : 8)}
+               fill={listening ? "#1D9E75" : "#2F5BEA"} opacity={listening ? 0.25 + lv * 0.35 : 0.18} />
+      <g className="ex-body" transform={`translate(0 ${lift})`}>
+        <path d="M24 62c26-12 52-12 74 4v92c-22-14-48-14-74-4z" fill="#2F5BEA" transform={`rotate(${-flap} 98 158)`} />
+        <path d="M176 62c-26-12-52-12-74 4v92c22-14 48-14 74-4z" fill="#5B80F0" transform={`rotate(${flap} 102 158)`} />
+        <path d="M30 70c22-8 44-8 62 3" stroke="#fff" strokeOpacity=".25" strokeWidth="4" strokeLinecap="round" fill="none" />
+        <g transform={listening || state === "thinking" ? "translate(0 -3)" : undefined}>
+          <g className="ex-eyes" fill="#fff">
+            <rect x="54" y="88" width="16" height="24" rx="8" />
+            <rect x="130" y="88" width="16" height="24" rx="8" />
+          </g>
+        </g>
+        {speaking ? (
+          <path d={`M86 128q14 ${h} 28 0q-14 ${-h / 3} -28 0`} fill="#fff" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
+        ) : state === "thinking" ? (
+          <path d="M90 130h20" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+        ) : (
+          <path d="M86 128q14 10 28 0" stroke="#fff" strokeWidth="5" strokeLinecap="round" fill="none" />
+        )}
       </g>
-      {state === "speaking" ? (
-        <g fill="#fff">
-          {bars.map((m, i) => {
-            const h = 6 + lv * 26 * m;
-            return <rect key={i} x={83 + i * 7.5} y={136 - h / 2} width="5" height={h} rx="2.5" />;
-          })}
-        </g>
-      ) : state === "thinking" ? (
-        <g fill="#fff" className="ex-dots">
-          <circle cx="88" cy="136" r="4" /><circle cx="100" cy="136" r="4" /><circle cx="112" cy="136" r="4" />
-        </g>
-      ) : (
-        <path d="M88 132q12 10 24 0" stroke="#fff" strokeWidth="5" strokeLinecap="round" fill="none" />
-      )}
     </svg>
   );
 }
