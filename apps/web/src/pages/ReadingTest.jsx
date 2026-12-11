@@ -158,7 +158,7 @@ function Player({ test, section, questions, answers, setAnswers, onSubmit, onExi
   );
 }
 
-function Question({ q, value, onChange }) {
+export function Question({ q, value, onChange }) {
   const { t } = useI18n();
   const c = q.content;
   return (
@@ -190,7 +190,7 @@ function Question({ q, value, onChange }) {
   );
 }
 
-function Results({ test, questions, result, answers, timeUp, onRetry }) {
+export function Results({ test, questions, result, answers, timeUp, onRetry }) {
   const { t } = useI18n();
   const byId = Object.fromEntries(result.results.map((r) => [r.exercise_id, r]));
   const fmt = (v) => (v == null || v === "" ? null : String(v));

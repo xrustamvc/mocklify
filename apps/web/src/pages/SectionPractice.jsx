@@ -5,6 +5,7 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import ReadingTest from "./ReadingTest";
 import WritingTest from "./WritingTest";
+import ListeningTest from "./ListeningTest";
 
 const SECTIONS = ["listening", "reading", "writing", "speaking"];
 const LEVEL_RANK = { intermediate: 1, upper: 2, advanced: 3 };
@@ -193,7 +194,8 @@ export function PracticeTest() {
       </dl>
       {test.has_content && test.section === "reading" && <ReadingTest test={test} />}
       {test.has_content && test.section === "writing" && <WritingTest test={test} />}
-      {!(test.has_content && ["reading", "writing"].includes(test.section)) && (
+      {test.has_content && test.section === "listening" && <ListeningTest test={test} />}
+      {!(test.has_content && ["reading", "writing", "listening"].includes(test.section)) && (
         <div className="pt-soon">
           <b>{t("pt.soon.title")}</b>
           <p>{t("pt.soon.text")}</p>
