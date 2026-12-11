@@ -602,3 +602,52 @@ h1, h2, h3 { margin: 0 0 .4em; font-weight: 900; letter-spacing: -.01em; }
   .lt-form-line { line-height: 1.6; }
   .lt-blank { display: block; width: 100%; margin: 6px 0 0; }
 }
+
+/* ───────── Speaking test ───────── */
+.st-mic { margin: 4px 0 18px; display: grid; gap: 10px; }
+.st-meter { display: grid; gap: 8px; font-size: 14px; color: #12804A; }
+.st-meter-bar { height: 8px; border-radius: 8px; background: #E4E6EB; overflow: hidden; max-width: 320px; }
+.st-meter-bar i { display: block; height: 100%; background: #12A150; transition: width .08s linear; }
+.st-progress-text { font-size: 14px; color: var(--slate); font-variant-numeric: tabular-nums; }
+.st-parts { flex: none; display: flex; gap: 6px; padding: 10px 20px; border-bottom: 1px solid var(--rule); }
+.st-parts span { font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 99px; background: var(--wash); color: var(--slate); }
+.st-parts span.on { background: #EEF2FE; color: var(--accent); }
+.st-parts span.done { color: #12804A; }
+.st-stage { flex: 1; min-height: 0; overflow-y: auto; display: grid; place-items: center; padding: 24px 20px 48px; }
+.st-card-wrap { width: 100%; max-width: 640px; display: grid; gap: 22px; }
+.st-question h2, .st-cue h2 { font-size: 24px; line-height: 1.35; margin: 0; letter-spacing: -0.01em; }
+.st-cue-label { font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 8px; }
+.st-cue-label:first-letter { text-transform: uppercase; }
+.st-cue { border: 1px solid var(--rule); border-radius: 14px; padding: 22px 24px; background: #fff; }
+.st-cue h2 { font-size: 20px; margin-bottom: 14px; }
+.st-cue p { margin: 0 0 6px; font-size: 15px; }
+.st-cue ul { margin: 0 0 10px; padding-left: 20px; font-size: 15px; line-height: 1.7; }
+.st-status { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--slate); font-variant-numeric: tabular-nums; }
+.st-status.rec { color: #C62F33; }
+.st-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+.st-dot.listen { animation: st-pulse 1.4s ease-in-out infinite; }
+.st-dot.rec { background: #E5484D; animation: st-pulse 1s ease-in-out infinite; }
+@keyframes st-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .st-dot.listen, .st-dot.rec { animation: none; } }
+.st-prep { display: grid; gap: 12px; }
+.st-prep textarea { min-height: 110px; border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 15px; resize: vertical; }
+.st-prep .btn-quiet { justify-self: start; }
+.st-answer { display: grid; gap: 14px; }
+.st-timebar { height: 6px; border-radius: 6px; background: #F3D4D5; overflow: hidden; }
+.st-timebar i { display: block; height: 100%; background: #E5484D; transition: width 1s linear; }
+.st-answer .submit-btn { justify-self: start; width: auto; min-width: 160px; padding-left: 28px; padding-right: 28px; }
+.st-listen-title { font-size: 18px; margin: 28px 0 6px; }
+.st-review-part h4 { font-size: 14px; color: var(--slate); margin: 18px 0 6px; }
+.st-review-item { border-top: 1px solid #EEF0F3; padding: 12px 0; }
+.st-review-item p { margin: 0 0 8px; font-size: 15px; }
+.st-review-audio { display: flex; align-items: center; gap: 12px; }
+.st-review-audio audio { flex: 1; min-width: 0; height: 40px; }
+.st-review-audio span { font-size: 13px; color: var(--slate); font-variant-numeric: tabular-nums; }
+.st-none { font-size: 14px; color: var(--slate); }
+@media (max-width: 860px) {
+  .st-parts { padding: 8px 12px; }
+  .st-stage { place-items: start center; padding: 20px 16px 40px; }
+  .st-question h2 { font-size: 21px; }
+  .st-cue { padding: 18px; }
+  .st-answer .submit-btn { justify-self: stretch; }
+}
