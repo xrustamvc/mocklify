@@ -2,11 +2,13 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import AuthShell from "../components/AuthShell";
+import { RoleOption } from "./Auth";
 
 const GOALS = [
-  { id: "exam", emoji: "🏆", title: "Sertifikatga tayyorlanish", text: "IELTS, CEFR, Milliy sertifikat, SAT, DTM" },
-  { id: "language", emoji: "🌍", title: "Til o'rganish", text: "Ingliz, rus, koreys tillari" },
-  { id: "subject", emoji: "📚", title: "Fanlarni o'rganish", text: "Matematika, fizika, kimyo va boshqalar" },
+  { id: "exam", title: "Sertifikatga tayyorlanish", text: "IELTS, CEFR, Milliy sertifikat, SAT, DTM" },
+  { id: "language", title: "Til o'rganish", text: "Ingliz, rus va koreys tillari" },
+  { id: "subject", title: "Fanlarni o'rganish", text: "Matematika, fizika, kimyo va boshqalar" },
 ];
 
 export default function Onboarding() {
@@ -17,6 +19,7 @@ export default function Onboarding() {
   const navigate = useNavigate();
 
   const toggle = (id) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const firstName = profile?.full_name?.split(" ")[0];
 
   async function finish() {
     setBusy(true);
@@ -31,38 +34,40 @@ export default function Onboarding() {
   }
 
   return (
-    <div className="auth-page">
-      <div className="auth-card wide">
-        <h1>Salom{profile?.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""}! 👋</h1>
-        <p className="muted">Siz kimsiz?</p>
-        <div className="role-pick">
-          <button type="button" className={role === "student" ? "picked" : ""} onClick={() => setRole("student")}
-                  disabled={profile?.role === "teacher"}>
-            🎓 <b>O'quvchi</b><small>O'rganaman va imtihonga tayyorlanaman</small>
-          </button>
-          <button type="button" className={role === "teacher" ? "picked" : ""} onClick={() => setRole("teacher")}>
-            👩‍🏫 <b>O'qituvchi</b><small>Guruh ochaman, vazifa beraman</small>
-          </button>
+    <AuthShell>
+      <h2 className="auth-title">{firstName ? `Salom, ${firstName}` : "Salom"}</h2>
+      <p className="auth-sub">Ikki savol, keyin darslarni boshlaysiz.</p>
+
+      <fieldset className="role">
+        <legend>Siz kimsiz?</legend>
+        <RoleOption value="student" current={role} onPick={setRole} title="O'quvchi"
+                    text="O'rganaman va imtihonga tayyorlanaman" disabled={profile?.role === "teacher"} />
+        <RoleOption value="teacher" current={role} onPick={setRole} title="O'qituvchi"
+                    text="Guruh ochaman va vazifa beraman" />
+      </fieldset>
+      {role === "teacher" && (
+        <div className="alert ok">
+          O'qituvchi hisobi admin tasdiqlagach faollashadi. Ungacha platformadan o'quvchi sifatida foydalanasiz.
         </div>
-        {role === "teacher" && (
-          <div className="notice ok">
-            O'qituvchi akkaunti admin tasdig'idan keyin faollashadi va guruh ocha olasiz. Ungacha platformadan o'quvchi sifatida foydalanasiz.
-          </div>
-        )}
-        <p className="muted">Nima qilmoqchisiz? Bir nechtasini tanlashingiz mumkin, keyin sozlamalardan o'zgartirasiz.</p>
-        <div className="goal-list">
-          {GOALS.map((g) => (
-            <button key={g.id} className={`goal ${picked.includes(g.id) ? "picked" : ""}`} onClick={() => toggle(g.id)}>
-              <span className="emoji">{g.emoji}</span>
+      )}
+
+      <fieldset className="goals">
+        <legend>Nimaga tayyorlanyapsiz? <small>Bir nechtasini tanlash mumkin</small></legend>
+        {GOALS.map((g) => {
+          const on = picked.includes(g.id);
+          return (
+            <label key={g.id} className={`goal-opt ${on ? "on" : ""}`}>
+              <input type="checkbox" checked={on} onChange={() => toggle(g.id)} />
+              <span className="check" aria-hidden="true" />
               <span><b>{g.title}</b><small>{g.text}</small></span>
-              <span className="tick">{picked.includes(g.id) ? "✓" : ""}</span>
-            </button>
-          ))}
-        </div>
-        <button className="btn primary big" disabled={!picked.length || busy} onClick={finish}>
-          {busy ? "Saqlanmoqda..." : "Davom etish"}
-        </button>
-      </div>
-    </div>
+            </label>
+          );
+        })}
+      </fieldset>
+
+      <button className="submit-btn" disabled={!picked.length || busy} onClick={finish}>
+        {busy ? "Saqlanmoqda..." : "Boshlash"}
+      </button>
+    </AuthShell>
   );
 }

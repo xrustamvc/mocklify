@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
+import AuthShell from "../components/AuthShell";
+import { Field } from "./Auth";
 
 // Pochtadagi "parolni tiklash" havolasi shu sahifaga olib keladi
 export default function ResetPassword() {
@@ -21,21 +23,24 @@ export default function ResetPassword() {
   }
 
   return (
-    <div className="auth-page">
-      <div className="auth-card">
-        <h2 className="center">Yangi parol</h2>
-        {loading ? <div className="loader" /> : !session ? (
-          <div className="notice error">Havola eskirgan yoki noto'g'ri. Parolni tiklashni qaytadan so'rang.</div>
-        ) : (
-          <form onSubmit={submit} className="form">
-            <label>Yangi parol</label>
-            <input required type="password" minLength={6} value={password}
+    <AuthShell>
+      <h2 className="auth-title">Yangi parol</h2>
+      {loading ? <div className="loader" /> : !session ? (
+        <>
+          <p className="auth-sub">Havola eskirgan yoki noto'g'ri.</p>
+          <a className="submit-btn as-link" href="/auth">Qaytadan so'rash</a>
+        </>
+      ) : (
+        <form onSubmit={submit} className="auth-form">
+          <p className="auth-sub">Yangi parolni kiriting, keyin hisobingizga kirasiz.</p>
+          <Field label="Yangi parol">
+            <input required type="password" minLength={6} autoComplete="new-password" value={password}
                    onChange={(e) => setPassword(e.target.value)} placeholder="Kamida 6 ta belgi" />
-            {msg && <div className={`notice ${msg.type}`}>{msg.text}</div>}
-            <button className="btn primary big" disabled={busy}>{busy ? "Kuting..." : "Saqlash"}</button>
-          </form>
-        )}
-      </div>
-    </div>
+          </Field>
+          {msg && <div className={`alert ${msg.type}`} role="alert">{msg.text}</div>}
+          <button className="submit-btn" disabled={busy}>{busy ? "Saqlanmoqda..." : "Parolni saqlash"}</button>
+        </form>
+      )}
+    </AuthShell>
   );
 }
