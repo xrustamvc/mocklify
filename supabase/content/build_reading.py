@@ -111,6 +111,11 @@ TESTS = [
   },
 ]
 
+# Keyingi to'plamlar alohida fayllarda
+from reading_batch2 import TESTS as _BATCH2
+TESTS += _BATCH2
+
+
 def q(s):
     return "'" + s.replace("'", "''") + "'"
 
@@ -123,7 +128,11 @@ def compact(t):
 
 
 if __name__ == "__main__":
+    import sys
+    only = {int(x) for x in sys.argv[1:]}  # masalan: python3 build_reading.py 13 17
     print("-- Mocklify: IELTS Reading testlari (generatsiya: build_reading.py). Supabase'da ishga tushiring.")
     for t in TESTS:
+        if only and t["number"] not in only:
+            continue
         s = json.dumps(compact(t), ensure_ascii=False, separators=(",", ":"))
         print(f"select public.import_reading_test({q(s)}::jsonb);")
