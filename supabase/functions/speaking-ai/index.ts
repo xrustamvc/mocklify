@@ -1,0 +1,195 @@
+// Mocklify Speaking AI: imtihonchining qo'shimcha savollari (matn + ovoz) va band baholash.
+// Gemini kaliti faqat shu yerda: Deno.env GEMINI_API_KEY (Supabase Edge Function Secrets).
+import { createClient } from "jsr:@supabase/supabase-js@2";
+
+const KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
+const TEXT_MODELS = (Deno.env.get("GEMINI_MODEL") ?? "gemini-3.5-flash,gemini-2.5-flash,gemini-3.8-flash,gemini-flash-latest").split(",");
+const TTS_MODELS = (Deno.env.get("GEMINI_TTS_MODEL") ?? "gemini-3.8-flash-lite-tts,gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts").split(",");
+const FAST_MODELS = (Deno.env.get("GEMINI_FAST_MODEL") ?? "gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-2.5-flash-lite").split(",");
+const API = "https://generativelanguage.googleapis.com/v1beta/models";
+const LIMITS = { followup: 60, evaluate: 10 };
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-selftest",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (d: unknown, status = 200) =>
+  new Response(JSON.stringify(d), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+async function gemini(body: unknown, models: string[] = TEXT_MODELS, ms = 25000) {
+  let last = "";
+  for (const m of models) {
+    let r: Response;
+    try {
+      r = await fetch(`${API}/${m.trim()}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": KEY },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(ms),
+      });
+    } catch (e) { last = `${m}: ${String(e).slice(0, 80)}`; continue; } // vaqt tugadi: keyingi model
+    if (r.ok) return await r.json();
+    last = `${m}: ${r.status} ${(await r.text()).slice(0, 200)}`;
+    if (r.status === 401 || r.status === 403) break; // kalit muammosi: boshqa modelni sinash foydasiz
+  }
+  throw new Error(last);
+}
+
+const textOf = (res: any) => (res?.candidates?.[0]?.content?.parts ?? []).map((p: any) => p.text ?? "").join("").trim();
+
+// PCM (s16le, 24 kHz, mono) → WAV
+function wav(pcm: Uint8Array, rate = 24000) {
+  const h = new DataView(new ArrayBuffer(44));
+  const s = (o: number, t: string) => [...t].forEach((c, i) => h.setUint8(o + i, c.charCodeAt(0)));
+  s(0, "RIFF"); h.setUint32(4, 36 + pcm.length, true); s(8, "WAVE"); s(12, "fmt ");
+  h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 1, true);
+  h.setUint32(24, rate, true); h.setUint32(28, rate * 2, true); h.setUint16(32, 2, true); h.setUint16(34, 16, true);
+  s(36, "data"); h.setUint32(40, pcm.length, true);
+  const out = new Uint8Array(44 + pcm.length);
+  out.set(new Uint8Array(h.buffer), 0); out.set(pcm, 44);
+  return out;
+}
+const b64 = (u: Uint8Array) => { let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+async function speak(text: string, female: boolean) {
+  try {
+    const res = await gemini({
+      contents: [{ parts: [{ text: `Say in a calm, neutral British examiner voice: ${text}` }] }],
+      generationConfig: {
+        responseModalities: ["AUDIO"],
+        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: female ? "Kore" : "Charon" } } },
+      },
+    }, TTS_MODELS, 10000);
+    const inl = res?.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData)?.inlineData;
+    if (!inl?.data) return null;
+    if (/wav|mpeg|mp3|ogg/.test(inl.mimeType ?? "")) return `data:${inl.mimeType};base64,${inl.data}`;
+    const rate = Number(/rate=(\d+)/.exec(inl.mimeType ?? "")?.[1] ?? 24000);
+    return `data:audio/wav;base64,${b64(wav(unb64(inl.data), rate))}`;
+  } catch (_) {
+    return null; // ovoz bo'lmasa, brauzer o'zi o'qiydi
+  }
+}
+
+async function followup(p: any) {
+  const answer = String(p.answer ?? "").slice(0, 1500).trim();
+  if (answer.split(/\s+/).length < 6) return { text: null };
+  const res = await gemini({
+    systemInstruction: { parts: [{ text:
+      "You are a certified IELTS Speaking examiner in Part " + (p.part === 1 ? 1 : 3) + ". " +
+      "Ask exactly ONE short follow-up question (max 18 words) that builds on the candidate's answer, " +
+      "the way a real examiner would. British English. No feedback, no praise, no greetings, no quotes. " +
+      "Never mention scores. Output only the question." }] },
+    contents: [{ role: "user", parts: [{ text: `Topic: ${String(p.topic ?? "").slice(0, 100)}\nExaminer question: ${String(p.question ?? "").slice(0, 300)}\nCandidate answer (speech-to-text): ${answer}` }] }],
+    generationConfig: { temperature: 0.7, maxOutputTokens: 400 },
+  }, FAST_MODELS, 8000);
+  let q = textOf(res).split("\n")[0].replace(/^["'\s]+|["'\s]+$/g, "");
+  if (!q || q.length > 200) return { text: null };
+  if (!q.endsWith("?")) q += "?";
+  return { text: q, audio: await speak(q, !!p.female) };
+}
+
+const SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    fluency: { type: "NUMBER" }, lexical: { type: "NUMBER" }, grammar: { type: "NUMBER" }, pronunciation: { type: "NUMBER" },
+    summary: { type: "STRING" },
+    strengths: { type: "ARRAY", items: { type: "STRING" } },
+    improvements: { type: "ARRAY", items: { type: "STRING" } },
+    corrections: { type: "ARRAY", items: { type: "OBJECT", properties: { original: { type: "STRING" }, better: { type: "STRING" } }, required: ["original", "better"] } },
+  },
+  required: ["fluency", "lexical", "grammar", "pronunciation", "summary", "strengths", "improvements", "corrections"],
+};
+const half = (n: number) => Math.min(9, Math.max(0, Math.round(Number(n) * 2) / 2));
+
+async function evaluate(admin: any, uid: string, p: any) {
+  const { data: att } = await admin.from("attempts").select("id, user_id, exam_id, exams(section)").eq("id", p.attempt_id).single();
+  if (!att || att.user_id !== uid || att.exams?.section !== "speaking") return json({ error: "not_found" }, 404);
+  const { data: rows } = await admin.from("attempt_answers")
+    .select("response, exercises(prompt, content)").eq("attempt_id", att.id);
+  const items = (rows ?? []).map((r: any) => ({
+    part: r.exercises?.content?.part, number: r.exercises?.content?.number ?? 0, q: r.exercises?.prompt,
+    sec: r.response?.sec ?? 0, text: String(r.response?.transcript ?? "").slice(0, 2500),
+  })).sort((a: any, b: any) => a.number - b.number);
+  const words = items.reduce((s: number, i: any) => s + (i.text ? i.text.split(/\s+/).length : 0), 0);
+  if (words < 30) return json({ error: "too_short" }, 422);
+
+  const uz = p.lang === "uz";
+  const transcript = items.map((i: any) => `[Part ${i.part}] Q: ${i.q}\nA (${i.sec}s speaking): ${i.text || "(no answer)"}`).join("\n\n");
+  const res = await gemini({
+    systemInstruction: { parts: [{ text:
+      "You are an experienced IELTS Speaking examiner. Score the candidate using the official public band descriptors " +
+      "(Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation), each 0-9 in 0.5 steps. " +
+      "The answers are browser speech-to-text, so ignore obvious recognition errors and missing punctuation. " +
+      "Pronunciation can only be estimated from how intelligible the recognised text is; be cautious. " +
+      "Very short or missing answers lower Fluency. Be honest and calibrated, not generous. " +
+      `Write summary, strengths and improvements in ${uz ? "Uzbek (Latin script)" : "English"}; ` +
+      "keep 2-3 items each, one sentence per item. corrections: up to 5 real sentences the candidate said with an improved version in English." }] },
+    contents: [{ role: "user", parts: [{ text: transcript }] }],
+    generationConfig: { temperature: 0.2, responseMimeType: "application/json", responseSchema: SCHEMA },
+  }, TEXT_MODELS, 30000);
+  const f = JSON.parse(textOf(res));
+  const b = { fluency: half(f.fluency), lexical: half(f.lexical), grammar: half(f.grammar), pronunciation: half(f.pronunciation) };
+  const overall = Math.round(((b.fluency + b.lexical + b.grammar + b.pronunciation) / 4) * 2) / 2;
+  const feedback = { ...b, overall, summary: f.summary, strengths: (f.strengths ?? []).slice(0, 3),
+    improvements: (f.improvements ?? []).slice(0, 3), corrections: (f.corrections ?? []).slice(0, 5), lang: uz ? "uz" : "en" };
+  await admin.from("attempts").update({ status: "graded", scaled_score: String(overall), ai_feedback: feedback }).eq("id", att.id);
+  return json(feedback);
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const p = await req.json().catch(() => ({}));
+
+  // Serverdan tekshiruv (faqat maxfiy token bilan)
+  if (p.action === "selftest") {
+    const { data: row } = await admin.from("app_secrets").select("value").eq("key", "selftest_token").maybeSingle();
+    if (!row?.value || req.headers.get("x-selftest") !== row.value) return json({ error: "unauthorized" }, 401);
+    const out: Record<string, unknown> = { key_present: !!KEY, step: p.step };
+    const t0 = Date.now();
+    try {
+      if (p.step === "models") {
+        const r = await fetch(`${API}?pageSize=200`, { headers: { "x-goog-api-key": KEY }, signal: AbortSignal.timeout(15000) });
+        const d = await r.json();
+        out.status = r.status;
+        out.models = (d.models ?? []).map((m: any) => m.name.replace("models/", "")).filter((n: string) => /flash|tts/.test(n));
+      } else if (p.step === "tts") {
+        const res = await gemini({ contents: [{ parts: [{ text: "Say: Thank you." }] }], generationConfig: { responseModalities: ["AUDIO"],
+          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } } } }, TTS_MODELS, 30000);
+        out.tts_bytes = (res?.candidates?.[0]?.content?.parts?.find((x: any) => x.inlineData)?.inlineData?.data ?? "").length;
+        out.mime = res?.candidates?.[0]?.content?.parts?.find((x: any) => x.inlineData)?.inlineData?.mimeType;
+      } else if (p.step === "grade") {
+        const res = await gemini({ contents: [{ parts: [{ text: "[Part 1] Q: Where is your hometown?\nA (12s): I am from Fergana it is a beautiful city in the east of Uzbekistan and I like it because people is very friendly" }] }],
+          generationConfig: { temperature: 0.2, responseMimeType: "application/json", responseSchema: SCHEMA } }, TEXT_MODELS, 30000);
+        out.grade = JSON.parse(textOf(res));
+      } else if (p.step === "followup") {
+        out.followup = (await followup({ part: 3, topic: "public transport", question: "Should public transport be free?",
+          answer: "Yes I think it should be free because many students cannot pay and it reduces traffic in the city" })).text;
+      } else {
+        out.text = textOf(await gemini({ contents: [{ parts: [{ text: "Reply with the single word OK." }] }] })).slice(0, 20);
+      }
+    } catch (e) { out.error = String(e).slice(0, 400); }
+    out.ms = Date.now() - t0;
+    return json(out);
+  }
+  if (!KEY) return json({ error: "ai_not_configured" }, 503);
+
+  const token = (req.headers.get("Authorization") ?? "").replace("Bearer ", "");
+  const { data: { user } } = await admin.auth.getUser(token);
+  if (!user) return json({ error: "unauthorized" }, 401);
+
+  try {
+    if (p.action === "followup" || p.action === "evaluate") {
+      const { data: ok } = await admin.rpc("ai_take", { p_user: user.id, p_kind: p.action, p_limit: LIMITS[p.action as "followup" | "evaluate"] });
+      if (!ok) return json({ error: "daily_limit" }, 429);
+      if (p.action === "followup") return json(await followup(p));
+      return await evaluate(admin, user.id, p);
+    }
+    return json({ error: "bad_action" }, 400);
+  } catch (e) {
+    console.error(e);
+    return json({ error: "ai_failed" }, 502);
+  }
+});

@@ -19,6 +19,19 @@ const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.floor(s % 60
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 class Cancelled extends Error {}
 
+// Server AI (Gemini) chaqiruvi, vaqt chegarasi bilan
+async function ai(body, ms = 15000) {
+  const call = supabase.functions.invoke("speaking-ai", { body });
+  const timeout = new Promise((res) => setTimeout(() => res({ error: { message: "timeout" } }), ms));
+  const { data, error } = await Promise.race([call, timeout]);
+  if (error) {
+    let code = error.message;
+    try { code = (await error.context?.json())?.error || code; } catch { /* matn emas */ }
+    return { error: code };
+  }
+  return data;
+}
+
 export default function SpeakingTest({ test, onDone }) {
   const [data, setData] = useState(null);
   const [stage, setStage] = useState("intro");
@@ -158,7 +171,7 @@ function LiveExam({ test, data, engine, onExit, onFinish }) {
   const [confirm, setConfirm] = useState(false);
   const [notes, setNotes] = useState("");
   const [done, setDone] = useState(0);
-  const r = useRef({ cancelled: false, manual: false, skip: false });
+  const r = useRef({ cancelled: false, manual: false, skip: false, fake: false });
   const audio = useRef(engine.el);
   const exAnalyser = useRef(engine.ex);
   const micAnalyser = useRef(engine.mic);
@@ -173,7 +186,8 @@ function LiveExam({ test, data, engine, onExit, onFinish }) {
     let raf;
     const tick = () => {
       const an = ui.mode === "speaking" ? exAnalyser.current : ui.mode === "listening" ? micAnalyser.current : null;
-      setLevel(an ? Math.min(1, rms(an) * (ui.mode === "speaking" ? 5 : 8)) : 0);
+      if (ui.mode === "speaking" && r.current.fake) { const k = performance.now() / 1000; setLevel(0.45 + 0.3 * Math.sin(k * 11) * Math.sin(k * 3)); }
+      else setLevel(an ? Math.min(1, rms(an) * (ui.mode === "speaking" ? 5 : 8)) : 0);
       raf = requestAnimationFrame(tick);
     };
     tick();
@@ -194,6 +208,33 @@ function LiveExam({ test, data, engine, onExit, onFinish }) {
     check();
   };
   const phrase = (k) => say(`/audio/speaking/common/${voice}/${k}.mp3`, null);
+  const speakText = async (text) => {
+    check();
+    if (!window.speechSynthesis) return;
+    set({ mode: "speaking", caption: text, left: null, heard: "" });
+    r.current.fake = true;
+    await new Promise((res) => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-GB"; u.rate = 0.95;
+      const v = speechSynthesis.getVoices().find((x) => x.lang === "en-GB");
+      if (v) u.voice = v;
+      u.onend = u.onerror = () => res();
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+      setTimeout(res, 12000);
+    });
+    r.current.fake = false;
+    check();
+  };
+  // AI qo'shimcha savoli: javobga qarab imtihonchi o'zi savol tuzadi
+  const aiFollow = async (q, answer, part, topic) => {
+    if (answer.split(/\s+/).filter(Boolean).length < 6) return null;
+    set({ mode: "thinking", caption: "", left: null, total: null });
+    const res = await ai({ action: "followup", part, topic, question: q.prompt, answer, female: voice.startsWith("bf") });
+    check();
+    if (!res?.text) return null;
+    if (res.audio) await say(res.audio, res.text); else await speakText(res.text);
+    return res.text;
+  };
 
   // Tinglash: ovoz faolligini kuzatadi, jim qolganda yoki vaqt tugaganda to'xtaydi
   const listen = async ({ max, silence, part }) => {
@@ -289,6 +330,7 @@ function LiveExam({ test, data, engine, onExit, onFinish }) {
         await prep(T.p2Prep);
         await say(`${base}p2-start.mp3`, null);
         let res = await listen({ max: T.p2Max, silence: T.p2Silence, part: 2 });
+        if (res.reason === "nospeech") { await phrase("hear"); res = await listen({ max: T.p2Max, silence: T.p2Silence, part: 2 }); }
         add(p2, res);
         if (res.reason === "silence" && res.sec < T.p2Min) {
           await phrase("p2more");
@@ -298,7 +340,7 @@ function LiveExam({ test, data, engine, onExit, onFinish }) {
         await phrase(res.reason === "max" ? "stop" : "thanks");
         set({ card: null, part: 3 });
 
-        for (const q of p3) {
+        for (const [i, q] of p3.entries()) {
           await say(`${base}${q.content.key}.mp3`, q.prompt);
           let r3 = await listen({ max: T.p3Max, silence: T.p3Silence, part: 3 });
           if (r3.reason === "nospeech") { await phrase("hear"); r3 = await listen({ max: 40, silence: T.p3Silence, part: 3 }); }
@@ -306,6 +348,12 @@ function LiveExam({ test, data, engine, onExit, onFinish }) {
           if (r3.reason === "silence" && r3.sec < T.p3Short) {
             await phrase("more");
             add(q, await listen({ max: 40, silence: T.p3Silence, part: 3 }));
+          } else if (i % 2 === 0 && r3.reason !== "nospeech") {
+            const fq = await aiFollow(q, answers[q.id].transcript, 3, data.content.p3_topic);
+            if (fq) {
+              const rf = await listen({ max: 50, silence: T.p3Silence, part: 3 });
+              add(q, { ...rf, transcript: `(Examiner: ${fq}) ${rf.transcript}` });
+            }
           }
         }
         await say(`${base}end.mp3`, t("st.end"));
@@ -320,7 +368,8 @@ function LiveExam({ test, data, engine, onExit, onFinish }) {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggleSubs = () => setSubs((s) => { try { localStorage.setItem("mocklify.subs", s ? "0" : "1"); } catch { /* yopiq */ } return !s; });
-  const status = ui.mode === "speaking" ? t("sx.speaking") : ui.mode === "listening" ? t("sx.listening") : ui.mode === "thinking" ? t("st.prepare") : "";
+  const status = ui.mode === "speaking" ? t("sx.speaking") : ui.mode === "listening" ? t("sx.listening")
+    : ui.mode === "thinking" ? (ui.card ? t("st.prepare") : t("sx.thinking")) : "";
 
   return (
     <div className="rt sx">
@@ -402,12 +451,59 @@ function Saving({ test, answers, onSaved }) {
   );
 }
 
+function AiScore({ attemptId, words }) {
+  const { t, lang } = useI18n();
+  const { refreshProfile } = useAuth();
+  const [state, setState] = useState({ loading: true });
+  const ran = useRef(false);
+  const run = useCallback(async () => {
+    setState({ loading: true });
+    const res = await ai({ action: "evaluate", attempt_id: attemptId, lang }, 60000);
+    if (res?.error || res?.overall == null) return setState({ error: res?.error || "ai_failed" });
+    setState({ data: res });
+    refreshProfile();
+  }, [attemptId, lang, refreshProfile]);
+  useEffect(() => { if (!ran.current && words >= 30) { ran.current = true; run(); } }, [run, words]);
+
+  if (words < 30) return <div className="wt-ai-note">{t("sx.ai.short")}</div>;
+  if (state.loading) return <div className="sx-ai-card loading"><div className="loader" /><span>{t("sx.ai.grading")}</span></div>;
+  if (state.error) {
+    const key = state.error === "daily_limit" ? "sx.ai.limit" : state.error === "too_short" ? "sx.ai.short" : "sx.ai.err";
+    return (
+      <div className="alert error sx-ai-err">{t(key)}
+        {key === "sx.ai.err" && <button className="text-link" onClick={run}>{t("sx.ai.retry")}</button>}
+      </div>
+    );
+  }
+  const d = state.data;
+  const crit = [["fluency", "sx.c.fluency"], ["lexical", "sx.c.lexical"], ["grammar", "sx.c.grammar"], ["pronunciation", "sx.c.pron"]];
+  return (
+    <div className="sx-ai-card">
+      <div className="sx-band">
+        <div><small>{t("sx.ai.overall")}</small><b>{d.overall.toFixed(1)}</b></div>
+        <ul>{crit.map(([k, l]) => <li key={k}><span>{t(l)}</span><b>{Number(d[k]).toFixed(1)}</b><i style={{ width: `${(d[k] / 9) * 100}%` }} /></li>)}</ul>
+      </div>
+      {d.summary && <p className="sx-ai-sum">{d.summary}</p>}
+      <div className="sx-ai-cols">
+        {d.strengths?.length > 0 && <div><h4>{t("sx.ai.strengths")}</h4><ul>{d.strengths.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+        {d.improvements?.length > 0 && <div><h4>{t("sx.ai.improve")}</h4><ul>{d.improvements.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+      </div>
+      {d.corrections?.length > 0 && (
+        <div className="sx-fixes">
+          <h4>{t("sx.ai.fixes")}</h4>
+          {d.corrections.map((c, i) => <p key={i}><s>{c.original}</s><span>{c.better}</span></p>)}
+        </div>
+      )}
+      <p className="sx-ai-disclaimer">{t("sx.ai.disclaimer")}</p>
+    </div>
+  );
+}
+
 function Result({ items, answers, result, onRetry }) {
   const { t } = useI18n();
   const total = items.reduce((s, q) => s + (answers[q.id]?.sec || 0), 0);
   const words = items.reduce((s, q) => s + ((answers[q.id]?.transcript || "").split(/\s+/).filter(Boolean).length), 0);
   const wpm = total > 20 && words ? Math.round(words / (total / 60)) : null;
-  const criteria = ["st.c.fluency", "st.c.vocab", "st.c.grammar", "st.c.pron"];
   return (
     <div className="rt-result">
       <h2>{t("st.doneTitle")}</h2>
@@ -417,14 +513,10 @@ function Result({ items, answers, result, onRetry }) {
         <div className="rt-score"><small>{t("rt.xp")}</small><b>+{result.xp}</b></div>
       </div>
       {wpm && <p className="sx-wpm-note">{t(wpm < 90 ? "sx.wpm.slow" : wpm > 170 ? "sx.wpm.fast" : "sx.wpm.ok")}</p>}
-      <div className="wt-ai-note">{t("sx.ai")}</div>
+      <AiScore attemptId={result.attempt_id} words={words} />
       <div className="rt-actions">
         <button className="submit-btn" onClick={onRetry}>{t("rt.again")}</button>
         <Link className="btn-quiet as-link" to="/practice">{t("rt.list")}</Link>
-      </div>
-      <div className="wt-review">
-        <h3>{t("st.checkTitle")}</h3>
-        <ul className="wt-checklist">{criteria.map((k) => <li key={k}>{t(k)}</li>)}</ul>
       </div>
       <h3 className="st-listen-title">{t("sx.yourAnswers")}</h3>
       {[1, 2, 3].map((p) => (
