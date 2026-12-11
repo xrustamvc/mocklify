@@ -18,7 +18,7 @@ function Protected({ children, allowNotOnboarded = false }) {
   const { session, profile, loading } = useAuth();
   if (loading || (session && !profile)) return <div className="loader full" />;
   if (!session) return <Navigate to="/auth" replace />;
-  if (!profile.onboarded && !allowNotOnboarded) return <Navigate to="/onboarding" replace />;
+  if ((!profile.onboarded || !profile.username) && !allowNotOnboarded) return <Navigate to="/onboarding" replace />;
   return children;
 }
 

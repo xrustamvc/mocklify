@@ -15,8 +15,7 @@ export default function Auth() {
   const { session } = useAuth();
   const { t } = useI18n();
   const [mode, setMode] = useState("signin");
-  const [role, setRole] = useState("student");
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [form, setForm] = useState({ email: "", password: "" });
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
 
@@ -30,7 +29,7 @@ export default function Auth() {
     e.preventDefault();
     setBusy(true);
     setMsg(null);
-    const { email, password, name } = form;
+    const { email, password } = form;
 
     if (mode === "reset") {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
@@ -44,7 +43,7 @@ export default function Auth() {
       ? await supabase.auth.signInWithPassword({ email, password })
       : await supabase.auth.signUp({
           email, password,
-          options: { data: { full_name: name, role }, emailRedirectTo: window.location.origin },
+          options: { emailRedirectTo: window.location.origin },
         });
     setBusy(false);
     if (res.error) {
@@ -86,18 +85,6 @@ export default function Auth() {
       )}
 
       <form onSubmit={submit} className="auth-form">
-        {mode === "signup" && (
-          <>
-            <fieldset className="role">
-              <legend>{t("auth.role")}</legend>
-              <RoleOption value="student" current={role} onPick={setRole} title={t("auth.student")} text={t("auth.student.text")} />
-              <RoleOption value="teacher" current={role} onPick={setRole} title={t("auth.teacher")} text={t("auth.teacher.text")} />
-            </fieldset>
-            <Field label={t("auth.name")}>
-              <input required autoComplete="name" value={form.name} onChange={set("name")} placeholder="Ali Valiyev" />
-            </Field>
-          </>
-        )}
         <Field label={t("auth.email")}>
           <input required type="email" autoComplete="email" inputMode="email" value={form.email}
                  onChange={set("email")} placeholder="you@gmail.com" />
