@@ -1,0 +1,10 @@
+// Cloudflare sozlamasi: build'dan keyin dist/ papkasi sayt sifatida joylanadi.
+// "single-page-application" — /daily kabi har qanday manzil index.html'ga yo'naltiriladi.
+{
+  "name": "mocklify",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
