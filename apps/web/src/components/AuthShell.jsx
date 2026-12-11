@@ -1,40 +1,31 @@
 // Kirish, ro'yxatdan o'tish va onboarding sahifalari uchun umumiy karkas.
-// Noutbukda: chapda javoblar varag'i paneli, o'ngda forma. Telefonda: faqat forma.
-
-const ROWS = [
-  { n: 1, pick: 1 },
-  { n: 2, pick: 3 },
-  { n: 3, pick: 0 },
-  { n: 4, pick: 2 },
-  { n: 5, pick: 1 },
-  { n: 6, pick: 3 },
-  { n: 7, pick: 2 },
-];
+// Noutbukda: chapda forma, o'ngda dars ekranining namunasi. Telefonda: faqat forma.
 
 export function Logo({ size = 40 }) {
-  return <img src="/logo.svg" alt="Mocklify" width={size} height={size} className="logo-mark" />;
+  return <img src="/logo.svg" alt="" width={size} height={size} className="logo-mark" />;
 }
 
-function AnswerSheet() {
+function LessonPreview() {
+  const options = ["Goodbye", "Hello", "Thanks", "Sorry"];
   return (
-    <div className="sheet" aria-hidden="true">
-      <div className="sheet-head">
-        <span>Javoblar varag'i</span>
-        <span>IELTS Reading</span>
-      </div>
-      <div className="sheet-cols">
-        <span />
-        {["A", "B", "C", "D"].map((l) => <span key={l}>{l}</span>)}
-      </div>
-      {ROWS.map((r, i) => (
-        <div className="sheet-row" key={r.n}>
-          <span className="q">{r.n}</span>
-          {[0, 1, 2, 3].map((c) => (
-            <span key={c} className={`bubble ${c === r.pick ? "filled" : ""}`}
-                  style={c === r.pick ? { animationDelay: `${0.35 + i * 0.22}s` } : undefined} />
+    <div className="preview" aria-hidden="true">
+      <div className="pv-card">
+        <div className="pv-top">
+          <span className="pv-bar"><i style={{ width: "40%" }} /></span>
+          <span className="pv-count">4 / 10</span>
+        </div>
+        <p className="pv-q">"Salom" ingliz tilida qanday bo'ladi?</p>
+        <div className="pv-opts">
+          {options.map((o) => (
+            <span key={o} className={`pv-opt ${o === "Hello" ? "right" : ""}`}>{o}</span>
           ))}
         </div>
-      ))}
+        <div className="pv-feedback">To'g'ri. "Hello" salomlashganda aytiladi.</div>
+      </div>
+      <div className="pv-stats">
+        <span><b>12 kun</b> ketma-ket</span>
+        <span><b>IELTS 6.5</b> maqsad</span>
+      </div>
     </div>
   );
 }
@@ -42,25 +33,21 @@ function AnswerSheet() {
 export default function AuthShell({ children }) {
   return (
     <div className="auth">
-      <aside className="auth-art">
-        <div className="art-top">
-          <Logo size={36} />
+      <main className="auth-main">
+        <a href="/" className="auth-brand">
+          <Logo size={34} />
           <span className="wordmark">Mocklify</span>
-        </div>
-        <div className="art-body">
-          <h1>Imtihonga har kuni bir qadam yaqinroq</h1>
-          <p>IELTS, CEFR, Milliy sertifikat va DTM'ga tayyorlaning, tillar va fanlarni o'rganing. Real formatdagi mock testlar va har kuni 10 daqiqalik darslar.</p>
-          <AnswerSheet />
+        </a>
+        <div className="auth-panel">{children}</div>
+        <p className="auth-legal">Davom etish orqali foydalanish shartlariga rozilik bildirasiz.</p>
+      </main>
+      <aside className="auth-side">
+        <div className="side-inner">
+          <h1>Har kuni 10 daqiqa. Imtihonda yuqori natija.</h1>
+          <p>IELTS, CEFR, Milliy sertifikat va DTM'ga tayyorlaning, tillar va fanlarni o'rganing.</p>
+          <LessonPreview />
         </div>
       </aside>
-
-      <main className="auth-main">
-        <div className="auth-mobile-brand">
-          <Logo size={44} />
-          <span className="wordmark">Mocklify</span>
-        </div>
-        <div className="auth-panel">{children}</div>
-      </main>
     </div>
   );
 }
