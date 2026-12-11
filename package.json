@@ -1,5 +1,12 @@
 {
   "name": "mocklify",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"]
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @mocklify/web",
+    "dev": "npm run dev -w @mocklify/web"
+  }
 }
