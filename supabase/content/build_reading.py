@@ -115,7 +115,8 @@ TESTS = [
 from reading_batch2 import TESTS as _BATCH2
 from reading_batch3 import TESTS as _BATCH3
 from reading_batch4 import TESTS as _BATCH4
-TESTS += _BATCH2 + _BATCH3 + _BATCH4
+from reading_batch5 import TESTS as _BATCH5
+TESTS += _BATCH2 + _BATCH3 + _BATCH4 + _BATCH5
 
 
 def q(s):
