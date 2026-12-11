@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
+import ReadingTest from "./ReadingTest";
 
 const SECTIONS = ["listening", "reading", "writing", "speaking"];
 const LEVEL_RANK = { intermediate: 1, upper: 2, advanced: 3 };
@@ -189,7 +190,8 @@ export function PracticeTest() {
         <div><dt>{t("pt.level")}</dt><dd className={`lvl ${test.level}`}>{t(`sp.lvl.${test.level}`)}</dd></div>
         <div><dt>{t("pt.target")}</dt><dd>{Number(test.target_band).toFixed(1)}</dd></div>
       </dl>
-      {!test.has_content && (
+      {test.has_content && test.section === "reading" && <ReadingTest test={test} />}
+      {!(test.has_content && test.section === "reading") && (
         <div className="pt-soon">
           <b>{t("pt.soon.title")}</b>
           <p>{t("pt.soon.text")}</p>
