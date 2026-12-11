@@ -9,7 +9,8 @@ import Onboarding from "./pages/Onboarding";
 import ResetPassword from "./pages/ResetPassword";
 import DailyEnglish from "./pages/DailyEnglish";
 import Lesson from "./pages/Lesson";
-import { Explore, ExploreFeature, FullMock, Profile, SectionPractice } from "./pages/Simple";
+import { Explore, ExploreFeature, FullMock, Profile } from "./pages/Simple";
+import SectionPractice, { PracticeTest } from "./pages/SectionPractice";
 import "./styles.css";
 
 // Kirmagan → /auth; maqsad tanlamagan → /onboarding
@@ -32,6 +33,7 @@ function App() {
         <Route index element={<Navigate to="/daily" replace />} />
         <Route path="/daily" element={<DailyEnglish />} />
         <Route path="/practice" element={<SectionPractice />} />
+        <Route path="/practice/:id" element={<PracticeTest />} />
         <Route path="/mock" element={<FullMock />} />
         <Route path="/explore" element={<Explore />} />
         <Route path="/explore/:slug" element={<ExploreFeature />} />

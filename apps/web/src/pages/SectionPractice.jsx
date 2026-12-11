@@ -1,0 +1,240 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { supabase } from "../lib/supabase";
+import { useAuth } from "../lib/auth";
+import { useI18n } from "../lib/i18n";
+
+const SECTIONS = ["listening", "reading", "writing", "speaking"];
+const LEVEL_RANK = { intermediate: 1, upper: 2, advanced: 3 };
+const SORTS = ["number", "duration", "level", "hard"];
+
+// IELTS Section Practice: bo'limlar bo'yicha testlar ro'yxati
+export default function SectionPractice() {
+  const { t } = useI18n();
+  const { session } = useAuth();
+  const navigate = useNavigate();
+  const [tests, setTests] = useState(null);
+  const [error, setError] = useState(null);
+  const [tab, setTab] = useState("all");
+  const [q, setQ] = useState("");
+  const [sort, setSort] = useState("number");
+  const [filters, setFilters] = useState({ level: "any", status: "any", fav: false });
+  const [open, setOpen] = useState(null); // "sort" | "filter" | null
+
+  useEffect(() => {
+    supabase.rpc("practice_tests", { p_track: "ielts" }).then(({ data, error: e }) => {
+      if (e) setError(e.message);
+      else setTests(data || []);
+    });
+  }, []);
+
+  const counts = useMemo(() => {
+    const c = { all: tests?.length || 0 };
+    SECTIONS.forEach((s) => { c[s] = (tests || []).filter((x) => x.section === s).length; });
+    return c;
+  }, [tests]);
+
+  const visible = useMemo(() => {
+    if (!tests) return [];
+    const needle = q.trim().toLowerCase();
+    let list = tests.filter((x) =>
+      (tab === "all" || x.section === tab) &&
+      (!needle || x.title.toLowerCase().includes(needle) || String(x.number) === needle) &&
+      (filters.level === "any" || x.level === filters.level) &&
+      (filters.status === "any" || (filters.status === "solved" ? x.solved : !x.solved)) &&
+      (!filters.fav || x.favorite));
+    const by = {
+      number: (a, b) => a.number - b.number,
+      duration: (a, b) => a.duration_min - b.duration_min || a.number - b.number,
+      level: (a, b) => a.target_band - b.target_band || a.number - b.number,
+      hard: (a, b) => b.target_band - a.target_band || a.number - b.number,
+    }[sort];
+    return [...list].sort(by);
+  }, [tests, tab, q, sort, filters]);
+
+  const solved = (tests || []).filter((x) => x.solved).length;
+  const filtersOn = filters.level !== "any" || filters.status !== "any" || filters.fav;
+
+  async function toggleFav(e, test) {
+    e.preventDefault();
+    e.stopPropagation();
+    const next = !test.favorite;
+    setTests((all) => all.map((x) => (x.id === test.id ? { ...x, favorite: next } : x)));
+    const res = next
+      ? await supabase.from("exam_favorites").insert({ user_id: session.user.id, exam_id: test.id })
+      : await supabase.from("exam_favorites").delete().eq("exam_id", test.id).eq("user_id", session.user.id);
+    if (res.error) setTests((all) => all.map((x) => (x.id === test.id ? { ...x, favorite: !next } : x)));
+  }
+
+  function randomTest() {
+    const pool = visible.filter((x) => !x.solved);
+    const from = pool.length ? pool : visible;
+    if (from.length) navigate(`/practice/${from[Math.floor(Math.random() * from.length)].id}`);
+  }
+
+  return (
+    <div className="practice">
+      <header className="sp-head">
+        <h1>{t("sp.title")}</h1>
+        <p>{t("sp.sub")}</p>
+      </header>
+
+      <div className="sp-tabs" role="tablist">
+        {["all", ...SECTIONS].map((s) => (
+          <button key={s} role="tab" aria-selected={tab === s} className={`sp-tab ${s}`} onClick={() => setTab(s)}>
+            {t(`sp.${s}`)} <span className="count">{counts[s] ?? 0}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="sp-toolbar">
+        <label className="sp-search">
+          <SearchIcon />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("sp.search")} />
+        </label>
+        <Menu open={open === "sort"} onToggle={() => setOpen(open === "sort" ? null : "sort")} onClose={() => setOpen(null)}
+              label={t("sp.sort")} icon={<SortIcon />} active={sort !== "number"}>
+          {SORTS.map((s) => (
+            <button key={s} className={`menu-item ${sort === s ? "on" : ""}`} onClick={() => { setSort(s); setOpen(null); }}>
+              {t(`sp.sort.${s}`)}
+            </button>
+          ))}
+        </Menu>
+        <Menu open={open === "filter"} onToggle={() => setOpen(open === "filter" ? null : "filter")} onClose={() => setOpen(null)}
+              label={t("sp.filter")} icon={<FilterIcon />} active={filtersOn}>
+          <div className="menu-group">
+            <span>{t("sp.f.level")}</span>
+            <div className="seg">
+              {["any", "intermediate", "upper", "advanced"].map((l) => (
+                <button key={l} aria-pressed={filters.level === l} onClick={() => setFilters({ ...filters, level: l })}>
+                  {l === "any" ? t("sp.f.any") : t(`sp.lvl.${l}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="menu-group">
+            <span>{t("sp.f.status")}</span>
+            <div className="seg">
+              {["any", "solved", "unsolved"].map((st) => (
+                <button key={st} aria-pressed={filters.status === st} onClick={() => setFilters({ ...filters, status: st })}>
+                  {t(`sp.f.${st}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <label className="menu-check">
+            <input type="checkbox" checked={filters.fav} onChange={(e) => setFilters({ ...filters, fav: e.target.checked })} />
+            {t("sp.f.fav")}
+          </label>
+          {filtersOn && (
+            <button className="menu-reset" onClick={() => setFilters({ level: "any", status: "any", fav: false })}>{t("sp.f.reset")}</button>
+          )}
+        </Menu>
+
+        <div className="sp-progress">
+          <Ring value={tests?.length ? solved / tests.length : 0} />
+          <span><b>{solved}</b>/{tests?.length ?? 0} {t("sp.solved")}</span>
+        </div>
+        <button className="icon-tool" onClick={randomTest} title={t("sp.random")} aria-label={t("sp.random")}><ShuffleIcon /></button>
+      </div>
+
+      {error && <div className="alert error">{error}</div>}
+      {!tests && !error && <div className="loader" />}
+      {tests && visible.length === 0 && <div className="empty">{t("sp.empty")}</div>}
+
+      {visible.length > 0 && (
+        <ul className="sp-list">
+          {visible.map((x) => (
+            <li key={x.id}>
+              <Link to={`/practice/${x.id}`} className={`sp-row ${x.solved ? "solved" : ""}`}>
+                <span className="st">{x.solved && <CheckIcon />}</span>
+                <span className="title"><span className="num">{x.number}.</span> {x.title}</span>
+                <span className={`sec ${x.section}`}>{t(`sp.${x.section}`)}</span>
+                <span className="dur">{x.duration_min} {t("sp.min")}</span>
+                <span className="best">{x.best_score != null ? <>{t("sp.best")} {Number(x.best_score).toFixed(1)}</> : <i>–</i>}</span>
+                <span className={`lvl ${x.level}`}>{t(`sp.lvl.${x.level}`)} <small>{Number(x.target_band).toFixed(1)}</small></span>
+                <button className={`fav ${x.favorite ? "on" : ""}`} onClick={(e) => toggleFav(e, x)}
+                        aria-label={x.favorite ? t("sp.unsave") : t("sp.save")} aria-pressed={x.favorite}>
+                  <StarIcon />
+                </button>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// Bitta test sahifasi (mazmun qo'shilguncha — ma'lumot va "tayyorlanmoqda")
+export function PracticeTest() {
+  const { id } = useParams();
+  const { t } = useI18n();
+  const [test, setTest] = useState(null);
+
+  useEffect(() => {
+    supabase.rpc("practice_tests", { p_track: "ielts" }).then(({ data }) => setTest((data || []).find((x) => x.id === id) || false));
+  }, [id]);
+
+  if (test === null) return <div className="loader" />;
+  if (!test) return <div className="empty">404</div>;
+
+  return (
+    <div className="practice pt">
+      <Link to="/practice" className="back-link">← {t("pt.back")}</Link>
+      <span className={`sec ${test.section}`}>{t(`sp.${test.section}`)}</span>
+      <h1>{test.number}. {test.title}</h1>
+      <dl className="pt-meta">
+        <div><dt>{t("pt.duration")}</dt><dd>{test.duration_min} {t("sp.min")}</dd></div>
+        <div><dt>{t("pt.level")}</dt><dd className={`lvl ${test.level}`}>{t(`sp.lvl.${test.level}`)}</dd></div>
+        <div><dt>{t("pt.target")}</dt><dd>{Number(test.target_band).toFixed(1)}</dd></div>
+      </dl>
+      {!test.has_content && (
+        <div className="pt-soon">
+          <b>{t("pt.soon.title")}</b>
+          <p>{t("pt.soon.text")}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Menu({ open, onToggle, onClose, label, icon, active, children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const off = (e) => { if (ref.current && !ref.current.contains(e.target)) onClose(); };
+    const esc = (e) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("mousedown", off);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", off); document.removeEventListener("keydown", esc); };
+  }, [open, onClose]);
+  return (
+    <div className="menu" ref={ref}>
+      <button className={`icon-tool ${active ? "active" : ""}`} onClick={onToggle} aria-expanded={open} aria-label={label} title={label}>
+        {icon}
+      </button>
+      {open && <div className="menu-pop" role="menu">{children}</div>}
+    </div>
+  );
+}
+
+function Ring({ value }) {
+  const r = 8, c = 2 * Math.PI * r;
+  return (
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+      <circle cx="11" cy="11" r={r} fill="none" stroke="#E4E6EB" strokeWidth="3" />
+      <circle cx="11" cy="11" r={r} fill="none" stroke="#12A150" strokeWidth="3" strokeLinecap="round"
+              strokeDasharray={`${c * value} ${c}`} transform="rotate(-90 11 11)" />
+    </svg>
+  );
+}
+
+const svg = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2,
+  strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
+const SearchIcon = () => <svg {...svg}><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>;
+const SortIcon = () => <svg {...svg}><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4" /></svg>;
+const FilterIcon = () => <svg {...svg}><path d="M3 5h18l-7 8v6l-4 2v-8z" /></svg>;
+const ShuffleIcon = () => <svg {...svg}><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg>;
+const CheckIcon = () => <svg {...svg} width="16" height="16" strokeWidth="2.6"><path d="M5 12.5l4.5 4.5L19 7" /></svg>;
+const StarIcon = () => <svg {...svg}><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></svg>;
