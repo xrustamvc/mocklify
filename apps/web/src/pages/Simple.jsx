@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import AiTalk from "./AiTalk";
 import { Link, useParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
@@ -46,6 +47,7 @@ export function ComingSoon({ title, text }) {
 export function ExploreFeature() {
   const { slug } = useParams();
   if (slug === "leaderboard") return <Leaderboard />;
+  if (slug === "ai-talk") return <AiTalk />;
   const f = EXPLORE.find((e) => e.slug === slug);
   return <ComingSoon title={f?.title || "Topilmadi"} text={f?.text && `${f.text}. Tez orada ochiladi!`} />;
 }

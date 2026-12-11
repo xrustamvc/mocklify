@@ -1,4 +1,4 @@
-// Mocklify Speaking AI: imtihonchining qo'shimcha savollari (matn + ovoz) va band baholash.
+// Mocklify Speaking AI: imtihonchining qo'shimcha savollari, AI Talk suhbati va band baholash.
 // Gemini kaliti faqat shu yerda: Deno.env GEMINI_API_KEY (Supabase Edge Function Secrets).
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -7,7 +7,7 @@ const TEXT_MODELS = (Deno.env.get("GEMINI_MODEL") ?? "gemini-3.5-flash,gemini-2.
 const TTS_MODELS = (Deno.env.get("GEMINI_TTS_MODEL") ?? "gemini-3.8-flash-lite-tts,gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts").split(",");
 const FAST_MODELS = (Deno.env.get("GEMINI_FAST_MODEL") ?? "gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-2.5-flash-lite").split(",");
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
-const LIMITS = { followup: 60, evaluate: 10 };
+const LIMITS = { followup: 60, evaluate: 10, chat: 200 };
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -38,7 +38,7 @@ async function gemini(body: unknown, models: string[] = TEXT_MODELS, ms = 25000)
 
 const textOf = (res: any) => (res?.candidates?.[0]?.content?.parts ?? []).map((p: any) => p.text ?? "").join("").trim();
 
-// PCM (s16le, 24 kHz, mono) → WAV
+// PCM (s16le, 24 kHz, mono) -> WAV
 function wav(pcm: Uint8Array, rate = 24000) {
   const h = new DataView(new ArrayBuffer(44));
   const s = (o: number, t: string) => [...t].forEach((c, i) => h.setUint8(o + i, c.charCodeAt(0)));
@@ -53,13 +53,13 @@ function wav(pcm: Uint8Array, rate = 24000) {
 const b64 = (u: Uint8Array) => { let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
 const unb64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
-async function speak(text: string, female: boolean) {
+async function speak(text: string, female: boolean, friendly = false) {
   try {
     const res = await gemini({
-      contents: [{ parts: [{ text: `Say in a calm, neutral British examiner voice: ${text}` }] }],
+      contents: [{ parts: [{ text: `${friendly ? "Say in a warm, natural, friendly voice" : "Say in a calm, neutral British examiner voice"}: ${text}` }] }],
       generationConfig: {
         responseModalities: ["AUDIO"],
-        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: female ? "Kore" : "Charon" } } },
+        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: friendly ? (female ? "Aoede" : "Puck") : (female ? "Kore" : "Charon") } } },
       },
     }, TTS_MODELS, 10000);
     const inl = res?.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData)?.inlineData;
@@ -88,6 +88,38 @@ async function followup(p: any) {
   if (!q || q.length > 200) return { text: null };
   if (!q.endsWith("?")) q += "?";
   return { text: q, audio: await speak(q, !!p.female) };
+}
+
+// AI Talk: ochiq suhbat. messages = [{role: "user"|"ai", text}]
+const CHAT_SCHEMA = {
+  type: "OBJECT",
+  properties: { reply: { type: "STRING" }, tip: { type: "STRING" } },
+  required: ["reply"],
+};
+async function chat(p: any) {
+  const msgs = (Array.isArray(p.messages) ? p.messages : []).slice(-20)
+    .map((m: any) => ({ role: m.role === "ai" ? "model" : "user", parts: [{ text: String(m.text ?? "").slice(0, 600) }] }))
+    .filter((m: any) => m.parts[0].text.trim());
+  if (!msgs.length || msgs[0].role !== "user") msgs.unshift({ role: "user", parts: [{ text: "(The learner opened the chat. Greet them and start.)" }] });
+  const topic = String(p.topic ?? "").slice(0, 60);
+  const uz = p.lang === "uz";
+  const res = await gemini({
+    systemInstruction: { parts: [{ text:
+      "You are Buddy, the friendly AI speaking partner in the Mocklify English learning app. " +
+      "Have a natural spoken conversation in English about anything the learner wants" + (topic ? ` (suggested topic: ${topic})` : "") + ". " +
+      "Their words come from speech-to-text, so ignore missing punctuation and obvious recognition errors. " +
+      "Keep each reply short and spoken-style: 1-3 sentences, then usually ask one question to keep the conversation going. " +
+      "Match the learner's level: simpler words if they struggle. Be warm and curious, never robotic. No emojis, no markdown, no lists. " +
+      "If the learner's LAST message has a clear grammar or word-choice mistake, put one brief correction in 'tip' " +
+      `(${uz ? "in Uzbek Latin script, quoting the corrected English phrase" : "in English"}), e.g. the better phrase and why in a few words. ` +
+      "Otherwise leave 'tip' empty. Do not correct pronunciation. Refuse harmful or adult content politely and change the subject." }] },
+    contents: msgs,
+    generationConfig: { temperature: 0.8, maxOutputTokens: 500, responseMimeType: "application/json", responseSchema: CHAT_SCHEMA },
+  }, FAST_MODELS, 10000);
+  const out = JSON.parse(textOf(res));
+  const reply = String(out.reply ?? "").trim().slice(0, 600);
+  if (!reply) throw new Error("empty");
+  return { reply, tip: String(out.tip ?? "").trim().slice(0, 300) || null, audio: p.voice === false ? null : await speak(reply, p.female !== false, true) };
 }
 
 const SCHEMA = {
@@ -164,6 +196,9 @@ Deno.serve(async (req) => {
         const res = await gemini({ contents: [{ parts: [{ text: "[Part 1] Q: Where is your hometown?\nA (12s): I am from Fergana it is a beautiful city in the east of Uzbekistan and I like it because people is very friendly" }] }],
           generationConfig: { temperature: 0.2, responseMimeType: "application/json", responseSchema: SCHEMA } }, TEXT_MODELS, 30000);
         out.grade = JSON.parse(textOf(res));
+      } else if (p.step === "chat") {
+        const r = await chat({ messages: [{ role: "user", text: "hi buddy i go to university yesterday and it was very tired" }], voice: p.voice === true, lang: "uz" });
+        out.chat = { ...r, audio: r.audio ? `${r.audio.length} chars` : null };
       } else if (p.step === "followup") {
         out.followup = (await followup({ part: 3, topic: "public transport", question: "Should public transport be free?",
           answer: "Yes I think it should be free because many students cannot pay and it reduces traffic in the city" })).text;
@@ -181,10 +216,11 @@ Deno.serve(async (req) => {
   if (!user) return json({ error: "unauthorized" }, 401);
 
   try {
-    if (p.action === "followup" || p.action === "evaluate") {
-      const { data: ok } = await admin.rpc("ai_take", { p_user: user.id, p_kind: p.action, p_limit: LIMITS[p.action as "followup" | "evaluate"] });
+    if (p.action === "followup" || p.action === "evaluate" || p.action === "chat") {
+      const { data: ok } = await admin.rpc("ai_take", { p_user: user.id, p_kind: p.action, p_limit: LIMITS[p.action as "followup" | "evaluate" | "chat"] });
       if (!ok) return json({ error: "daily_limit" }, 429);
       if (p.action === "followup") return json(await followup(p));
+      if (p.action === "chat") return json(await chat(p));
       return await evaluate(admin, user.id, p);
     }
     return json({ error: "bad_action" }, 400);
