@@ -1,0 +1,52 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { AuthProvider, useAuth } from "./lib/auth";
+import Layout from "./components/Layout";
+import Auth from "./pages/Auth";
+import Onboarding from "./pages/Onboarding";
+import ResetPassword from "./pages/ResetPassword";
+import DailyEnglish from "./pages/DailyEnglish";
+import Lesson from "./pages/Lesson";
+import { Explore, ExploreFeature, FullMock, Profile, SectionPractice } from "./pages/Simple";
+import "./styles.css";
+
+// Kirmagan → /auth; maqsad tanlamagan → /onboarding
+function Protected({ children, allowNotOnboarded = false }) {
+  const { session, profile, loading } = useAuth();
+  if (loading || (session && !profile)) return <div className="loader full" />;
+  if (!session) return <Navigate to="/auth" replace />;
+  if (!profile.onboarded && !allowNotOnboarded) return <Navigate to="/onboarding" replace />;
+  return children;
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/auth" element={<Auth />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/onboarding" element={<Protected allowNotOnboarded><Onboarding /></Protected>} />
+      <Route path="/daily/lesson/:id" element={<Protected><Lesson /></Protected>} />
+      <Route element={<Protected><Layout /></Protected>}>
+        <Route index element={<Navigate to="/daily" replace />} />
+        <Route path="/daily" element={<DailyEnglish />} />
+        <Route path="/practice" element={<SectionPractice />} />
+        <Route path="/mock" element={<FullMock />} />
+        <Route path="/explore" element={<Explore />} />
+        <Route path="/explore/:slug" element={<ExploreFeature />} />
+        <Route path="/profile" element={<Profile />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </BrowserRouter>
+  </React.StrictMode>,
+);

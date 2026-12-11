@@ -1,0 +1,5 @@
+{
+  "name": "mocklify",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"]
+}
