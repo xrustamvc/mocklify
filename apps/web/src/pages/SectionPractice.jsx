@@ -4,6 +4,7 @@ import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import ReadingTest from "./ReadingTest";
+import WritingTest from "./WritingTest";
 
 const SECTIONS = ["listening", "reading", "writing", "speaking"];
 const LEVEL_RANK = { intermediate: 1, upper: 2, advanced: 3 };
@@ -191,7 +192,8 @@ export function PracticeTest() {
         <div><dt>{t("pt.target")}</dt><dd>{Number(test.target_band).toFixed(1)}</dd></div>
       </dl>
       {test.has_content && test.section === "reading" && <ReadingTest test={test} />}
-      {!(test.has_content && test.section === "reading") && (
+      {test.has_content && test.section === "writing" && <WritingTest test={test} />}
+      {!(test.has_content && ["reading", "writing"].includes(test.section)) && (
         <div className="pt-soon">
           <b>{t("pt.soon.title")}</b>
           <p>{t("pt.soon.text")}</p>
