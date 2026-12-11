@@ -113,7 +113,8 @@ TESTS = [
 
 # Keyingi to'plamlar alohida fayllarda
 from reading_batch2 import TESTS as _BATCH2
-TESTS += _BATCH2
+from reading_batch3 import TESTS as _BATCH3
+TESTS += _BATCH2 + _BATCH3
 
 
 def q(s):
