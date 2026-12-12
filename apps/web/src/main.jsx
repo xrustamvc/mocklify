@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./lib/auth";
 import { I18nProvider } from "./lib/i18n";
+import Dashboard from "./pages/Dashboard";
 import Layout from "./components/Layout";
 import Auth from "./pages/Auth";
 import Onboarding from "./pages/Onboarding";
@@ -30,7 +31,8 @@ function App() {
       <Route path="/onboarding" element={<Protected allowNotOnboarded><Onboarding /></Protected>} />
       <Route path="/daily/lesson/:id" element={<Protected><Lesson /></Protected>} />
       <Route element={<Protected><Layout /></Protected>}>
-        <Route index element={<Navigate to="/daily" replace />} />
+        <Route index element={<Navigate to="/dashboard" replace />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/daily" element={<DailyEnglish />} />
         <Route path="/practice" element={<SectionPractice />} />
         <Route path="/practice/:id" element={<PracticeTest />} />

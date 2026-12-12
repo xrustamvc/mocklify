@@ -1,77 +1,154 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Icons } from "./Icons";
 import { useAuth } from "../lib/auth";
+import { useI18n } from "../lib/i18n";
+import { supabase } from "../lib/supabase";
+import BuddyGreeter from "./BuddyGreeter";
 
-// Noutbukda: chap panelda hamma bo'limlar ketma-ket.
-export const SIDEBAR = [
-  { to: "/daily", label: "Daily English", icon: "daily" },
-  { to: "/practice", label: "Section Practice", icon: "practice" },
-  { to: "/mock", label: "Full Mock", icon: "mock" },
-  { to: "/explore/shadowing", label: "Shadowing", icon: "shadowing" },
-  { to: "/explore/ai-talk", label: "AI Talk", icon: "aiTalk" },
-  { to: "/explore/games", label: "Games", icon: "games" },
-  { to: "/explore/speaking", label: "Speaking Online", icon: "speaking" },
-  { to: "/explore/leaderboard", label: "Leaderboard", icon: "leaderboard" },
-  { to: "/explore/shop", label: "Shop", icon: "shop" },
-  { to: "/profile", label: "Profile", icon: "profile" },
-];
+export const GemIcon = (p) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" {...p}>
+    <path d="M7 4h10l4 5-9 11L3 9z" fill="currentColor" opacity=".9" />
+    <path d="M3 9h18M9 4 7.5 9 12 20l4.5-11L15 4" stroke="#fff" strokeOpacity=".55" strokeWidth="1.2" strokeLinejoin="round" />
+  </svg>
+);
 
-// Telefonda: pastda 5 ta tugma, qolganlari Explore ichida.
-const BOTTOM = [
-  { to: "/daily", label: "Daily", icon: "daily" },
-  { to: "/practice", label: "Practice", icon: "practice" },
-  { to: "/mock", label: "Mock", icon: "mock" },
-  { to: "/explore", label: "Explore", icon: "explore", end: true },
-  { to: "/profile", label: "Profile", icon: "profile" },
-];
-
+// Ilovaning umumiy ko'rinishi: yuqori menyu (noutbuk) va pastki menyu (telefon)
 export default function Layout() {
+  const { t } = useI18n();
   const { profile } = useAuth();
+  const loc = useLocation();
+  const [sheet, setSheet] = useState(false);
+  const inPractice = loc.pathname.startsWith("/practice") || loc.pathname.startsWith("/mock");
+
+  useEffect(() => setSheet(false), [loc.pathname]);
+
   return (
-    <div className="app">
-      <aside className="sidebar">
-        <div className="brand">
-          <img src="/logo.svg" alt="" width="36" height="36" />
-          <span>Mocklify</span>
+    <div className="shell">
+      <header className="hdr">
+        <div className="hdr-in">
+          <nav className="hdr-nav" aria-label="Main">
+            <PracticeMenu active={inPractice} />
+            <NavLink to="/daily" className="hdr-link">{t("nav.daily")}</NavLink>
+            <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
+            <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
+          </nav>
+          <div className="hdr-right">
+            <Stats profile={profile} />
+            <MoreMenu profile={profile} />
+            <BuddyGreeter />
+          </div>
         </div>
-        <nav>
-          {SIDEBAR.map((i) => {
-            const Icon = Icons[i.icon];
-            return (
-              <NavLink key={i.to} to={i.to} className="side-link">
-                <Icon /> <span>{i.label}</span>
-              </NavLink>
-            );
-          })}
-        </nav>
-      </aside>
+      </header>
 
-      <div className="main">
-        <header className="topbar">
-          <div className="brand mobile-only">
-            <img src="/logo.svg" alt="" width="30" height="30" />
-            <span>Mocklify</span>
-          </div>
-          <div className="stats">
-            <span className="stat flame" title="Streak"><Icons.flame /> {profile?.streak_days ?? 0}</span>
-            <span className="stat xp" title="XP"><Icons.bolt /> {profile?.xp ?? 0}</span>
-          </div>
-        </header>
-        <main className="content">
-          <Outlet />
-        </main>
-      </div>
+      <main className="content">
+        <Outlet />
+      </main>
 
-      <nav className="bottom-nav">
-        {BOTTOM.map((i) => {
-          const Icon = Icons[i.icon];
-          return (
-            <NavLink key={i.to} to={i.to} end={i.end} className="bottom-link">
-              <Icon /> <span>{i.label}</span>
-            </NavLink>
-          );
-        })}
+      <nav className="bnav" aria-label="Main">
+        <NavLink to="/dashboard" className="bnav-link"><Icons.explore /><span>{t("nav.home")}</span></NavLink>
+        <button className={`bnav-link ${inPractice ? "active" : ""}`} onClick={() => setSheet(true)} aria-haspopup="dialog">
+          <Icons.practice /><span>{t("nav.practice")}</span>
+        </button>
+        <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("nav.dailyShort")}</span></NavLink>
+        <NavLink to="/explore/shop" className="bnav-link"><Icons.shop /><span>{t("nav.shop")}</span></NavLink>
+        <NavLink to="/profile" className="bnav-link"><Icons.profile /><span>{t("nav.profile")}</span></NavLink>
       </nav>
+
+      {sheet && (
+        <div className="sheet-bg" onClick={() => setSheet(false)}>
+          <div className="sheet" role="dialog" aria-label={t("nav.practice")} onClick={(e) => e.stopPropagation()}>
+            <span className="sheet-grip" />
+            <PracticeOptions />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Stats({ profile }) {
+  const { t } = useI18n();
+  return (
+    <div className="hdr-stats">
+      <span className="pill flame" title={t("stat.streak")}><Icons.flame /> {profile?.streak_days ?? 0}</span>
+      <span className="pill xp" title={t("stat.xp")}><Icons.bolt /> {profile?.xp ?? 0}</span>
+      <span className="pill gem" title={t("stat.gems")}><GemIcon /> {profile?.gems ?? 0}</span>
+    </div>
+  );
+}
+
+function PracticeOptions() {
+  const { t } = useI18n();
+  return (
+    <div className="pm-options">
+      <Link to="/practice" className="pm-opt">
+        <span className="pm-ico sec"><Icons.practice /></span>
+        <span><b>{t("nav.section")}</b><small>{t("nav.section.text")}</small></span>
+      </Link>
+      <Link to="/mock" className="pm-opt">
+        <span className="pm-ico mock"><Icons.mock /></span>
+        <span><b>{t("nav.mock")}</b><small>{t("nav.mock.text")}</small></span>
+      </Link>
+    </div>
+  );
+}
+
+// Practice ustiga borilganda ikkiga ajraladi: Section Practice va Full Mock
+function PracticeMenu({ active }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const timer = useRef(null);
+  const loc = useLocation();
+  useEffect(() => setOpen(false), [loc.pathname]);
+  const show = () => { clearTimeout(timer.current); setOpen(true); };
+  const hide = () => { timer.current = setTimeout(() => setOpen(false), 120); };
+  return (
+    <div className="pm" onMouseEnter={show} onMouseLeave={hide}
+         onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
+      <button className={`hdr-link ${active ? "active" : ""}`} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
+        {t("nav.practice")}
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      {open && <div className="pm-pop" onFocus={show} onBlur={hide}><PracticeOptions /></div>}
+    </div>
+  );
+}
+
+function MoreMenu({ profile }) {
+  const { t, lang, setLang } = useI18n();
+  const nav = useNavigate();
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const loc = useLocation();
+  useEffect(() => setOpen(false), [loc.pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false); };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
+  const initial = (profile?.first_name || profile?.full_name || profile?.username || "?").trim()[0]?.toUpperCase();
+  const links = [
+    ["/profile", t("nav.profile")], ["/explore/ai-talk", "AI Talk"], ["/explore/shadowing", "Shadowing"],
+    ["/explore/games", t("nav.games")], ["/explore/speaking", "Speaking Online"], ["/explore/leaderboard", t("nav.leaderboard")],
+  ];
+  return (
+    <div className="more" ref={ref}>
+      <button className="avatar-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={t("nav.menu")}>{initial}</button>
+      {open && (
+        <div className="more-pop" role="menu">
+          <div className="more-head">
+            <b>{profile?.full_name}</b>
+            {profile?.username && <small>@{profile.username}</small>}
+          </div>
+          {links.map(([to, label]) => <Link key={to} to={to} className="more-item" role="menuitem">{label}</Link>)}
+          <button className="more-item" role="menuitem" onClick={() => setLang(lang === "en" ? "uz" : "en")}>
+            {t("nav.lang")}: <b>{lang === "en" ? "English" : "O'zbekcha"}</b>
+          </button>
+          <button className="more-item danger" role="menuitem" onClick={async () => { await supabase.auth.signOut(); nav("/auth"); }}>{t("nav.signout")}</button>
+        </div>
+      )}
     </div>
   );
 }

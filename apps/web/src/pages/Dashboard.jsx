@@ -1,0 +1,326 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { supabase } from "../lib/supabase";
+import { useAuth } from "../lib/auth";
+import { useI18n } from "../lib/i18n";
+import { Icons } from "../components/Icons";
+import Examiner from "../components/Examiner";
+import Stories from "../components/Stories";
+
+const SECTIONS = ["listening", "reading", "writing", "speaking"];
+const WEEK_GOAL = 5;
+const num = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+const avg = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
+
+// Har bo'limdan bittadan test: eng zaif bo'lim birinchi, daraja foydalanuvchining hozirgi bandiga yaqin
+function recommend(tests, today) {
+  const bands = {};
+  SECTIONS.forEach((s) => { bands[s] = avg(tests.filter((x) => x.section === s && x.solved).map((x) => num(x.best_score)).filter((x) => x != null)); });
+  const known = Object.values(bands).filter((b) => b != null);
+  const level = known.length ? avg(known) : 6;
+  const tried = SECTIONS.filter((s) => bands[s] != null);
+  const weakest = tried.length > 1 ? tried.reduce((a, b) => (bands[a] <= bands[b] ? a : b)) : null;
+  const picks = SECTIONS.map((s) => {
+    const pool = tests.filter((x) => x.section === s && x.has_content && (!x.solved || today.includes(x.id)));
+    const doneToday = pool.find((x) => today.includes(x.id));
+    const pick = doneToday || [...pool].sort((a, b) =>
+      Math.abs(num(a.target_band) - (level + 0.5)) - Math.abs(num(b.target_band) - (level + 0.5)) || a.number - b.number)[0];
+    if (!pick) return null;
+    const reason = bands[s] == null ? "first" : s === weakest ? "weak" : "level";
+    return { ...pick, reason, done: today.includes(pick.id) };
+  }).filter(Boolean);
+  const order = { weak: 0, first: 1, level: 2 };
+  picks.sort((a, b) => order[a.reason] - order[b.reason]);
+  return { picks, bands, level: known.length ? Math.round(level * 2) / 2 : null };
+}
+
+export default function Dashboard() {
+  const { t, lang } = useI18n();
+  const { session, profile } = useAuth();
+  const [sum, setSum] = useState(null);
+  const [tests, setTests] = useState(null);
+  const [board, setBoard] = useState([]);
+  const [lesson, setLesson] = useState(undefined);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    (async () => {
+      const [s, p, b] = await Promise.all([
+        supabase.rpc("dashboard_summary"),
+        supabase.rpc("practice_tests", { p_track: "ielts" }),
+        supabase.rpc("weekly_leaderboard", { p_limit: 5 }),
+      ]);
+      if (s.error || p.error) return setError((s.error || p.error).message);
+      setSum(s.data); setTests(p.data || []); setBoard(b.data || []);
+      // Keyingi Daily English darsi
+      const { data: track } = await supabase.from("tracks").select("id").eq("slug", "english").single();
+      if (!track) return setLesson(null);
+      const [{ data: lv }, { data: prog }] = await Promise.all([
+        supabase.from("levels").select("sort_order, units(sort_order, lessons(id, title, sort_order, xp_reward))").eq("track_id", track.id).order("sort_order"),
+        supabase.from("lesson_progress").select("lesson_id, completed_at").eq("user_id", session.user.id),
+      ]);
+      const done = new Set((prog || []).filter((x) => x.completed_at).map((x) => x.lesson_id));
+      const by = (a, c) => a.sort_order - c.sort_order;
+      const flat = [];
+      (lv || []).forEach((l) => [...l.units].sort(by).forEach((u) => [...u.lessons].sort(by).forEach((ls) => flat.push(ls))));
+      setLesson(flat.find((x) => !done.has(x.id)) || null);
+    })();
+  }, [session.user.id]);
+
+  const rec = useMemo(() => (tests && sum ? recommend(tests, sum.tests_today || []) : null), [tests, sum]);
+
+  if (error) return <div className="alert error">{error}</div>;
+  if (!sum || !rec || lesson === undefined) return <div className="loader" />;
+
+  const h = new Date().getHours();
+  const hello = t(h < 12 ? "db.morning" : h < 18 ? "db.afternoon" : "db.evening", { name: profile.first_name || (profile.full_name || "").split(" ")[0] || "" });
+  const planDone = (sum.daily_done_today ? 1 : 0) + rec.picks.filter((x) => x.done).length;
+  const planTotal = 1 + rec.picks.length;
+  const date = new Intl.DateTimeFormat(lang === "uz" ? "uz-Latn-UZ" : "en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+
+  return (
+    <div className="db">
+      <div className="db-hero">
+        <div>
+          <p className="db-date">{date}</p>
+          <h1>{hello}</h1>
+          <p className="db-sub">
+            {sum.current_streak > 0 ? t("db.streakOn", { n: sum.current_streak }) : t("db.streakOff")}
+          </p>
+        </div>
+      </div>
+
+      <Stories />
+
+      <div className="db-grid">
+        <div className="db-main">
+          <section className="card plan">
+            <div className="card-head">
+              <div>
+                <h2>{t("db.plan")}</h2>
+                <p>{rec.level ? t("db.planLevel", { band: rec.level.toFixed(1) }) : t("db.planNew")}</p>
+              </div>
+              <div className="plan-count"><b>{planDone}</b>/{planTotal}</div>
+            </div>
+            <div className="plan-bar"><i style={{ width: `${(planDone / planTotal) * 100}%` }} /></div>
+            <ul className="plan-list">
+              <PlanItem done={sum.daily_done_today} to={lesson ? `/daily/lesson/${lesson.id}` : "/daily"} kind="daily"
+                        title={lesson ? lesson.title : t("db.dailyAll")} meta={t("db.dailyMeta")} tag={t("db.tag.streak")} />
+              {rec.picks.map((x) => (
+                <PlanItem key={x.id} done={x.done} to={`/practice/${x.id}`} kind={x.section}
+                          title={`${x.number}. ${x.title}`}
+                          meta={`${t(`sp.${x.section}`)} · ${x.duration_min} ${t("sp.min")} · ${t(`sp.lvl.${x.level}`)}`}
+                          tag={t(`db.tag.${x.reason}`)} warn={x.reason === "weak"} />
+              ))}
+            </ul>
+          </section>
+
+          <Link to="/mock" className="mockcard">
+            <div>
+              <span className="mock-badge">{t("db.soon")}</span>
+              <h3>{t("db.mock")}</h3>
+              <p>{t("db.mock.text")}</p>
+            </div>
+            <div className="mock-art" aria-hidden="true">
+              <span>IELTS</span><b>9.0</b>
+            </div>
+          </Link>
+
+          <Heatmap activity={sum.activity} best={sum.best_streak} current={sum.current_streak} />
+
+          <div className="tiles">
+            <Link to="/explore/ai-talk" className="tile talk">
+              <div><h3>AI Talk</h3><p>{t("db.tile.talk")}</p></div>
+              <span className="tile-art"><Examiner state="idle" size={120} /></span>
+            </Link>
+            <Link to="/daily" className="tile daily">
+              <div><h3>Daily English</h3><p>{t("db.tile.daily")}</p></div>
+              <span className="tile-num" aria-hidden="true"><small>{t("db.day")}</small>{Math.max(1, sum.current_streak)}</span>
+            </Link>
+          </div>
+        </div>
+
+        <aside className="db-rail">
+          <StreakCard sum={sum} />
+          <SkillCard bands={rec.bands} />
+          <WeekCard n={sum.tests_week} />
+          <BoardCard board={board} me={session.user.id} />
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+const KIND_ICON = { daily: "daily", listening: "practice", reading: "practice", writing: "practice", speaking: "practice" };
+
+function PlanItem({ done, to, kind, title, meta, tag, warn }) {
+  const { t } = useI18n();
+  const Icon = Icons[KIND_ICON[kind]];
+  return (
+    <li>
+      <Link to={to} className={`plan-item ${done ? "done" : ""}`}>
+        <span className={`plan-ico k-${kind}`}><Icon /></span>
+        <span className="plan-txt">
+          <b>{title}</b>
+          <small>{meta}</small>
+        </span>
+        <span className={`plan-tag ${warn ? "warn" : ""}`}>{tag}</span>
+        <span className="plan-act" aria-label={done ? t("db.done") : t("db.start")}>
+          {done
+            ? <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="11" fill="#12A150" /><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            : <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>}
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+// 1 yillik faollik kataklari: rang qanchalik to'q bo'lsa, o'sha kuni shuncha ko'p XP
+function Heatmap({ activity, best, current }) {
+  const { t, lang } = useI18n();
+  const scroller = useRef(null);
+  const map = useMemo(() => Object.fromEntries((activity || []).map((a) => [a.d, a.xp])), [activity]);
+  const weeks = useMemo(() => {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const start = new Date(today); start.setDate(start.getDate() - 7 * 52 - ((today.getDay() + 6) % 7));
+    const out = [];
+    for (let w = 0; w < 53; w++) {
+      const col = [];
+      for (let d = 0; d < 7; d++) {
+        const day = new Date(start); day.setDate(start.getDate() + w * 7 + d);
+        const key = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+        col.push(day > today ? null : { key, day, xp: map[key] || 0 });
+      }
+      out.push(col);
+    }
+    return out;
+  }, [map]);
+  useEffect(() => { if (scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth; }, []);
+  const lvl = (xp) => (xp <= 0 ? 0 : xp < 10 ? 1 : xp < 30 ? 2 : xp < 60 ? 3 : 4);
+  const fmt = new Intl.DateTimeFormat(lang === "uz" ? "uz-Latn-UZ" : "en-GB", { day: "numeric", month: "short" });
+  const mfmt = new Intl.DateTimeFormat(lang === "uz" ? "uz-Latn-UZ" : "en-GB", { month: "short" });
+  const activeDays = (activity || []).filter((a) => a.xp > 0).length;
+  const totalXp = (activity || []).reduce((s, a) => s + a.xp, 0);
+
+  return (
+    <section className="card heat">
+      <div className="card-head">
+        <div><h2>{t("db.activity")}</h2><p>{t("db.activity.sub", { n: activeDays })}</p></div>
+      </div>
+      <div className="heat-stats">
+        <div><b>{activeDays}</b><small>{t("db.activeDays")}</small></div>
+        <div><b>{current}</b><small>{t("db.curStreak")}</small></div>
+        <div><b>{best}</b><small>{t("db.bestStreak")}</small></div>
+        <div><b>{totalXp}</b><small>{t("db.yearXp")}</small></div>
+      </div>
+      <div className="heat-scroll" ref={scroller}>
+        <div className="heat-grid" role="img" aria-label={t("db.activity.sub", { n: activeDays })}>
+          {weeks.map((col, w) => (
+            <div key={w} className="heat-col">
+              <span className="heat-m">{col[0] && col[0].day.getDate() <= 7 ? mfmt.format(col[0].day) : ""}</span>
+              {col.map((c, d) => c
+                ? <i key={d} className={`l${lvl(c.xp)}`} title={`${fmt.format(c.day)}: ${c.xp} XP`} />
+                : <i key={d} className="empty" />)}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="heat-legend">
+        <span>{t("db.less")}</span>{[0, 1, 2, 3, 4].map((l) => <i key={l} className={`l${l}`} />)}<span>{t("db.more")}</span>
+      </div>
+    </section>
+  );
+}
+
+function StreakCard({ sum }) {
+  const { t, lang } = useI18n();
+  const days = useMemo(() => {
+    const set = new Set((sum.activity || []).filter((a) => a.xp > 0).map((a) => a.d));
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    const monday = new Date(now); monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+    const wd = new Intl.DateTimeFormat(lang === "uz" ? "uz-Latn-UZ" : "en-GB", { weekday: "narrow" });
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(monday); d.setDate(monday.getDate() + i);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      return { label: wd.format(d), on: set.has(key), today: +d === +now, future: d > now };
+    });
+  }, [sum.activity, lang]);
+  return (
+    <section className="card streak">
+      <div className="streak-top">
+        <span className="streak-flame"><Icons.flame /></span>
+        <div><b>{sum.current_streak}</b><small>{t("db.streakDays")}</small></div>
+      </div>
+      <div className="streak-week">
+        {days.map((d, i) => (
+          <span key={i} className={`${d.on ? "on" : ""} ${d.today ? "today" : ""} ${d.future ? "future" : ""}`}>
+            <i>{d.on ? "✓" : ""}</i><small>{d.label}</small>
+          </span>
+        ))}
+      </div>
+      <p className="streak-best">{t("db.best", { n: sum.best_streak })}</p>
+    </section>
+  );
+}
+
+function SkillCard({ bands }) {
+  const { t } = useI18n();
+  return (
+    <section className="card skills">
+      <h2>{t("db.skills")}</h2>
+      <ul>
+        {SECTIONS.map((s) => (
+          <li key={s}>
+            <span className="sk-name"><i className={`dot k-${s}`} />{t(`sp.${s}`)}</span>
+            <span className="sk-val">{bands[s] != null ? (Math.round(bands[s] * 2) / 2).toFixed(1) : "—"}</span>
+            <span className="sk-bar"><i className={`k-${s}`} style={{ width: `${bands[s] != null ? (bands[s] / 9) * 100 : 0}%` }} /></span>
+          </li>
+        ))}
+      </ul>
+      <p className="card-note">{t("db.skills.note")}</p>
+    </section>
+  );
+}
+
+function WeekCard({ n }) {
+  const { t } = useI18n();
+  const r = 30, c = 2 * Math.PI * r, f = Math.min(1, n / WEEK_GOAL);
+  return (
+    <section className="card week">
+      <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">
+        <circle cx="36" cy="36" r={r} fill="none" stroke="#E8ECF8" strokeWidth="8" />
+        <circle cx="36" cy="36" r={r} fill="none" stroke="#2F5BEA" strokeWidth="8" strokeLinecap="round"
+                strokeDasharray={`${c * f} ${c}`} transform="rotate(-90 36 36)" />
+        <text x="36" y="41" textAnchor="middle" className="week-num">{Math.min(n, 99)}</text>
+      </svg>
+      <div>
+        <h2>{t("db.week")}</h2>
+        <p>{n >= WEEK_GOAL ? t("db.week.done") : t("db.week.left", { n: WEEK_GOAL - n })}</p>
+      </div>
+    </section>
+  );
+}
+
+function BoardCard({ board, me }) {
+  const { t } = useI18n();
+  return (
+    <section className="card lb">
+      <div className="card-head">
+        <h2>{t("db.board")}</h2>
+        <Link to="/explore/leaderboard" className="card-link">{t("db.all")}</Link>
+      </div>
+      {board.length === 0 ? <p className="card-note">{t("db.board.empty")}</p> : (
+        <ol>
+          {board.map((u, i) => (
+            <li key={u.user_id} className={u.user_id === me ? "me" : ""}>
+              <span className="b-rank">{i + 1}</span>
+              <span className="b-av">{(u.full_name || "?")[0]}</span>
+              <span className="b-name">{u.full_name || "—"}</span>
+              <span className="b-xp">{u.xp} XP</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}

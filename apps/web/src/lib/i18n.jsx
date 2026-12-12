@@ -1,6 +1,8 @@
 import { createContext, useContext, useState } from "react";
 
 // Matnlar. Asosiy til — ingliz, ikkinchisi — o'zbek. Yangi til qo'shish: shu obyektga yangi kalit.
+import { SHELL } from "./i18n-shell";
+
 const DICT = {
   en: {
     "lang.name": "English",
@@ -609,6 +611,9 @@ function initialLang() {
   } catch { /* brauzer xotirasi yopiq bo'lishi mumkin */ }
   return "en";
 }
+
+Object.assign(DICT.en, SHELL.en);
+Object.assign(DICT.uz, SHELL.uz);
 
 const I18nContext = createContext(null);
 
