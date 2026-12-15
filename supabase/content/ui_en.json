@@ -454,6 +454,7 @@
  "de.start": "Start",
  "de.again": "Practise again",
  "de.locked": "Finish the previous lesson first",
+ "de.unlock": "Finish Unit {n} to unlock",
  "de.more": "More units are on the way.",
  "ls.empty": "This lesson has no exercises yet.",
  "ls.back": "Back",

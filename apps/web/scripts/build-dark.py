@@ -122,8 +122,11 @@ html[data-theme="dark"] .avatar-btn { background: #E8EAF0; color: #0F1115; }
 html[data-theme="dark"] .hdr { background: rgba(23,25,31,.92); }
 html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select { background-color: #17191F; color: #E8EAF0; }
 html[data-theme="dark"] .week-num { fill: #E8EAF0; }
-html[data-theme="dark"] .de-path .de-label { background: rgba(15,17,21,.78); color: #E8EAF0; }
-html[data-theme="dark"] .de-path .de-label.locked { color: #9AA0AE; }
+html[data-theme="dark"] .de { --mist: #0F1115; --road: #262A33; --lbl: #0F1115; }
+html[data-theme="dark"] .de-label { color: #D6D8DE; }
+html[data-theme="dark"] .de-label.locked { color: #80869A; }
+html[data-theme="dark"] .de-road-dash { stroke: #3A3F4B; }
+html[data-theme="dark"] .de-banner { box-shadow: 0 8px 22px -14px rgba(0,0,0,.8); }
 html[data-theme="dark"] .sk-target { color: #4ADE80; background: rgba(18,161,80,.16); }
 html[data-theme="dark"] .ls-foot.ok { background: #143D1E; } html[data-theme="dark"] .ls-foot.bad { background: #47181B; }
 html[data-theme="dark"] .ls-foot.ok .ls-fb-ico, html[data-theme="dark"] .ls-foot.bad .ls-fb-ico { background: #0F1115; }

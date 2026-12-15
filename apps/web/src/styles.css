@@ -1229,10 +1229,6 @@ h1, h2, h3 { margin: 0 0 .4em; font-weight: 900; letter-spacing: -.01em; }
 .de { padding-bottom: 0; }
 .de-top { max-width: 1100px; margin: 0 auto; padding: 28px 32px 8px; }
 .de-more { text-align: center; color: var(--slate); font-size: 14px; margin: 8px 0 14px; }
-.de-units { display: flex; flex-direction: column-reverse; }
-.de-unit { position: relative; display: flex; flex-direction: column-reverse; padding: 30px 24px 26px; overflow: hidden; isolation: isolate; }
-.de-unit + .de-unit { border-bottom: 0; }
-.de-unit > .de-banner { width: 100%; max-width: 640px; margin: 0 auto; }
 .sc { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .sc-sun { position: absolute; top: 40px; width: 120px; }
 .sc-cloud { position: absolute; opacity: .95; animation: sc-drift linear infinite alternate; filter: drop-shadow(0 6px 10px rgba(0,0,0,.04)); }
@@ -1245,39 +1241,72 @@ h1, h2, h3 { margin: 0 0 .4em; font-weight: 900; letter-spacing: -.01em; }
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: sc-twinkle 3s ease-in-out infinite; }
 @keyframes sc-twinkle { 50% { opacity: .2; transform: scale(.6); } }
 @media (prefers-reduced-motion: reduce) { .sc-cloud, .sc-sparkles span { animation: none; } }
-.de-path .de-label { background: rgba(255,255,255,.85); padding: 2px 10px; border-radius: 999px; }
-.de-banner { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  background: var(--uc); color: #fff; border-radius: 18px; padding: 18px 22px; box-shadow: 0 4px 0 color-mix(in srgb, var(--uc) 70%, #000); }
-.de-banner small { font-size: 13px; font-weight: 600; opacity: .85; }
-.de-banner h2 { font-size: 22px; font-weight: 700; margin: 2px 0 2px; letter-spacing: -.02em; }
-.de-banner p { margin: 0; font-size: 14px; opacity: .9; }
-.de-count { font-size: 15px; font-weight: 700; background: rgba(255,255,255,.2); padding: 6px 12px; border-radius: 999px; font-variant-numeric: tabular-nums; }
-.de-path { display: flex; flex-direction: column-reverse; align-items: center; gap: 54px; padding: 70px 0 40px; }
-.de-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; transform: translateX(var(--x)); }
+.de { --mist: #F6F7F9; --road: #E9EBEF; --lbl: #FFFFFF; }
+.de { overflow-x: clip; }
+.de-units { display: flex; flex-direction: column-reverse; max-width: 680px; margin: 0 auto; padding: 0 0 40px; }
+.de-unit { position: relative; }
+/* Bo'lim sarlavhasi: tepada, yopishqoq, chapda rangli chiziq va o'ngda kichik rasm */
+.de-banner { position: sticky; top: 76px; z-index: 5; display: flex; align-items: center; gap: 14px; overflow: hidden;
+  background: #FFFFFF; border: 1px solid #E6E8EC; border-left: 4px solid var(--uc); border-radius: 14px; padding: 14px 18px 14px 20px;
+  box-shadow: 0 6px 18px -14px rgba(16,24,40,.35); }
+.de-banner::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 46%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--uc) 14%, transparent)); }
+.de-banner-text { flex: 1; min-width: 0; }
+.de-banner small { display: block; font-size: 13px; font-weight: 600; color: var(--uc); }
+.de-banner h2 { font-size: 21px; font-weight: 700; margin: 2px 0 1px; letter-spacing: -.02em; color: var(--ink); }
+.de-banner p { margin: 0; font-size: 14px; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.de-count { position: relative; z-index: 1; font-size: 13.5px; font-weight: 700; color: var(--ink); background: #F3F4F7; padding: 5px 11px;
+  border-radius: 999px; font-variant-numeric: tabular-nums; }
+.de-count.lock { color: #8A8F9C; display: grid; place-items: center; padding: 6px; }
+.de-banner-ico { position: relative; z-index: 1; flex: none; }
+.de-unit.fog .de-banner { border-left-color: #C9CDD5; }
+.de-unit.fog .de-banner small { color: #8A8F9C; }
+.de-unit.fog .de-banner h2 { color: #6B7080; }
+.de-unit.fog .de-banner-ico { filter: grayscale(1); opacity: .45; }
+.de-unit.fog .de-banner::after { display: none; }
+
+/* Yo'l: barcha darslarni ulaydigan bitta egri yo'l */
+.de-path { position: relative; }
+.de-road { position: absolute; left: 50%; top: 0; transform: translateX(-50%); overflow: visible; pointer-events: none; }
+.de-road path { fill: none; stroke-linecap: round; }
+.de-road-bed { stroke: var(--road); stroke-width: 26; }
+.de-road-done { stroke: color-mix(in srgb, var(--uc) 30%, var(--road)); stroke-width: 26; }
+.de-road-dash { stroke: #FFFFFF; stroke-width: 2.5; stroke-dasharray: 9 12; opacity: .9; }
+.de-step { position: absolute; transform: translate(-50%, -35px); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 1; }
 .de-node-wrap { display: block; border-radius: 50%; }
 .de-node-wrap:focus-visible { outline: 3px solid var(--uc); outline-offset: 4px; }
-.de-node { width: 74px; height: 70px; border-radius: 50%; display: grid; place-items: center; transition: transform .1s, box-shadow .1s; }
-.de-node.open, .de-node.done { background: var(--uc); color: #fff; box-shadow: 0 7px 0 color-mix(in srgb, var(--uc) 68%, #000); }
-.de-node.done { background: #FFC800; box-shadow: 0 7px 0 #D9A400; color: #fff; }
-.de-node.locked { background: #E5E5E5; }
-.de-node.locked { background: #E5E5E5; color: #AFAFAF; box-shadow: 0 7px 0 #CDCDCD; }
+.de-node { width: 72px; height: 66px; border-radius: 50%; display: grid; place-items: center; transition: transform .1s, box-shadow .1s; }
+.de-node.open { background: var(--uc); color: #fff; box-shadow: 0 6px 0 color-mix(in srgb, var(--uc) 68%, #000);
+  outline: 6px solid color-mix(in srgb, var(--uc) 22%, transparent); outline-offset: 5px; }
+.de-node.done { background: #FFC800; color: #fff; box-shadow: 0 6px 0 #D9A400; }
+.de-node.locked { background: #E5E7EB; color: #A9AEB8; box-shadow: 0 6px 0 #CDD1D8; }
 a.de-node-wrap:hover .de-node { filter: brightness(1.05); }
-a.de-node-wrap:active .de-node { transform: translateY(5px); box-shadow: 0 2px 0 color-mix(in srgb, var(--uc) 68%, #000); }
-.de-node.open { outline: 6px solid color-mix(in srgb, var(--uc) 22%, transparent); outline-offset: 5px; }
-.de-label { font-size: 13.5px; font-weight: 600; color: #4A4F5C; max-width: 190px; text-align: center; }
+a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0 color-mix(in srgb, var(--uc) 68%, #000); }
+.de-label { font-size: 13px; font-weight: 600; color: #4A4F5C; max-width: 180px; text-align: center; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; background: var(--lbl); padding: 2px 10px; border-radius: 999px; }
 .de-label.locked { color: #9AA0AC; font-weight: 500; }
-.de-start { position: absolute; top: -40px; background: #fff; color: var(--uc); border: 2px solid #E5E5E5; font-weight: 800; font-size: 14px;
-  padding: 7px 14px; border-radius: 12px; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; z-index: 2; }
-.de-start::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 12px; height: 12px; background: #fff; border-right: 2px solid #E5E5E5;
+.de-start { position: absolute; top: -44px; background: #FFFFFF; color: var(--uc); border: 2px solid #E5E5E5; font-weight: 800; font-size: 14px;
+  padding: 7px 14px; border-radius: 12px; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; z-index: 2; animation: de-bob 1.6s ease-in-out infinite; }
+.de-start::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 12px; height: 12px; background: #FFFFFF; border-right: 2px solid #E5E5E5;
   border-bottom: 2px solid #E5E5E5; transform: translateX(-50%) rotate(45deg); }
 @keyframes de-bob { 50% { transform: translateY(-5px); } }
-.de-mascot { position: absolute; top: 0; left: calc(100% + 60px); }
-.de-step:nth-child(2) .de-mascot { left: auto; right: calc(100% + 70px); }
-.de-more { text-align: center; color: var(--slate); font-size: 14px; margin: 10px 0 40px; }
+.de-mascot { position: absolute; top: -6px; }
+.de-mascot.left { right: calc(100% + 70px); } .de-mascot.right { left: calc(100% + 70px); }
+
+/* Tuman: hali ochilmagan bo'limlar xira va loyqa */
+.de-unit.fog .de-road, .de-unit.fog .de-step { filter: blur(2px) grayscale(1); opacity: .7; }
+.de-fog { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--mist) 50%, transparent); }
+.de-fog-note { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: #6B7080;
+  background: #FFFFFF; border: 1px solid #E6E8EC; padding: 7px 14px; border-radius: 999px; }
+.de-more { text-align: center; color: var(--slate); font-size: 14px; margin: 6px 0 24px; }
+
 @media (max-width: 640px) {
-  .de-top h1 { font-size: 25px; }
-  .de-banner { padding: 15px 18px; }
-  .de-unit { padding: 20px 12px 18px; } .de-top { padding: 20px 16px 6px; } .sc-sun { width: 80px; } .sc-side { display: none; } .sc-hills { height: 200px; } .sc-cloud { max-width: 90px; opacity: .8; } .sc-tree { max-width: 34px; }
+  .de-top h1 { font-size: 25px; } .de-top { padding: 20px 16px 6px; }
+  .de-units { padding: 0 12px 24px; }
+  .de-banner { top: 68px; padding: 12px 14px 12px 16px; gap: 10px; }
+  .de-banner h2 { font-size: 18px; } .de-banner p { font-size: 13px; }
+  .de-banner-ico { width: 48px; height: 44px; }
   .de-mascot { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .de-start { animation: none; } }
