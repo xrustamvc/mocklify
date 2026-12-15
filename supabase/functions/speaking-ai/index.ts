@@ -103,21 +103,34 @@ async function chat(p: any) {
   if (!msgs.length || msgs[0].role !== "user") msgs.unshift({ role: "user", parts: [{ text: "(The learner opened the chat. Greet them and start.)" }] });
   const topic = String(p.topic ?? "").slice(0, 60);
   const uz = p.lang === "uz";
+  const voiceOnly = p.voice_only === true;
+  const finish = p.finish === true;
+  if (finish) msgs.push({ role: "user", parts: [{ text: "(The learner ended the conversation. Give your spoken feedback now.)" }] });
+  const rules = voiceOnly
+    ? "This is a voice-only conversation: everything you write will be spoken aloud, and the learner never sees text. " +
+      "If the learner's LAST turn has a clear grammar or word-choice mistake, start your reply with one short, kind spoken correction in English " +
+      "(for example: 'Quick tip: we say I went, not I go.'), then continue the conversation naturally. Correct at most one thing per turn. Leave 'tip' empty. "
+    : "If the learner's LAST message has a clear grammar or word-choice mistake, put one brief correction in 'tip' " +
+      `(${uz ? "in Uzbek Latin script, quoting the corrected English phrase" : "in English"}), e.g. the better phrase and why in a few words. Otherwise leave 'tip' empty. `;
+  const finishRule = finish
+    ? "The conversation is over. Give spoken feedback in 5-7 short sentences: thank them, name two things they did well, " +
+      "two specific things to improve with the better phrase, and an estimated IELTS speaking band like 'around band 6'. End with encouragement. Do not ask a question. "
+    : "";
   const res = await gemini({
     systemInstruction: { parts: [{ text:
       "You are Buddy, the friendly AI speaking partner in the Mocklify English learning app. " +
       "Have a natural spoken conversation in English about anything the learner wants" + (topic ? ` (suggested topic: ${topic})` : "") + ". " +
+      "If this is the start, greet them warmly in one sentence and ask an easy, interesting question to get them talking. " +
       "Their words come from speech-to-text, so ignore missing punctuation and obvious recognition errors. " +
       "Keep each reply short and spoken-style: 1-3 sentences, then usually ask one question to keep the conversation going. " +
       "Match the learner's level: simpler words if they struggle. Be warm and curious, never robotic. No emojis, no markdown, no lists. " +
-      "If the learner's LAST message has a clear grammar or word-choice mistake, put one brief correction in 'tip' " +
-      `(${uz ? "in Uzbek Latin script, quoting the corrected English phrase" : "in English"}), e.g. the better phrase and why in a few words. ` +
-      "Otherwise leave 'tip' empty. Do not correct pronunciation. Refuse harmful or adult content politely and change the subject." }] },
+      rules + finishRule +
+      "Do not correct pronunciation. Refuse harmful or adult content politely and change the subject." }] },
     contents: msgs,
-    generationConfig: { temperature: 0.8, maxOutputTokens: 500, responseMimeType: "application/json", responseSchema: CHAT_SCHEMA },
-  }, FAST_MODELS, 10000);
+    generationConfig: { temperature: 0.8, maxOutputTokens: finish ? 900 : 500, responseMimeType: "application/json", responseSchema: CHAT_SCHEMA },
+  }, FAST_MODELS, finish ? 20000 : 10000);
   const out = JSON.parse(textOf(res));
-  const reply = String(out.reply ?? "").trim().slice(0, 600);
+  const reply = String(out.reply ?? "").trim().slice(0, finish ? 1200 : 600);
   if (!reply) throw new Error("empty");
   return { reply, tip: String(out.tip ?? "").trim().slice(0, 300) || null, audio: p.voice === false ? null : await speak(reply, p.female !== false, true) };
 }

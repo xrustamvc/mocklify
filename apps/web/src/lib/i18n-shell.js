@@ -1,6 +1,13 @@
 // Yangi menyu, Buddy, Stories va Dashboard matnlari
 export const SHELL = {
   en: {
+    "at2.title": "Talk with Buddy", "at2.sub": "Just speak. Buddy listens, talks back and corrects your mistakes out loud. When you finish, you'll hear feedback on your English.",
+    "at2.start": "Start talking", "at2.close": "Close", "at2.time": "Conversation time",
+    "at2.buddySpeaks": "Buddy is speaking", "at2.yourTurn": "Your turn, speak now", "at2.thinking": "Buddy is thinking",
+    "at2.tapMic": "Tap the microphone to speak", "at2.feedback": "Buddy is giving you feedback", "at2.preparing": "Preparing your feedback",
+    "at2.done": "I'm done speaking", "at2.interrupt": "Interrupt Buddy", "at2.talk": "Speak", "at2.end": "End and get feedback",
+    "at2.hintListen": "Tap the button when you finish, or just pause.", "at2.hintSpeak": "Tap the button to interrupt.",
+    "at2.doneTitle": "Great conversation!", "at2.doneSub": "Practise a little every day and you'll hear the difference.", "at2.again": "Talk again",
     "ex.title": "Explore", "ex.soon": "We're working on this section. It opens soon!", "ex.soonShort": "Coming soon!", "ex.notFound": "Not found",
     "ex.shadowing": "Listen and repeat to improve pronunciation and fluency", "ex.ai-talk": "Chat in English with AI",
     "ex.games": "Word and grammar games", "ex.speaking": "Live speaking practice with other learners",
@@ -77,6 +84,13 @@ export const SHELL = {
     "db.board": "This week's top", "db.all": "See all", "db.board.empty": "No one has points this week yet. Be the first.",
   },
   uz: {
+    "at2.title": "Buddy bilan suhbat", "at2.sub": "Shunchaki gapiring. Buddy tinglaydi, javob beradi va xatolaringizni ovoz chiqarib tuzatadi. Oxirida ingliz tilingiz haqida fikr aytadi.",
+    "at2.start": "Suhbatni boshlash", "at2.close": "Yopish", "at2.time": "Suhbat vaqti",
+    "at2.buddySpeaks": "Buddy gapiryapti", "at2.yourTurn": "Navbat sizda, gapiring", "at2.thinking": "Buddy o'ylayapti",
+    "at2.tapMic": "Gapirish uchun mikrofonni bosing", "at2.feedback": "Buddy fikr bildiryapti", "at2.preparing": "Fikr tayyorlanyapti",
+    "at2.done": "Gapirib bo'ldim", "at2.interrupt": "Buddyni to'xtatish", "at2.talk": "Gapirish", "at2.end": "Tugatish va fikr olish",
+    "at2.hintListen": "Gapirib bo'lgach tugmani bosing yoki shunchaki jim turing.", "at2.hintSpeak": "Gapini bo'lish uchun tugmani bosing.",
+    "at2.doneTitle": "Ajoyib suhbat bo'ldi!", "at2.doneSub": "Har kuni ozgina gaplashing, farqini tez sezasiz.", "at2.again": "Yana gaplashish",
     "ex.title": "Bo'limlar", "ex.soon": "Bu bo'lim ustida ishlayapmiz. Tez orada ochiladi!", "ex.soonShort": "Tez orada ochiladi!", "ex.notFound": "Topilmadi",
     "ex.shadowing": "Eshiting va ortidan takrorlang: talaffuz va ravonlik", "ex.ai-talk": "AI bilan ingliz tilida suhbat",
     "ex.games": "So'z va grammatika o'yinlari", "ex.speaking": "Boshqa o'quvchilar bilan jonli Speaking",

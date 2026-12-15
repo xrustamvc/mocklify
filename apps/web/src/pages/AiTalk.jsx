@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useI18n } from "../lib/i18n";
 import Examiner from "../components/Examiner";
 
-// AI Talk: Book buddy bilan istalgan mavzuda erkin og'zaki suhbat (Gemini, server orqali).
+// AI Talk: Buddy bilan faqat ovozli suhbat. Yozishma yo'q: Buddy gapiradi, siz gapirasiz,
+// xatolarni ham ovoz bilan tuzatadi, oxirida esa ovozli umumiy fikr (feedback) beradi.
 const SR = typeof window !== "undefined" ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
-const TOPICS = ["at.t.day", "at.t.travel", "at.t.food", "at.t.movies", "at.t.tech", "at.t.sport", "at.t.study", "at.t.interview"];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const rms = (an) => {
   if (!an) return 0;
@@ -16,7 +17,7 @@ const rms = (an) => {
   return Math.sqrt(s / buf.length);
 };
 
-async function callAi(body, ms = 20000) {
+async function callAi(body, ms = 25000) {
   const call = supabase.functions.invoke("speaking-ai", { body });
   const timeout = new Promise((res) => setTimeout(() => res({ error: { message: "timeout" } }), ms));
   const { data, error } = await Promise.race([call, timeout]);
@@ -30,26 +31,17 @@ async function callAi(body, ms = 20000) {
 
 export default function AiTalk() {
   const { t, lang } = useI18n();
-  const [started, setStarted] = useState(false);
-  const [topic, setTopic] = useState(null);
-  const [msgs, setMsgs] = useState([]);
-  const [mode, setMode] = useState("idle"); // idle | speaking | listening | thinking
-  const [heard, setHeard] = useState("");
+  const nav = useNavigate();
+  const [phase, setPhase] = useState("intro"); // intro | live | feedback | done
+  const [mode, setMode] = useState("idle");    // idle | speaking | listening | thinking
   const [level, setLevel] = useState(0);
-  const [handsFree, setHandsFree] = useState(true);
-  const [text, setText] = useState("");
   const [err, setErr] = useState(null);
-  const [micOk, setMicOk] = useState(false);
+  const [secs, setSecs] = useState(0);
   const eng = useRef(null);
   const ctl = useRef({ stop: false, cancel: false, fake: false });
-  const msgsRef = useRef([]);
-  const listRef = useRef(null);
-  const handsRef = useRef(true);
-  handsRef.current = handsFree;
+  const history = useRef([]);
 
-  useEffect(() => { msgsRef.current = msgs; listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" }); }, [msgs, heard]);
-
-  // Yuz animatsiyasi
+  // Yuz va halqalar animatsiyasi
   useEffect(() => {
     let raf;
     const tick = () => {
@@ -62,15 +54,32 @@ export default function AiTalk() {
     return () => cancelAnimationFrame(raf);
   }, [mode]);
 
-  useEffect(() => () => {
+  // Suhbat vaqti
+  useEffect(() => {
+    if (phase !== "live") return;
+    const id = setInterval(() => setSecs((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [phase]);
+
+  const shutdown = () => {
     ctl.current.cancel = true;
     const e = eng.current;
-    e?.el.pause(); e?.stream?.getTracks().forEach((tr) => tr.stop()); e?.ctx.close();
+    try { e?.el.pause(); } catch { /* */ }
+    e?.stream?.getTracks().forEach((tr) => tr.stop());
+    e?.ctx.close().catch(() => {});
     window.speechSynthesis?.cancel();
-  }, []);
+    eng.current = null;
+  };
+  useEffect(() => shutdown, []);
+  useEffect(() => {
+    const key = (ev) => { if (ev.key === "Escape") close(); };
+    window.addEventListener("keydown", key);
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", key); document.body.style.overflow = ""; };
+  }); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Start bosilganda: audio va mikrofonni ochish (foydalanuvchi bosgan paytda bo'lishi shart)
-  async function start(tp) {
+  // Boshlash: audio va mikrofon foydalanuvchi bosgan paytda ochilishi shart (iPhone)
+  async function start() {
     setErr(null);
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
     const el = new Audio();
@@ -84,20 +93,23 @@ export default function AiTalk() {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       mic = ctx.createAnalyser(); mic.fftSize = 1024;
       ctx.createMediaStreamSource(stream).connect(mic);
-      setMicOk(!!SR);
     } catch {
-      setMicOk(false);
+      ctx.close().catch(() => {});
       setErr(t("at.noMic"));
+      return;
     }
     eng.current = { ctx, el, ex, mic, stream };
     ctl.current.cancel = false;
-    setTopic(tp);
-    setStarted(true);
-    respond([], tp);
+    ctl.current.ended = false;
+    history.current = [];
+    setSecs(0);
+    setPhase("live");
+    turn();
   }
 
-  const play = async (audio, textToSay) => {
+  const play = async (audio, text) => {
     const e = eng.current;
+    if (!e) return;
     setMode("speaking");
     if (audio) {
       await new Promise((res) => {
@@ -108,48 +120,39 @@ export default function AiTalk() {
     } else if (window.speechSynthesis) {
       ctl.current.fake = true;
       await new Promise((res) => {
-        const u = new SpeechSynthesisUtterance(textToSay);
+        const u = new SpeechSynthesisUtterance(text);
         u.lang = "en-GB";
         u.onend = u.onerror = () => res();
         speechSynthesis.cancel(); speechSynthesis.speak(u);
-        setTimeout(res, 2500 + textToSay.split(/\s+/).length * 450);
+        setTimeout(res, 2500 + text.split(/\s+/).length * 450);
       });
       ctl.current.fake = false;
     }
   };
 
-  const respond = useCallback(async (history, tp = topic) => {
+  // Buddy javob beradi, keyin o'zi tinglashga o'tadi
+  async function turn(finish = false) {
     setMode("thinking");
-    const res = await callAi({ action: "chat", messages: history, topic: tp ? t(tp) : "", lang, female: true });
+    const res = await callAi({ action: "chat", messages: history.current, lang, female: true, voice_only: true, finish }, finish ? 45000 : 25000);
     if (ctl.current.cancel) return;
     if (res?.error || !res?.reply) {
       setMode("idle");
       setErr(t(res?.error === "daily_limit" ? "at.limit" : "at.err"));
       return;
     }
-    const next = [...history, { role: "ai", text: res.reply }];
-    if (res.tip && history.length) next[next.length - 2] = { ...next[next.length - 2], tip: res.tip };
-    setMsgs(next);
+    history.current = [...history.current, { role: "ai", text: res.reply }];
     await play(res.audio, res.reply);
     if (ctl.current.cancel) return;
-    if (handsRef.current && eng.current?.mic && SR) listen(); else setMode("idle");
-  }, [topic, lang, t]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const send = (said) => {
-    const clean = said.trim();
-    if (!clean) return;
-    setErr(null);
-    const next = [...msgsRef.current, { role: "user", text: clean }];
-    setMsgs(next);
-    respond(next);
-  };
+    if (finish) { setMode("idle"); setPhase("done"); return; }
+    if (!ctl.current.ended) listen();
+  }
 
   // Tinglash: gapirib bo'lganingizni jimlikdan sezadi
   async function listen() {
     const e = eng.current;
-    if (!e?.mic || !SR) return;
+    if (!e?.mic || !SR || ctl.current.ended) { if (!ctl.current.ended) setMode("idle"); return; }
     ctl.current.stop = false;
-    setHeard(""); setMode("listening");
+    setMode("listening");
     let finalText = "", interim = "", alive = true;
     const rec = new SR();
     rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true;
@@ -159,9 +162,8 @@ export default function AiTalk() {
         if (ev.results[i].isFinal) finalText += `${ev.results[i][0].transcript.trim()} `;
         else interim += ev.results[i][0].transcript;
       }
-      setHeard((finalText + interim).trim());
     };
-    rec.onend = () => { if (alive) try { rec.start(); } catch { /* qayta boshlanmadi */ } };
+    rec.onend = () => { if (alive) try { rec.start(); } catch { /* */ } };
     rec.onerror = () => {};
     try { rec.start(); } catch { /* band */ }
     const t0 = performance.now();
@@ -173,90 +175,123 @@ export default function AiTalk() {
       if (el < 400) floor = Math.min(floor, Math.max(v, 0.002));
       if (v > Math.max(0.012, floor * 3)) { speech += now - last; lastVoice = now; }
       last = now;
-      if (ctl.current.stop) break;
-      if (el > 60000) break;
-      if (speech > 600 && lastVoice && now - lastVoice > 1600) break;
-      if (!lastVoice && el > 15000) break;
+      if (ctl.current.stop || ctl.current.ended) break;
+      if (el > 90000) break;
+      if (speech > 600 && lastVoice && now - lastVoice > 1800) break;
+      if (!lastVoice && el > 20000) break;
     }
     await sleep(350);
     alive = false;
-    try { rec.stop(); } catch { /* to'xtagan */ }
+    try { rec.stop(); } catch { /* */ }
+    if (ctl.current.ended) return;
     const said = (finalText + interim).trim();
-    setHeard("");
-    if (said) send(said); else setMode("idle");
+    if (said) {
+      history.current = [...history.current, { role: "user", text: said }];
+      turn();
+    } else {
+      setMode("idle"); // jim qoldi: mikrofonni bosib davom etadi
+    }
   }
 
   const micTap = () => {
+    setErr(null);
     if (mode === "listening") { ctl.current.stop = true; return; }
-    if (mode === "speaking") { eng.current?.el.pause(); window.speechSynthesis?.cancel(); eng.current.el.onended?.(); }
-    if (mode !== "thinking") listen();
+    if (mode === "speaking") { eng.current?.el.pause(); window.speechSynthesis?.cancel(); eng.current?.el.onended?.(); return; }
+    if (mode === "idle") listen();
   };
 
-  const restart = () => {
-    ctl.current.cancel = true;
-    const e = eng.current;
-    e?.el.pause(); e?.stream?.getTracks().forEach((tr) => tr.stop()); e?.ctx.close();
-    window.speechSynthesis?.cancel();
-    eng.current = null;
-    setMsgs([]); setStarted(false); setMode("idle"); setErr(null);
-  };
-
-  if (!started) {
-    return (
-      <div className="at-start">
-        <Examiner state="idle" size={150} />
-        <h1>{t("at.title")}</h1>
-        <p>{t("at.sub")}</p>
-        <div className="at-topics" role="group" aria-label={t("at.pick")}>
-          {TOPICS.map((k) => <button key={k} className="ob-chip" onClick={() => start(k)}>{t(k)}</button>)}
-        </div>
-        <button className="submit-btn at-go" onClick={() => start(null)}>{t("at.anything")}</button>
-        {!SR && <p className="at-note">{t("at.noSr")}</p>}
-      </div>
-    );
+  async function finish() {
+    if (history.current.filter((m) => m.role === "user").length < 2) { close(); return; }
+    ctl.current.ended = true;
+    ctl.current.stop = true;
+    eng.current?.el.pause(); window.speechSynthesis?.cancel();
+    await sleep(500);
+    setPhase("feedback");
+    turn(true);
   }
 
-  const status = mode === "speaking" ? t("at.speaking") : mode === "listening" ? t("at.listening") : mode === "thinking" ? t("at.thinking") : micOk ? t("at.tap") : t("at.type");
+  function close() {
+    shutdown();
+    if (window.history.length > 1) nav(-1); else nav("/dashboard");
+  }
+
+  function again() {
+    shutdown();
+    setPhase("intro"); setMode("idle"); setErr(null);
+  }
+
+  const mm = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+  const status = phase === "feedback" && mode !== "speaking" ? t("at2.preparing")
+    : mode === "speaking" ? (phase === "feedback" ? t("at2.feedback") : t("at2.buddySpeaks"))
+    : mode === "listening" ? t("at2.yourTurn")
+    : mode === "thinking" ? t("at2.thinking")
+    : t("at2.tapMic");
+  const scale = 1 + level * 0.35;
 
   return (
-    <div className="at">
-      <div className="at-head">
-        <div className="at-face"><Examiner state={mode === "idle" ? "idle" : mode} level={level} size={110} /></div>
-        <div className="at-status" aria-live="polite">{status}</div>
-        <div className="at-tools">
-          <label className="at-switch"><input type="checkbox" checked={handsFree} onChange={(e) => setHandsFree(e.target.checked)} /> {t("at.hands")}</label>
-          <button className="btn-quiet" onClick={restart}>{t("at.new")}</button>
-        </div>
-      </div>
+    <div className={`vt ${phase} ${mode}`} role="dialog" aria-modal="true" aria-label="AI Talk">
+      <div className="vt-bg" aria-hidden="true"><i /><i /><i /></div>
 
-      <div className="at-list" ref={listRef}>
-        {msgs.map((m, i) => (
-          <div key={i} className={`at-msg ${m.role}`}>
-            <p>{m.text}</p>
-            {m.tip && <div className="at-tip"><b>{t("at.tipLabel")}</b> {m.tip}</div>}
-          </div>
-        ))}
-        {mode === "listening" && <div className="at-msg user live"><p>{heard || t("at.speakNow")}</p></div>}
-        {mode === "thinking" && <div className="at-msg ai typing" aria-label={t("at.thinking")}><span /><span /><span /></div>}
-      </div>
-
-      {err && <div className="alert error at-err">{err}</div>}
-
-      <form className="at-composer" onSubmit={(e) => { e.preventDefault(); send(text); setText(""); }}>
-        {micOk && (
-          <button type="button" className={`at-mic ${mode}`} onClick={micTap} disabled={mode === "thinking"}
-                  aria-label={mode === "listening" ? t("at.stop") : t("at.talk")}>
-            {mode === "listening"
-              ? <svg viewBox="0 0 24 24" width="22" height="22"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" /></svg>
-              : <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>}
-          </button>
-        )}
-        <input value={text} onChange={(e) => setText(e.target.value)} placeholder={t("at.placeholder")} aria-label={t("at.placeholder")}
-               disabled={mode === "thinking"} maxLength={500} />
-        <button className="at-send" disabled={!text.trim() || mode === "thinking"} aria-label={t("at.send")}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      <header className="vt-top">
+        <button className="vt-icon" onClick={close} aria-label={t("at2.close")}>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
-      </form>
+        <span className="vt-title">AI Talk</span>
+        <span className="vt-time" aria-label={t("at2.time")}>{phase === "live" || phase === "feedback" ? mm : ""}</span>
+      </header>
+
+      <main className="vt-stage">
+        <div className="vt-orb" style={{ "--s": scale }}>
+          <span className="vt-ring r1" /><span className="vt-ring r2" /><span className="vt-ring r3" />
+          <div className="vt-face"><Examiner state={mode === "idle" ? "idle" : mode} level={level} size={190} /></div>
+        </div>
+
+        {phase === "intro" && (
+          <div className="vt-intro">
+            <h1>{t("at2.title")}</h1>
+            <p>{t("at2.sub")}</p>
+            {!SR && <p className="vt-warn">{t("at.noSr")}</p>}
+            <button className="vt-start" onClick={start} disabled={!SR}>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+              {t("at2.start")}
+            </button>
+          </div>
+        )}
+
+        {(phase === "live" || phase === "feedback") && (
+          <p className="vt-status" aria-live="polite">
+            {mode === "thinking" || (phase === "feedback" && mode !== "speaking") ? <span className="vt-dots"><i /><i /><i /></span> : null}
+            {status}
+          </p>
+        )}
+
+        {phase === "done" && (
+          <div className="vt-intro">
+            <h1>{t("at2.doneTitle")}</h1>
+            <p>{t("at2.doneSub")}</p>
+            <div className="vt-row">
+              <button className="vt-start" onClick={() => { again(); setTimeout(start, 50); }}>{t("at2.again")}</button>
+              <button className="vt-ghost" onClick={close}>{t("at2.close")}</button>
+            </div>
+          </div>
+        )}
+
+        {err && <p className="vt-err" role="alert">{err}</p>}
+      </main>
+
+      {phase === "live" && (
+        <footer className="vt-bar">
+          <span className="vt-side" />
+          <button className={`vt-mic ${mode}`} onClick={micTap} disabled={mode === "thinking"}
+                  aria-label={mode === "listening" ? t("at2.done") : mode === "speaking" ? t("at2.interrupt") : t("at2.talk")}>
+            {mode === "listening"
+              ? <svg viewBox="0 0 24 24" width="30" height="30"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" /></svg>
+              : <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>}
+          </button>
+          <button className="vt-end" onClick={finish} disabled={mode === "thinking"}>{t("at2.end")}</button>
+        </footer>
+      )}
+      {phase === "live" && <p className="vt-hint">{mode === "listening" ? t("at2.hintListen") : mode === "speaking" ? t("at2.hintSpeak") : ""}</p>}
     </div>
   );
 }
