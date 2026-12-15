@@ -309,7 +309,7 @@ async function process(admin: any, row: { id: string; youtube_id: string }) {
     try {
       const r = await transcribe(row.youtube_id);
       const segs = clean(r.segments);
-      if (segs.length >= 3) return await save(segs, r.level, Math.round(Math.max(Number(r.duration) || 0, segs[segs.length - 1].e)), "gemini");
+      if (segs.length >= 3) return await save(segs, r.level, Math.round(segs[segs.length - 1].e), "gemini");
       errs.push("gemini: no_speech");
     } catch (e) { if (String(e).includes("too_long")) throw e; errs.push(String(e).slice(0, 300)); }
     // 3) Supadata AI orqali yozish (qimmatroq, oxirgi chora)
