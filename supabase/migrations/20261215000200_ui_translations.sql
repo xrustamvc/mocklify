@@ -22,7 +22,7 @@ language sql security definer set search_path = '' as $$
     url := 'https://ghmwswprxetsivjnbkjb.supabase.co/functions/v1/ui-translate',
     headers := jsonb_build_object('Content-Type','application/json','x-admin',(select value from public.app_secrets where key='selftest_token')),
     body := jsonb_build_object('lang',p_lang,'name',p_name,'chunk',p_size,'max_chunks',p_chunks,
-      'source_url','https://raw.githubusercontent.com/xrustamvc/mocklify/1408c82cb56b054da44fe853035e7fc0074013ad/supabase/content/ui_en.json'),
+      'source_url','https://raw.githubusercontent.com/xrustamvc/mocklify/' || (select value from public.app_secrets where key = 'ui_source_sha') || '/supabase/content/ui_en.json'),
     timeout_milliseconds := 150000);
 $$;
 revoke execute on function public._ui_translate(text, text, int, int) from public, anon, authenticated;

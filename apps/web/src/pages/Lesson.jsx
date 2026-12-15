@@ -150,7 +150,7 @@ export default function Lesson() {
 
       <main className="ls-body">
         {item.retry && <p className="ls-retry">{t("ls.retry")}</p>}
-        <h1 className="ls-prompt">{ex.prompt}</h1>
+        <h1 className="ls-prompt">{promptText(ex.prompt, t)}</h1>
         <Exercise key={`${pos}-${ex.id}`} ex={ex} value={value} onChange={setValue} locked={!!result} onCantSpeak={() => setNoSpeak(true)} />
       </main>
 
@@ -188,6 +188,21 @@ export default function Lesson() {
       )}
     </div>
   );
+}
+
+// Mashq ko'rsatmalari bazada o'zbekcha saqlangan: tanlangan tilga shu yerda o'giramiz
+const PROMPTS = {
+  "Nimani eshitdingiz?": "lx.heard", "Juftlarini toping": "lx.pairs", "Bo'sh joyni to'ldiring": "lx.blank",
+  "Bu gapni tarjima qiling": "lx.translate", "Eshitganingizni yozing": "lx.write", "Bu gapni o'zbekchaga tarjima qiling": "lx.toUz",
+  "Inglizchaga tarjima qiling": "lx.toEn", "Ovoz chiqarib o'qing": "lx.speak", "Bu so'z nimani anglatadi?": "lx.meaning",
+};
+function promptText(p, t) {
+  if (PROMPTS[p]) return t(PROMPTS[p]);
+  let m = p.match(/^«(.+)» qaysi biri\?$/);
+  if (m) return t("lx.which", { w: m[1] });
+  m = p.match(/^«(.+)» inglizcha qanday\?$/);
+  if (m) return t("lx.howEn", { w: m[1] });
+  return p;
 }
 
 const PRAISE = ["ls.p1", "ls.p2", "ls.p3", "ls.p4"];
