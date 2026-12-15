@@ -22,7 +22,6 @@ export default function ProfilePage() {
   const { refreshProfile } = useAuth();
   const nav = useNavigate();
   const [p, setP] = useState(undefined);
-  const [tab, setTab] = useState("results");
   const [edit, setEdit] = useState(false);
   const [list, setList] = useState(null); // "followers" | "following"
   const [busy, setBusy] = useState(false);
@@ -31,7 +30,7 @@ export default function ProfilePage() {
     const { data } = await supabase.rpc("public_profile", { p_username: username });
     setP(data || null);
   }, [username]);
-  useEffect(() => { setP(undefined); setTab("results"); load(); }, [load]);
+  useEffect(() => { setP(undefined); load(); }, [load]);
 
   const follow = async () => {
     setBusy(true);
@@ -59,11 +58,6 @@ export default function ProfilePage() {
       <header className="pp-head">
         <div className="pp-avatar">
           <Avatar user={p} size={150} />
-          {p.is_me && (
-            <button className="pp-avatar-edit" onClick={() => setEdit(true)} aria-label={t("pf2.changePhoto")}>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
-            </button>
-          )}
         </div>
         <div className="pp-info">
           <div className="pp-row1">
@@ -106,35 +100,13 @@ export default function ProfilePage() {
       </div>
 
       <nav className="pp-tabs" role="tablist">
-        <button role="tab" aria-selected={tab === "results"} className={tab === "results" ? "on" : ""} onClick={() => setTab("results")}>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></svg>
-          {t("pf2.results")}
-        </button>
-        <button role="tab" aria-selected={tab === "badges"} className={tab === "badges" ? "on" : ""} onClick={() => setTab("badges")}>
+        <button role="tab" aria-selected="true" className="on">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><circle cx="12" cy="9" r="6" /><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7" /></svg>
           {t("pf2.badges")}
         </button>
       </nav>
 
-      {tab === "results" && (p.results.length === 0 ? (
-        <div className="pp-empty">
-          <span className="pp-empty-ico">📝</span>
-          <h2>{p.is_me ? t("pf2.noResultsMe") : t("pf2.noResults")}</h2>
-          {p.is_me && <Link className="pp-btn primary" to="/practice">{t("pf2.startTest")}</Link>}
-        </div>
-      ) : (
-        <div className="pp-grid">
-          {p.results.map((r) => (
-            <Link key={r.exam_id} to={`/practice/${r.exam_id}`} className={`pp-tile k-${r.section}`}>
-              <span className="pp-tile-sec">{t(`sp.${r.section}`)}</span>
-              <b className="pp-tile-band">{r.band ? Number(r.band).toFixed(1) : "✓"}</b>
-              <span className="pp-tile-title">{r.number}. {r.title}</span>
-            </Link>
-          ))}
-        </div>
-      ))}
-
-      {tab === "badges" && <Badges p={p} />}
+      <Badges p={p} />
 
       {edit && <EditProfile p={p} onClose={() => setEdit(false)} onSaved={async (np) => {
         setEdit(false); await refreshProfile();
@@ -200,11 +172,13 @@ function EditProfile({ p, onClose, onSaved }) {
     setBusy(true); setErr(null);
     try {
       const blob = await squareImage(f);
-      const path = `${session.user.id}/${Date.now()}.webp`;
-      const { error } = await supabase.storage.from("avatars").upload(path, blob, { contentType: "image/webp", upsert: false });
+      if (!blob) throw new Error("no_blob");
+      const ext = blob.type === "image/webp" ? "webp" : blob.type === "image/png" ? "png" : "jpg";
+      const path = `${session.user.id}/${Date.now()}.${ext}`;
+      const { error } = await supabase.storage.from("avatars").upload(path, blob, { contentType: blob.type || "image/jpeg", upsert: false });
       if (error) throw error;
       setAvatar(supabase.storage.from("avatars").getPublicUrl(path).data.publicUrl);
-    } catch { setErr(t("pf2.e.upload")); }
+    } catch (ex) { console.error("avatar upload", ex); setErr(t("pf2.e.upload")); }
     setBusy(false);
   };
 
@@ -214,6 +188,7 @@ function EditProfile({ p, onClose, onSaved }) {
     const { data, error } = await supabase.rpc("update_profile", { p_full_name: name, p_username: user, p_bio: bio, p_avatar_url: avatar || null });
     setBusy(false);
     if (error) {
+      console.error("update_profile", error);
       const code = ["username_taken", "bad_username", "bad_name", "bad_bio"].find((c) => error.message.includes(c));
       return setErr(t(code ? `pf2.e.${code}` : "pf2.e.save"));
     }

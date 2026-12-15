@@ -655,7 +655,6 @@ html[data-theme="dark"] .us-sheet .us-pop { box-shadow: none; }
 @media (max-width: 860px) { html[data-theme="dark"] .us-mobile-btn { background: none; color: #C5C6C8; } }
 html[data-theme="dark"] .pp { --ink: #E9E9EA; --slate: #989A9E; --rule: #2C3039; --wash: #22252D; color: var(--ink); }
 html[data-theme="dark"] .pp-avatar .av { border: 1px solid var(--rule); }
-html[data-theme="dark"] .pp-avatar-edit { border: 3px solid #2C3039; background: var(--accent); color: #fff; }
 html[data-theme="dark"] .pp-btn { background: #22252D; color: var(--ink); }
 html[data-theme="dark"] .pp-btn:hover:not(:disabled) { background: #22252D; }
 html[data-theme="dark"] .pp-btn.primary { background: var(--accent); color: #fff; }

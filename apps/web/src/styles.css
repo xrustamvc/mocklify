@@ -1567,7 +1567,6 @@ a.de-node-wrap:active .de-node { transform: translateY(5px); box-shadow: 0 2px 0
 .pp-head { display: grid; grid-template-columns: 290px 1fr; align-items: center; padding: 18px 0 28px; }
 .pp-avatar { position: relative; justify-self: center; }
 .pp-avatar .av { border: 1px solid var(--rule); }
-.pp-avatar-edit { position: absolute; right: 6px; bottom: 6px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid #F6F7F9; background: var(--accent); color: #fff; display: grid; place-items: center; }
 .pp-row1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
 .pp-row1 h1 { font-size: 22px; font-weight: 500; margin: 0 12px 0 0; letter-spacing: 0; }
 .pp-btn { display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 16px; border-radius: 9px; border: 0; background: #EFEFF2;
@@ -1645,7 +1644,6 @@ a.de-node-wrap:active .de-node { transform: translateY(5px); box-shadow: 0 2px 0
 @media (max-width: 735px) {
   .pp-head { grid-template-columns: 96px 1fr; gap: 20px; align-items: start; padding: 4px 0 16px; }
   .pp-avatar .av { width: 86px !important; height: 86px !important; }
-  .pp-avatar-edit { width: 28px; height: 28px; right: 0; bottom: 0; }
   .pp-row1 { margin-bottom: 12px; } .pp-row1 h1 { font-size: 19px; width: 100%; }
   .pp-stats { gap: 18px; font-size: 14px; }
   .pp-head .pp-bio { grid-column: 1 / -1; }
