@@ -41,9 +41,12 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="content">
-        <Outlet />
-      </main>
+      <div className="body">
+        <SideNav />
+        <main className="content">
+          <Outlet />
+        </main>
+      </div>
 
       <nav className="bnav" aria-label="Main">
         <NavLink to="/dashboard" className="bnav-link"><Icons.explore /><span>{t("nav.home")}</span></NavLink>
@@ -52,19 +55,41 @@ export default function Layout() {
         </button>
         <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("nav.dailyShort")}</span></NavLink>
         <NavLink to="/explore/shop" className="bnav-link"><Icons.shop /><span>{t("nav.shop")}</span></NavLink>
-        <NavLink to="/profile" className="bnav-link"><Icons.profile /><span>{t("nav.profile")}</span></NavLink>
+        <button className="bnav-link" onClick={() => setSheet("more")}><Icons.explore /><span>{t("nav.more")}</span></button>
       </nav>
 
       {sheet && (
         <div className="sheet-bg" onClick={() => setSheet(false)}>
           <div className="sheet" role="dialog" aria-label={t("nav.practice")} onClick={(e) => e.stopPropagation()}>
             <span className="sheet-grip" />
-            <PracticeOptions />
+            {sheet === "more" ? <SideLinks withProfile /> : <PracticeOptions />}
           </div>
         </div>
       )}
     </div>
   );
+}
+
+// Yon panel: qo'shimcha bo'limlar
+export const SIDE = [
+  ["/explore/ai-talk", "AI Talk", "aiTalk"], ["/explore/shadowing", "Shadowing", "shadowing"],
+  ["/explore/games", "nav.games", "games"], ["/explore/speaking", "Speaking Online", "speaking"],
+  ["/explore/leaderboard", "nav.leaderboard", "leaderboard"],
+];
+function SideLinks({ withProfile }) {
+  const { t } = useI18n();
+  const items = withProfile ? [...SIDE, ["/profile", "nav.profile", "profile"]] : SIDE;
+  return (
+    <nav className="side-links">
+      {items.map(([to, label, icon]) => {
+        const Icon = Icons[icon];
+        return <NavLink key={to} to={to} className="side-link"><Icon /><span>{t(label)}</span></NavLink>;
+      })}
+    </nav>
+  );
+}
+function SideNav() {
+  return <aside className="side"><SideLinks /></aside>;
 }
 
 function Stats({ profile }) {
@@ -129,10 +154,7 @@ function MoreMenu({ profile }) {
     return () => document.removeEventListener("pointerdown", close);
   }, [open]);
   const initial = (profile?.first_name || profile?.full_name || profile?.username || "?").trim()[0]?.toUpperCase();
-  const links = [
-    ["/profile", t("nav.profile")], ["/explore/ai-talk", "AI Talk"], ["/explore/shadowing", "Shadowing"],
-    ["/explore/games", t("nav.games")], ["/explore/speaking", "Speaking Online"], ["/explore/leaderboard", t("nav.leaderboard")],
-  ];
+  const links = [["/profile", t("nav.profile")]];
   return (
     <div className="more" ref={ref}>
       <button className="avatar-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={t("nav.menu")}>{initial}</button>

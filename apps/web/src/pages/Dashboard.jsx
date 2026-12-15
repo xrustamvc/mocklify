@@ -5,7 +5,6 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { Icons } from "../components/Icons";
 import Examiner from "../components/Examiner";
-import Stories from "../components/Stories";
 
 const SECTIONS = ["listening", "reading", "writing", "speaking"];
 const WEEK_GOAL = 5;
@@ -90,7 +89,16 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <Stories />
+      <div className="tiles">
+        <Link to="/explore/ai-talk" className="tile talk">
+          <div><h3>AI Talk</h3><p>{t("db.tile.talk")}</p></div>
+          <span className="tile-art"><Examiner state="idle" size={120} /></span>
+        </Link>
+        <Link to="/daily" className="tile daily">
+          <div><h3>Daily English</h3><p>{t("db.tile.daily")}</p></div>
+          <span className="tile-num" aria-hidden="true"><small>{t("db.day")}</small>{Math.max(1, sum.current_streak)}</span>
+        </Link>
+      </div>
 
       <div className="db-grid">
         <div className="db-main">
@@ -128,16 +136,6 @@ export default function Dashboard() {
 
           <Heatmap activity={sum.activity} best={sum.best_streak} current={sum.current_streak} />
 
-          <div className="tiles">
-            <Link to="/explore/ai-talk" className="tile talk">
-              <div><h3>AI Talk</h3><p>{t("db.tile.talk")}</p></div>
-              <span className="tile-art"><Examiner state="idle" size={120} /></span>
-            </Link>
-            <Link to="/daily" className="tile daily">
-              <div><h3>Daily English</h3><p>{t("db.tile.daily")}</p></div>
-              <span className="tile-num" aria-hidden="true"><small>{t("db.day")}</small>{Math.max(1, sum.current_streak)}</span>
-            </Link>
-          </div>
         </div>
 
         <aside className="db-rail">

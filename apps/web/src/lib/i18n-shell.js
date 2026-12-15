@@ -3,7 +3,7 @@ export const SHELL = {
   en: {
     "nav.practice": "Practice", "nav.daily": "Daily English", "nav.dailyShort": "Daily", "nav.shop": "Shop",
     "nav.dashboard": "Dashboard", "nav.home": "Home", "nav.profile": "Profile", "nav.games": "Games",
-    "nav.leaderboard": "Leaderboard", "nav.menu": "Menu", "nav.lang": "Language", "nav.signout": "Sign out",
+    "nav.leaderboard": "Leaderboard", "nav.menu": "Menu", "nav.more": "More", "nav.lang": "Language", "nav.signout": "Sign out",
     "nav.section": "Section Practice", "nav.section.text": "One skill at a time, 80 timed tests",
     "nav.mock": "Full Mock", "nav.mock.text": "All four sections, real exam timing",
     "stat.streak": "Day streak", "stat.xp": "Points", "stat.gems": "Gems",
@@ -38,7 +38,7 @@ export const SHELL = {
   uz: {
     "nav.practice": "Mashq", "nav.daily": "Daily English", "nav.dailyShort": "Daily", "nav.shop": "Do'kon",
     "nav.dashboard": "Bosh sahifa", "nav.home": "Bosh", "nav.profile": "Profil", "nav.games": "O'yinlar",
-    "nav.leaderboard": "Reyting", "nav.menu": "Menyu", "nav.lang": "Til", "nav.signout": "Chiqish",
+    "nav.leaderboard": "Reyting", "nav.menu": "Menyu", "nav.more": "Yana", "nav.lang": "Til", "nav.signout": "Chiqish",
     "nav.section": "Section Practice", "nav.section.text": "Har bir ko'nikma alohida, 80 ta test",
     "nav.mock": "Full Mock", "nav.mock.text": "To'rtala bo'lim, haqiqiy imtihon vaqti",
     "stat.streak": "Ketma-ket kunlar", "stat.xp": "Ochko", "stat.gems": "Olmos",
