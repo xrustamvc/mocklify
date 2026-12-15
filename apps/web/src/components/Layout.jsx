@@ -89,7 +89,13 @@ function SideLinks({ withProfile }) {
   );
 }
 function SideNav() {
-  return <aside className="side"><SideLinks /></aside>;
+  const { t } = useI18n();
+  return (
+    <aside className="side">
+      <SideLinks />
+      <NavLink to="/profile" className="side-link side-profile"><Icons.profile /><span>{t("nav.profile")}</span></NavLink>
+    </aside>
+  );
 }
 
 function Stats({ profile }) {

@@ -1,6 +1,10 @@
 // Yangi menyu, Buddy, Stories va Dashboard matnlari
 export const SHELL = {
   en: {
+    "hl.label": "Quick start", "hl.prev": "Previous", "hl.next": "Next",
+    "hl.talk": "Chat with Buddy", "hl.daily": "Today's lesson", "hl.section": "80 timed tests", "hl.mock": "Full exam",
+    "hl.shadow": "Repeat after natives", "hl.speaking": "Talk to real people", "hl.games": "Learn by playing",
+    "hl.board": "This week's top", "hl.shop": "Spend your gems",
     "nav.practice": "Practice", "nav.daily": "Daily English", "nav.dailyShort": "Daily", "nav.shop": "Shop",
     "nav.dashboard": "Dashboard", "nav.home": "Home", "nav.profile": "Profile", "nav.games": "Games",
     "nav.leaderboard": "Leaderboard", "nav.menu": "Menu", "nav.more": "More", "nav.lang": "Language", "nav.signout": "Sign out",
@@ -36,6 +40,10 @@ export const SHELL = {
     "db.board": "This week's top", "db.all": "See all", "db.board.empty": "No one has points this week yet. Be the first.",
   },
   uz: {
+    "hl.label": "Tezkor boshlash", "hl.prev": "Oldingi", "hl.next": "Keyingi",
+    "hl.talk": "Buddy bilan suhbat", "hl.daily": "Bugungi dars", "hl.section": "80 ta test", "hl.mock": "To'liq imtihon",
+    "hl.shadow": "Ortidan takrorlang", "hl.speaking": "Odamlar bilan gaplashing", "hl.games": "O'ynab o'rganing",
+    "hl.board": "Hafta yetakchilari", "hl.shop": "Olmoslarni sarflang",
     "nav.practice": "Mashq", "nav.daily": "Daily English", "nav.dailyShort": "Daily", "nav.shop": "Do'kon",
     "nav.dashboard": "Bosh sahifa", "nav.home": "Bosh", "nav.profile": "Profil", "nav.games": "O'yinlar",
     "nav.leaderboard": "Reyting", "nav.menu": "Menyu", "nav.more": "Yana", "nav.lang": "Til", "nav.signout": "Chiqish",
