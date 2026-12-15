@@ -4,6 +4,7 @@ import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import Examiner from "../components/Examiner";
+import Scenery from "../components/Scenery";
 
 // Duolingo uslubidagi yo'l: bo'limlar (unit) va darslar zanjiri. Keyingi dars oldingisi tugagach ochiladi.
 const COLORS = ["#58A700", "#1CB0F6", "#CE82FF", "#FF9600", "#FF4B4B", "#2B70C9", "#00CD9C", "#E5A800"];
@@ -63,12 +64,15 @@ export default function DailyEnglish() {
       </div>
 
       {units.length === 0 && <div className="card">{t("de.empty")}</div>}
+      <p className="de-more">{t("de.more")}</p>
 
+      <div className="de-units">
       {units.map((u, ui) => {
         const color = COLORS[ui % COLORS.length];
         const uDone = u.lessons.filter((l) => done.has(l.id)).length;
         return (
           <section key={u.id} className="de-unit" style={{ "--uc": color }}>
+            <Scenery index={ui} />
             <header className="de-banner">
               <div>
                 <small>{u.level} · {t("de.unit", { n: ui + 1 })}</small>
@@ -106,8 +110,7 @@ export default function DailyEnglish() {
         );
       })}
 
-      <p className="de-more">{t("de.more")}</p>
-      {profile && null}
+      </div>
     </div>
   );
 }
