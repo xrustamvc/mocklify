@@ -81,7 +81,7 @@ export default function Lesson() {
   // sahifa ochilganda eshitish mashqlarida ovozni o'zi qo'yamiz
   useEffect(() => {
     if (!ex) return;
-    if (ex.type === "listen_write" || ex.content?.mode === "listen") setTimeout(() => play(ex.audio_url), 250);
+    if (ex.type === "listen_write" || ["listen", "meaning"].includes(ex.content?.mode)) setTimeout(() => play(ex.audio_url), 250);
   }, [ex]);
 
   const answered = useMemo(() => {
@@ -227,6 +227,7 @@ function Exercise({ ex, value, onChange, locked, onCantSpeak }) {
   if (ex.type === "multiple_choice") return (
     <div className="ls-stack">
       {c.mode === "listen" && <Speaker url={ex.audio_url} big />}
+      {c.mode === "meaning" && <div className="ls-word"><Speaker url={ex.audio_url} /><b lang="en">{c.word}</b></div>}
       {c.mode === "blank" && (
         <div className="ls-blank">
           <p className="ls-sentence">{c.text.split("___").map((part, i, arr) => (

@@ -1432,3 +1432,6 @@ a.de-node-wrap:active .de-node { transform: translateY(5px); box-shadow: 0 2px 0
   .ls-btn { width: 100%; }
   .ls-spk-main { width: 96px; height: 96px; }
 }
+
+.ls-word { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border: 2px solid var(--rule); border-radius: 16px; }
+.ls-word b { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
