@@ -10,6 +10,8 @@ const MAX_SECONDS = 20 * 60;
 const DAILY = 15;
 const YT_KEY = Deno.env.get("YOUTUBE_API_KEY") ?? "";
 const YT = "https://www.googleapis.com/youtube/v3";
+const SD_KEY = Deno.env.get("SUPADATA_API_KEY") ?? "";
+const SD = "https://api.supadata.ai/v1";
 
 // Bo'limlar YouTube'dan to'ladi: har biri uchun qidiruv so'rovi
 const FEEDS: Record<string, { q: string; dur?: string }> = {
@@ -198,6 +200,79 @@ async function transcribe(id: string) {
   return { segments: all, duration, level };
 }
 
+// ───── Supadata: YouTube'ning o'z subtitrlari (vaqtlari aniq) ─────
+const decode = (s: string) => (s ?? "").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&amp;/g, "&")
+  .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+
+async function supadata(id: string, mode: "native" | "generate") {
+  const h = { "x-api-key": SD_KEY };
+  const url = `${SD}/transcript?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}&lang=en&mode=${mode}`;
+  let r = await fetch(url, { headers: h, signal: AbortSignal.timeout(60000) });
+  let j: any = await r.json().catch(() => ({}));
+  if (r.status === 202 && j.jobId) {
+    // Uzun videolar uchun navbatdagi ish: natija tayyor bo'lguncha kutamiz
+    const until = Date.now() + 110000;
+    while (Date.now() < until) {
+      await new Promise((x) => setTimeout(x, 1500));
+      r = await fetch(`${SD}/transcript/${j.jobId}`, { headers: h, signal: AbortSignal.timeout(20000) });
+      const k: any = await r.json().catch(() => ({}));
+      if (k.status === "failed") throw new Error(`supadata job: ${k.error?.message ?? k.error ?? "failed"}`);
+      if (k.status === "completed" || Array.isArray(k.content) || Array.isArray(k.result?.content)) { j = k.result ?? k; break; }
+    }
+    if (!Array.isArray(j.content)) throw new Error("supadata: timeout");
+  } else if (r.status === 206 || (r.ok && !Array.isArray(j.content))) {
+    return null;                                    // bu videoda subtitr yo'q
+  } else if (!r.ok) {
+    throw new Error(`supadata ${r.status}: ${j.error ?? j.message ?? ""}`.slice(0, 200));
+  }
+  if (j.lang && !String(j.lang).toLowerCase().startsWith("en")) return null; // inglizcha subtitr emas
+  return j.content as { text: string; offset: number; duration: number }[];
+}
+
+const JOIN = new Set(["and", "or", "but", "so", "to", "the", "a", "an", "of", "in", "on", "at", "for", "with", "your", "my", "our", "their", "his", "her",
+  "is", "are", "was", "were", "that", "which", "who", "if", "because", "as", "from", "by", "be", "i", "you", "we", "they", "it's", "i'm", "you're", "we're"]);
+// Mayda subtitr bo'laklarini so'zlarga, so'zlarni esa takrorlashga qulay gaplarga yig'amiz
+function captionsToSegments(items: { text: string; offset: number; duration: number }[]) {
+  const words: { w: string; a: number; b: number }[] = [];
+  for (const it of items) {
+    const txt = decode(String(it.text ?? "")).replace(/\[[^\]]*\]|\([^)]*\)|>>/g, " ").replace(/\s+/g, " ").trim();
+    if (!txt) continue;
+    const toks = txt.split(" "), a0 = Number(it.offset) / 1000, d = Math.max(0.2, Number(it.duration) / 1000) / toks.length;
+    toks.forEach((w, i) => words.push({ w, a: a0 + i * d, b: a0 + (i + 1) * d }));
+  }
+  const punct = words.filter((x) => /[.?!]["')\]]?$/.test(x.w)).length > words.length / 40; // subtitrda tinish belgilari bormi
+  const segs: { start: number; end: number; text: string }[] = [];
+  let cur: typeof words = [];
+  const flush = () => {
+    if (!cur.length) return;
+    let t = cur.map((x) => x.w).join(" ");
+    if (!punct) t = t.charAt(0).toUpperCase() + t.slice(1);
+    segs.push({ start: cur[0].a, end: cur[cur.length - 1].b, text: t });
+    cur = [];
+  };
+  for (let i = 0; i < words.length; i++) {
+    const x = words[i], nx = words[i + 1];
+    cur.push(x);
+    const gap = nx ? nx.a - x.b : 99, n = cur.length;
+    const sentenceEnd = /[.?!]["')\]]?$/.test(x.w);
+    const softEnd = /[,;:]$/.test(x.w);
+    const dangling = JOIN.has(x.w.toLowerCase().replace(/[^a-z']/g, "")); // "and", "the" kabi so'zda gapni uzmaymiz
+    if ((sentenceEnd && n >= 3) || n >= 22 || (gap > 1.2 && n >= 3)
+      || (!dangling && ((softEnd && n >= 12) || (!punct && gap > 0.5 && n >= 9) || (!punct && n >= 15 && gap > 0.25)))) flush();
+  }
+  flush();
+  return segs;
+}
+
+// Nutq darajasini taxminiy baholaymiz: so'z uzunligi va tezlik
+function guessLevel(segs: { s: number; e: number; t: string }[]) {
+  const words = segs.flatMap((x) => x.t.split(/\s+/));
+  const long = words.filter((w) => w.replace(/[^a-z]/gi, "").length >= 7).length / Math.max(1, words.length);
+  const mins = Math.max(0.5, (segs[segs.length - 1].e - segs[0].s) / 60), wpm = words.length / mins;
+  const score = long * 100 + (wpm - 120) / 8;
+  return score < 12 ? "A2" : score < 17 ? "B1" : score < 22 ? "B2" : score < 27 ? "C1" : "C2";
+}
+
 // Gemini bergan bo'laklarni tozalaymiz: tartib, kesishmaslik, juda qisqa/bo'sh bo'laklar
 function clean(segs: any[]) {
   const out: { s: number; e: number; t: string }[] = [];
@@ -215,15 +290,40 @@ function clean(segs: any[]) {
 }
 
 async function process(admin: any, row: { id: string; youtube_id: string }) {
-  try {
-    const r = await transcribe(row.youtube_id);
-    const segs = clean(r.segments);
-    if (segs.length < 3) throw new Error("no_speech");
-    const duration = Math.round(Math.max(Number(r.duration) || 0, segs[segs.length - 1].e));
+  const errs: string[] = [];
+  const save = async (segs: any[], level: string | null, duration: number, source: string) => {
     if (duration > MAX_SECONDS) throw new Error("too_long");
-    await admin.from("shadow_videos").update({ segments: segs, level: r.level ?? null, duration, status: "ready", error: null }).eq("id", row.id);
+    await admin.from("shadow_videos").update({ segments: segs, level: level ?? guessLevel(segs), duration, source, status: "ready", error: null }).eq("id", row.id);
+  };
+  try {
+    // 1) YouTube subtitri (Supadata) — eng aniq va arzon
+    if (SD_KEY) {
+      try {
+        const cap = await supadata(row.youtube_id, "native");
+        const segs = cap ? clean(captionsToSegments(cap)) : [];
+        if (segs.length >= 3) return await save(segs, null, Math.round(segs[segs.length - 1].e), "youtube");
+        errs.push("supadata: no captions");
+      } catch (e) { if (String(e).includes("too_long")) throw e; errs.push(String(e).slice(0, 200)); }
+    }
+    // 2) Gemini videoni o'zi eshitib yozadi
+    try {
+      const r = await transcribe(row.youtube_id);
+      const segs = clean(r.segments);
+      if (segs.length >= 3) return await save(segs, r.level, Math.round(Math.max(Number(r.duration) || 0, segs[segs.length - 1].e)), "gemini");
+      errs.push("gemini: no_speech");
+    } catch (e) { if (String(e).includes("too_long")) throw e; errs.push(String(e).slice(0, 300)); }
+    // 3) Supadata AI orqali yozish (qimmatroq, oxirgi chora)
+    if (SD_KEY) {
+      try {
+        const gen = await supadata(row.youtube_id, "generate");
+        const segs = gen ? clean(captionsToSegments(gen)) : [];
+        if (segs.length >= 3) return await save(segs, null, Math.round(segs[segs.length - 1].e), "supadata-ai");
+        errs.push("supadata-ai: no speech");
+      } catch (e) { if (String(e).includes("too_long")) throw e; errs.push(String(e).slice(0, 200)); }
+    }
+    throw new Error(errs.join(" || ") || "no_speech");
   } catch (e) {
-    await admin.from("shadow_videos").update({ status: "failed", error: String(e).slice(0, 1200) }).eq("id", row.id);
+    await admin.from("shadow_videos").update({ status: "failed", error: String(e).slice(0, 1500) }).eq("id", row.id);
   }
 }
 
