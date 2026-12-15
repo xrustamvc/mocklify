@@ -23,7 +23,7 @@ export function ShadowLibrary() {
 
   const load = useCallback(async () => {
     const [{ data: v }, { data: s }] = await Promise.all([
-      supabase.from("shadow_videos").select("id, youtube_id, title, channel, category, level, duration, status, error, featured, added_by, created_at")
+      supabase.from("shadow_videos").select("id, youtube_id, title, channel, category, level, duration, status, error, featured, added_by, created_at, processing_at")
         .order("created_at", { ascending: false }).limit(300),
       supabase.from("shadow_saves").select("video_id"),
     ]);
@@ -119,16 +119,17 @@ function PendingRow({ v, onRetry }) {
     await supabase.functions.invoke("shadowing", { body: { action: "retry", url: v.youtube_id, category: v.category } });
     setBusy(false); onRetry();
   };
+  const stuck = v.status === "processing" && Date.now() - new Date(v.processing_at).getTime() > 8 * 60e3;
   return (
-    <div className={`sh-pending ${v.status}`}>
+    <div className={`sh-pending ${stuck ? "failed" : v.status}`}>
       <img src={thumb(v.youtube_id)} alt="" />
       <div>
         <b>{v.title}</b>
-        {v.status === "processing"
+        {v.status === "processing" && !stuck
           ? <small><span className="sh-dots" aria-hidden="true"><i /><i /><i /></span>{t("sh.processing")}</small>
           : <small>{t("sh.failedText")}</small>}
       </div>
-      {v.status === "failed" && <button className="sh-btn small" onClick={retry} disabled={busy}>{t("sh.retry")}</button>}
+      {(v.status === "failed" || stuck) && <button className="sh-btn small" onClick={retry} disabled={busy}>{t("sh.retry")}</button>}
     </div>
   );
 }

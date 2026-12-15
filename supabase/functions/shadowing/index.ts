@@ -55,7 +55,10 @@ const SCHEMA = {
 
 async function transcribe(id: string) {
   const errs: string[] = [];
-  for (const m of MODELS) {
+  const queue = MODELS.flatMap((m) => (m.includes("lite") ? [m, m] : [m])); // "lite" modellar band (503) bo'lsa ikkinchi marta sinab ko'riladi
+  for (let qi = 0; qi < queue.length; qi++) {
+    const m = queue[qi];
+    if (qi > 0 && queue[qi - 1] === m) await new Promise((r) => setTimeout(r, 5000));
     let r: Response;
     try {
       r = await fetch(`${API}/${m.trim()}:generateContent`, {
@@ -137,8 +140,9 @@ Deno.serve(async (req) => {
     if (!id) return json({ error: "bad_url" }, 400);
     const cat = CATS.includes(p.category) ? p.category : "other";
 
-    const { data: have } = await admin.from("shadow_videos").select("id, status").eq("youtube_id", id).maybeSingle();
-    if (have && !(p.action === "retry" && have.status === "failed")) return json({ id: have.id, status: have.status });
+    const { data: have } = await admin.from("shadow_videos").select("id, status, processing_at, added_by").eq("youtube_id", id).maybeSingle();
+    const stale = have?.status === "processing" && Date.now() - new Date(have.processing_at).getTime() > 8 * 60e3;
+    if (have && !(p.action === "retry" && (have.status === "failed" || stale) && (isAdmin || have.added_by === uid))) return json({ id: have.id, status: have.status });
 
     if (!isAdmin) {
       const { count } = await admin.from("shadow_videos").select("id", { count: "exact", head: true })
@@ -154,7 +158,7 @@ Deno.serve(async (req) => {
 
     let row: any;
     if (have) {
-      const { data } = await admin.from("shadow_videos").update({ status: "processing", error: null, category: cat }).eq("id", have.id).select("id, youtube_id").single();
+      const { data } = await admin.from("shadow_videos").update({ status: "processing", error: null, category: cat, processing_at: new Date().toISOString() }).eq("id", have.id).select("id, youtube_id").single();
       row = data;
     } else {
       const { data, error } = await admin.from("shadow_videos").insert({
