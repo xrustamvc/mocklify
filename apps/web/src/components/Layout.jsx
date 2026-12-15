@@ -27,6 +27,10 @@ export default function Layout() {
     <div className="shell">
       <header className="hdr">
         <div className="hdr-in">
+          <Link to="/dashboard" className="hdr-logo" aria-label="Mocklify">
+            <img src="/logo.svg" alt="" width="30" height="30" />
+            <span>Mocklify</span>
+          </Link>
           <nav className="hdr-nav" aria-label="Main">
             <PracticeMenu active={inPractice} />
             <NavLink to="/daily" className="hdr-link">{t("nav.daily")}</NavLink>

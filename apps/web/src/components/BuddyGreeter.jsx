@@ -49,7 +49,6 @@ export default function BuddyGreeter() {
     <div className="buddy">
       <button className="buddy-btn" onClick={open} aria-label={t("buddy.open")} title={t("buddy.open")}>
         <Examiner state={state} level={level} size={44} />
-        <span className="buddy-word"><b>Mocklify</b><small>AI</small></span>
       </button>
       {bubble && (
         <button className="buddy-bubble" onClick={open}>
