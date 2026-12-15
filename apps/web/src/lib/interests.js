@@ -20,8 +20,7 @@ export const CERT_GROUPS = [
   { key: "intl", items: [
     L("ielts", "IELTS", "IELTS"), L("sat", "SAT", "SAT"), L("cefr", "CEFR", "CEFR"),
     L("toefl", "TOEFL iBT", "TOEFL iBT"), L("duolingo", "Duolingo English Test", "Duolingo English Test"),
-    L("topik", "TOPIK (Korean)", "TOPIK (koreys)"), L("hsk", "HSK (Chinese)", "HSK (xitoy)"),
-    L("jlpt", "JLPT (Japanese)", "JLPT (yapon)"), L("goethe", "Goethe-Zertifikat (German)", "Goethe-Zertifikat (nemis)"),
+    L("topik", "TOPIK (Korean)", "TOPIK (koreys)"), L("goethe", "Goethe-Zertifikat (German)", "Goethe-Zertifikat (nemis)"),
   ] },
   { key: "ms", items: [
     L("ms-math", "Mathematics", "Matematika"), L("ms-history", "History", "Tarix"),

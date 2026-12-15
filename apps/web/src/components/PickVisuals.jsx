@@ -95,8 +95,6 @@ export const CERTS = {
   toefl: { c: "#0369A1", scale: "0–120", big: "105", label: "Total score", rows: [["R", "28"], ["L", "27"], ["S", "24"], ["W", "26"]] },
   duolingo: { c: "#58A700", scale: "10–160", big: "125", label: "Overall", rows: [["Literacy", "130"], ["Conversation", "120"]] },
   topik: { c: "#0047A0", scale: "1–6 급", big: "5급", label: "TOPIK II", rows: [["듣기", "82"], ["읽기", "78"], ["쓰기", "64"]] },
-  hsk: { c: "#DE2910", scale: "1–9 级", big: "4级", label: "HSK", rows: [["听力", "88"], ["阅读", "91"], ["书写", "79"]] },
-  jlpt: { c: "#BC002D", scale: "N5–N1", big: "N3", label: "Level", rows: [["言語知識", "41"], ["読解", "38"], ["聴解", "44"]] },
   goethe: { c: "#7A9A01", scale: "A1–C2", big: "B1", label: "Niveau", rows: [["Lesen", "86"], ["Hören", "80"], ["Schreiben", "72"]] },
   ms: { c: "#1E3A8A", scale: "C – A+", big: "A+", label: "Daraja", rows: [["Ball", "71.2"]] },
 };
