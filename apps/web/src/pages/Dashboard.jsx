@@ -12,11 +12,11 @@ const num = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null 
 const avg = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
 
 // Har bo'limdan bittadan test: eng zaif bo'lim birinchi, daraja foydalanuvchining hozirgi bandiga yaqin
-function recommend(tests, today) {
+function recommend(tests, today, placement) {
   const bands = {};
   SECTIONS.forEach((s) => { bands[s] = avg(tests.filter((x) => x.section === s && x.solved).map((x) => num(x.best_score)).filter((x) => x != null)); });
   const known = Object.values(bands).filter((b) => b != null);
-  const level = known.length ? avg(known) : 6;
+  const level = known.length ? avg(known) : placement ?? 6;
   const tried = SECTIONS.filter((s) => bands[s] != null);
   const weakest = tried.length > 1 ? tried.reduce((a, b) => (bands[a] <= bands[b] ? a : b)) : null;
   const picks = SECTIONS.map((s) => {
@@ -30,7 +30,7 @@ function recommend(tests, today) {
   }).filter(Boolean);
   const order = { weak: 0, first: 1, level: 2 };
   picks.sort((a, b) => order[a.reason] - order[b.reason]);
-  return { picks, bands, level: known.length ? Math.round(level * 2) / 2 : null };
+  return { picks, bands, level: known.length || placement != null ? Math.round(level * 2) / 2 : null };
 }
 
 export default function Dashboard() {
@@ -66,7 +66,7 @@ export default function Dashboard() {
     })();
   }, [session.user.id]);
 
-  const rec = useMemo(() => (tests && sum ? recommend(tests, sum.tests_today || []) : null), [tests, sum]);
+  const rec = useMemo(() => (tests && sum ? recommend(tests, sum.tests_today || [], num(profile.placement_band)) : null), [tests, sum, profile.placement_band]);
 
   if (error) return <div className="alert error">{error}</div>;
   if (!sum || !rec || lesson === undefined) return <div className="loader" />;
@@ -131,7 +131,7 @@ export default function Dashboard() {
 
         <aside className="db-rail">
           <StreakCard sum={sum} />
-          <SkillCard bands={rec.bands} />
+          <SkillCard bands={rec.bands} target={num(profile.target_band)} />
           <WeekCard n={sum.tests_week} />
           <BoardCard board={board} me={session.user.id} />
         </aside>
@@ -252,17 +252,20 @@ function StreakCard({ sum }) {
   );
 }
 
-function SkillCard({ bands }) {
+function SkillCard({ bands, target }) {
   const { t } = useI18n();
   return (
     <section className="card skills">
-      <h2>{t("db.skills")}</h2>
+      <div className="card-head sk-head">
+        <h2>{t("db.skills")}</h2>
+        <Link to="/placement" className="sk-target">{target ? t("db.target", { band: target.toFixed(1) }) : t("pl.setGoal")}</Link>
+      </div>
       <ul>
         {SECTIONS.map((s) => (
           <li key={s}>
             <span className="sk-name"><i className={`dot k-${s}`} />{t(`sp.${s}`)}</span>
             <span className="sk-val">{bands[s] != null ? (Math.round(bands[s] * 2) / 2).toFixed(1) : "—"}</span>
-            <span className="sk-bar"><i className={`k-${s}`} style={{ width: `${bands[s] != null ? (bands[s] / 9) * 100 : 0}%` }} /></span>
+            <span className="sk-bar"><i className={`k-${s}`} style={{ width: `${bands[s] != null ? (bands[s] / 9) * 100 : 0}%` }} />{target && <b className="sk-goal" style={{ left: `${(target / 9) * 100}%` }} />}</span>
           </li>
         ))}
       </ul>

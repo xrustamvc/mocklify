@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./lib/auth";
 import { I18nProvider } from "./lib/i18n";
 import Dashboard from "./pages/Dashboard";
+import Placement from "./pages/Placement";
 import Layout from "./components/Layout";
 import Auth from "./pages/Auth";
 import Onboarding from "./pages/Onboarding";
@@ -15,11 +16,12 @@ import SectionPractice, { PracticeTest } from "./pages/SectionPractice";
 import "./styles.css";
 
 // Kirmagan → /auth; maqsad tanlamagan → /onboarding
-function Protected({ children, allowNotOnboarded = false }) {
+function Protected({ children, allowNotOnboarded = false, allowNoPlacement = false }) {
   const { session, profile, loading } = useAuth();
   if (loading || (session && !profile)) return <div className="loader full" />;
   if (!session) return <Navigate to="/auth" replace />;
   if ((!profile.onboarded || !profile.username) && !allowNotOnboarded) return <Navigate to="/onboarding" replace />;
+  if (profile.onboarded && profile.username && !profile.placement_done_at && !allowNoPlacement && !allowNotOnboarded) return <Navigate to="/placement" replace />;
   return children;
 }
 
@@ -29,6 +31,7 @@ function App() {
       <Route path="/auth" element={<Auth />} />
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/onboarding" element={<Protected allowNotOnboarded><Onboarding /></Protected>} />
+      <Route path="/placement" element={<Protected allowNoPlacement><Placement /></Protected>} />
       <Route path="/daily/lesson/:id" element={<Protected><Lesson /></Protected>} />
       <Route element={<Protected><Layout /></Protected>}>
         <Route index element={<Navigate to="/dashboard" replace />} />

@@ -1,6 +1,16 @@
 // Yangi menyu, Buddy, Stories va Dashboard matnlari
 export const SHELL = {
   en: {
+    "pl.title": "Let's find your level", "pl.intro": "Answer 18 short questions on grammar, vocabulary and reading. They get harder as you go. We'll use your result to pick the right tests for you.",
+    "pl.f.q": "questions", "pl.f.min": "minutes", "pl.f.band": "band score", "pl.start": "Start the test", "pl.skip": "Skip for now",
+    "pl.back": "Back", "pl.next": "Next", "pl.finish": "See my result", "pl.dontknow": "I don't know",
+    "pl.yourLevel": "Your estimated IELTS level", "pl.correct": "{n} of {total} answers correct.",
+    "pl.resultNote": "This is a quick estimate. Your level updates as you finish more tests.", "pl.setGoal": "Set my goal",
+    "pl.goalTitle": "What's your target band?", "pl.goalSub": "Tap a column or move the slider. Blue is where you are now.",
+    "pl.goalSubSkip": "Tap a column or move the slider to choose the band you're aiming for.",
+    "pl.now": "Now", "pl.goal": "Goal", "pl.already": "You're already at this level. Aim a little higher?",
+    "pl.gap": "That's +{gap} band. With regular practice it usually takes about {w} weeks.", "pl.save": "Save my goal",
+    "db.target": "Target {band}",
     "hl.label": "Quick start", "hl.prev": "Previous", "hl.next": "Next",
     "hl.talk": "Chat with Buddy", "hl.daily": "Today's lesson", "hl.section": "80 timed tests", "hl.mock": "Full exam",
     "hl.shadow": "Repeat after natives", "hl.speaking": "Talk to real people", "hl.games": "Learn by playing",
@@ -40,6 +50,16 @@ export const SHELL = {
     "db.board": "This week's top", "db.all": "See all", "db.board.empty": "No one has points this week yet. Be the first.",
   },
   uz: {
+    "pl.title": "Darajangizni aniqlaymiz", "pl.intro": "Grammatika, so'z boyligi va reading bo'yicha 18 ta qisqa savol. Savollar asta-sekin qiyinlashadi. Natijaga qarab sizga mos testlarni tanlaymiz.",
+    "pl.f.q": "savol", "pl.f.min": "daqiqa", "pl.f.band": "band", "pl.start": "Testni boshlash", "pl.skip": "Hozircha o'tkazib yuborish",
+    "pl.back": "Orqaga", "pl.next": "Keyingi", "pl.finish": "Natijani ko'rish", "pl.dontknow": "Bilmayman",
+    "pl.yourLevel": "Taxminiy IELTS darajangiz", "pl.correct": "{total} ta savoldan {n} tasi to'g'ri.",
+    "pl.resultNote": "Bu tezkor baho. Testlarni ishlaganingiz sari darajangiz yangilanib boradi.", "pl.setGoal": "Maqsadni belgilash",
+    "pl.goalTitle": "Maqsadingiz qaysi band?", "pl.goalSub": "Ustunni bosing yoki slayderni suring. Ko'k rang hozirgi darajangiz.",
+    "pl.goalSubSkip": "Erishmoqchi bo'lgan bandni ustunni bosib yoki slayderni surib tanlang.",
+    "pl.now": "Hozir", "pl.goal": "Maqsad", "pl.already": "Siz allaqachon shu darajadasiz. Biroz yuqoriroq tanlaysizmi?",
+    "pl.gap": "Bu +{gap} band. Muntazam mashq bilan odatda taxminan {w} hafta kerak bo'ladi.", "pl.save": "Maqsadni saqlash",
+    "db.target": "Maqsad {band}",
     "hl.label": "Tezkor boshlash", "hl.prev": "Oldingi", "hl.next": "Keyingi",
     "hl.talk": "Buddy bilan suhbat", "hl.daily": "Bugungi dars", "hl.section": "80 ta test", "hl.mock": "To'liq imtihon",
     "hl.shadow": "Ortidan takrorlang", "hl.speaking": "Odamlar bilan gaplashing", "hl.games": "O'ynab o'rganing",
