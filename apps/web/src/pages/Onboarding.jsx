@@ -5,6 +5,7 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import AuthShell from "../components/AuthShell";
 import GoalCards from "../components/GoalCards";
+import { CERTS, CertSample, Flag, SubjectIcon, certOf } from "../components/PickVisuals";
 import { Field } from "./Auth";
 import { GOALS, groupsFor, maxFor, usernameIdeas } from "../lib/interests";
 
@@ -173,34 +174,58 @@ function PickStep({ goal, picked, setPicked, lang, busy, onBack, onNext }) {
   const { t } = useI18n();
   const max = maxFor(goal);
   const toggle = (id) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length >= max ? p : [...p, id]));
+  const name = (it) => (lang === "uz" ? it.uz : it.en);
+  // Har bir guruh o'z ko'rinishida: tillar bayroq bilan, sertifikatlar namuna bilan, fanlar belgi bilan
+  const kindOf = (g) => (goal === "language" || g.key === "langs" ? "flag" : goal === "certificate" || g.key === "exams" ? "cert" : "subject");
   return (
-    <div className="auth-form">
+    <div className="auth-form ob-pickstep">
       <h2 className="auth-title">{t(`ob.pick.${goal}`)}</h2>
       <p className="auth-sub">{t(`ob.pick.${goal}.sub`)}</p>
       {goal === "dtm" && <div className="alert ok note">{t("ob.dtm.note")}</div>}
-      {groupsFor(goal).map((g) => (
-        <fieldset key={g.key || "all"} className="ob-group">
-          {g.key && <legend>{t(`ob.grp.${g.key}`)}</legend>}
-          <div className="ob-chips">
-            {g.items.map((it) => {
-              const on = picked.includes(it.id);
-              const full = !on && picked.length >= max;
-              return (
-                <button type="button" key={it.id} className={`ob-chip ${on ? "on" : ""}`} aria-pressed={on}
-                        disabled={full} onClick={() => toggle(it.id)}>
-                  {lang === "uz" ? it.uz : it.en}
-                  {it.native && it.native !== it.en && <small lang={it.id}>{it.native}</small>}
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
-      ))}
+      {groupsFor(goal).map((g) => {
+        const kind = kindOf(g);
+        return (
+          <fieldset key={g.key || "all"} className="ob-group">
+            {g.key && <legend>{t(`ob.grp.${g.key}`)}</legend>}
+            <div className={`pk-grid ${kind}`}>
+              {g.items.map((it, i) => {
+                const on = picked.includes(it.id);
+                const full = !on && picked.length >= max;
+                return (
+                  <button type="button" key={it.id} className={`pk ${kind}${on ? " on" : ""}`} aria-pressed={on} disabled={full}
+                          onClick={() => toggle(it.id)} style={{ "--i": i }}>
+                    <span className="pk-check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+                    </span>
+                    {kind === "flag" && (<>
+                      <Flag code={it.id} />
+                      <span className="pk-name">{name(it)}{it.native && it.native !== name(it) && <small lang={it.id}>{it.native}</small>}</span>
+                    </>)}
+                    {kind === "cert" && (<>
+                      <span className="pk-cert-wrap"><CertSample id={it.id} name={g.key === "ms" ? name(it) : it.en.replace(/ \(.*\)$/, "")} /><i className="pk-sample">{t("ob.sample")}</i></span>
+                      <span className="pk-name">{name(it)}</span>
+                      <span className="pk-meta">
+                        <span className="pk-scale">{t("ob.scale")}: <b>{CERTS[certOf(it.id)]?.scale}</b></span>
+                        <small>{t(`ob.ct.${certOf(it.id)}`)}</small>
+                      </span>
+                    </>)}
+                    {kind === "subject" && (<>
+                      <SubjectIcon id={it.id} />
+                      <span className="pk-name">{name(it)}</span>
+                    </>)}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        );
+      })}
       {goal === "teacher" && <div className="alert ok note">{t("ob.teacher.note")}</div>}
-      <div className="ob-actions">
+      <div className="ob-actions pk-bar">
         <button type="button" className="btn-quiet" onClick={onBack}>{t("ob.back")}</button>
+        {picked.length > 0 && <span className="pk-count" key={picked.length}>{t("ob.selected", { n: picked.length })}</span>}
         <button className="submit-btn" disabled={!picked.length || busy} onClick={onNext}>
-          {busy ? t("ob.saving") : t("ob.cta")}{picked.length > 0 && !busy ? ` · ${picked.length}` : ""}
+          {busy ? t("ob.saving") : t("ob.cta")}
         </button>
       </div>
     </div>
