@@ -1,4 +1,5 @@
 import AiTalk from "./AiTalk";
+import { ShadowLibrary } from "./Shadowing";
 import League from "./League";
 import { Link, useParams } from "react-router-dom";
 import { Icons } from "../components/Icons";
@@ -50,6 +51,7 @@ export function ExploreFeature() {
   const { t } = useI18n();
   if (slug === "leaderboard") return <League />;
   if (slug === "ai-talk") return <AiTalk />;
+  if (slug === "shadowing") return <ShadowLibrary />;
   const f = EXPLORE.find((e) => e.slug === slug);
   return <ComingSoon title={f ? t(f.title) : t("ex.notFound")} text={f && `${t(`ex.${f.slug}`)}. ${t("ex.soonShort")}`} />;
 }

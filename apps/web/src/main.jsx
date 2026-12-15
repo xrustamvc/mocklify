@@ -13,6 +13,7 @@ import DailyEnglish from "./pages/DailyEnglish";
 import Lesson from "./pages/Lesson";
 import { Explore, ExploreFeature, FullMock } from "./pages/Simple";
 import ProfilePage, { MyProfile } from "./pages/ProfilePage";
+import { ShadowPlayer } from "./pages/Shadowing";
 import SectionPractice, { PracticeTest } from "./pages/SectionPractice";
 import "./styles.css";
 import "./theme-dark.css";
@@ -49,6 +50,7 @@ function App() {
         <Route path="/explore/:slug" element={<ExploreFeature />} />
         <Route path="/profile" element={<MyProfile />} />
         <Route path="/u/:username" element={<ProfilePage />} />
+        <Route path="/shadowing/:id" element={<ShadowPlayer />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

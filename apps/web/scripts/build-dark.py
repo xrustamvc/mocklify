@@ -122,6 +122,9 @@ html[data-theme="dark"] .avatar-btn { background: #E8EAF0; color: #0F1115; }
 html[data-theme="dark"] .hdr { background: rgba(23,25,31,.92); }
 html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select { background-color: #17191F; color: #E8EAF0; }
 html[data-theme="dark"] .week-num { fill: #E8EAF0; }
+html[data-theme="dark"] .shp-pill.shp-play, html[data-theme="dark"] .sh-add, html[data-theme="dark"] .sh-chips button.on, html[data-theme="dark"] .shp-toast { background: #E8EAF0; color: #0F1115; }
+html[data-theme="dark"] .sh-add.ghost { background: #22252D; color: #E8EAF0; }
+html[data-theme="dark"] .shp-line { color: #7C8292; } html[data-theme="dark"] .shp-line.past { color: #4A4F5C; } html[data-theme="dark"] .shp-line.on { color: #7FA0FF; }
 html[data-theme="dark"] .sx-dots span.on { background: #fff; }
 html[data-theme="dark"] .sx-tap { background: #E8EAF0; }
 html[data-theme="dark"] .sx-chip, html[data-theme="dark"] .sx-word, html[data-theme="dark"] .sx-sub { color: #fff; }
