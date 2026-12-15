@@ -4,6 +4,7 @@ import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import AuthShell from "../components/AuthShell";
+import GoalCards from "../components/GoalCards";
 import { Field } from "./Auth";
 import { GOALS, groupsFor, maxFor, usernameIdeas } from "../lib/interests";
 
@@ -58,8 +59,8 @@ export default function Onboarding() {
       <Progress step={step} />
       {step === 1 && <AboutStep form={form} setForm={setForm} onNext={() => go(2)} />}
       {step === 2 && <UsernameStep form={form} setForm={setForm} busy={busy} onBack={() => go(1)} onNext={saveProfile} />}
-      {step === 3 && <GoalStep goal={goal} setGoal={(g) => { setGoal(g); setPicked([]); }} name={form.first}
-                               onBack={profile?.username ? null : () => go(2)} onNext={() => go(4)} />}
+      {step === 3 && <GoalStep name={form.first} onBack={profile?.username ? null : () => go(2)}
+                               onPick={(g) => { if (g !== goal) setPicked([]); setGoal(g); go(4); }} />}
       {step === 4 && <PickStep goal={goal} picked={picked} setPicked={setPicked} lang={lang} busy={busy}
                                onBack={() => go(3)} onNext={finish} />}
       {err && <div className="alert error" role="alert">{err}</div>}
@@ -155,34 +156,15 @@ function UsernameStep({ form, setForm, busy, onBack, onNext }) {
   );
 }
 
-const GOAL_ICONS = {
-  language: <path d="M4 5h9M8.5 3v2m3 0c-1 4-4 7-7 8m3-5c1 2 3 4 6 5m2 6 4-10 4 10m-6.5-3h5" />,
-  certificate: <><circle cx="12" cy="9" r="5" /><path d="m9 13.5-1.5 7L12 18l4.5 2.5-1.5-7" /></>,
-  subject: <><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z" /><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" /></>,
-  dtm: <><rect x="5" y="3.5" width="14" height="17" rx="2" /><path d="M9 3.5V6h6V3.5M8.5 11l2 2 4-4M8.5 16.5h7" /></>,
-  teacher: <><circle cx="12" cy="7.5" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></>,
-};
 
-function GoalStep({ goal, setGoal, name, onBack, onNext }) {
+function GoalStep({ name, onBack, onPick }) {
   const { t } = useI18n();
   return (
-    <div className="auth-form">
+    <div className="auth-form ob-goalstep">
       <h2 className="auth-title">{name ? t("ob.goal.title", { name }) : t("ob.goal.title.anon")}</h2>
       <p className="auth-sub">{t("ob.goal.sub")}</p>
-      <div className="ob-goals" role="radiogroup" aria-label={t("ob.goal.sub")}>
-        {GOALS.map((g) => (
-          <label key={g} className={`ob-goal ${goal === g ? "on" : ""}`}>
-            <input type="radio" name="goal" value={g} checked={goal === g} onChange={() => setGoal(g)} />
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7"
-                 strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{GOAL_ICONS[g]}</svg>
-            <span><b>{t(`ob.g.${g}`)}</b><small>{t(`ob.g.${g}.text`)}</small></span>
-          </label>
-        ))}
-      </div>
-      <div className="ob-actions">
-        {onBack && <button type="button" className="btn-quiet" onClick={onBack}>{t("ob.back")}</button>}
-        <button className="submit-btn" disabled={!goal} onClick={onNext}>{t("ob.continue")}</button>
-      </div>
+      <GoalCards goals={GOALS} onPick={onPick} />
+      {onBack && <div className="ob-actions"><button type="button" className="btn-quiet" onClick={onBack}>{t("ob.back")}</button></div>}
     </div>
   );
 }

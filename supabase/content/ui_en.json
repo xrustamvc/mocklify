@@ -447,6 +447,26 @@
  "lx.meaning": "What does this word mean?",
  "lx.which": "Which one is «{w}»?",
  "lx.howEn": "How do you say «{w}» in English?",
+ "ob.c.language.tag": "Languages",
+ "ob.c.certificate.tag": "Exams",
+ "ob.c.subject.tag": "School subjects",
+ "ob.c.dtm.tag": "University entrance",
+ "ob.c.teacher.tag": "For teachers",
+ "ob.c.language.cta": "Choose a language",
+ "ob.c.certificate.cta": "Choose an exam",
+ "ob.c.subject.cta": "Choose subjects",
+ "ob.c.dtm.cta": "Choose DTM subjects",
+ "ob.c.teacher.cta": "Start as a teacher",
+ "ob.c.dtm.chips": [
+  "189.4 points",
+  "Grant ✓",
+  "Top 5%"
+ ],
+ "ob.c.teacher.chips": [
+  "32 students",
+  "Homework ✓",
+  "Group A+"
+ ],
  "sh.searchPh": "Search YouTube or paste a link",
  "sh.ready": "Ready to practise",
  "sh.readyHint": "Sentences are ready",
