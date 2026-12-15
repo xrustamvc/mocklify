@@ -4,7 +4,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
-const MODELS = ["gemini-2.5-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite"];
+const MODELS = ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"];
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
 const SOURCE_PREFIX = "https://raw.githubusercontent.com/xrustamvc/mocklify/";
 const json = (d: unknown, status = 200) => new Response(JSON.stringify(d), { status, headers: { "Content-Type": "application/json" } });
@@ -22,7 +22,7 @@ Rules:
 - Keep punctuation, emoji, and quotes like “ ” where they appear.
 
 ${JSON.stringify(entries)}`;
-  let last = "";
+  const tried: string[] = [];
   for (const m of MODELS) {
     try {
       const r = await fetch(`${API}/${m}:generateContent`, {
@@ -32,13 +32,13 @@ ${JSON.stringify(entries)}`;
           generationConfig: { temperature: 0.2, responseMimeType: "application/json", maxOutputTokens: 16000 } }),
         signal: AbortSignal.timeout(70000),
       });
-      if (!r.ok) { last = `${m}: ${r.status} ${(await r.text()).slice(0, 160)}`; if (r.status === 401 || r.status === 403) break; continue; }
+      if (!r.ok) { tried.push(`${m}: ${r.status} ${(await r.text()).replace(/\s+/g, " ").slice(0, 90)}`); if (r.status === 401 || r.status === 403) break; continue; }
       const res = await r.json();
       const text = (res?.candidates?.[0]?.content?.parts ?? []).map((p: any) => p.text ?? "").join("");
       return JSON.parse(text) as Record<string, any>;
-    } catch (e) { last = `${m}: ${String(e).slice(0, 120)}`; }
+    } catch (e) { tried.push(`${m}: ${String(e).slice(0, 80)}`); }
   }
-  throw new Error(last);
+  throw new Error(tried.join(" | "));
 }
 
 const holes = (s: string) => (s.match(/\{[a-z_]+\}/gi) ?? []).sort().join(",");
@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
   let done = 0;
   const results = await Promise.allSettled(chunks.map((c) => translateChunk(c, name)));
   results.forEach((r, i) => {
-    if (r.status !== "fulfilled") { errors.push(String(r.reason).slice(0, 200)); return; }
+    if (r.status !== "fulfilled") { errors.push(String(r.reason).slice(0, 700)); return; }
     for (const k of Object.keys(chunks[i])) {
       const v = r.value[k];
       if (valid(v, src[k])) { dict[k] = v; prev[k] = src[k]; done++; }
