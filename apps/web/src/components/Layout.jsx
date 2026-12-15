@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-do
 import { Icons } from "./Icons";
 import { useAuth } from "../lib/auth";
 import { LANGUAGES, LangSwitch, hasChosenLang, useI18n } from "../lib/i18n";
+import { ThemeSwitch } from "../lib/theme";
 import { supabase } from "../lib/supabase";
 import BuddyGreeter from "./BuddyGreeter";
 
@@ -73,7 +74,12 @@ export default function Layout() {
         <div className="sheet-bg" onClick={() => setSheet(false)}>
           <div className="sheet" role="dialog" aria-label={t("nav.practice")} onClick={(e) => e.stopPropagation()}>
             <span className="sheet-grip" />
-            {sheet === "more" ? <SideLinks withProfile /> : <PracticeOptions />}
+            {sheet === "more" ? (
+              <>
+                <SideLinks withProfile />
+                <div className="sheet-prefs"><LangSwitch /><ThemeSwitch /></div>
+              </>
+            ) : <PracticeOptions />}
           </div>
         </div>
       )}
@@ -183,6 +189,7 @@ function MoreMenu({ profile }) {
           </div>
           {links.map(([to, label]) => <Link key={to} to={to} className="more-item" role="menuitem">{label}</Link>)}
           <div className="more-item more-lang">{t("nav.lang")}: <LangSwitch /></div>
+          <div className="more-item more-theme"><span>{t("th.label")}</span><ThemeSwitch /></div>
           <button className="more-item danger" role="menuitem" onClick={async () => { await supabase.auth.signOut(); nav("/auth"); }}>{t("nav.signout")}</button>
         </div>
       )}

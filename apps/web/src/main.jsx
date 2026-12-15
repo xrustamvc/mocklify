@@ -14,6 +14,10 @@ import Lesson from "./pages/Lesson";
 import { Explore, ExploreFeature, FullMock, Profile } from "./pages/Simple";
 import SectionPractice, { PracticeTest } from "./pages/SectionPractice";
 import "./styles.css";
+import "./theme-dark.css";
+import { applyTheme } from "./lib/theme";
+
+applyTheme();
 
 // Kirmagan → /auth; maqsad tanlamagan → /onboarding
 function Protected({ children, allowNotOnboarded = false, allowNoPlacement = false }) {

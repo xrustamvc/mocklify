@@ -1,6 +1,7 @@
 // Yangi menyu, Buddy, Stories va Dashboard matnlari
 export const SHELL = {
   en: {
+    "th.label": "Theme", "th.light": "Light", "th.dark": "Dark", "th.system": "Auto",
     "at2.title": "Talk with Buddy", "at2.sub": "Just speak. Buddy listens, talks back and corrects your mistakes out loud. When you finish, you'll hear feedback on your English.",
     "at2.start": "Start talking", "at2.close": "Close", "at2.time": "Conversation time",
     "at2.buddySpeaks": "Buddy is speaking", "at2.yourTurn": "Your turn, speak now", "at2.thinking": "Buddy is thinking",
@@ -84,6 +85,7 @@ export const SHELL = {
     "db.board": "This week's top", "db.all": "See all", "db.board.empty": "No one has points this week yet. Be the first.",
   },
   uz: {
+    "th.label": "Mavzu", "th.light": "Yorug'", "th.dark": "Qorong'i", "th.system": "Avto",
     "at2.title": "Buddy bilan suhbat", "at2.sub": "Shunchaki gapiring. Buddy tinglaydi, javob beradi va xatolaringizni ovoz chiqarib tuzatadi. Oxirida ingliz tilingiz haqida fikr aytadi.",
     "at2.start": "Suhbatni boshlash", "at2.close": "Yopish", "at2.time": "Suhbat vaqti",
     "at2.buddySpeaks": "Buddy gapiryapti", "at2.yourTurn": "Navbat sizda, gapiring", "at2.thinking": "Buddy o'ylayapti",
