@@ -50,6 +50,7 @@ function App() {
         <Route path="/explore/:slug" element={<ExploreFeature />} />
         <Route path="/profile" element={<MyProfile />} />
         <Route path="/u/:username" element={<ProfilePage />} />
+        <Route path="/shadowing/v/:id" element={<ShadowPlayer />} />
         <Route path="/shadowing/:id" element={<ShadowPlayer />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -11,44 +11,72 @@ const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const fmt = (s) => { s = Math.max(0, Math.round(s || 0)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
   return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`; };
 
-/* ───────────── Kutubxona ───────────── */
+/* ───────────── Kutubxona: YouTube lentasi, qidiruv, saqlanganlar ───────────── */
+const TABS = ["foryou", "saved", "ready", "music", "ted", "bbc", "ielts", "interviews", "podcasts", "cartoons", "movies", "news"];
+const ytCall = async (body) => {
+  const { data, error } = await supabase.functions.invoke("shadowing", { body });
+  if (error) { let e = "youtube"; try { e = (await error.context.json()).error || e; } catch { /* JSON emas */ } throw new Error(e); }
+  return data;
+};
+function ago(iso, locale) {
+  if (!iso) return "";
+  const d = (Date.now() - new Date(iso).getTime()) / 1000, rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto", style: "short" });
+  for (const [u, s] of [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600]]) if (d >= s) return rtf.format(-Math.floor(d / s), u);
+  return rtf.format(-Math.max(1, Math.floor(d / 60)), "minute");
+}
+
 export function ShadowLibrary() {
-  const { t } = useI18n();
-  const { session } = useAuth();
+  const { t, locale } = useI18n();
+  const nav = useNavigate();
   const [tab, setTab] = useState("foryou");
-  const [videos, setVideos] = useState(null);
-  const [saved, setSaved] = useState(new Set());
-  const [adding, setAdding] = useState(false);
+  const [q, setQ] = useState("");
+  const [query, setQuery] = useState("");          // yuborilgan qidiruv
+  const [items, setItems] = useState(null);
+  const [next, setNext] = useState(null);
+  const [more, setMore] = useState(false);
+  const [err, setErr] = useState(null);
+  const [ready, setReady] = useState({});          // youtube_id -> tayyor video
   const chips = useRef(null);
 
-  const load = useCallback(async () => {
-    const [{ data: v }, { data: s }] = await Promise.all([
-      supabase.from("shadow_videos").select("id, youtube_id, title, channel, category, level, duration, status, error, featured, added_by, created_at, processing_at")
-        .order("created_at", { ascending: false }).limit(300),
-      supabase.from("shadow_saves").select("video_id"),
-    ]);
-    setVideos(v || []);
-    setSaved(new Set((s || []).map((x) => x.video_id)));
-  }, []);
-  useEffect(() => { load(); }, [load]);
-
-  // O'zim qo'shgan videolar tayyorlanayotgan bo'lsa, har 5 soniyada tekshiramiz
-  const pending = (videos || []).some((v) => v.status === "processing");
+  // Bazadagi videolar: qaysilarining gaplari tayyor, saqlanganlar
+  const [saved, setSaved] = useState([]);
   useEffect(() => {
-    if (!pending) return;
-    const a = setInterval(load, 5000);
-    return () => clearInterval(a);
-  }, [pending, load]);
+    (async () => {
+      const [{ data: v }, { data: s }] = await Promise.all([
+        supabase.from("shadow_videos").select("id, youtube_id, title, channel, level, duration, status, created_at").eq("status", "ready").order("created_at", { ascending: false }).limit(500),
+        supabase.from("shadow_saves").select("video_id, created_at").order("created_at", { ascending: false }),
+      ]);
+      const map = Object.fromEntries((v || []).map((x) => [x.youtube_id, x]));
+      setReady(map);
+      const byId = Object.fromEntries((v || []).map((x) => [x.id, x]));
+      setSaved((s || []).map((x) => byId[x.video_id]).filter(Boolean));
+    })();
+  }, []);
 
-  if (!videos) return <div className="loader" />;
-  const ready = videos.filter((v) => v.status === "ready");
-  const mine = videos.filter((v) => v.status !== "ready" && v.added_by === session.user.id);
-  const used = new Set(ready.map((v) => v.category));
-  const tabs = ["foryou", "saved", "all", ...CATS.filter((c) => used.has(c))];
-  const list = tab === "foryou" ? [...ready].sort((a, b) => (b.featured - a.featured) || (a.duration || 0) - (b.duration || 0))
-    : tab === "saved" ? ready.filter((v) => saved.has(v.id))
-    : tab === "all" ? ready : ready.filter((v) => v.category === tab);
-  const label = (k) => (k === "foryou" ? t("sh.forYou") : k === "saved" ? t("sh.saved") : k === "all" ? t("sh.all") : t(`sh.cat.${k}`));
+  const load = useCallback(async (page = "") => {
+    setErr(null);
+    if (!page) { setItems(null); setNext(null); }
+    try {
+      const d = query ? await ytCall({ action: "search", q: query, page }) : await ytCall({ action: "feed", cat: tab, page });
+      setItems((x) => (page ? [...(x || []), ...d.items] : d.items));
+      setNext(d.next);
+    } catch (e) { setErr(e.message); if (!page) setItems([]); }
+  }, [tab, query]);
+  useEffect(() => { if (tab !== "saved" && tab !== "ready") load(); }, [load, tab]);
+
+  const submit = (e) => {
+    e.preventDefault();
+    const v = q.trim();
+    const m = v.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || (/^[\w-]{11}$/.test(v) ? [0, v] : null);
+    if (m) return nav(`/shadowing/v/${m[1]}`);          // havola qo'yilsa, to'g'ridan-to'g'ri ochamiz
+    setQuery(v);
+    if (v && (tab === "saved" || tab === "ready")) setTab("foryou");
+  };
+  const pick = (k) => { setTab(k); setQuery(""); setQ(""); };
+  const label = (k) => ({ foryou: t("sh.forYou"), saved: t("sh.saved"), ready: t("sh.ready") }[k] || t(`sh.cat.${k}`));
+
+  const list = query ? items : tab === "saved" ? saved : tab === "ready" ? Object.values(ready) : items;
+  const views = (n) => new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(n || 0);
 
   return (
     <div className="sh">
@@ -57,16 +85,17 @@ export function ShadowLibrary() {
           <h1>Shadowing</h1>
           <p>{t("sh.sub")}</p>
         </div>
-        <button className="sh-add" onClick={() => setAdding(true)}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
-          {t("sh.add")}
-        </button>
+        <form className="sh-search" onSubmit={submit} role="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("sh.searchPh")} aria-label={t("sh.searchPh")} enterKeyHint="search" />
+          {q && <button type="button" className="sh-search-x" aria-label="×" onClick={() => { setQ(""); setQuery(""); }}>×</button>}
+        </form>
       </header>
 
       <div className="sh-chips-wrap">
         <div className="sh-chips" ref={chips} role="tablist">
-          {tabs.map((k) => (
-            <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{label(k)}</button>
+          {TABS.map((k) => (
+            <button key={k} role="tab" aria-selected={!query && tab === k} className={!query && tab === k ? "on" : ""} onClick={() => pick(k)}>{label(k)}</button>
           ))}
         </div>
         <button className="sh-chips-more" aria-label="→" onClick={() => chips.current?.scrollBy({ left: 280, behavior: "smooth" })}>
@@ -74,104 +103,50 @@ export function ShadowLibrary() {
         </button>
       </div>
 
-      {mine.length > 0 && (
-        <div className="sh-mine">
-          {mine.map((v) => <PendingRow key={v.id} v={v} onRetry={load} />)}
-        </div>
-      )}
+      {query && <p className="sh-results">{t("sh.resultsFor", { q: query })}</p>}
+      {err && <p className="sh-err">{t(err === "quota" ? "sh.e.quota" : "sh.e.youtube")}</p>}
 
-      {list.length === 0 ? (
-        <div className="sh-empty">
-          <p>{tab === "saved" ? t("sh.emptySaved") : t("sh.empty")}</p>
-          <button className="sh-add ghost" onClick={() => setAdding(true)}>{t("sh.add")}</button>
-        </div>
+      {list === null ? <SkeletonGrid /> : list.length === 0 ? (
+        !err && <div className="sh-empty"><p>{tab === "saved" && !query ? t("sh.emptySaved") : t("sh.empty")}</p></div>
       ) : (
         <div className="sh-grid">
-          {list.map((v) => (
-            <Link key={v.id} to={`/shadowing/${v.id}`} className="sh-card">
-              <span className="sh-thumb">
-                <img src={thumb(v.youtube_id)} alt="" loading="lazy" />
-                {v.level && <span className="sh-level">{v.level}</span>}
-                <span className="sh-dur">{fmt(v.duration)}</span>
-              </span>
-              <span className="sh-meta">
-                <span className="sh-ch-av" aria-hidden="true">{(v.channel || "?").trim()[0]?.toUpperCase()}</span>
-                <span>
-                  <b className="sh-title">{v.title}</b>
-                  <small>{v.channel}{saved.has(v.id) ? " · ★" : ""}</small>
+          {list.map((v) => {
+            const r = ready[v.youtube_id];
+            return (
+              <Link key={v.youtube_id} to={`/shadowing/v/${v.youtube_id}${query || tab === "saved" || tab === "ready" ? "" : `?c=${tab}`}`} className="sh-card">
+                <span className="sh-thumb">
+                  <img src={thumb(v.youtube_id)} alt="" loading="lazy" />
+                  {(r?.level || v.level) && <span className="sh-level">{r?.level || v.level}</span>}
+                  {r && <span className="sh-ok" title={t("sh.readyHint")}>✓</span>}
+                  <span className="sh-dur">{fmt(v.duration)}</span>
                 </span>
-              </span>
-            </Link>
-          ))}
+                <span className="sh-meta">
+                  <span className="sh-ch-av" aria-hidden="true">{(v.channel || "?").trim()[0]?.toUpperCase()}</span>
+                  <span>
+                    <b className="sh-title">{v.title}</b>
+                    <small>{v.channel}{v.views ? <> · ▷ {views(v.views)}</> : null}{v.published ? ` · ${ago(v.published, locale)}` : ""}</small>
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
       )}
-
-      {adding && <AddVideo onClose={() => setAdding(false)} onAdded={(id, status) => { setAdding(false); load(); if (status === "ready") window.location.assign(`/shadowing/${id}`); }} />}
-    </div>
-  );
-}
-
-function PendingRow({ v, onRetry }) {
-  const { t } = useI18n();
-  const [busy, setBusy] = useState(false);
-  const retry = async () => {
-    setBusy(true);
-    await supabase.functions.invoke("shadowing", { body: { action: "retry", url: v.youtube_id, category: v.category } });
-    setBusy(false); onRetry();
-  };
-  const stuck = v.status === "processing" && Date.now() - new Date(v.processing_at).getTime() > 8 * 60e3;
-  return (
-    <div className={`sh-pending ${stuck ? "failed" : v.status}`}>
-      <img src={thumb(v.youtube_id)} alt="" />
-      <div>
-        <b>{v.title}</b>
-        {v.status === "processing" && !stuck
-          ? <small><span className="sh-dots" aria-hidden="true"><i /><i /><i /></span>{t("sh.processing")}</small>
-          : <small>{t("sh.failedText")}</small>}
-      </div>
-      {(v.status === "failed" || stuck) && <button className="sh-btn small" onClick={retry} disabled={busy}>{t("sh.retry")}</button>}
-    </div>
-  );
-}
-
-function AddVideo({ onClose, onAdded }) {
-  const { t } = useI18n();
-  const [url, setUrl] = useState("");
-  const [cat, setCat] = useState("ted");
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState(null);
-  const submit = async (e) => {
-    e.preventDefault();
-    setBusy(true); setErr(null);
-    const { data, error } = await supabase.functions.invoke("shadowing", { body: { action: "add", url, category: cat } });
-    setBusy(false);
-    if (error || data?.error) {
-      let code = data?.error;
-      try { code = code || (await error.context.json()).error; } catch { /* javob JSON emas */ }
-      return setErr(t(["bad_url", "not_embeddable", "limit"].includes(code) ? `sh.e.${code}` : "sh.e.generic"));
-    }
-    onAdded(data.id, data.status);
-  };
-  return (
-    <div className="pp-modal-bg" onClick={onClose}>
-      <form className="pp-modal sh-addm" role="dialog" aria-modal="true" aria-label={t("sh.addTitle")} onClick={(e) => e.stopPropagation()} onSubmit={submit}>
-        <h2>{t("sh.addTitle")}</h2>
-        <p>{t("sh.addText")}</p>
-        <label className="pp-field"><span>{t("sh.link")}</span>
-          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://www.youtube.com/watch?v=…" required autoFocus inputMode="url" />
-        </label>
-        <fieldset className="sh-cats">
-          <legend>{t("sh.category")}</legend>
-          {CATS.map((c) => (
-            <button type="button" key={c} className={cat === c ? "on" : ""} aria-pressed={cat === c} onClick={() => setCat(c)}>{t(`sh.cat.${c}`)}</button>
-          ))}
-        </fieldset>
-        {err && <p className="pp-err" role="alert">{err}</p>}
-        <div className="sh-addm-foot">
-          <button type="button" className="sh-btn" onClick={onClose}>{t("pf2.cancel")}</button>
-          <button className="sh-btn primary" disabled={busy || !url.trim()}>{busy ? t("auth.wait") : t("sh.addBtn")}</button>
+      {next && list?.length > 0 && !(tab === "saved" || tab === "ready") && (
+        <div className="sh-more">
+          <button className="sh-btn" disabled={more} onClick={async () => { setMore(true); await load(next); setMore(false); }}>{more ? t("auth.wait") : t("sh.more")}</button>
         </div>
-      </form>
+      )}
+    </div>
+  );
+}
+
+function SkeletonGrid() {
+  return (
+    <div className="sh-grid" aria-hidden="true">
+      {Array.from({ length: 9 }, (_, i) => (
+        <div key={i} className="sh-card sk"><span className="sh-thumb" /><span className="sh-meta"><span className="sh-ch-av" /><span><i /><i /></span></span></div>
+      ))}
     </div>
   );
 }
@@ -224,18 +199,55 @@ export function ShadowPlayer() {
   const box = useRef(null), player = useRef(null), list = useRef(null);
   const st = useRef({ idx: 0, repeat: false, autoPause: false, pausedFor: -1, segs: [] });
 
-  useEffect(() => {
-    setV(undefined);
-    (async () => {
-      const [{ data }, { data: s }, { data: pr }] = await Promise.all([
-        supabase.from("shadow_videos").select("id, youtube_id, title, channel, category, level, duration, segments, status").eq("id", id).maybeSingle(),
-        supabase.from("shadow_saves").select("video_id").eq("video_id", id),
-        supabase.from("shadow_progress").select("reps").eq("video_id", id).maybeSingle(),
-      ]);
-      setV(data && data.status === "ready" ? data : null);
-      setSaved(!!s?.length); setReps(pr?.reps || 0);
-    })();
+  // Video YouTube ID bo'yicha: bazada bo'lmasa ochamiz (gaplar fonda tayyorlanadi), tayyor bo'lguncha kuzatamiz
+  const cat = new URLSearchParams(window.location.search).get("c") || "other";
+  const [prep, setPrep] = useState(null); // null | "processing" | "failed" | "limit" | "error"
+  const fetchRow = useCallback(async () => {
+    const col = /^[\w-]{11}$/.test(id) ? "youtube_id" : "id";
+    const { data } = await supabase.from("shadow_videos").select("id, youtube_id, title, channel, category, level, duration, segments, status, error").eq(col, id).maybeSingle();
+    return data;
   }, [id]);
+  const openVideo = useCallback(async (retry = false) => {
+    setPrep("processing");
+    try {
+      const d = await ytCall({ action: "open", youtube_id: id, category: cat, ...(retry ? {} : {}) });
+      if (d.status === "failed") setPrep("failed");
+    } catch (e) { setPrep(e.message === "limit" ? "limit" : e.message === "not_embeddable" ? "embed" : "error"); }
+  }, [id, cat]);
+  useEffect(() => {
+    let alive = true, timer;
+    setV(undefined); setPrep(null);
+    (async () => {
+      let row = await fetchRow();
+      if (!alive) return;
+      if (!row || row.status === "failed") {
+        if (/^[\w-]{11}$/.test(id)) {
+          setV({ youtube_id: id, title: row?.title || "", segments: null, status: "processing" });
+          await openVideo();
+          row = await fetchRow();
+        } else { setV(null); return; }
+      }
+      if (!alive) return;
+      if (row) setV(row);
+      const [{ data: s }, { data: pr }] = row ? await Promise.all([
+        supabase.from("shadow_saves").select("video_id").eq("video_id", row.id),
+        supabase.from("shadow_progress").select("reps").eq("video_id", row.id).maybeSingle(),
+      ]) : [{}, {}];
+      if (!alive) return;
+      setSaved(!!s?.length); setReps(pr?.reps || 0);
+      // Gaplar tayyorlanayotgan bo'lsa har 4 soniyada tekshiramiz
+      const poll = async () => {
+        const r = await fetchRow();
+        if (!alive) return;
+        if (r?.status === "ready") { setV(r); setPrep(null); return; }
+        if (r?.status === "failed") { setV((x) => ({ ...(x || {}), ...r })); setPrep("failed"); return; }
+        if (r) setV((x) => ({ ...(x || {}), ...r }));
+        timer = setTimeout(poll, 4000);
+      };
+      if (row?.status === "processing") { setPrep("processing"); poll(); }
+    })();
+    return () => { alive = false; clearTimeout(timer); };
+  }, [id, fetchRow, openVideo]);
 
   const segs = v?.segments || [];
   st.current.segs = segs;
@@ -243,13 +255,14 @@ export function ShadowPlayer() {
   st.current.autoPause = autoPause;
 
   // YouTube pleyerini yaratish va vaqtni kuzatish
+  const ytId = v?.youtube_id;
   useEffect(() => {
-    if (!v) return;
+    if (!ytId) return;
     let alive = true, timer;
     loadYT().then((YT) => {
       if (!alive || !box.current) return;
       player.current = new YT.Player(box.current, {
-        videoId: v.youtube_id,
+        videoId: ytId,
         playerVars: { playsinline: 1, rel: 0, modestbranding: 1, cc_load_policy: 0, iv_load_policy: 3 },
         events: {
           onStateChange: (e) => setPlaying(e.data === 1 || e.data === 3),
@@ -273,7 +286,7 @@ export function ShadowPlayer() {
       }, 100);
     });
     return () => { alive = false; clearInterval(timer); try { player.current?.destroy(); } catch { /* yo'q */ } player.current = null; };
-  }, [v]);
+  }, [ytId]);
 
   // Joriy gapni ro'yxatning o'rtasiga suramiz
   useEffect(() => {
@@ -306,6 +319,7 @@ export function ShadowPlayer() {
     catch { /* bekor qilindi */ }
   };
   const save = async () => {
+    if (!v?.id) return;
     const on = !saved; setSaved(on);
     const { error } = on ? await supabase.from("shadow_saves").insert({ video_id: v.id, user_id: (await supabase.auth.getUser()).data.user.id })
       : await supabase.from("shadow_saves").delete().eq("video_id", v.id);
@@ -331,11 +345,12 @@ export function ShadowPlayer() {
       if (!heard.trim()) return setMic(null);
       const res = compare(seg.t, heard);
       setMic({ state: "done", heard, res });
-      const { data } = await supabase.rpc("shadow_record", { p_video: id, p_score: res.score });
+      if (!v?.id) return;
+      const { data } = await supabase.rpc("shadow_record", { p_video: v.id, p_score: res.score });
       if (data) { setReps(data.reps); if (data.xp > 0) { flash(`+${data.xp} XP`); refreshProfile?.(); } }
     };
     r.start();
-  }, [id, refreshProfile]);
+  }, [v?.id, refreshProfile]);
 
   // Klaviatura: Space, ←/→, R, M
   useEffect(() => {
@@ -368,7 +383,7 @@ export function ShadowPlayer() {
         </button>
         <div className="shp-video"><div ref={box} /></div>
         <div className="shp-titlerow">
-          <h1 className="shp-title">{v.title}</h1>
+          <h1 className="shp-title">{v.title || "\u00A0"}</h1>
           <span className="shp-count"><i style={{ "--p": `${segs.length ? ((idx + 1) / segs.length) * 100 : 0}%` }} />{idx + 1} / {segs.length}</span>
         </div>
 
@@ -438,7 +453,29 @@ export function ShadowPlayer() {
         {reps > 0 && <p className="shp-reps">{t("sh.reps", { n: reps })}</p>}
       </div>
 
-      {showText && (
+      {showText && !segs.length && (
+        <aside className="shp-text shp-prep">
+          {prep === "failed" || prep === "error" ? (
+            <div className="shp-prep-box">
+              <b>{t("sh.prepFailed")}</b>
+              <p>{t("sh.failedText")}</p>
+              <button className="sh-btn primary" onClick={async () => { await openVideo(true); const r = await fetchRow(); if (r) setV(r); if (r?.status === "processing") window.location.reload(); }}>{t("sh.retry")}</button>
+            </div>
+          ) : prep === "limit" ? (
+            <div className="shp-prep-box"><b>{t("sh.e.limit")}</b><p>{t("sh.limitText")}</p></div>
+          ) : prep === "embed" ? (
+            <div className="shp-prep-box"><b>{t("sh.e.not_embeddable")}</b></div>
+          ) : (
+            <div className="shp-prep-box">
+              <span className="sh-dots" aria-hidden="true"><i /><i /><i /></span>
+              <b>{t("sh.processing")}</b>
+              <p>{t("sh.prepText")}</p>
+              <div className="shp-skel" aria-hidden="true">{[86, 64, 92, 58, 78, 70].map((w, i) => <i key={i} style={{ width: `${w}%` }} />)}</div>
+            </div>
+          )}
+        </aside>
+      )}
+      {showText && segs.length > 0 && (
         <aside className="shp-text" ref={list}>
           {segs.map((s, i) => (
             <button key={i} data-i={i} onClick={() => go(i)}

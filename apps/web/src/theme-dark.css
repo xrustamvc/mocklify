@@ -789,6 +789,18 @@ html[data-theme="dark"] .shp-line:hover { background: var(--wash); }
 html[data-theme="dark"] .shp-line.past { color: #C4C8D0; }
 html[data-theme="dark"] .shp-line.on { color: var(--accent); }
 html[data-theme="dark"] .shp-toast { background: var(--ink); color: #FFFFFF; }
+html[data-theme="dark"] .sh-search { background: var(--wash); border: 1.5px solid transparent; color: var(--slate); }
+html[data-theme="dark"] .sh-search:focus-within { border-color: var(--accent); background: #17191F; }
+html[data-theme="dark"] .sh-search input { background: none; outline: none; color: var(--ink); }
+html[data-theme="dark"] .sh-search-x { background: none; color: var(--slate); }
+html[data-theme="dark"] .sh-search-x:hover { background: #22252D; }
+html[data-theme="dark"] .sh-results { color: var(--slate); }
+html[data-theme="dark"] .sh-err { background: #524318; color: #7A4D00; }
+html[data-theme="dark"] .sh-ok { background: #12A150; color: #fff; }
+html[data-theme="dark"] .sh-card.sk .sh-meta i { background: #22252D; }
+html[data-theme="dark"] .shp-prep-box { background: var(--wash); }
+html[data-theme="dark"] .shp-prep-box p { color: var(--slate); }
+html[data-theme="dark"] .shp-skel i { background: #22252D; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

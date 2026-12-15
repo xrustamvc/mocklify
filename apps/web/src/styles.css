@@ -1958,3 +1958,23 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
   .shp-pill.shp-play { min-width: 100px; }
   .shp-menu { right: -8px; width: min(280px, calc(100vw - 32px)); }
 }
+.sh-search { flex: 0 1 420px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 6px 0 14px; border-radius: 999px;
+  background: var(--wash); border: 1.5px solid transparent; color: var(--slate); transition: border-color .15s, background .15s; }
+.sh-search:focus-within { border-color: var(--accent); background: #FFFFFF; }
+.sh-search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: inherit; font-size: 15px; color: var(--ink); }
+.sh-search-x { border: 0; background: none; color: var(--slate); font-size: 22px; line-height: 1; width: 32px; height: 32px; border-radius: 50%; }
+.sh-search-x:hover { background: #E6E8EC; }
+.sh-results { margin: -8px 0 18px; color: var(--slate); font-size: 14.5px; }
+.sh-err { margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; background: #FFF4D6; color: #7A4D00; font-size: 14.5px; }
+.sh-ok { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: #12A150; color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+.sh-more { display: flex; justify-content: center; margin: 28px 0 8px; }
+.sh-card.sk .sh-thumb { animation: sk-pulse 1.4s ease-in-out infinite; }
+.sh-card.sk .sh-meta i { display: block; height: 12px; border-radius: 6px; background: #E6E8EC; margin-bottom: 8px; width: 220px; max-width: 100%; animation: sk-pulse 1.4s ease-in-out infinite; }
+.sh-card.sk .sh-meta i + i { width: 120px; }
+@keyframes sk-pulse { 50% { opacity: .55; } }
+.shp-prep { padding: 0; mask-image: none; justify-content: center; }
+.shp-prep-box { display: grid; gap: 10px; justify-items: start; padding: 22px; border-radius: 16px; background: var(--wash); }
+.shp-prep-box b { font-size: 17px; } .shp-prep-box p { margin: 0; color: var(--slate); font-size: 14.5px; line-height: 1.55; }
+.shp-skel { width: 100%; display: grid; gap: 12px; margin-top: 8px; }
+.shp-skel i { display: block; height: 18px; border-radius: 9px; background: #E1E4EA; animation: sk-pulse 1.4s ease-in-out infinite; }
+@media (max-width: 640px) { .sh-search { flex: none; } }
