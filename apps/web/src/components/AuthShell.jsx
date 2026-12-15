@@ -1,6 +1,7 @@
 // Kirish, ro'yxatdan o'tish va onboarding uchun umumiy karkas.
 // Noutbuk: chapda forma, o'ngda platformaning namunasi. Telefon: ixcham sarlavha + forma, ortiqcha narsasiz.
-import { LangSwitch, useI18n } from "../lib/i18n";
+import { useState } from "react";
+import { LangSwitch, LanguagePicker, hasChosenLang, useI18n } from "../lib/i18n";
 
 export function Logo({ size = 40 }) {
   return <img src="/logo.svg" alt="" width={size} height={size} className="logo-mark" />;
@@ -41,6 +42,7 @@ function Preview() {
 
 export default function AuthShell({ children }) {
   const { t } = useI18n();
+  const [picked, setPicked] = useState(hasChosenLang);
   return (
     <div className="auth">
       <main className="auth-main">
@@ -49,11 +51,15 @@ export default function AuthShell({ children }) {
             <Logo size={32} />
             <span className="wordmark">Mocklify</span>
           </a>
-          <LangSwitch />
+          {picked && <LangSwitch />}
         </header>
         <div className="auth-panel">
-          {children}
-          <p className="auth-legal">{t("auth.legal")}</p>
+          {picked ? (
+            <>
+              {children}
+              <p className="auth-legal">{t("auth.legal")}</p>
+            </>
+          ) : <LanguagePicker onDone={() => setPicked(true)} />}
         </div>
       </main>
       <aside className="auth-side">

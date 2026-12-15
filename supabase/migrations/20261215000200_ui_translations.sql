@@ -11,3 +11,6 @@ create policy "tarjimalar: hamma o'qiydi" on public.ui_translations for select t
 revoke insert, update, delete on public.ui_translations from anon, authenticated;
 grant select on public.ui_translations to anon, authenticated;
 grant all on public.ui_translations to service_role;
+
+-- Tarjimani ishga tushirish (faqat postgres/admin): har chaqiriqda eng kam tarjima qilingan N ta til yuboriladi
+-- select * from public._ui_translate_round(10, 2);

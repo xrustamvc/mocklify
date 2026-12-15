@@ -11,7 +11,7 @@ const json = (d: unknown, status = 200) => new Response(JSON.stringify(d), { sta
 
 const KEEP = "Mocklify, IELTS, CEFR, SAT, DTM, Buddy, AI Talk, Daily English, Section Practice, Full Mock, Shadowing, Speaking Online, Google, XP, Listening, Reading, Writing, Speaking, Task 1, Task 2, Part 1, Part 2, Part 3";
 
-async function translateChunk(entries: Record<string, string>, langName: string) {
+async function translateChunk(entries: Record<string, any>, langName: string) {
   const prompt = `You translate the user interface of Mocklify, an app for learning English and preparing for the IELTS exam.
 Translate every value of this JSON object from English into ${langName}.
 Rules:
@@ -35,13 +35,18 @@ ${JSON.stringify(entries)}`;
       if (!r.ok) { last = `${m}: ${r.status} ${(await r.text()).slice(0, 160)}`; if (r.status === 401 || r.status === 403) break; continue; }
       const res = await r.json();
       const text = (res?.candidates?.[0]?.content?.parts ?? []).map((p: any) => p.text ?? "").join("");
-      return JSON.parse(text) as Record<string, string>;
+      return JSON.parse(text) as Record<string, any>;
     } catch (e) { last = `${m}: ${String(e).slice(0, 120)}`; }
   }
   throw new Error(last);
 }
 
 const holes = (s: string) => (s.match(/\{[a-z_]+\}/gi) ?? []).sort().join(",");
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+// Tarjima to'g'ri shaklda ekanini tekshiradi: matn — o'sha {o'rinlar} bilan, ro'yxat — o'sha uzunlikda
+const valid = (v: unknown, src: unknown) =>
+  typeof src === "string" ? typeof v === "string" && v.trim() !== "" && holes(v) === holes(src)
+  : Array.isArray(src) && Array.isArray(v) && v.length === src.length && v.every((x) => typeof x === "string");
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "method" }, 405);
@@ -54,14 +59,14 @@ Deno.serve(async (req) => {
   if (!/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(lang ?? "") || !name) return json({ error: "bad lang" }, 400);
   if (typeof source_url !== "string" || !source_url.startsWith(SOURCE_PREFIX)) return json({ error: "bad source" }, 400);
 
-  const src: Record<string, string> = await (await fetch(source_url, { signal: AbortSignal.timeout(15000) })).json();
+  const src: Record<string, any> = await (await fetch(source_url, { signal: AbortSignal.timeout(15000) })).json();
   const { data: cur } = await admin.from("ui_translations").select("dict, source").eq("lang", lang).maybeSingle();
-  const dict: Record<string, string> = cur?.dict ?? {};
-  const prev: Record<string, string> = cur?.source ?? {};
+  const dict: Record<string, any> = cur?.dict ?? {};
+  const prev: Record<string, any> = cur?.source ?? {};
 
   // Faqat yangi yoki o'zgargan inglizcha matnlar tarjima qilinadi
-  const todo = Object.keys(src).filter((k) => !(k in dict) || prev[k] !== src[k]);
-  const chunks: Record<string, string>[] = [];
+  const todo = Object.keys(src).filter((k) => !(k in dict) || !same(prev[k], src[k]));
+  const chunks: Record<string, any>[] = [];
   for (let i = 0; i < todo.length && chunks.length < max_chunks; i += chunk) {
     chunks.push(Object.fromEntries(todo.slice(i, i + chunk).map((k) => [k, src[k]])));
   }
@@ -73,7 +78,7 @@ Deno.serve(async (req) => {
     if (r.status !== "fulfilled") { errors.push(String(r.reason).slice(0, 200)); return; }
     for (const k of Object.keys(chunks[i])) {
       const v = r.value[k];
-      if (typeof v === "string" && v.trim() && holes(v) === holes(src[k])) { dict[k] = v; prev[k] = src[k]; done++; }
+      if (valid(v, src[k])) { dict[k] = v; prev[k] = src[k]; done++; }
     }
   });
   // Manbada endi yo'q kalitlarni olib tashlaymiz
@@ -81,6 +86,6 @@ Deno.serve(async (req) => {
 
   const { error } = await admin.from("ui_translations").upsert({ lang, name, dict, source: prev, updated_at: new Date().toISOString() });
   if (error) errors.push(error.message);
-  const remaining = Object.keys(src).filter((k) => !(k in dict) || prev[k] !== src[k]).length;
+  const remaining = Object.keys(src).filter((k) => !(k in dict) || !same(prev[k], src[k])).length;
   return json({ lang, translated: done, remaining, total: Object.keys(src).length, errors });
 });

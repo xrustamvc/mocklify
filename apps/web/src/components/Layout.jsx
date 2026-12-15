@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Icons } from "./Icons";
 import { useAuth } from "../lib/auth";
-import { useI18n } from "../lib/i18n";
+import { LANGUAGES, LangSwitch, hasChosenLang, useI18n } from "../lib/i18n";
 import { supabase } from "../lib/supabase";
 import BuddyGreeter from "./BuddyGreeter";
 
@@ -22,6 +22,13 @@ export default function Layout() {
   const inPractice = loc.pathname.startsWith("/practice") || loc.pathname.startsWith("/mock");
 
   useEffect(() => setSheet(false), [loc.pathname]);
+  // Til: qurilmada tanlangan bo'lsa profilga yozamiz, bo'lmasa profildagi tilni olamiz
+  const { lang, setLang } = useI18n();
+  useEffect(() => {
+    if (!profile?.locale || profile.locale === lang) return;
+    if (hasChosenLang()) supabase.from("profiles").update({ locale: lang }).eq("id", profile.id).then(() => {});
+    else if (LANGUAGES.some((l) => l.code === profile.locale)) setLang(profile.locale);
+  }, [profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="shell">
@@ -175,9 +182,7 @@ function MoreMenu({ profile }) {
             {profile?.username && <small>@{profile.username}</small>}
           </div>
           {links.map(([to, label]) => <Link key={to} to={to} className="more-item" role="menuitem">{label}</Link>)}
-          <button className="more-item" role="menuitem" onClick={() => setLang(lang === "en" ? "uz" : "en")}>
-            {t("nav.lang")}: <b>{lang === "en" ? "English" : "O'zbekcha"}</b>
-          </button>
+          <div className="more-item more-lang">{t("nav.lang")}: <LangSwitch /></div>
           <button className="more-item danger" role="menuitem" onClick={async () => { await supabase.auth.signOut(); nav("/auth"); }}>{t("nav.signout")}</button>
         </div>
       )}

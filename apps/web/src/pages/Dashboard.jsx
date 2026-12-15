@@ -34,7 +34,7 @@ function recommend(tests, today, placement) {
 }
 
 export default function Dashboard() {
-  const { t, lang } = useI18n();
+  const { t, lang, locale } = useI18n();
   const { session, profile } = useAuth();
   const [sum, setSum] = useState(null);
   const [tests, setTests] = useState(null);
@@ -75,7 +75,7 @@ export default function Dashboard() {
   const hello = t(h < 12 ? "db.morning" : h < 18 ? "db.afternoon" : "db.evening", { name: profile.first_name || (profile.full_name || "").split(" ")[0] || "" });
   const planDone = (sum.daily_done_today ? 1 : 0) + rec.picks.filter((x) => x.done).length;
   const planTotal = 1 + rec.picks.length;
-  const date = new Intl.DateTimeFormat(lang === "uz" ? "uz-Latn-UZ" : "en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  const date = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(new Date());
 
   return (
     <div className="db">
@@ -166,7 +166,7 @@ function PlanItem({ done, to, kind, title, meta, tag, warn }) {
 
 // 1 yillik faollik kataklari: rang qanchalik to'q bo'lsa, o'sha kuni shuncha ko'p XP
 function Heatmap({ activity, best, current }) {
-  const { t, lang } = useI18n();
+  const { t, lang, locale } = useI18n();
   const scroller = useRef(null);
   const map = useMemo(() => Object.fromEntries((activity || []).map((a) => [a.d, a.xp])), [activity]);
   const weeks = useMemo(() => {
@@ -186,8 +186,8 @@ function Heatmap({ activity, best, current }) {
   }, [map]);
   useEffect(() => { if (scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth; }, []);
   const lvl = (xp) => (xp <= 0 ? 0 : xp < 10 ? 1 : xp < 30 ? 2 : xp < 60 ? 3 : 4);
-  const fmt = new Intl.DateTimeFormat(lang === "uz" ? "uz-Latn-UZ" : "en-GB", { day: "numeric", month: "short" });
-  const mfmt = new Intl.DateTimeFormat(lang === "uz" ? "uz-Latn-UZ" : "en-GB", { month: "short" });
+  const fmt = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" });
+  const mfmt = new Intl.DateTimeFormat(locale, { month: "short" });
   const activeDays = (activity || []).filter((a) => a.xp > 0).length;
   const totalXp = (activity || []).reduce((s, a) => s + a.xp, 0);
 
@@ -222,12 +222,12 @@ function Heatmap({ activity, best, current }) {
 }
 
 function StreakCard({ sum }) {
-  const { t, lang } = useI18n();
+  const { t, lang, locale } = useI18n();
   const days = useMemo(() => {
     const set = new Set((sum.activity || []).filter((a) => a.xp > 0).map((a) => a.d));
     const now = new Date(); now.setHours(0, 0, 0, 0);
     const monday = new Date(now); monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
-    const wd = new Intl.DateTimeFormat(lang === "uz" ? "uz-Latn-UZ" : "en-GB", { weekday: "narrow" });
+    const wd = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date(monday); d.setDate(monday.getDate() + i);
       const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
