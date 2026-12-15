@@ -4,6 +4,8 @@ import { Icons } from "./Icons";
 import { useAuth } from "../lib/auth";
 import { LANGUAGES, LangSwitch, hasChosenLang, useI18n } from "../lib/i18n";
 import { ThemeSwitch } from "../lib/theme";
+import Avatar from "./Avatar";
+import UserSearch from "./UserSearch";
 import { supabase } from "../lib/supabase";
 import BuddyGreeter from "./BuddyGreeter";
 
@@ -45,6 +47,7 @@ export default function Layout() {
             <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
             <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
           </nav>
+          <UserSearch />
           <div className="hdr-right">
             <Stats profile={profile} />
             <MoreMenu profile={profile} />
@@ -176,11 +179,10 @@ function MoreMenu({ profile }) {
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
   }, [open]);
-  const initial = (profile?.first_name || profile?.full_name || profile?.username || "?").trim()[0]?.toUpperCase();
   const links = [["/profile", t("nav.profile")]];
   return (
     <div className="more" ref={ref}>
-      <button className="avatar-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={t("nav.menu")}>{initial}</button>
+      <button className="avatar-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={t("nav.menu")}><Avatar user={profile} size={36} /></button>
       {open && (
         <div className="more-pop" role="menu">
           <div className="more-head">

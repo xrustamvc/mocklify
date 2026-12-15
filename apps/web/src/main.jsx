@@ -11,7 +11,8 @@ import Onboarding from "./pages/Onboarding";
 import ResetPassword from "./pages/ResetPassword";
 import DailyEnglish from "./pages/DailyEnglish";
 import Lesson from "./pages/Lesson";
-import { Explore, ExploreFeature, FullMock, Profile } from "./pages/Simple";
+import { Explore, ExploreFeature, FullMock } from "./pages/Simple";
+import ProfilePage, { MyProfile } from "./pages/ProfilePage";
 import SectionPractice, { PracticeTest } from "./pages/SectionPractice";
 import "./styles.css";
 import "./theme-dark.css";
@@ -46,7 +47,8 @@ function App() {
         <Route path="/mock" element={<FullMock />} />
         <Route path="/explore" element={<Explore />} />
         <Route path="/explore/:slug" element={<ExploreFeature />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/profile" element={<MyProfile />} />
+        <Route path="/u/:username" element={<ProfilePage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
