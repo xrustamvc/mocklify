@@ -122,6 +122,10 @@ html[data-theme="dark"] .avatar-btn { background: #E8EAF0; color: #0F1115; }
 html[data-theme="dark"] .hdr { background: rgba(23,25,31,.92); }
 html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select { background-color: #17191F; color: #E8EAF0; }
 html[data-theme="dark"] .week-num { fill: #E8EAF0; }
+html[data-theme="dark"] .sx-dots span.on { background: #fff; }
+html[data-theme="dark"] .sx-tap { background: #E8EAF0; }
+html[data-theme="dark"] .sx-chip, html[data-theme="dark"] .sx-word, html[data-theme="dark"] .sx-sub { color: #fff; }
+html[data-theme="dark"] .sx-sub { color: rgba(255,255,255,.82); }
 html[data-theme="dark"] .de { --mist: #0F1115; --road: #262A33; --lbl: #0F1115; }
 html[data-theme="dark"] .de-label { color: #D6D8DE; }
 html[data-theme="dark"] .de-label.locked { color: #80869A; }

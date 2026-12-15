@@ -71,9 +71,10 @@ export default function Auth() {
 
   return (
     <AuthShell>
+      <div className="auth-anim" key={mode}>
       <h2 className="auth-title">{t(`auth.${mode}.title`)}</h2>
       <p className="auth-sub">{t(`auth.${mode}.sub`)}</p>
-      {mode === "signin" && <TrackStrip />}
+      {mode !== "reset" && <TrackStrip />}
 
       {mode !== "reset" && (
         <>
@@ -101,12 +102,17 @@ export default function Auth() {
 
         {msg && (
           <div className={`alert ${msg.type}`} role={msg.type === "error" ? "alert" : "status"}>
+            {msg.type === "ok" && <svg className="ok-check" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7 12.5l3.2 3.2L17 9" /></svg>}
             {msg.text}
             {msg.resend && <button type="button" className="text-link" onClick={resend}>{t("auth.resend")}</button>}
           </div>
         )}
 
-        <button className="submit-btn" disabled={busy}>{busy ? t("auth.wait") : t(`auth.${mode}.cta`)}</button>
+        <button className={`submit-btn${busy ? " busy" : ""}`} disabled={busy}>
+          {busy ? <span className="btn-spin" aria-hidden="true" /> : null}
+          <span>{busy ? t("auth.wait") : t(`auth.${mode}.cta`)}</span>
+          {!busy && <svg className="btn-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>}
+        </button>
       </form>
 
       <p className="switch">
@@ -114,6 +120,7 @@ export default function Auth() {
         {mode === "signup" && <>{t("auth.toSignin")} <button className="text-link" onClick={() => go("signin")}>{t("auth.toSignin.link")}</button></>}
         {mode === "reset" && <button className="text-link" onClick={() => go("signin")}>{t("auth.back")}</button>}
       </p>
+      </div>
     </AuthShell>
   );
 }
