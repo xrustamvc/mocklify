@@ -304,7 +304,7 @@ async function process(admin: any, row: { id: string; youtube_id: string }) {
         if (segs.length >= 3) return await save(segs, null, Math.round(segs[segs.length - 1].e), "youtube");
         errs.push("supadata: no captions");
       } catch (e) { if (String(e).includes("too_long")) throw e; errs.push(String(e).slice(0, 200)); }
-    }
+    } else errs.push("supadata: no key");
     // 2) Gemini videoni o'zi eshitib yozadi
     try {
       const r = await transcribe(row.youtube_id);
@@ -409,7 +409,7 @@ Deno.serve(async (req) => {
     if (p.wait) { await process(admin, row); }
     // @ts-ignore EdgeRuntime Supabase'da mavjud
     else EdgeRuntime.waitUntil(process(admin, row));
-    const { data: out } = await admin.from("shadow_videos").select("id, status, error, youtube_id").eq("id", row.id).single();
+    const { data: out } = await admin.from("shadow_videos").select("id, status, error, youtube_id, source").eq("id", row.id).single();
     return json(out);
   }
 
