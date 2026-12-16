@@ -1098,5 +1098,18 @@
  "cf.s.speak": "Speak now",
  "cf.s.next": "I've finished",
  "cf.s.done": "Your speaking test is finished",
- "cf.s.answered": "Answered"
+ "cf.s.answered": "Answered",
+ "cm.sub": "A full Multilevel exam: Listening, Reading, Writing and Speaking one after another, in full screen.",
+ "cm.none": "Full mocks will appear here when all four sections are ready.",
+ "cm.tries": "attempts: {n}",
+ "cm.start": "Start",
+ "cm.back": "Back to mocks",
+ "cm.startAll": "Start the full mock",
+ "cm.intro": "The mock takes about three hours. Sections go in the same order as in the real exam; after each section you can take a short break.",
+ "cm.finished": "finished",
+ "cm.next": "Next: {s}",
+ "cm.nextText": "This section takes {m} minutes. Press continue when you are ready.",
+ "cm.continue": "Continue",
+ "cm.overallNote": "Estimated score from Listening and Reading. Writing and Speaking are submitted and can be reviewed in their sections.",
+ "cm.submitted": "submitted"
 }

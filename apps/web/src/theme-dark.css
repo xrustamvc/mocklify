@@ -1091,6 +1091,32 @@ html[data-theme="dark"] .cf-rec i { background: #E5484D; }
 @media (max-width: 860px) { html[data-theme="dark"] .cf-mobile-tabs { border-bottom: 1px solid var(--rule); } }
 @media (max-width: 860px) { html[data-theme="dark"] .cf-mobile-tabs button { border: 1px solid var(--rule); background: #17191F; } }
 @media (max-width: 860px) { html[data-theme="dark"] .cf-mobile-tabs button.on { background: #17181C; border-color: #17181C; } }
+html[data-theme="dark"] .cm-step { background: #0F1115; }
+html[data-theme="dark"] .cm-step b { background: #17181C; }
+html[data-theme="dark"] .cm-step small { color: var(--slate); }
+html[data-theme="dark"] .cm-card { border: 1px solid var(--rule); background: #17191F; }
+html[data-theme="dark"] .cm-card:hover { border-color: #2F5BEA; }
+html[data-theme="dark"] .cm-num { color: #2F5BEA; }
+html[data-theme="dark"] .cm-meta { color: var(--slate); }
+html[data-theme="dark"] .cm-go, html[data-theme="dark"] .cm-best { background: #2F5BEA; }
+html[data-theme="dark"] .cm-best { background: #22252D; color: #E9E9EA; }
+html[data-theme="dark"] .cm-best.l-C1 { background: #25154A; color: #5B2FC2; }
+html[data-theme="dark"] .cm-best.l-B2 { background: #15234A; color: #2349C8; }
+html[data-theme="dark"] .cm-best.l-B1 { background: #17502E; color: #12804A; }
+html[data-theme="dark"] .cm-break { background: #17191F; }
+html[data-theme="dark"] .cm-break-in p { color: var(--slate); }
+html[data-theme="dark"] .cm-done-tag { color: #12A150 !important; }
+html[data-theme="dark"] .cm-progress i { background: #22252D; }
+html[data-theme="dark"] .cm-progress i.done { background: #12A150; }
+html[data-theme="dark"] .cm-progress i.now { background: #2F5BEA; }
+html[data-theme="dark"] .cm-overall p { color: var(--slate); }
+html[data-theme="dark"] .cm-big { background: #17181C; }
+html[data-theme="dark"] .cm-big.l-C1 { background: #7C4DDB; }
+html[data-theme="dark"] .cm-big.l-B2 { background: #2F5BEA; }
+html[data-theme="dark"] .cm-big.l-B1 { background: #12A150; }
+html[data-theme="dark"] .cm-secs > div { border: 1px solid var(--rule); }
+html[data-theme="dark"] .cm-secs small { color: var(--slate); }
+html[data-theme="dark"] .cm-secs span { color: #2F5BEA; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

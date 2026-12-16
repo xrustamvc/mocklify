@@ -59,11 +59,11 @@ function Confirm({ text, yes, no, onYes, onNo, danger }) {
 }
 
 /* ═════════════ Listening va Reading ═════════════ */
-export function CefrPaper({ test, kind, onDone }) {
+export function CefrPaper({ test, kind, onDone, mock, onExitMock }) {
   const { t } = useI18n();
   const { refreshProfile } = useAuth();
   const { section, error, items } = useSection(test.id);
-  const [stage, setStage] = useState("intro");
+  const [stage, setStage] = useState(mock ? "test" : "intro");
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
   const [err, setErr] = useState(null);
@@ -71,8 +71,10 @@ export function CefrPaper({ test, kind, onDone }) {
   const submit = useCallback(async () => {
     const { data, error: e } = await supabase.rpc("submit_practice", { p_exam_id: test.id, p_answers: answers });
     if (e) return setErr(e.message);
-    setResult(data); setStage("result"); refreshProfile(); onDone?.();
-  }, [answers, test.id, refreshProfile, onDone]);
+    refreshProfile();
+    if (mock) return onDone?.(data);
+    setResult(data); setStage("result"); onDone?.(data);
+  }, [answers, test.id, refreshProfile, onDone, mock]);
 
   if (error || err) return <div className="alert error">{error || err}</div>;
   if (!section) return <div className="loader" />;
@@ -89,10 +91,10 @@ export function CefrPaper({ test, kind, onDone }) {
     </>} />
   );
   if (stage === "result") return <PaperResult test={test} kind={kind} parts={parts} items={items} answers={answers} result={result} onRetry={() => { setAnswers({}); setResult(null); setStage("intro"); }} />;
-  return <Paper test={test} kind={kind} parts={parts} items={items} answers={answers} setAnswers={setAnswers} onSubmit={submit} onExit={() => setStage("intro")} />;
+  return <Paper test={test} kind={kind} parts={parts} items={items} answers={answers} setAnswers={setAnswers} onSubmit={submit} onExit={mock ? onExitMock : () => setStage("intro")} mock={mock} />;
 }
 
-function Paper({ test, kind, parts, items, answers, setAnswers, onSubmit, onExit }) {
+function Paper({ test, kind, parts, items, answers, setAnswers, onSubmit, onExit, mock }) {
   const { t } = useI18n();
   const [part, setPart] = useState(1);
   const [confirm, setConfirm] = useState(null);
@@ -109,7 +111,7 @@ function Paper({ test, kind, parts, items, answers, setAnswers, onSubmit, onExit
 
   return (
     <div className={`rt cf cf-${kind}`}>
-      <FsGuard />
+      {!mock && <FsGuard />}
       <header className="rt-bar">
         <button className="rt-exit" onClick={() => setConfirm("exit")}>{t("rt.exit")}</button>
         <div className="rt-title">CEFR · {test.number}. {test.title}</div>
@@ -354,11 +356,11 @@ function PaperResult({ test, kind, parts, items, answers, result, onRetry }) {
 
 /* ═════════════ Writing ═════════════ */
 const draftKey = (id) => `mocklify.cefrw.${id}`;
-export function CefrWriting({ test, onDone }) {
+export function CefrWriting({ test, onDone, mock, onExitMock }) {
   const { t } = useI18n();
   const { refreshProfile } = useAuth();
   const { section, error, items } = useSection(test.id);
-  const [stage, setStage] = useState("intro");
+  const [stage, setStage] = useState(mock ? "test" : "intro");
   const [texts, setTexts] = useState(() => { try { return JSON.parse(localStorage.getItem(draftKey(test.id))) || {}; } catch { return {}; } });
   const [result, setResult] = useState(null);
   const [err, setErr] = useState(null);
@@ -368,8 +370,10 @@ export function CefrWriting({ test, onDone }) {
     const { data, error: e } = await supabase.rpc("submit_writing", { p_exam_id: test.id, p_answers: texts });
     if (e) return setErr(e.message);
     try { localStorage.removeItem(draftKey(test.id)); } catch { /* */ }
-    setResult(data); setStage("result"); refreshProfile(); onDone?.();
-  }, [texts, test.id, refreshProfile, onDone]);
+    refreshProfile();
+    if (mock) return onDone?.({ ...data, words: Object.fromEntries(items.map((q) => [q.content.task, words(texts[q.id])])) });
+    setResult(data); setStage("result"); onDone?.(data);
+  }, [texts, test.id, refreshProfile, onDone, mock, items]);
 
   if (error || err) return <div className="alert error">{error || err}</div>;
   if (!section) return <div className="loader" />;
@@ -404,10 +408,10 @@ export function CefrWriting({ test, onDone }) {
       <div className="rt-actions"><button className="submit-btn" onClick={() => { setTexts({}); setStage("intro"); }}>{t("rt.again")}</button><Link to="/practice" className="btn-quiet">{t("pt.back")}</Link></div>
     </div>
   );
-  return <WritingEditor test={test} situation={section.content.situation} items={items} texts={texts} setTexts={setTexts} onSubmit={submit} onExit={() => setStage("intro")} />;
+  return <WritingEditor test={test} situation={section.content.situation} items={items} texts={texts} setTexts={setTexts} onSubmit={submit} onExit={mock ? onExitMock : () => setStage("intro")} mock={mock} />;
 }
 
-function WritingEditor({ test, situation, items, texts, setTexts, onSubmit, onExit }) {
+function WritingEditor({ test, situation, items, texts, setTexts, onSubmit, onExit, mock }) {
   const { t } = useI18n();
   const [active, setActive] = useState(0);
   const [confirm, setConfirm] = useState(null);
@@ -417,7 +421,7 @@ function WritingEditor({ test, situation, items, texts, setTexts, onSubmit, onEx
   const state = n === 0 ? "" : n < c.min ? "low" : n > c.max * 1.1 ? "high" : "ok";
   return (
     <div className="rt cf cf-writing">
-      <FsGuard />
+      {!mock && <FsGuard />}
       <header className="rt-bar">
         <button className="rt-exit" onClick={() => setConfirm("exit")}>{t("rt.exit")}</button>
         <div className="rt-title">CEFR · {test.number}. {test.title}</div>
@@ -457,24 +461,26 @@ function WritingEditor({ test, situation, items, texts, setTexts, onSubmit, onEx
 
 /* ═════════════ Speaking ═════════════ */
 const SR = typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
-export function CefrSpeaking({ test, onDone }) {
+export function CefrSpeaking({ test, onDone, mock, onExitMock, mockStream }) {
   const { t } = useI18n();
   const { section, error, items } = useSection(test.id);
-  const [stage, setStage] = useState("intro");
-  const [stream, setStream] = useState(null);
+  const [stage, setStage] = useState(mock ? "exam" : "intro");
+  const [stream, setStream] = useState(mockStream || null);
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
   const [err, setErr] = useState(null);
   const { refreshProfile } = useAuth();
-  useEffect(() => () => stream?.getTracks().forEach((tr) => tr.stop()), [stream]);
+  useEffect(() => () => { if (!mock) stream?.getTracks().forEach((tr) => tr.stop()); }, [stream, mock]);
 
   const finish = useCallback(async (ans) => {
     setStage("saving");
     const payload = Object.fromEntries(Object.entries(ans).map(([k, v]) => [k, { sec: v.sec, transcript: v.transcript }]));
     const { data, error: e } = await supabase.rpc("submit_speaking_live", { p_exam_id: test.id, p_answers: payload });
     if (e) { setErr(e.message); return; }
-    setResult(data); setStage("result"); refreshProfile(); onDone?.();
-  }, [test.id, refreshProfile, onDone]);
+    refreshProfile();
+    if (mock) return onDone?.(data);
+    setResult(data); setStage("result"); onDone?.(data);
+  }, [test.id, refreshProfile, onDone, mock]);
 
   if (error || err) return <div className="alert error">{error || err}</div>;
   if (!section) return <div className="loader" />;
@@ -510,10 +516,10 @@ export function CefrSpeaking({ test, onDone }) {
     </div>
   );
   return <SpeakingExam test={test} content={section.content} items={items} stream={stream} picsMissing={picsMissing}
-                       onAnswer={(id, v) => setAnswers((a) => ({ ...a, [id]: v }))} onFinish={(all) => finish(all)} answers={answers} onExit={() => setStage("intro")} />;
+                       onAnswer={(id, v) => setAnswers((a) => ({ ...a, [id]: v }))} onFinish={(all) => finish(all)} answers={answers} onExit={mock ? onExitMock : () => setStage("intro")} mock={mock} />;
 }
 
-function SpeakingExam({ test, content, items, stream, onAnswer, onFinish, answers, onExit }) {
+function SpeakingExam({ test, content, items, stream, onAnswer, onFinish, answers, onExit, mock }) {
   const { t } = useI18n();
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState("listen"); // listen | prep | speak
@@ -582,7 +588,7 @@ function SpeakingExam({ test, content, items, stream, onAnswer, onFinish, answer
   const pics = content.p12?.pics || [];
   return (
     <div className="rt cf cf-speaking">
-      <FsGuard />
+      {!mock && <FsGuard />}
       <audio ref={audio} preload="auto" />
       <header className="rt-bar">
         <button className="rt-exit" onClick={() => setConfirm(true)}>{t("rt.exit")}</button>

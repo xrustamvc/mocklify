@@ -2,6 +2,8 @@ import AiTalk from "./AiTalk";
 import { ShadowLibrary } from "./Shadowing";
 import League from "./League";
 import Games from "./Games";
+import CefrMockList from "./CefrMock";
+import { useWorkspace } from "../lib/workspace";
 import { Link, useParams } from "react-router-dom";
 import { Icons } from "../components/Icons";
 import { useI18n } from "../lib/i18n";
@@ -65,6 +67,8 @@ export function SectionPractice() {
 
 export function FullMock() {
   const { t } = useI18n();
+  const ws = useWorkspace();
+  if (ws === "cefr") return <CefrMockList />;
   return <ComingSoon title="Full Mock" text={t("ex.mock")} />;
 }
 

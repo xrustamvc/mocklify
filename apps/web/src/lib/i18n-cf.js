@@ -20,6 +20,11 @@ const EN = {
   "cf.s.p2": "1 topic, 3 questions: 1 minute to prepare, 2 minutes to speak", "cf.s.p3": "Argument with points for and against: 1 minute to prepare, 2 minutes",
   "cf.s.listen": "Listen to the examiner…", "cf.s.prep": "Preparation", "cf.s.speak": "Speak now", "cf.s.next": "I've finished",
   "cf.s.done": "Your speaking test is finished", "cf.s.answered": "Answered",
+  "cm.sub": "A full Multilevel exam: Listening, Reading, Writing and Speaking one after another, in full screen.",
+  "cm.none": "Full mocks will appear here when all four sections are ready.", "cm.tries": "attempts: {n}", "cm.start": "Start",
+  "cm.back": "Back to mocks", "cm.startAll": "Start the full mock", "cm.intro": "The mock takes about three hours. Sections go in the same order as in the real exam; after each section you can take a short break.",
+  "cm.finished": "finished", "cm.next": "Next: {s}", "cm.nextText": "This section takes {m} minutes. Press continue when you are ready.", "cm.continue": "Continue",
+  "cm.overallNote": "Estimated score from Listening and Reading. Writing and Speaking are submitted and can be reviewed in their sections.", "cm.submitted": "submitted",
 };
 const UZ = {
   "ws.title": "Qaysi imtihonga tayyorlanyapsiz", "ws.sub": "Section Practice va Full Mock shu imtihonga qarab o'zgaradi.",
@@ -42,5 +47,10 @@ const UZ = {
   "cf.s.p2": "1 mavzu, 3 savol: 1 daqiqa tayyorgarlik, 2 daqiqa gapirish", "cf.s.p3": "Bahs: tarafdor va qarshi fikrlar — 1 daqiqa tayyorgarlik, 2 daqiqa",
   "cf.s.listen": "Imtihonchini tinglang…", "cf.s.prep": "Tayyorgarlik", "cf.s.speak": "Gapiring", "cf.s.next": "Tugatdim",
   "cf.s.done": "Speaking testi tugadi", "cf.s.answered": "Javob berildi",
+  "cm.sub": "To'liq Multilevel imtihoni: Listening, Reading, Writing va Speaking ketma-ket, to'liq ekranda.",
+  "cm.none": "To'rttala bo'limi tayyor bo'lgan mocklar shu yerda chiqadi.", "cm.tries": "urinishlar: {n}", "cm.start": "Boshlash",
+  "cm.back": "Mocklarga qaytish", "cm.startAll": "To'liq mockni boshlash", "cm.intro": "Mock taxminan uch soat davom etadi. Bo'limlar haqiqiy imtihondagi tartibda; har bo'limdan keyin qisqa tanaffus qilishingiz mumkin.",
+  "cm.finished": "tugadi", "cm.next": "Keyingisi: {s}", "cm.nextText": "Bu bo'lim {m} daqiqa davom etadi. Tayyor bo'lsangiz, davom etishni bosing.", "cm.continue": "Davom etish",
+  "cm.overallNote": "Taxminiy ball Listening va Reading bo'yicha. Writing va Speaking topshirildi, ularni o'z bo'limlarida ko'rib chiqishingiz mumkin.", "cm.submitted": "topshirildi",
 };
 export const CF = { en: EN, uz: UZ };
