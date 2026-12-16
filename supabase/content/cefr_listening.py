@@ -277,3 +277,12 @@ LISTENING = [
         ]},
 },
 ]
+
+# 5–20-testlar alohida fayllarda
+from cefr_listening_b import LISTENING_B
+LISTENING += LISTENING_B
+try:
+    from cefr_listening_c import LISTENING_C
+    LISTENING += LISTENING_C
+except ImportError:
+    pass
