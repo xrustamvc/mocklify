@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { WorkspaceSwitch } from "../components/WorkspaceSwitch";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import Avatar from "../components/Avatar";
@@ -98,6 +99,8 @@ export default function ProfilePage() {
           <div key={s} className="pp-hl"><span className={`pp-hl-ring band k-${s}`}><b>{p.bands?.[s] != null ? Number(p.bands[s]).toFixed(1) : "–"}</b></span><small>{t(`sp.${s}`)}</small></div>
         ))}
       </div>
+
+      {p.is_me && <WorkspaceSwitch />}
 
       <nav className="pp-tabs" role="tablist">
         <button role="tab" aria-selected="true" className="on">

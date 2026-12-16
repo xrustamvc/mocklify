@@ -1,0 +1,41 @@
+// Profilda: qaysi imtihonga tayyorlanish (Section Practice va Full Mock shunga qarab o'zgaradi)
+import { useState } from "react";
+import { useAuth } from "../lib/auth";
+import { useI18n } from "../lib/i18n";
+import { setWorkspace, useWorkspace } from "../lib/workspace";
+
+const OPTS = [
+  { id: "ielts", name: "IELTS", color: "#E5484D", d: "ws.ielts" },
+  { id: "cefr", name: "CEFR (Multilevel)", color: "#2F5BEA", d: "ws.cefr" },
+];
+
+export function WorkspaceSwitch() {
+  const { t } = useI18n();
+  const { refreshProfile } = useAuth();
+  const ws = useWorkspace();
+  const [busy, setBusy] = useState(null);
+  const pick = async (id) => {
+    if (id === ws || busy) return;
+    setBusy(id);
+    if (await setWorkspace(id)) await refreshProfile();
+    setBusy(null);
+  };
+  return (
+    <section className="ws-box" aria-labelledby="ws-title">
+      <div className="ws-head">
+        <h2 id="ws-title">{t("ws.title")}</h2>
+        <p>{t("ws.sub")}</p>
+      </div>
+      <div className="ws-opts" role="radiogroup">
+        {OPTS.map((o) => (
+          <button key={o.id} type="button" role="radio" aria-checked={ws === o.id} className={`ws-opt${ws === o.id ? " on" : ""}`} style={{ "--wc": o.color }} onClick={() => pick(o.id)} disabled={!!busy}>
+            <span className="ws-dot" aria-hidden="true">{ws === o.id ? "✓" : ""}</span>
+            <b>{o.name}</b>
+            <small>{t(o.d)}</small>
+            {busy === o.id && <span className="ws-spin" aria-hidden="true" />}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}

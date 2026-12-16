@@ -7,6 +7,8 @@ import ReadingTest from "./ReadingTest";
 import WritingTest from "./WritingTest";
 import ListeningTest from "./ListeningTest";
 import SpeakingTest from "./SpeakingTest";
+import { CefrPaper, CefrSpeaking, CefrWriting } from "./CefrTest";
+import { useWorkspace } from "../lib/workspace";
 
 const SECTIONS = ["listening", "reading", "writing", "speaking"];
 const LEVEL_RANK = { intermediate: 1, upper: 2, advanced: 3 };
@@ -24,13 +26,16 @@ export default function SectionPractice() {
   const [sort, setSort] = useState("number");
   const [filters, setFilters] = useState({ level: "any", status: "any", fav: false });
   const [open, setOpen] = useState(null); // "sort" | "filter" | null
+  const ws = useWorkspace();
+  const cefr = ws === "cefr";
 
   useEffect(() => {
-    supabase.rpc("practice_tests", { p_track: "ielts" }).then(({ data, error: e }) => {
+    setTests(null);
+    supabase.rpc("practice_tests", { p_track: ws }).then(({ data, error: e }) => {
       if (e) setError(e.message);
       else setTests(data || []);
     });
-  }, []);
+  }, [ws]);
 
   const counts = useMemo(() => {
     const c = { all: tests?.length || 0 };
@@ -79,8 +84,9 @@ export default function SectionPractice() {
   return (
     <div className="practice">
       <header className="sp-head">
-        <h1>{t("sp.title")}</h1>
-        <p>{t("sp.sub")}</p>
+        <h1>{cefr ? "CEFR Section Practice" : t("sp.title")}</h1>
+        <p>{cefr ? t("cf.sub") : t("sp.sub")}</p>
+        <Link to="/profile" className="sp-ws">{cefr ? "CEFR (Multilevel)" : "IELTS"} · {t("cf.change")}</Link>
       </header>
 
       <div className="sp-tabs" role="tablist">
@@ -106,6 +112,7 @@ export default function SectionPractice() {
         </Menu>
         <Menu open={open === "filter"} onToggle={() => setOpen(open === "filter" ? null : "filter")} onClose={() => setOpen(null)}
               label={t("sp.filter")} icon={<FilterIcon />} active={filtersOn}>
+          {!cefr && (
           <div className="menu-group">
             <span>{t("sp.f.level")}</span>
             <div className="seg">
@@ -116,6 +123,7 @@ export default function SectionPractice() {
               ))}
             </div>
           </div>
+          )}
           <div className="menu-group">
             <span>{t("sp.f.status")}</span>
             <div className="seg">
@@ -155,8 +163,10 @@ export default function SectionPractice() {
                 <span className="title"><span className="num">{x.number}.</span> {x.title}</span>
                 <span className={`sec ${x.section}`}>{t(`sp.${x.section}`)}</span>
                 <span className="dur">{x.duration_min} {t("sp.min")}</span>
-                <span className="best">{x.best_score != null ? <>{t("sp.best")} {Number(x.best_score).toFixed(1)}</> : <i>–</i>}</span>
-                <span className={`lvl ${x.level}`}>{t(`sp.lvl.${x.level}`)} <small>{Number(x.target_band).toFixed(1)}</small></span>
+                <span className="best">{x.best_score != null ? <>{t("sp.best")} {cefr ? `${Math.round(x.best_score)}/75` : Number(x.best_score).toFixed(1)}</> : <i>–</i>}</span>
+                {cefr
+                  ? <span className="lvl upper">B1–C1 <small>Multilevel</small></span>
+                  : <span className={`lvl ${x.level}`}>{t(`sp.lvl.${x.level}`)} <small>{Number(x.target_band).toFixed(1)}</small></span>}
                 <button className={`fav ${x.favorite ? "on" : ""}`} onClick={(e) => toggleFav(e, x)}
                         aria-label={x.favorite ? t("sp.unsave") : t("sp.save")} aria-pressed={x.favorite}>
                   <StarIcon />
@@ -175,10 +185,12 @@ export function PracticeTest() {
   const { id } = useParams();
   const { t } = useI18n();
   const [test, setTest] = useState(null);
+  const ws = useWorkspace();
+  const cefr = ws === "cefr";
 
   useEffect(() => {
-    supabase.rpc("practice_tests", { p_track: "ielts" }).then(({ data }) => setTest((data || []).find((x) => x.id === id) || false));
-  }, [id]);
+    supabase.rpc("practice_tests", { p_track: ws }).then(({ data }) => setTest((data || []).find((x) => x.id === id) || false));
+  }, [id, ws]);
 
   if (test === null) return <div className="loader" />;
   if (!test) return <div className="empty">404</div>;
@@ -190,13 +202,23 @@ export function PracticeTest() {
       <h1>{test.number}. {test.title}</h1>
       <dl className="pt-meta">
         <div><dt>{t("pt.duration")}</dt><dd>{test.duration_min} {t("sp.min")}</dd></div>
-        <div><dt>{t("pt.level")}</dt><dd className={`lvl ${test.level}`}>{t(`sp.lvl.${test.level}`)}</dd></div>
-        <div><dt>{t("pt.target")}</dt><dd>{Number(test.target_band).toFixed(1)}</dd></div>
+        <div><dt>{t("pt.level")}</dt><dd className={`lvl ${test.level}`}>{cefr ? "B1–C1" : t(`sp.lvl.${test.level}`)}</dd></div>
+        <div><dt>{cefr ? t("cf.scale") : t("pt.target")}</dt><dd>{cefr ? "0–75" : Number(test.target_band).toFixed(1)}</dd></div>
       </dl>
-      {test.has_content && test.section === "reading" && <ReadingTest test={test} />}
-      {test.has_content && test.section === "writing" && <WritingTest test={test} />}
-      {test.has_content && test.section === "listening" && <ListeningTest test={test} />}
-      {test.has_content && test.section === "speaking" && <SpeakingTest test={test} />}
+      {cefr ? (
+        <>
+          {test.has_content && (test.section === "reading" || test.section === "listening") && <CefrPaper test={test} kind={test.section} />}
+          {test.has_content && test.section === "writing" && <CefrWriting test={test} />}
+          {test.has_content && test.section === "speaking" && <CefrSpeaking test={test} />}
+        </>
+      ) : (
+        <>
+          {test.has_content && test.section === "reading" && <ReadingTest test={test} />}
+          {test.has_content && test.section === "writing" && <WritingTest test={test} />}
+          {test.has_content && test.section === "listening" && <ListeningTest test={test} />}
+          {test.has_content && test.section === "speaking" && <SpeakingTest test={test} />}
+        </>
+      )}
       {!test.has_content && (
         <div className="pt-soon">
           <b>{t("pt.soon.title")}</b>

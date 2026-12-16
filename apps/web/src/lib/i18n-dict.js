@@ -4,6 +4,7 @@ import { OB } from "./i18n-ob.js";
 import { EC } from "./i18n-ec.js";
 import { DE } from "./i18n-de.js";
 import { GM } from "./i18n-gm.js";
+import { CF } from "./i18n-cf.js";
 
 export const DICT = {
   en: {
@@ -614,3 +615,5 @@ Object.assign(DICT.en, DE.en);
 Object.assign(DICT.uz, DE.uz);
 Object.assign(DICT.en, GM.en);
 Object.assign(DICT.uz, GM.uz);
+Object.assign(DICT.en, CF.en);
+Object.assign(DICT.uz, CF.uz);
