@@ -1,5 +1,6 @@
 """Daily English kursidan mashqlar va SQL yasash.
-  python3 build_daily.py sql   > daily_import.sql      (SQL)
+  python3 build_daily.py sql                            (SQL; daily_import/<daraja>.sql ga bo'lib yoziladi)
+  python3 build_daily.py glossary > daily_src.json      (tarjima manbasi)
   python3 build_daily.py texts                          (audio kerak bo'lgan matnlar ro'yxati, JSON)
 Audio: /audio/daily/<kalit>.mp3, kalit = matnning md5 boshi."""
 import hashlib, json, random, re, sys, uuid
@@ -39,77 +40,100 @@ def variants(s):
 def single_words(lesson):
     return [w for w in lesson["words"] if " " not in w[0]]
 
+# Tarjima kalitlari: mashqlarda ona tilidagi matn o'rniga {"k": kalit} saqlanadi.
+# Ilova foydalanuvchining tarjima tiliga qarab daily_glossary jadvalidan matnni oladi.
+def wk(w): return "w" + hashlib.md5((w[0] + "|" + w[1]).encode()).hexdigest()[:10]
+def sk(s): return "s" + hashlib.md5(s[0].strip().encode()).hexdigest()[:10]
+def tk(title): return "t" + hashlib.md5(title.strip().encode()).hexdigest()[:10]
+def R(k): return {"k": k}
+
 def build_lesson(u, li, lesson, all_words, code="A1"):
-    rnd = random.Random(f"{u}-{li}" if code == "A1" else f"{code}-{u}-{li}")
+    """Duolingo uslubidagi ~14 mashq. Ona tilidagi matnlar kalit bilan, inglizchasi o'zi bilan."""
+    rnd = random.Random(f"v2-{code}-{u}-{li}")
     W, S = lesson["words"], lesson["sents"]
     ex = []
-    def add(type_, prompt, content, answer, audio_url=None, explanation=None):
-        ex.append(dict(type=type_, prompt=prompt, content=content, answer=answer, audio_url=audio_url, explanation=explanation))
+    def add(type_, prompt, content, answer, audio_url=None, p=None):
+        c = dict(content)
+        if p: c["p"] = p
+        ex.append(dict(type=type_, prompt=prompt, content=c, answer=answer, audio_url=audio_url, explanation=None))
 
+    abstract = code in ABSTRACT
     pool = [w for w in all_words if w[0] not in {x[0] for x in W}]
-    # 1–2. Rasmli tanlash: «olma» qaysi biri? (faqat aniq ma'noli so'zlar)
     PW = [x for x in W if not x[1].startswith("(")]
-    if code in ABSTRACT:
-        a, b = rnd.sample(PW, 2)
-        opts = [a[1]] + [x[1] for x in rnd.sample([x for x in W if x != a], 3)]
+    order = rnd.sample(S, len(S))
+    other_s = lambda s: rnd.choice([y for y in S if y != s])
+
+    # Tanlash: ona tilidagi so'z → inglizcha (A1–A2: rasm bilan; B1+: rasmsiz)
+    for w in rnd.sample(PW, 2):
+        opts = [w] + rnd.sample([x for x in (PW if len(PW) > 3 else W) if x != w], 2 if not abstract else 3)
         rnd.shuffle(opts)
-        add("multiple_choice", "Bu so'z nimani anglatadi?", {"mode": "meaning", "word": a[0], "options": opts}, {"value": a[1]}, audio(a[0]))
-        opts = [b[0]] + [x[0] for x in rnd.sample([x for x in W if x != b], 3)]
-        rnd.shuffle(opts)
-        add("multiple_choice", f"«{b[1]}» inglizcha qanday?", {"mode": "choose", "options": opts}, {"value": b[0]})
-    else:
-      for w in rnd.sample(PW, 2):
-        opts = [w] + rnd.sample([x for x in PW if x != w], 2)
-        rnd.shuffle(opts)
-        add("multiple_choice", f"«{w[1]}» qaysi biri?",
-            {"mode": "picture", "options": [{"text": o[0], "emoji": o[2], "audio": audio(o[0])} for o in opts]},
-            {"value": w[0]})
-    # 3. Eshitib tanlash
+        if abstract:
+            add("multiple_choice", "lx.howEn", {"mode": "choose", "options": [o[0] for o in opts]}, {"value": w[0]}, p={"w": R(wk(w))})
+        else:
+            add("multiple_choice", "lx.which",
+                {"mode": "picture", "options": [{"text": o[0], "emoji": o[2], "audio": audio(o[0])} for o in opts]},
+                {"value": w[0]}, p={"w": R(wk(w))})
+    # Eshitib so'zni tanlash
     w = rnd.choice(W)
     opts = [w[0]] + [x[0] for x in rnd.sample([x for x in W if x != w], 3)]
     rnd.shuffle(opts)
-    add("multiple_choice", "Nimani eshitdingiz?", {"mode": "listen", "options": opts}, {"value": w[0]}, audio(w[0]))
-    # 4. Juftlash
+    add("multiple_choice", "lx.heard", {"mode": "listen", "options": opts}, {"value": w[0]}, audio(w[0]))
+    # So'z ma'nosi: inglizcha so'z → ona tilidagi ma'no (kalit bilan tekshiriladi)
+    w = rnd.choice(PW)
+    opts = [w] + rnd.sample([x for x in W if x != w], 3)
+    rnd.shuffle(opts)
+    add("multiple_choice", "lx.meaning", {"mode": "meaning", "word": w[0], "options": [R(wk(o)) for o in opts]}, {"value": wk(w)}, audio(w[0]))
+    # Juftlarni topish (inglizchasi ovoz bilan)
     pick = rnd.sample(W, 5)
-    add("matching", "Juftlarini toping", {"left": [p[0] for p in pick], "right": [p[1] for p in pick]},
-        {"value": [[p[0], p[1]] for p in pick]})
-    # 5. Bo'sh joyni to'ldirish (tanlash)
-    cands = [(s, w) for s in S for w in (single_words(lesson) if code == "A1" else W) if re.search(r"\b" + re.escape(w[0]) + r"\b", s[0], re.I)]
+    add("matching", "lx.pairs", {"left": [p[0] for p in pick], "right": [R(wk(p)) for p in pick], "audio": {p[0]: audio(p[0]) for p in pick}},
+        {"value": [[p[0], wk(p)] for p in pick]})
+    # Bo'sh joyni to'ldirish
+    vocab = single_words(lesson) if code == "A1" else W
+    cands = [(s, w) for s in S for w in vocab if re.search(r"\b" + re.escape(w[0]) + r"\b", s[0], re.I)]
     if cands:
         s, w = rnd.choice(cands)
         blank = re.sub(r"\b" + re.escape(w[0]) + r"\b", "___", s[0], count=1, flags=re.I)
-        others = [x[0] for x in (single_words(lesson) if code == "A1" else W) if x[0].lower() != w[0].lower()]
-        opts = [w[0]] + rnd.sample(others, min(2, len(others)))
+        others = [x[0] for x in vocab if x[0].lower() != w[0].lower()]
+        opts = [w[0]] + rnd.sample(others, min(2 if code in ("A1", "A2") else 3, len(others)))
         rnd.shuffle(opts)
-        add("multiple_choice", "Bo'sh joyni to'ldiring", {"mode": "blank", "text": blank, "hint": s[1], "options": opts},
-            {"value": w[0]}, explanation=f"{s[0]} — {s[1]}")
-    order = rnd.sample(S, len(S))
-    # 6. Tarjima: o'zbekcha → inglizcha so'zlardan yig'ish
-    def wo_en(s):
-        t = tokens(s[0]); extra = [x[0] for x in rnd.sample(pool + W, 6) if " " not in x[0] and x[0].lower() not in {y.lower() for y in t}][:2]
-        add("word_order", "Bu gapni tarjima qiling", {"mode": "translate", "source": s[1], "words": t + extra},
-            {"value": t}, audio(s[0]), f"{s[0]} — {s[1]}")
-    wo_en(order[0])
-    # 7. Eshitib yozish
+        add("multiple_choice", "lx.blank", {"mode": "blank", "text": blank, "hint": R(sk(s)), "full": s[0], "options": opts}, {"value": w[0]}, audio(s[0]))
+    # Gap ma'nosini tanlash: inglizcha gap → 3 ta ona tilidagi variant
+    s = order[0]
+    opts = [s] + rnd.sample([y for y in S if y != s], 2)
+    rnd.shuffle(opts)
+    add("multiple_choice", "lx.sense", {"mode": "sense", "text": s[0], "options": [R(sk(o)) for o in opts]}, {"value": sk(s)}, audio(s[0]))
+    # Tarjima: ona tili → inglizcha so'zlardan yig'ish
+    def bank_en(s, mode="translate"):
+        t = tokens(s[0])
+        extra = [x[0] for x in rnd.sample(pool + W, min(8, len(pool + W))) if " " not in x[0] and x[0].lower() not in {y.lower() for y in t}][:2 if len(t) < 7 else 3]
+        c = {"mode": mode, "words": t + extra, "full": s[0]}
+        if mode == "translate": c["source"] = R(sk(s))
+        else: c["sk"] = sk(s)
+        add("word_order", "lx.translate" if mode == "translate" else "lx.tapHear", c, {"value": t}, audio(s[0]))
+    bank_en(order[1])
+    # Eshitib so'zlardan yig'ish (Duolingo: "Tap what you hear")
+    bank_en(order[2], "listen")
+    # Eshitib yozish
     def lw(s):
-        add("listen_write", "Eshitganingizni yozing", {}, {"value": clean(s[0]), "accepted": variants(s[0])},
-            audio(s[0]), f"{s[0]} — {s[1]}")
-    lw(order[1])
-    # 8. Inglizcha → o'zbekcha so'zlardan yig'ish
-    s = order[2]; t = tokens(s[1])
-    extra = [x for x in tokens(rnd.choice([y for y in S if y != s])[1]) if x.lower() not in {y.lower() for y in t}][:2]
-    add("word_order", "Bu gapni o'zbekchaga tarjima qiling", {"mode": "translate", "source": s[0], "words": t + extra, "source_audio": audio(s[0])},
-        {"value": t}, audio(s[0]), f"{s[0]} — {s[1]}")
-    # 9. Yozib tarjima qilish
-    s = order[3]
-    add("fill_blank", "Inglizchaga tarjima qiling", {"mode": "write", "source": s[1]},
-        {"value": clean(s[0]), "accepted": variants(s[0])}, None, f"{s[0]} — {s[1]}")
-    # 10. Gapirish
-    s = order[4]
-    add("speak", "Ovoz chiqarib o'qing", {"say": s[0], "hint": s[1]}, {"value": clean(s[0])}, audio(s[0]), f"{s[0]} — {s[1]}")
-    # 11–12. Yana bir yig'ish va eshitib yozish
-    wo_en(order[3]); lw(order[2])
+        add("listen_write", "lx.write", {"sk": sk(s), "full": s[0]}, {"value": clean(s[0]), "accepted": variants(s[0])}, audio(s[0]))
+    lw(order[3])
+    # Inglizcha → ona tili: so'zlar ilovada tarjimadan yasaladi, tekshiruv tarjima tili bo'yicha
+    s = order[4 % len(order)]
+    add("word_order", "lx.toNative", {"mode": "native", "source": s[0], "source_audio": audio(s[0]), "sk": sk(s), "distract": sk(other_s(s))},
+        {"value_key": sk(s)}, audio(s[0]))
+    # Yozib tarjima qilish
+    s = order[2]
+    add("fill_blank", "lx.toEn", {"mode": "write", "source": R(sk(s)), "full": s[0]}, {"value": clean(s[0]), "accepted": variants(s[0])}, audio(s[0]))
+    # Gapirish
+    s = order[1]
+    add("speak", "lx.speak", {"say": s[0], "hint": R(sk(s))}, {"value": clean(s[0])}, audio(s[0]))
+    # Yakun: yana eshitib yig'ish va yozish (takrorlash)
+    bank_en(order[0], "listen" if abstract else "translate")
+    lw(order[4 % len(order)] if abstract else order[0])
     return ex
+
+def vocab_of(lesson):
+    return [{"en": w[0], "k": wk(w), "e": w[2], "a": audio(w[0])} for w in lesson["words"]]
 
 def build():
     out = []
@@ -145,13 +169,13 @@ def sql():
         for unit in [u for u in data if u["level"] == code]:
             ui = unit["ui"]; unit_id = ids(code, "unit", ui)
             keep_u.append(unit_id)
-            L.append(f"  insert into public.units (id, level_id, title, sort_order) values ({q(unit_id)}, lvl, {q(unit['unit'])}, {ui + 1})"
-                     " on conflict (id) do update set level_id = excluded.level_id, title = excluded.title, sort_order = excluded.sort_order;")
+            L.append(f"  insert into public.units (id, level_id, title, title_en, title_k, sort_order) values ({q(unit_id)}, lvl, {q(unit['unit'])}, {q(unit['unit_en'])}, {q(tk(unit['unit']))}, {ui + 1})"
+                     " on conflict (id) do update set level_id = excluded.level_id, title = excluded.title, title_en = excluded.title_en, title_k = excluded.title_k, sort_order = excluded.sort_order;")
             for li, lesson in enumerate(unit["lessons"]):
                 lid = ids(code, "lesson", ui, li)
-                L.append(f"  insert into public.lessons (id, unit_id, title, topic, sort_order, xp_reward, is_published) values "
-                         f"({q(lid)}, {q(unit_id)}, {q(lesson['title'])}, {q(unit['unit_en'])}, {li + 1}, {10 + 2 * [c for c, _ in LEVELS].index(code)}, true)"
-                         " on conflict (id) do update set unit_id = excluded.unit_id, title = excluded.title, topic = excluded.topic, sort_order = excluded.sort_order, xp_reward = excluded.xp_reward, is_published = true;")
+                L.append(f"  insert into public.lessons (id, unit_id, title, title_k, vocab, topic, sort_order, xp_reward, is_published) values "
+                         f"({q(lid)}, {q(unit_id)}, {q(lesson['title'])}, {q(tk(lesson['title']))}, {j(vocab_of(lesson))}, {q(unit['unit_en'])}, {li + 1}, {10 + 2 * [c for c, _ in LEVELS].index(code)}, true)"
+                         " on conflict (id) do update set unit_id = excluded.unit_id, title = excluded.title, title_k = excluded.title_k, vocab = excluded.vocab, topic = excluded.topic, sort_order = excluded.sort_order, xp_reward = excluded.xp_reward, is_published = true;")
                 keep_l.append(lid)
                 for ei, e in enumerate(lesson["exercises"]):
                     eid = ids(code, "ex", ui, li, ei)
@@ -170,7 +194,20 @@ def sql():
     L += ["end $$;"]
     return "\n".join(L)
 
+def glossary_source():
+    """Tarjima manbasi: {kalit: {en, uz, kind}}. uz — ma'noni aniqlashtirish uchun."""
+    out = {}
+    for code, course in LEVELS:
+        for unit in course:
+            out[tk(unit["unit"])] = {"en": unit["unit_en"], "uz": unit["unit"], "kind": "title"}
+            for lesson in unit["lessons"]:
+                out[tk(lesson["title"])] = {"en": lesson["title"], "uz": lesson["title"], "kind": "lesson_title"}
+                for w in lesson["words"]: out[wk(w)] = {"en": w[0], "uz": w[1], "kind": "word"}
+                for st in lesson["sents"]: out[sk(st)] = {"en": st[0], "uz": st[1], "kind": "sentence"}
+    return out
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "sql"
-    if cmd == "texts": print(json.dumps({key(t): t for t in texts()}, ensure_ascii=False))
+    if cmd == "glossary": print(json.dumps(glossary_source(), ensure_ascii=False, indent=0, sort_keys=True))
+    elif cmd == "texts": print(json.dumps({key(t): t for t in texts()}, ensure_ascii=False))
     else: print(sql())

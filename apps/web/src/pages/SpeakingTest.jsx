@@ -490,6 +490,7 @@ function Result({ items, answers, result, onRetry }) {
         <div className="rt-score"><small>{t("sx.talkTime")}</small><b>{fmt(total)}</b></div>
         {wpm && <div className="rt-score"><small>{t("sx.wpm")}</small><b>{wpm}</b></div>}
         <div className="rt-score"><small>{t("rt.xp")}</small><b>+{result.xp}</b></div>
+        {result.gems > 0 && <div className="rt-score gem"><small>{t("rt.gems")}</small><b>+{result.gems} 💎</b></div>}
       </div>
       {wpm && <p className="sx-wpm-note">{t(wpm < 90 ? "sx.wpm.slow" : wpm > 170 ? "sx.wpm.fast" : "sx.wpm.ok")}</p>}
       <AiScore attemptId={result.attempt_id} words={words} />

@@ -942,6 +942,21 @@ html[data-theme="dark"] .ec-input:focus { outline: none; border-color: #2F5BEA; 
 html[data-theme="dark"] .ec-start:disabled { background: #22252D; color: #8A909C; }
 html[data-theme="dark"] .ec-fsnote { color: var(--slate); }
 html[data-theme="dark"] .ec-guard p { color: var(--slate); }
+html[data-theme="dark"] .de-native { border: 1px solid #2C3039; background: #17191F; }
+html[data-theme="dark"] .de-native small { color: #989A9E; }
+html[data-theme="dark"] .de-native b { color: #E9E9EA; }
+html[data-theme="dark"] .de-native:hover { border-color: #1CB0F6; }
+html[data-theme="dark"] .ls-hw { border-bottom: 2px dashed #B7C0CF; }
+html[data-theme="dark"] .ls-hw:hover, html[data-theme="dark"] .ls-hw.on { border-bottom-color: #1CB0F6; color: #1899D6; }
+html[data-theme="dark"] .ls-tip { background: #17181C; }
+html[data-theme="dark"] .ls-tip::after { border: 6px solid transparent; border-top-color: #17181C; }
+html[data-theme="dark"] .ls-new { background: #31164C; color: #9A43E6; }
+html[data-theme="dark"] .ls-intro-sub { color: #989A9E; }
+html[data-theme="dark"] .ls-card { border: 2px solid #2C3039; background: #17191F; }
+html[data-theme="dark"] .ls-card.heard { border-color: #2A596F; }
+html[data-theme="dark"] .ls-card b { color: #CCCCCC; }
+html[data-theme="dark"] .ls-card small { color: #777; }
+html[data-theme="dark"] .rt-score.gem b { color: #1899D6; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

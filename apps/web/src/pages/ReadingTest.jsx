@@ -203,6 +203,7 @@ export function Results({ test, questions, result, answers, timeUp, onRetry }) {
         <div className="rt-score main"><small>{t("rt.band")}</small><b>{Number(result.band).toFixed(1)}</b></div>
         <div className="rt-score"><small>{t("rt.score")}</small><b>{result.raw}/{result.max}</b></div>
         <div className="rt-score"><small>{t("rt.xp")}</small><b>+{result.xp}</b></div>
+        {result.gems > 0 && <div className="rt-score gem"><small>{t("rt.gems")}</small><b>+{result.gems} 💎</b></div>}
       </div>
       <p className="rt-note">{t("rt.note")}</p>
       <div className="rt-actions">

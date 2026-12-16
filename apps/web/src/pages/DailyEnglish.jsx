@@ -5,6 +5,7 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import Examiner from "../components/Examiner";
 import UnitIcon from "../components/UnitIcon";
+import { NativePicker, langInfo, saveNativeLang, useGlossary, useNativeLang } from "../lib/glossary";
 
 // Duolingo uslubidagi yo'l: pastdan tepaga, darslar bitta yo'l bilan ulangan.
 // Har bo'lim tepasida yopishqoq sarlavha, hali ochilmagan bo'limlar tuman ichida.
@@ -26,7 +27,10 @@ function roadPath(pts) {
 
 export default function DailyEnglish() {
   const { t } = useI18n();
-  const { session } = useAuth();
+  const { session, refreshProfile } = useAuth();
+  const native = useNativeLang();
+  const { dict: gl } = useGlossary(native);
+  const [picker, setPicker] = useState(false);
   const [units, setUnits] = useState(null);
   const [done, setDone] = useState(new Set());
   const [error, setError] = useState(null);
@@ -36,15 +40,19 @@ export default function DailyEnglish() {
     (async () => {
       const { data: track, error: e1 } = await supabase.from("tracks").select("id").eq("slug", "english").single();
       if (e1) return setError(e1.message);
-      const [{ data: lv, error: e2 }, { data: prog }] = await Promise.all([
-        supabase.from("levels").select("id, code, title, sort_order, units(id, title, sort_order, lessons(id, title, topic, sort_order, xp_reward, is_published))")
+      const [{ data: lv, error: e2 }, { data: prog }, { data: start }] = await Promise.all([
+        supabase.from("levels").select("id, code, title, sort_order, units(id, title, title_en, title_k, sort_order, lessons(id, title, title_k, topic, sort_order, xp_reward, is_published))")
           .eq("track_id", track.id).order("sort_order"),
         supabase.from("lesson_progress").select("lesson_id, completed_at").eq("user_id", session.user.id),
+        supabase.rpc("daily_start_level"),
       ]);
       if (e2) return setError(e2.message);
       const by = (a, b) => a.sort_order - b.sort_order;
       const list = [];
-      (lv || []).forEach((l) => [...l.units].sort(by).forEach((u) => {
+      // Foydalanuvchi darajasidan pastdagi darajalar ko'rsatilmaydi
+      const codes = (lv || []).map((l) => l.code);
+      const from = Math.max(0, codes.indexOf(start || "A1"));
+      (lv || []).slice(from).forEach((l) => [...l.units].sort(by).forEach((u) => {
         const lessons = [...u.lessons].filter((x) => x.is_published !== false).sort(by);
         if (lessons.length) list.push({ ...u, level: l.code, lessons });
       }));
@@ -57,8 +65,13 @@ export default function DailyEnglish() {
     if (units && cur.current) cur.current.scrollIntoView({ block: "center", behavior: "instant" });
   }, [units]);
 
+  const pick = async (code) => { setPicker(false); if (await saveNativeLang(code)) refreshProfile(); };
+  const pickerEl = (picker || !native) && <NativePicker current={native} onPick={pick} onClose={native ? () => setPicker(false) : null} />;
+
   if (error) return <div className="alert error">{error}</div>;
   if (!units) return <div className="loader" />;
+  const unitTitle = (u) => gl[u.title_k] || (native === "uz" ? u.title : u.title_en);
+  const lessonTitle = (l, i) => gl[l.title_k] || (native === "uz" ? l.title : t("de.lessonN", { n: i + 1 }));
 
   const flat = units.flatMap((u) => u.lessons.map((l) => l.id));
   const firstOpen = flat.find((x) => !done.has(x));
@@ -71,6 +84,10 @@ export default function DailyEnglish() {
           <h1>Daily English</h1>
           <p>{t("de.sub")}</p>
         </div>
+        <button type="button" className="de-native" onClick={() => setPicker(true)} title={t("de.nativeTitle")}>
+          <small>{t("de.nativeShort")}</small>
+          <b dir="auto">{native ? langInfo(native).name : "—"}</b>
+        </button>
         <div className="de-progress">
           <b>{doneCount}</b><span>/{flat.length}</span>
           <small>{t("de.lessons")}</small>
@@ -79,6 +96,7 @@ export default function DailyEnglish() {
 
       {units.length === 0 && <div className="card">{t("de.empty")}</div>}
 
+      {pickerEl}
       <p className="de-more">{t("de.more")}</p>
       <div className="de-units">
         {units.map((u, ui) => {
@@ -96,8 +114,8 @@ export default function DailyEnglish() {
               <header className="de-banner">
                 <div className="de-banner-text">
                   <small>{u.level} · {t("de.unit", { n: ui + 1 })}</small>
-                  <h2>{u.title}</h2>
-                  <p>{u.lessons[0]?.topic}</p>
+                  <h2 dir="auto">{unitTitle(u)}</h2>
+                  <p lang="en">{u.title_en || u.lessons[0]?.topic}</p>
                 </div>
                 {fog
                   ? <span className="de-count lock" aria-label={t("de.locked")}><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg></span>
@@ -129,8 +147,8 @@ export default function DailyEnglish() {
                       {state === "open" && <span className="de-start">{t("de.start")}</span>}
                       {state === "locked"
                         ? <span className="de-node-wrap" title={t("de.locked")}>{node}</span>
-                        : <Link to={`/daily/lesson/${l.id}`} className="de-node-wrap" aria-label={`${l.title}: ${state === "done" ? t("de.again") : t("de.start")}`}>{node}</Link>}
-                      <span className={`de-label ${state}`}>{l.title}</span>
+                        : <Link to={`/daily/lesson/${l.id}`} className="de-node-wrap" aria-label={`${lessonTitle(l, i)}: ${state === "done" ? t("de.again") : t("de.start")}`}>{node}</Link>}
+                      <span className={`de-label ${state}`} dir="auto">{lessonTitle(l, i)}</span>
                       {!fog && i === 1 && (
                         <span className={`de-mascot ${x >= ROAD_W / 2 ? "left" : "right"}`} aria-hidden="true"><Examiner state="idle" size={84} /></span>
                       )}

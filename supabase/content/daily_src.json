@@ -1,0 +1,6832 @@
+{
+"s00526e9c4a": {
+"en": "Therefore, the government should invest in education.",
+"kind": "sentence",
+"uz": "Shuning uchun hukumat ta'limga sarmoya kiritishi kerak."
+},
+"s0081aa82a2": {
+"en": "It is hot today.",
+"kind": "sentence",
+"uz": "Bugun issiq."
+},
+"s01d829cf51": {
+"en": "Do you exercise every day?",
+"kind": "sentence",
+"uz": "Har kuni mashq qilasizmi?"
+},
+"s02c5061798": {
+"en": "I love my family.",
+"kind": "sentence",
+"uz": "Men oilamni yaxshi ko'raman."
+},
+"s02db10d69e": {
+"en": "Too much sugar is bad for you.",
+"kind": "sentence",
+"uz": "Ortiqcha shakar zararli."
+},
+"s02e07d2424": {
+"en": "If she hadn't missed the bus, she wouldn't have been late.",
+"kind": "sentence",
+"uz": "Agar u avtobusga ulgurganida, kechikmagan bo'lardi."
+},
+"s037cf6beba": {
+"en": "My colleagues are very friendly.",
+"kind": "sentence",
+"uz": "Hamkasblarim juda samimiy."
+},
+"s03f0a7ed20": {
+"en": "In Uzbekistan, people respect their elders.",
+"kind": "sentence",
+"uz": "O'zbekistonda odamlar kattalarni hurmat qiladi."
+},
+"s043893b504": {
+"en": "We eat lunch.",
+"kind": "sentence",
+"uz": "Biz tushlik qilamiz."
+},
+"s0471154d2d": {
+"en": "Overall, the advantages outweigh the disadvantages.",
+"kind": "sentence",
+"uz": "Umuman olganda, afzalliklar kamchiliklardan ustun."
+},
+"s0487eeb465": {
+"en": "Prices have gone up a lot recently.",
+"kind": "sentence",
+"uz": "So'nggi paytlarda narxlar ancha oshdi."
+},
+"s04e35eb3e4": {
+"en": "How are you?",
+"kind": "sentence",
+"uz": "Qalaysiz?"
+},
+"s051afbc46f": {
+"en": "If I were the mayor, I would build more parks.",
+"kind": "sentence",
+"uz": "Agar shahar hokimi bo'lganimda, ko'proq bog' qurardim."
+},
+"s0567114c82": {
+"en": "She came up with a brilliant idea.",
+"kind": "sentence",
+"uz": "U ajoyib g'oyani o'ylab topdi."
+},
+"s05fc2be850": {
+"en": "It's time to make a decision.",
+"kind": "sentence",
+"uz": "Qaror qabul qilish vaqti keldi."
+},
+"s081c8e5173": {
+"en": "The task was difficult; nevertheless, we finished it.",
+"kind": "sentence",
+"uz": "Vazifa qiyin edi; shunga qaramay, biz uni tugatdik."
+},
+"s0827c89db1": {
+"en": "Is there a TV?",
+"kind": "sentence",
+"uz": "Televizor bormi?"
+},
+"s0841d46c76": {
+"en": "This is my mother.",
+"kind": "sentence",
+"uz": "Bu mening onam."
+},
+"s086cd2c149": {
+"en": "The patient is recovering well after the treatment.",
+"kind": "sentence",
+"uz": "Bemor davolanishdan keyin yaxshi tuzalyapti."
+},
+"s095590f094": {
+"en": "You should see a doctor.",
+"kind": "sentence",
+"uz": "Shifokorga ko'rinishingiz kerak."
+},
+"s0981b3e5b9": {
+"en": "I have a cat.",
+"kind": "sentence",
+"uz": "Mening mushugim bor."
+},
+"s09fcea8161": {
+"en": "You shouldn't work so much.",
+"kind": "sentence",
+"uz": "Bunchalik ko'p ishlamasligingiz kerak."
+},
+"s0a9993d67e": {
+"en": "Go straight.",
+"kind": "sentence",
+"uz": "To'g'riga yuring."
+},
+"s0ac1503767": {
+"en": "These are my parents.",
+"kind": "sentence",
+"uz": "Bular mening ota-onam."
+},
+"s0b6b889104": {
+"en": "I regret not taking that chance.",
+"kind": "sentence",
+"uz": "O'sha imkoniyatdan foydalanmaganimdan afsusdaman."
+},
+"s0beef9a593": {
+"en": "I was late because the bus didn't come.",
+"kind": "sentence",
+"uz": "Avtobus kelmagani uchun kechikdim."
+},
+"s0cfdb698bb": {
+"en": "Why were you late?",
+"kind": "sentence",
+"uz": "Nega kechikdingiz?"
+},
+"s0d324c3ede": {
+"en": "I go to the shop.",
+"kind": "sentence",
+"uz": "Men do'konga boraman."
+},
+"s0e1a771d10": {
+"en": "I'm still on the fence about the job offer.",
+"kind": "sentence",
+"uz": "Ish taklifi bo'yicha hali ikkilanib turibman."
+},
+"s101309f4d2": {
+"en": "What is your favourite subject?",
+"kind": "sentence",
+"uz": "Sevimli faningiz qaysi?"
+},
+"s106f05ab98": {
+"en": "I will help you.",
+"kind": "sentence",
+"uz": "Men sizga yordam beraman."
+},
+"s1122047ca9": {
+"en": "Thousands of tourists visit Bukhara every year.",
+"kind": "sentence",
+"uz": "Har yili minglab sayyohlar Buxoroga tashrif buyuradi."
+},
+"s116f12c457": {
+"en": "She is seven.",
+"kind": "sentence",
+"uz": "U yetti yoshda."
+},
+"s11d7f622ef": {
+"en": "He has a degree in economics.",
+"kind": "sentence",
+"uz": "Uning iqtisodiyot bo'yicha diplomi bor."
+},
+"s1315c8b2e1": {
+"en": "I play football.",
+"kind": "sentence",
+"uz": "Men futbol o'ynayman."
+},
+"s13e575be86": {
+"en": "How old are you?",
+"kind": "sentence",
+"uz": "Necha yoshdasiz?"
+},
+"s1465401194": {
+"en": "The results suggest that the method works.",
+"kind": "sentence",
+"uz": "Natijalar usul samarali ekanini ko'rsatadi."
+},
+"s147bc04cbd": {
+"en": "The satellite orbits the Earth every ninety minutes.",
+"kind": "sentence",
+"uz": "Sun'iy yo'ldosh Yer atrofini har to'qson daqiqada aylanib chiqadi."
+},
+"s14c2549191": {
+"en": "We spend too much on food.",
+"kind": "sentence",
+"uz": "Biz ovqatga juda ko'p pul sarflaymiz."
+},
+"s14c788392f": {
+"en": "I go to school every day.",
+"kind": "sentence",
+"uz": "Men har kuni maktabga boraman."
+},
+"s150420c419": {
+"en": "We are from Fergana.",
+"kind": "sentence",
+"uz": "Biz Farg'onadanmiz."
+},
+"s1522df536b": {
+"en": "The lecture was really interesting.",
+"kind": "sentence",
+"uz": "Ma'ruza juda qiziqarli edi."
+},
+"s16017c2c92": {
+"en": "Good night, my friend.",
+"kind": "sentence",
+"uz": "Xayrli tun, do'stim."
+},
+"s16e4849ca2": {
+"en": "Prices rose sharply; consequently, sales fell.",
+"kind": "sentence",
+"uz": "Narxlar keskin oshdi; natijada sotuvlar kamaydi."
+},
+"s178dce8fa3": {
+"en": "Migration brings both challenges and opportunities.",
+"kind": "sentence",
+"uz": "Migratsiya ham qiyinchilik, ham imkoniyat olib keladi."
+},
+"s17afd86d7a": {
+"en": "Online learning saves a lot of time.",
+"kind": "sentence",
+"uz": "Onlayn o'qish ko'p vaqtni tejaydi."
+},
+"s184716ea9b": {
+"en": "Take this medicine twice a day.",
+"kind": "sentence",
+"uz": "Bu dorini kuniga ikki marta iching."
+},
+"s1960a0ec1a": {
+"en": "I read the reviews before watching it.",
+"kind": "sentence",
+"uz": "Ko'rishdan oldin taqrizlarni o'qidim."
+},
+"s1a216a4add": {
+"en": "In my opinion, newspapers are still important.",
+"kind": "sentence",
+"uz": "Menimcha, gazetalar hali ham muhim."
+},
+"s1a618142cd": {
+"en": "I agree with this view to some extent.",
+"kind": "sentence",
+"uz": "Bu fikrga ma'lum darajada qo'shilaman."
+},
+"s1af852f2ae": {
+"en": "This skirt is too short.",
+"kind": "sentence",
+"uz": "Bu yubka juda qisqa."
+},
+"s1b0ac2d58b": {
+"en": "We watch a film.",
+"kind": "sentence",
+"uz": "Biz film ko'ramiz."
+},
+"s1b3e63eb5b": {
+"en": "Her argument didn't convince me.",
+"kind": "sentence",
+"uz": "Uning dalili meni ishontirmadi."
+},
+"s1bd3051a26": {
+"en": "I am writing to inquire about the position.",
+"kind": "sentence",
+"uz": "Lavozim haqida ma'lumot olish uchun yozyapman."
+},
+"s1bf33b35d4": {
+"en": "Don't put off until tomorrow what you can do today.",
+"kind": "sentence",
+"uz": "Bugungi ishni ertaga qoldirma."
+},
+"s1d42488f93": {
+"en": "We can thus conclude that the theory is correct.",
+"kind": "sentence",
+"uz": "Shu tariqa nazariya to'g'ri degan xulosaga kelishimiz mumkin."
+},
+"s1e9f9663fa": {
+"en": "We must protect our forests.",
+"kind": "sentence",
+"uz": "O'rmonlarimizni himoya qilishimiz kerak."
+},
+"s1f0baa7b21": {
+"en": "One, two, three!",
+"kind": "sentence",
+"uz": "Bir, ikki, uch!"
+},
+"s1f3f6dc2b2": {
+"en": "Goodbye!",
+"kind": "sentence",
+"uz": "Xayr!"
+},
+"s1f683fe1cd": {
+"en": "The book is on the table.",
+"kind": "sentence",
+"uz": "Kitob stol ustida."
+},
+"s203f857ff8": {
+"en": "Advertisements try to persuade us to buy things.",
+"kind": "sentence",
+"uz": "Reklamalar bizni narsa sotib olishga ko'ndirishga harakat qiladi."
+},
+"s211c25874b": {
+"en": "I promise I will call you.",
+"kind": "sentence",
+"uz": "Sizga qo'ng'iroq qilishga va'da beraman."
+},
+"s212c893fff": {
+"en": "I'm so excited about the trip!",
+"kind": "sentence",
+"uz": "Sayohatdan juda hayajondaman!"
+},
+"s214975c935": {
+"en": "Turn left.",
+"kind": "sentence",
+"uz": "Chapga buriling."
+},
+"s21835eefd6": {
+"en": "I love spending time in nature.",
+"kind": "sentence",
+"uz": "Tabiat qo'ynida vaqt o'tkazishni yaxshi ko'raman."
+},
+"s21e8ecb8de": {
+"en": "It's hard to focus with my phone nearby.",
+"kind": "sentence",
+"uz": "Telefon yonimda bo'lsa diqqat qilish qiyin."
+},
+"s2317f76f9d": {
+"en": "This phone is expensive.",
+"kind": "sentence",
+"uz": "Bu telefon qimmat."
+},
+"s23540f4dde": {
+"en": "Despite the rain, the event was a success.",
+"kind": "sentence",
+"uz": "Yomg'irga qaramay tadbir muvaffaqiyatli o'tdi."
+},
+"s23c7da99d4": {
+"en": "I am late.",
+"kind": "sentence",
+"uz": "Men kechikdim."
+},
+"s2429a12e68": {
+"en": "Some experts contend that the data is unreliable.",
+"kind": "sentence",
+"uz": "Ba'zi mutaxassislar ma'lumotlar ishonchsiz deb hisoblashadi."
+},
+"s252d7a8236": {
+"en": "My battery is almost dead.",
+"kind": "sentence",
+"uz": "Batareyam deyarli tugadi."
+},
+"s2559c8be02": {
+"en": "He's ambitious but never arrogant.",
+"kind": "sentence",
+"uz": "U intiluvchan, lekin hech qachon takabbur emas."
+},
+"s2638812198": {
+"en": "Do you have a fish?",
+"kind": "sentence",
+"uz": "Sizning baliqingiz bormi?"
+},
+"s264a659228": {
+"en": "Open the window, please.",
+"kind": "sentence",
+"uz": "Derazani oching, iltimos."
+},
+"s2731f88fc5": {
+"en": "He is a student.",
+"kind": "sentence",
+"uz": "U talaba."
+},
+"s274697fdd2": {
+"en": "Sorry, I'm busy this week.",
+"kind": "sentence",
+"uz": "Kechirasiz, bu hafta bandman."
+},
+"s2842071e96": {
+"en": "Is he a driver?",
+"kind": "sentence",
+"uz": "U haydovchimi?"
+},
+"s289658ba0a": {
+"en": "I like summer.",
+"kind": "sentence",
+"uz": "Men yozni yoqtiraman."
+},
+"s28c18cfc04": {
+"en": "They finally succeeded after many attempts.",
+"kind": "sentence",
+"uz": "Ular ko'p urinishlardan keyin nihoyat muvaffaqiyatga erishdi."
+},
+"s2a2b154d7b": {
+"en": "We go by train.",
+"kind": "sentence",
+"uz": "Biz poyezdda boramiz."
+},
+"s2a4def5e21": {
+"en": "I passed all my exams.",
+"kind": "sentence",
+"uz": "Barcha imtihonlarimni topshirdim."
+},
+"s2abcde3ef1": {
+"en": "I searched for it online.",
+"kind": "sentence",
+"uz": "Buni internetdan qidirdim."
+},
+"s2bab4d8d14": {
+"en": "Many animals live in this forest.",
+"kind": "sentence",
+"uz": "Bu o'rmonda ko'plab hayvonlar yashaydi."
+},
+"s2bc1d5cd06": {
+"en": "She is a very talented artist.",
+"kind": "sentence",
+"uz": "U juda iste'dodli rassom."
+},
+"s2beb619ce8": {
+"en": "Don't waste water.",
+"kind": "sentence",
+"uz": "Suvni isrof qilmang."
+},
+"s2c00b08c69": {
+"en": "She is from Tashkent.",
+"kind": "sentence",
+"uz": "U Toshkentdan."
+},
+"s2d05ab3cea": {
+"en": "Hi, Anna!",
+"kind": "sentence",
+"uz": "Salom, Anna!"
+},
+"s2d3ffe4298": {
+"en": "I write every day.",
+"kind": "sentence",
+"uz": "Men har kuni yozaman."
+},
+"s2db33889a2": {
+"en": "There is no easy way to solve this problem.",
+"kind": "sentence",
+"uz": "Bu muammoni hal qilishning oson yo'li yo'q."
+},
+"s2dbed2e161": {
+"en": "Some traditions are hundreds of years old.",
+"kind": "sentence",
+"uz": "Ba'zi an'analar yuzlab yillik."
+},
+"s2e82767a38": {
+"en": "The apple is red.",
+"kind": "sentence",
+"uz": "Olma qizil."
+},
+"s2f1f75e8bb": {
+"en": "I am a student.",
+"kind": "sentence",
+"uz": "Men talabaman."
+},
+"s2f77d97be1": {
+"en": "The government should do more to reduce poverty.",
+"kind": "sentence",
+"uz": "Hukumat qashshoqlikni kamaytirish uchun ko'proq ish qilishi kerak."
+},
+"s2fb37c98ba": {
+"en": "The film was long and boring.",
+"kind": "sentence",
+"uz": "Film uzun va zerikarli edi."
+},
+"s300b85a699": {
+"en": "The rocket was launched last night.",
+"kind": "sentence",
+"uz": "Raketa kecha kechqurun uchirildi."
+},
+"s303766d33a": {
+"en": "The soup is delicious.",
+"kind": "sentence",
+"uz": "Sho'rva mazali."
+},
+"s30f625d47a": {
+"en": "He is a doctor.",
+"kind": "sentence",
+"uz": "U shifokor."
+},
+"s3148e08df6": {
+"en": "Your room is on the third floor.",
+"kind": "sentence",
+"uz": "Xonangiz uchinchi qavatda."
+},
+"s3159ec2d4a": {
+"en": "Show me your passport, please.",
+"kind": "sentence",
+"uz": "Pasportingizni ko'rsating, iltimos."
+},
+"s319fcd7f73": {
+"en": "I like green.",
+"kind": "sentence",
+"uz": "Men yashil rangni yoqtiraman."
+},
+"s31b6d33838": {
+"en": "Tomorrow is Friday.",
+"kind": "sentence",
+"uz": "Ertaga juma."
+},
+"s322eb8cac5": {
+"en": "I am good.",
+"kind": "sentence",
+"uz": "Men yaxshiman."
+},
+"s324dccf357": {
+"en": "It will probably rain tomorrow.",
+"kind": "sentence",
+"uz": "Ertaga ehtimol yomg'ir yog'adi."
+},
+"s3332f4a69a": {
+"en": "Cities offer more jobs, whereas villages are more peaceful.",
+"kind": "sentence",
+"uz": "Shaharlar ko'proq ish taklif qiladi, holbuki qishloqlar tinchroq."
+},
+"s33559b9b5b": {
+"en": "We want bread and tea.",
+"kind": "sentence",
+"uz": "Biz non va choy xohlaymiz."
+},
+"s34b6d8a2ca": {
+"en": "Plastic stays in the ocean for hundreds of years.",
+"kind": "sentence",
+"uz": "Plastik okeanda yuzlab yillar saqlanib qoladi."
+},
+"s34faddd88b": {
+"en": "Astronauts spend months in space.",
+"kind": "sentence",
+"uz": "Kosmonavtlar koinotda oylab vaqt o'tkazishadi."
+},
+"s3551909775": {
+"en": "It was a great day.",
+"kind": "sentence",
+"uz": "Ajoyib kun bo'ldi."
+},
+"s358ee57077": {
+"en": "This is the city where I was born.",
+"kind": "sentence",
+"uz": "Bu men tug'ilgan shahar."
+},
+"s3643843742": {
+"en": "For instance, many cities have banned plastic bags.",
+"kind": "sentence",
+"uz": "Masalan, ko'plab shaharlar plastik paketlarni taqiqlagan."
+},
+"s36a7fe73de": {
+"en": "Do you have any experience in sales?",
+"kind": "sentence",
+"uz": "Savdoda tajribangiz bormi?"
+},
+"s36c4ddda7b": {
+"en": "Let's plant a tree together.",
+"kind": "sentence",
+"uz": "Keling, birga daraxt ekamiz."
+},
+"s378ac80e24": {
+"en": "These phones are made in Korea.",
+"kind": "sentence",
+"uz": "Bu telefonlar Koreyada ishlab chiqariladi."
+},
+"s37aca13094": {
+"en": "We are friends.",
+"kind": "sentence",
+"uz": "Biz do'stmiz."
+},
+"s39675f3037": {
+"en": "International trade creates jobs.",
+"kind": "sentence",
+"uz": "Xalqaro savdo ish o'rinlarini yaratadi."
+},
+"s396ac6fa58": {
+"en": "She bought a new phone.",
+"kind": "sentence",
+"uz": "U yangi telefon sotib oldi."
+},
+"s39f02969df": {
+"en": "The hypothesis was not supported by the evidence.",
+"kind": "sentence",
+"uz": "Gipoteza dalillar bilan tasdiqlanmadi."
+},
+"s3a68f3ab6e": {
+"en": "Turn off the lights when you leave.",
+"kind": "sentence",
+"uz": "Chiqib ketayotganda chiroqlarni o'chiring."
+},
+"s3b97c8a4d9": {
+"en": "She can be quite stubborn at times.",
+"kind": "sentence",
+"uz": "U ba'zan ancha o'jar bo'lishi mumkin."
+},
+"s3be448e840": {
+"en": "Millions of cars are produced every year.",
+"kind": "sentence",
+"uz": "Har yili millionlab mashina ishlab chiqariladi."
+},
+"s3cc808f782": {
+"en": "I went to the cinema with my friends.",
+"kind": "sentence",
+"uz": "Do'stlarim bilan kinoga bordim."
+},
+"s3d06a73d0a": {
+"en": "We visited our grandparents.",
+"kind": "sentence",
+"uz": "Biz bobo-buvimiznikiga borib keldik."
+},
+"s3d52123aa7": {
+"en": "Many students feel overwhelmed before exams.",
+"kind": "sentence",
+"uz": "Ko'plab talabalar imtihon oldidan o'zlarini og'ir yuk ostida his qilishadi."
+},
+"s3d9632e054": {
+"en": "Don't be worried, everything will be fine.",
+"kind": "sentence",
+"uz": "Xavotir olmang, hammasi yaxshi bo'ladi."
+},
+"s3daf54416e": {
+"en": "It is two o'clock.",
+"kind": "sentence",
+"uz": "Soat ikki."
+},
+"s3e4ca9c849": {
+"en": "Discipline matters more than motivation.",
+"kind": "sentence",
+"uz": "Intizom motivatsiyadan muhimroq."
+},
+"s3eb1d04ed5": {
+"en": "Would you like to come to my party?",
+"kind": "sentence",
+"uz": "Bazmimga kelishni xohlaysizmi?"
+},
+"s3ec5223e28": {
+"en": "I want to improve my English for my career.",
+"kind": "sentence",
+"uz": "Kasbim uchun ingliz tilimni yaxshilamoqchiman."
+},
+"s3f3bbcb4dc": {
+"en": "Are you free on Saturday?",
+"kind": "sentence",
+"uz": "Shanba kuni bo'shmisiz?"
+},
+"s3f42c27493": {
+"en": "She is a teacher.",
+"kind": "sentence",
+"uz": "U o'qituvchi."
+},
+"s3f7cd9b09f": {
+"en": "They claimed the product was safe.",
+"kind": "sentence",
+"uz": "Ular mahsulot xavfsiz deb da'vo qilishdi."
+},
+"s3fa0fd3f6d": {
+"en": "Our teacher explains everything clearly.",
+"kind": "sentence",
+"uz": "O'qituvchimiz hammasini aniq tushuntiradi."
+},
+"s400ea6bca2": {
+"en": "Please don't throw rubbish on the street.",
+"kind": "sentence",
+"uz": "Iltimos, ko'chaga chiqindi tashlamang."
+},
+"s4026b2bcf9": {
+"en": "We walk in the park after dinner.",
+"kind": "sentence",
+"uz": "Biz kechki ovqatdan keyin bog'da sayr qilamiz."
+},
+"s40279ed2cb": {
+"en": "Young people tend to spend more time online.",
+"kind": "sentence",
+"uz": "Yoshlar internetda ko'proq vaqt o'tkazishga moyil."
+},
+"s416b1283cf": {
+"en": "The cat is in the bedroom.",
+"kind": "sentence",
+"uz": "Mushuk yotoqxonada."
+},
+"s41755b1d23": {
+"en": "I am fine, thank you.",
+"kind": "sentence",
+"uz": "Men yaxshiman, rahmat."
+},
+"s41b3361374": {
+"en": "Rent is getting more expensive every year.",
+"kind": "sentence",
+"uz": "Ijara har yili qimmatlashib bormoqda."
+},
+"s41cb1e0cb4": {
+"en": "We sometimes argue, but we're still close.",
+"kind": "sentence",
+"uz": "Ba'zan bahslashamiz, lekin baribir yaqinmiz."
+},
+"s423dbf9949": {
+"en": "Will AI replace teachers?",
+"kind": "sentence",
+"uz": "Sun'iy intellekt o'qituvchilar o'rnini egallaydimi?"
+},
+"s424025952f": {
+"en": "Give yourself a small reward after each task.",
+"kind": "sentence",
+"uz": "Har bir vazifadan keyin o'zingizga kichik mukofot bering."
+},
+"s4287655018": {
+"en": "You are a student.",
+"kind": "sentence",
+"uz": "Siz talabasiz."
+},
+"s42e16364dd": {
+"en": "Is this your car?",
+"kind": "sentence",
+"uz": "Bu sizning mashinangizmi?"
+},
+"s430ab78b66": {
+"en": "The old city is protected by UNESCO.",
+"kind": "sentence",
+"uz": "Eski shahar YuNESKO tomonidan muhofaza qilinadi."
+},
+"s4329bda94a": {
+"en": "The campaign aims to raise awareness of mental health.",
+"kind": "sentence",
+"uz": "Kampaniya ruhiy salomatlik haqida xabardorlikni oshirishga qaratilgan."
+},
+"s4339e0c9ca": {
+"en": "My luggage is very heavy.",
+"kind": "sentence",
+"uz": "Yukim juda og'ir."
+},
+"s43cb484ad6": {
+"en": "The concert was sold out.",
+"kind": "sentence",
+"uz": "Konsert chiptalari tugab qolgan edi."
+},
+"s442eb213a8": {
+"en": "There is a lamp on the table.",
+"kind": "sentence",
+"uz": "Stol ustida chiroq bor."
+},
+"s44b52f4762": {
+"en": "I'll call you as soon as I get the results.",
+"kind": "sentence",
+"uz": "Natijalarni olishim bilanoq sizga qo'ng'iroq qilaman."
+},
+"s44c881b55a": {
+"en": "There is a lot of competition in this market.",
+"kind": "sentence",
+"uz": "Bu bozorda raqobat juda kuchli."
+},
+"s44d3de6ce6": {
+"en": "I'm going to learn French.",
+"kind": "sentence",
+"uz": "Men fransuz tilini o'rganmoqchiman."
+},
+"s45abcdee44": {
+"en": "I am not a cook.",
+"kind": "sentence",
+"uz": "Men oshpaz emasman."
+},
+"s4618938675": {
+"en": "This summer was the hottest on record.",
+"kind": "sentence",
+"uz": "Bu yoz qayd etilganlar ichida eng issig'i bo'ldi."
+},
+"s461acc50f2": {
+"en": "He drinks coffee.",
+"kind": "sentence",
+"uz": "U qahva ichadi."
+},
+"s4642b2d179": {
+"en": "Small habits can make a big difference.",
+"kind": "sentence",
+"uz": "Kichik odatlar katta o'zgarish yasashi mumkin."
+},
+"s46e0109b4e": {
+"en": "Excuse me, where is the bank?",
+"kind": "sentence",
+"uz": "Kechirasiz, bank qayerda?"
+},
+"s47970829e7": {
+"en": "He has a high fever.",
+"kind": "sentence",
+"uz": "Uning isitmasi baland."
+},
+"s47cde315d5": {
+"en": "My name is Anna.",
+"kind": "sentence",
+"uz": "Mening ismim Anna."
+},
+"s4883fe476c": {
+"en": "I'm not as tall as my father.",
+"kind": "sentence",
+"uz": "Men otamdek baland emasman."
+},
+"s49933ccb88": {
+"en": "The headline was completely misleading.",
+"kind": "sentence",
+"uz": "Sarlavha butunlay chalg'ituvchi edi."
+},
+"s4afd197394": {
+"en": "Furthermore, public transport reduces pollution.",
+"kind": "sentence",
+"uz": "Bundan tashqari, jamoat transporti ifloslanishni kamaytiradi."
+},
+"s4b2864bc69": {
+"en": "I'd definitely recommend this book.",
+"kind": "sentence",
+"uz": "Bu kitobni albatta tavsiya qilaman."
+},
+"s4b96da4c2b": {
+"en": "Water, please.",
+"kind": "sentence",
+"uz": "Suv, iltimos."
+},
+"s4c5571d111": {
+"en": "Breakfast is ready.",
+"kind": "sentence",
+"uz": "Nonushta tayyor."
+},
+"s4d118b03e1": {
+"en": "Can you give me a bag?",
+"kind": "sentence",
+"uz": "Menga paket bera olasizmi?"
+},
+"s4d30365cfd": {
+"en": "I watched a film last night.",
+"kind": "sentence",
+"uz": "Kecha kechqurun film ko'rdim."
+},
+"s4d429d78a3": {
+"en": "This mosque was built in the fifteenth century.",
+"kind": "sentence",
+"uz": "Bu masjid o'n beshinchi asrda qurilgan."
+},
+"s4dc2bc66c0": {
+"en": "The chart shows a sharp rise in internet use.",
+"kind": "sentence",
+"uz": "Grafik internetdan foydalanishning keskin oshganini ko'rsatadi."
+},
+"s4dcd396672": {
+"en": "I am hungry.",
+"kind": "sentence",
+"uz": "Men ochman."
+},
+"s4e1826bffe": {
+"en": "The loss of biodiversity threatens food security.",
+"kind": "sentence",
+"uz": "Biologik xilma-xillikning yo'qolishi oziq-ovqat xavfsizligiga tahdid soladi."
+},
+"s4e97f3de82": {
+"en": "What is your best friend like?",
+"kind": "sentence",
+"uz": "Eng yaqin do'stingiz qanday odam?"
+},
+"s4f2c19517c": {
+"en": "She's the most hard-working person I know.",
+"kind": "sentence",
+"uz": "U men biladigan eng mehnatkash odam."
+},
+"s4fe2d08931": {
+"en": "The phone is under the bed.",
+"kind": "sentence",
+"uz": "Telefon karavot ostida."
+},
+"s5025afadbc": {
+"en": "We must address the root causes of the problem.",
+"kind": "sentence",
+"uz": "Muammoning asl sabablarini hal qilishimiz kerak."
+},
+"s503dee4748": {
+"en": "The baby is small.",
+"kind": "sentence",
+"uz": "Chaqaloq kichkina."
+},
+"s507ad3a9c0": {
+"en": "The cafe is on the corner.",
+"kind": "sentence",
+"uz": "Kafe burchakda."
+},
+"s51aecaa2ec": {
+"en": "What did you do last weekend?",
+"kind": "sentence",
+"uz": "O'tgan dam olish kunlari nima qildingiz?"
+},
+"s5244630801": {
+"en": "If you study hard, you will pass.",
+"kind": "sentence",
+"uz": "Agar qattiq o'qisangiz, imtihondan o'tasiz."
+},
+"s52b88d274b": {
+"en": "A real friend always supports you.",
+"kind": "sentence",
+"uz": "Haqiqiy do'st doim sizni qo'llab-quvvatlaydi."
+},
+"s52bd1e4c8d": {
+"en": "Temperatures are rising every year.",
+"kind": "sentence",
+"uz": "Harorat har yili ko'tarilmoqda."
+},
+"s53a8641a9d": {
+"en": "It is raining.",
+"kind": "sentence",
+"uz": "Yomg'ir yog'yapti."
+},
+"s563887a919": {
+"en": "This is my room.",
+"kind": "sentence",
+"uz": "Bu mening xonam."
+},
+"s5688dec0f6": {
+"en": "Public transport here is very convenient.",
+"kind": "sentence",
+"uz": "Bu yerda jamoat transporti juda qulay."
+},
+"s5704a1e73a": {
+"en": "She uploads videos every week.",
+"kind": "sentence",
+"uz": "U har hafta video yuklaydi."
+},
+"s575836f64e": {
+"en": "The flight was cancelled due to bad weather.",
+"kind": "sentence",
+"uz": "Parvoz yomon ob-havo tufayli bekor qilindi."
+},
+"s57c4f02888": {
+"en": "The new law resulted in fewer accidents.",
+"kind": "sentence",
+"uz": "Yangi qonun baxtsiz hodisalar kamayishiga olib keldi."
+},
+"s57dd9f3646": {
+"en": "I have an appointment at ten.",
+"kind": "sentence",
+"uz": "Soat o'nda qabulim bor."
+},
+"s587a11b9fb": {
+"en": "We are going to move next year.",
+"kind": "sentence",
+"uz": "Biz keyingi yili ko'chmoqchimiz."
+},
+"s5897c15b4a": {
+"en": "She is studying medicine at university.",
+"kind": "sentence",
+"uz": "U universitetda tibbiyot o'qiyapti."
+},
+"s58bfa527cf": {
+"en": "It doesn't fit me.",
+"kind": "sentence",
+"uz": "Bu menga to'g'ri kelmaydi."
+},
+"s58de02367f": {
+"en": "Tashkent is a big city.",
+"kind": "sentence",
+"uz": "Toshkent katta shahar."
+},
+"s599fd84a22": {
+"en": "The melon is big.",
+"kind": "sentence",
+"uz": "Qovun katta."
+},
+"s59b2a31b59": {
+"en": "How many nights will you stay?",
+"kind": "sentence",
+"uz": "Necha kecha qolasiz?"
+},
+"s59e7510f44": {
+"en": "I am twelve.",
+"kind": "sentence",
+"uz": "Men o'n ikki yoshdaman."
+},
+"s5a1779c3eb": {
+"en": "It is cheap.",
+"kind": "sentence",
+"uz": "U arzon."
+},
+"s5ad523f1f2": {
+"en": "Practice makes perfect.",
+"kind": "sentence",
+"uz": "Mashq mukammallikka olib keladi."
+},
+"s5afb6bfbf2": {
+"en": "We eat breakfast at eight.",
+"kind": "sentence",
+"uz": "Biz soat sakkizda nonushta qilamiz."
+},
+"s5b3253f2d0": {
+"en": "I would help if I had more time.",
+"kind": "sentence",
+"uz": "Ko'proq vaqtim bo'lganida yordam berardim."
+},
+"s5c3e3e27a7": {
+"en": "I love my grandmother.",
+"kind": "sentence",
+"uz": "Men buvimni yaxshi ko'raman."
+},
+"s5c52bbb24b": {
+"en": "The company announced that it would open a new office.",
+"kind": "sentence",
+"uz": "Kompaniya yangi ofis ochishini e'lon qildi."
+},
+"s5c7bb965ca": {
+"en": "What are you going to do tonight?",
+"kind": "sentence",
+"uz": "Bugun kechqurun nima qilmoqchisiz?"
+},
+"s5ceca96c06": {
+"en": "Rarely have I seen such talent.",
+"kind": "sentence",
+"uz": "Bunday iste'dodni kamdan-kam ko'rganman."
+},
+"s5cf336da0f": {
+"en": "This is my father.",
+"kind": "sentence",
+"uz": "Bu mening otam."
+},
+"s5d2aa462d1": {
+"en": "Take an umbrella with you.",
+"kind": "sentence",
+"uz": "O'zingiz bilan soyabon oling."
+},
+"s5dd5ae67d0": {
+"en": "This painting is worth millions.",
+"kind": "sentence",
+"uz": "Bu rasm millionlab turadi."
+},
+"s5e043f33f9": {
+"en": "The city centre is always crowded.",
+"kind": "sentence",
+"uz": "Shahar markazi doim gavjum."
+},
+"s5e9a953112": {
+"en": "The shop is next to the park.",
+"kind": "sentence",
+"uz": "Do'kon bog'ning yonida."
+},
+"s5f07a507bc": {
+"en": "The climate is changing quickly.",
+"kind": "sentence",
+"uz": "Iqlim tez o'zgaryapti."
+},
+"s5f64d05a87": {
+"en": "It will snow at the weekend.",
+"kind": "sentence",
+"uz": "Dam olish kunlari qor yog'adi."
+},
+"s5fafaeb851": {
+"en": "Critics argue that the policy has failed.",
+"kind": "sentence",
+"uz": "Tanqidchilar siyosat muvaffaqiyatsiz bo'lganini da'vo qilishadi."
+},
+"s60761bf2f0": {
+"en": "What will you do in the future?",
+"kind": "sentence",
+"uz": "Kelajakda nima qilasiz?"
+},
+"s60eac07f45": {
+"en": "What colour is it?",
+"kind": "sentence",
+"uz": "U qanday rangda?"
+},
+"s61f000ffcb": {
+"en": "Your name is Tom.",
+"kind": "sentence",
+"uz": "Sizning ismingiz Tom."
+},
+"s6203572ce4": {
+"en": "Good evening, Anna.",
+"kind": "sentence",
+"uz": "Xayrli kech, Anna."
+},
+"s62371f2fce": {
+"en": "Our flight is at nine.",
+"kind": "sentence",
+"uz": "Parvozimiz soat to'qqizda."
+},
+"s6244b83921": {
+"en": "My back hurts a lot.",
+"kind": "sentence",
+"uz": "Belim qattiq og'riyapti."
+},
+"s62637af447": {
+"en": "Is this website a reliable source?",
+"kind": "sentence",
+"uz": "Bu sayt ishonchli manbami?"
+},
+"s6285a5e88f": {
+"en": "I drink tea.",
+"kind": "sentence",
+"uz": "Men choy ichaman."
+},
+"s633a8f24ca": {
+"en": "I'd like a cup of tea.",
+"kind": "sentence",
+"uz": "Bir piyola choy xohlardim."
+},
+"s64cea3cc86": {
+"en": "Work-life balance is essential for wellbeing.",
+"kind": "sentence",
+"uz": "Ish va hayot muvozanati farovonlik uchun juda muhim."
+},
+"s659ad16f6e": {
+"en": "He came home late.",
+"kind": "sentence",
+"uz": "U uyga kech keldi."
+},
+"s65a7085ed4": {
+"en": "Maybe next time.",
+"kind": "sentence",
+"uz": "Balki keyingi safar."
+},
+"s65d1c4394c": {
+"en": "In conclusion, both sides have valid points.",
+"kind": "sentence",
+"uz": "Xulosa qilib aytganda, ikkala tomonning ham asosli fikrlari bor."
+},
+"s66350530ac": {
+"en": "I come home at six.",
+"kind": "sentence",
+"uz": "Men soat oltida uyga kelaman."
+},
+"s67041c5c99": {
+"en": "Water scarcity is a growing problem in Central Asia.",
+"kind": "sentence",
+"uz": "Suv tanqisligi Markaziy Osiyoda kuchayib borayotgan muammo."
+},
+"s673773e7d4": {
+"en": "The world is more interconnected than ever before.",
+"kind": "sentence",
+"uz": "Dunyo har qachongidan ham o'zaro bog'langan."
+},
+"s67bd7ea9f2": {
+"en": "Nice to meet you.",
+"kind": "sentence",
+"uz": "Tanishganimdan xursandman."
+},
+"s67e07d17d4": {
+"en": "What time is it?",
+"kind": "sentence",
+"uz": "Soat necha?"
+},
+"s67e28c66b3": {
+"en": "We should recycle plastic bottles.",
+"kind": "sentence",
+"uz": "Plastik shishalarni qayta ishlashimiz kerak."
+},
+"s6813f8f3a7": {
+"en": "She is my friend.",
+"kind": "sentence",
+"uz": "U mening do'stim."
+},
+"s6859401402": {
+"en": "Hard work always pays off.",
+"kind": "sentence",
+"uz": "Mehnat albatta o'z samarasini beradi."
+},
+"s688f52de76": {
+"en": "I'm feeling a bit under the weather today.",
+"kind": "sentence",
+"uz": "Bugun biroz betobman."
+},
+"s68d09324bb": {
+"en": "They learn English at school.",
+"kind": "sentence",
+"uz": "Ular maktabda ingliz tilini o'rganishadi."
+},
+"s6a6f0a78e6": {
+"en": "The vaccine saved millions of lives.",
+"kind": "sentence",
+"uz": "Vaksina millionlab hayotni saqlab qoldi."
+},
+"s6ac3e5b3a4": {
+"en": "You need to rest.",
+"kind": "sentence",
+"uz": "Siz dam olishingiz kerak."
+},
+"s6b27a043eb": {
+"en": "The experiment failed at first.",
+"kind": "sentence",
+"uz": "Tajriba avvaliga muvaffaqiyatsiz bo'ldi."
+},
+"s6f3736f251": {
+"en": "Can I have the receipt, please?",
+"kind": "sentence",
+"uz": "Chekni bera olasizmi, iltimos?"
+},
+"s70348d90d5": {
+"en": "This approach has several limitations.",
+"kind": "sentence",
+"uz": "Bu yondashuvning bir qator cheklovlari bor."
+},
+"s7110f805b2": {
+"en": "My head hurts.",
+"kind": "sentence",
+"uz": "Boshim og'riyapti."
+},
+"s7128c92b7e": {
+"en": "It's considered rude to arrive late.",
+"kind": "sentence",
+"uz": "Kechikib kelish odobsizlik hisoblanadi."
+},
+"s713e4e208f": {
+"en": "What would you change if you could?",
+"kind": "sentence",
+"uz": "Agar imkoningiz bo'lsa, nimani o'zgartirardingiz?"
+},
+"s71b573cd82": {
+"en": "You won't improve unless you practise.",
+"kind": "sentence",
+"uz": "Mashq qilmasangiz rivojlanmaysiz."
+},
+"s71bda19b01": {
+"en": "Download the app and create an account.",
+"kind": "sentence",
+"uz": "Ilovani yuklab oling va hisob yarating."
+},
+"s71e132fa09": {
+"en": "Buying local food is better for the planet.",
+"kind": "sentence",
+"uz": "Mahalliy mahsulot sotib olish sayyora uchun foydaliroq."
+},
+"s72521a146d": {
+"en": "No, thank you.",
+"kind": "sentence",
+"uz": "Yo'q, rahmat."
+},
+"s72cbcf83aa": {
+"en": "Long hours can lead to burnout.",
+"kind": "sentence",
+"uz": "Uzoq ish soatlari charchab ado bo'lishga olib kelishi mumkin."
+},
+"s73c714d580": {
+"en": "Seldom do we get a second chance.",
+"kind": "sentence",
+"uz": "Ikkinchi imkoniyat kam hollarda beriladi."
+},
+"s7480a2e8b3": {
+"en": "Humans want to explore other planets.",
+"kind": "sentence",
+"uz": "Insoniyat boshqa sayyoralarni o'rganmoqchi."
+},
+"s765532a325": {
+"en": "Customers expect fast delivery.",
+"kind": "sentence",
+"uz": "Mijozlar tez yetkazib berishni kutishadi."
+},
+"s767ac08bdc": {
+"en": "We sleep at ten.",
+"kind": "sentence",
+"uz": "Biz soat o'nda uxlaymiz."
+},
+"s767dca0536": {
+"en": "Good communication skills are important.",
+"kind": "sentence",
+"uz": "Yaxshi muloqot ko'nikmalari muhim."
+},
+"s779c18d296": {
+"en": "Prices might rise again next year.",
+"kind": "sentence",
+"uz": "Keyingi yili narxlar yana oshishi mumkin."
+},
+"s77d7d54239": {
+"en": "Long-term solutions require patience.",
+"kind": "sentence",
+"uz": "Uzoq muddatli yechimlar sabr talab qiladi."
+},
+"s785c1cb338": {
+"en": "Many problems stem from a lack of education.",
+"kind": "sentence",
+"uz": "Ko'plab muammolar ta'lim yetishmasligidan kelib chiqadi."
+},
+"s78f33e7d02": {
+"en": "She hasn't finished yet.",
+"kind": "sentence",
+"uz": "U hali tugatmadi."
+},
+"s79075babe9": {
+"en": "There is no milk.",
+"kind": "sentence",
+"uz": "Sut yo'q."
+},
+"s791f79e61b": {
+"en": "Inflation makes everything more expensive.",
+"kind": "sentence",
+"uz": "Inflyatsiya hamma narsani qimmatlashtiradi."
+},
+"s79976a054b": {
+"en": "Not only is she clever, but she is also kind.",
+"kind": "sentence",
+"uz": "U nafaqat aqlli, balki mehribon ham."
+},
+"s79dacb7a69": {
+"en": "Why are you angry with me?",
+"kind": "sentence",
+"uz": "Nega mendan jahlingiz chiqdi?"
+},
+"s7a53545c02": {
+"en": "Call a taxi, please.",
+"kind": "sentence",
+"uz": "Taksi chaqiring, iltimos."
+},
+"s7a5aa62f2c": {
+"en": "He stayed at home all day.",
+"kind": "sentence",
+"uz": "U kun bo'yi uyda qoldi."
+},
+"s7b20c378c1": {
+"en": "I trust him completely.",
+"kind": "sentence",
+"uz": "Unga to'liq ishonaman."
+},
+"s7b3360a782": {
+"en": "He is wearing a blue shirt.",
+"kind": "sentence",
+"uz": "U ko'k ko'ylak kiyib olgan."
+},
+"s7ca9ab3b08": {
+"en": "It's cloudy and windy.",
+"kind": "sentence",
+"uz": "Bulutli va shamolli."
+},
+"s7cb6b20f38": {
+"en": "She has a bird.",
+"kind": "sentence",
+"uz": "Uning qushi bor."
+},
+"s7d0b737ee8": {
+"en": "Where is my ticket?",
+"kind": "sentence",
+"uz": "Mening chiptam qayerda?"
+},
+"s7d4acf33c1": {
+"en": "My sister is a doctor.",
+"kind": "sentence",
+"uz": "Mening opam shifokor."
+},
+"s7da7ff2543": {
+"en": "My name is Ali.",
+"kind": "sentence",
+"uz": "Mening ismim Ali."
+},
+"s7db6e9cfd6": {
+"en": "Education can help to break the cycle of poverty.",
+"kind": "sentence",
+"uz": "Ta'lim qashshoqlik doirasini buzishga yordam berishi mumkin."
+},
+"s7dc38fcb87": {
+"en": "She's trying to pay off her debt.",
+"kind": "sentence",
+"uz": "U qarzini to'lab qutulishga harakat qilyapti."
+},
+"s7efa96ee2a": {
+"en": "It's likely that the bank will raise interest rates.",
+"kind": "sentence",
+"uz": "Bank foiz stavkalarini oshirishi ehtimoli bor."
+},
+"s7f85c51fa1": {
+"en": "Can you show me on the map?",
+"kind": "sentence",
+"uz": "Xaritada ko'rsata olasizmi?"
+},
+"s806cb5c595": {
+"en": "And you?",
+"kind": "sentence",
+"uz": "Sizchi?"
+},
+"s81cb5097f1": {
+"en": "I acknowledge that there are some benefits.",
+"kind": "sentence",
+"uz": "Ba'zi afzalliklar borligini tan olaman."
+},
+"s820d1cf406": {
+"en": "My brother is two years older than me.",
+"kind": "sentence",
+"uz": "Akam mendan ikki yosh katta."
+},
+"s82f506df68": {
+"en": "Please pay attention to the instructions.",
+"kind": "sentence",
+"uz": "Iltimos, ko'rsatmalarga e'tibor bering."
+},
+"s83cb15bde2": {
+"en": "Have you ever worked abroad?",
+"kind": "sentence",
+"uz": "Hech chet elda ishlaganmisiz?"
+},
+"s8475ca2982": {
+"en": "Do you like eggs?",
+"kind": "sentence",
+"uz": "Tuxumni yoqtirasizmi?"
+},
+"s850066bbd2": {
+"en": "I feel better now.",
+"kind": "sentence",
+"uz": "Hozir o'zimni yaxshiroq his qilyapman."
+},
+"s8600e7cbfd": {
+"en": "This is an orange.",
+"kind": "sentence",
+"uz": "Bu apelsin."
+},
+"s8641e5ba1d": {
+"en": "Leaders must take responsibility for their actions.",
+"kind": "sentence",
+"uz": "Rahbarlar o'z harakatlari uchun mas'uliyatni olishi kerak."
+},
+"s8648a0aadc": {
+"en": "How are you preparing for the exam?",
+"kind": "sentence",
+"uz": "Imtihonga qanday tayyorlanyapsiz?"
+},
+"s8662e1ff46": {
+"en": "We're launching a new product next month.",
+"kind": "sentence",
+"uz": "Keyingi oy yangi mahsulotni ishga tushiramiz."
+},
+"s86b14a21a3": {
+"en": "Wait a minute.",
+"kind": "sentence",
+"uz": "Bir daqiqa kuting."
+},
+"s86c8ab90f0": {
+"en": "Overconsumption is damaging the planet.",
+"kind": "sentence",
+"uz": "Haddan tashqari iste'mol sayyoraga zarar yetkazmoqda."
+},
+"s86da5b6246": {
+"en": "I go to work by bus.",
+"kind": "sentence",
+"uz": "Men ishga avtobusda boraman."
+},
+"s8778463cf9": {
+"en": "Can I charge my phone here?",
+"kind": "sentence",
+"uz": "Telefonimni shu yerda quvvatlasam bo'ladimi?"
+},
+"s878337992f": {
+"en": "He often plays chess.",
+"kind": "sentence",
+"uz": "U tez-tez shaxmat o'ynaydi."
+},
+"s878e078016": {
+"en": "Several factors contributed to the company's success.",
+"kind": "sentence",
+"uz": "Kompaniya muvaffaqiyatiga bir necha omil hissa qo'shdi."
+},
+"s87d567af2e": {
+"en": "I didn't go to work yesterday.",
+"kind": "sentence",
+"uz": "Kecha ishga bormadim."
+},
+"s895e1eea97": {
+"en": "I took a lot of photos.",
+"kind": "sentence",
+"uz": "Men ko'p surat oldim."
+},
+"s89abd07bd5": {
+"en": "We saw a very old castle.",
+"kind": "sentence",
+"uz": "Biz juda eski qal'ani ko'rdik."
+},
+"s8a24d261c6": {
+"en": "What day is it today?",
+"kind": "sentence",
+"uz": "Bugun qaysi kun?"
+},
+"s8a33e8a339": {
+"en": "Prices fluctuated throughout the year.",
+"kind": "sentence",
+"uz": "Narxlar yil davomida tebranib turdi."
+},
+"s8a8f144d51": {
+"en": "I am ten.",
+"kind": "sentence",
+"uz": "Men o'n yoshdaman."
+},
+"s8ae1186a39": {
+"en": "I want to book a room.",
+"kind": "sentence",
+"uz": "Men xona bron qilmoqchiman."
+},
+"s8b5c80935a": {
+"en": "Bring your own bag to the shop.",
+"kind": "sentence",
+"uz": "Do'konga o'z sumkangiz bilan boring."
+},
+"s8bea658148": {
+"en": "Winter is cold.",
+"kind": "sentence",
+"uz": "Qish sovuq."
+},
+"s8c49d21867": {
+"en": "Her grandmother is kind.",
+"kind": "sentence",
+"uz": "Uning buvisi mehribon."
+},
+"s8c91523ea5": {
+"en": "The economy grew by five percent last year.",
+"kind": "sentence",
+"uz": "O'tgan yili iqtisodiyot besh foizga o'sdi."
+},
+"s8da16c8725": {
+"en": "Everyone makes mistakes.",
+"kind": "sentence",
+"uz": "Hamma xato qiladi."
+},
+"s8f583867aa": {
+"en": "When did you arrive?",
+"kind": "sentence",
+"uz": "Qachon yetib keldingiz?"
+},
+"s8f61288906": {
+"en": "The river is very clean here.",
+"kind": "sentence",
+"uz": "Bu yerda daryo juda toza."
+},
+"s9019a7e651": {
+"en": "That's a good point.",
+"kind": "sentence",
+"uz": "Bu yaxshi fikr."
+},
+"s90442b760d": {
+"en": "That's the actor who won the Oscar.",
+"kind": "sentence",
+"uz": "Bu Oskar yutgan aktyor."
+},
+"s90bad91233": {
+"en": "I usually wear a jacket in winter.",
+"kind": "sentence",
+"uz": "Men qishda odatda kurtka kiyaman."
+},
+"s90d82fb12d": {
+"en": "Always check the source of the news.",
+"kind": "sentence",
+"uz": "Yangilik manbasini doim tekshiring."
+},
+"s90ea99e587": {
+"en": "Sales increased steadily between 2010 and 2020.",
+"kind": "sentence",
+"uz": "2010 va 2020-yillar oralig'ida sotuvlar barqaror o'sdi."
+},
+"s91a5079351": {
+"en": "Samarkand is famous for its ancient architecture.",
+"kind": "sentence",
+"uz": "Samarqand qadimiy me'morchiligi bilan mashhur."
+},
+"s9288c5dd38": {
+"en": "She cooked plov for us.",
+"kind": "sentence",
+"uz": "U biz uchun osh pishirdi."
+},
+"s92ba68c84e": {
+"en": "The station is very close.",
+"kind": "sentence",
+"uz": "Bekat juda yaqin."
+},
+"s92cd001bc7": {
+"en": "You can control the lights with your voice.",
+"kind": "sentence",
+"uz": "Chiroqlarni ovozingiz bilan boshqarishingiz mumkin."
+},
+"s93aa6eb901": {
+"en": "What is the problem?",
+"kind": "sentence",
+"uz": "Muammo nima?"
+},
+"s93d77d5ea8": {
+"en": "The vegetables are very fresh.",
+"kind": "sentence",
+"uz": "Sabzavotlar juda yangi."
+},
+"s943ff1076e": {
+"en": "Prevention is better than cure.",
+"kind": "sentence",
+"uz": "Oldini olish davolashdan yaxshiroq."
+},
+"s947f9f6af1": {
+"en": "Consumers should think before they buy.",
+"kind": "sentence",
+"uz": "Iste'molchilar sotib olishdan oldin o'ylashi kerak."
+},
+"s94dc807a81": {
+"en": "Renewable energy can cut carbon emissions.",
+"kind": "sentence",
+"uz": "Qayta tiklanadigan energiya uglerod chiqindilarini kamaytira oladi."
+},
+"s952d2c56d0": {
+"en": "Hello!",
+"kind": "sentence",
+"uz": "Salom!"
+},
+"s967d9c636a": {
+"en": "What's the weather like today?",
+"kind": "sentence",
+"uz": "Bugun ob-havo qanday?"
+},
+"s96902a19e1": {
+"en": "He got a promotion last month.",
+"kind": "sentence",
+"uz": "U o'tgan oy lavozimi ko'tarildi."
+},
+"s96c6b53c03": {
+"en": "Do you have any plans?",
+"kind": "sentence",
+"uz": "Biror rejangiz bormi?"
+},
+"s96c74b1d4f": {
+"en": "I'm taking an online course in design.",
+"kind": "sentence",
+"uz": "Dizayn bo'yicha onlayn kurs o'qiyapman."
+},
+"s9730a072fe": {
+"en": "A good product sells itself.",
+"kind": "sentence",
+"uz": "Yaxshi mahsulot o'zini o'zi sotadi."
+},
+"s97821ea2f4": {
+"en": "She is eleven.",
+"kind": "sentence",
+"uz": "U o'n bir yoshda."
+},
+"s97b863df27": {
+"en": "Do you like music?",
+"kind": "sentence",
+"uz": "Siz musiqani yoqtirasizmi?"
+},
+"s980356e8e7": {
+"en": "The mountains are beautiful.",
+"kind": "sentence",
+"uz": "Tog'lar chiroyli."
+},
+"s983ce68746": {
+"en": "My car is white.",
+"kind": "sentence",
+"uz": "Mening mashinam oq."
+},
+"s987d97f815": {
+"en": "The journalist reported live from the scene.",
+"kind": "sentence",
+"uz": "Jurnalist voqea joyidan jonli xabar berdi."
+},
+"s9894472892": {
+"en": "The meeting starts at ten o'clock.",
+"kind": "sentence",
+"uz": "Yig'ilish soat o'nda boshlanadi."
+},
+"s98d31c2604": {
+"en": "Many companies want to invest in Uzbekistan.",
+"kind": "sentence",
+"uz": "Ko'plab kompaniyalar O'zbekistonga sarmoya kiritmoqchi."
+},
+"s999c84cec9": {
+"en": "She felt lonely in the new city.",
+"kind": "sentence",
+"uz": "U yangi shaharda o'zini yolg'iz his qildi."
+},
+"s9a03b9e4f6": {
+"en": "I have already sent the email.",
+"kind": "sentence",
+"uz": "Emailni allaqachon yubordim."
+},
+"s9a2e649c31": {
+"en": "Can I try it on?",
+"kind": "sentence",
+"uz": "Kiyib ko'rsam bo'ladimi?"
+},
+"s9aa158dc31": {
+"en": "Unemployment reached a peak in 2009.",
+"kind": "sentence",
+"uz": "Ishsizlik 2009-yilda eng yuqori nuqtaga yetdi."
+},
+"s9b5b227d7b": {
+"en": "We read books.",
+"kind": "sentence",
+"uz": "Biz kitob o'qiymiz."
+},
+"s9ba59f1d0c": {
+"en": "The screen is broken.",
+"kind": "sentence",
+"uz": "Ekran singan."
+},
+"s9c353b56e2": {
+"en": "What are your career plans?",
+"kind": "sentence",
+"uz": "Kasbiy rejalaringiz qanday?"
+},
+"s9c66e7e3e5": {
+"en": "Where is the park?",
+"kind": "sentence",
+"uz": "Bog' qayerda?"
+},
+"s9cb114d2bb": {
+"en": "I know a writer whose books are very famous.",
+"kind": "sentence",
+"uz": "Kitoblari juda mashhur bo'lgan bir yozuvchini bilaman."
+},
+"s9cba049567": {
+"en": "Bowing is a polite greeting in Japan.",
+"kind": "sentence",
+"uz": "Yaponiyada ta'zim qilish xushmuomala salomlashishdir."
+},
+"s9d5d37738c": {
+"en": "I like grapes.",
+"kind": "sentence",
+"uz": "Men uzumni yoqtiraman."
+},
+"s9e508091c0": {
+"en": "She has a sister.",
+"kind": "sentence",
+"uz": "Uning opasi bor."
+},
+"s9ed5fb1177": {
+"en": "We worked all night to meet the deadline.",
+"kind": "sentence",
+"uz": "Muddatga ulgurish uchun tun bo'yi ishladik."
+},
+"s9f399e7f75": {
+"en": "On the other hand, technology can isolate people.",
+"kind": "sentence",
+"uz": "Boshqa tomondan, texnologiya odamlarni yolg'izlatib qo'yishi mumkin."
+},
+"s9f4c8411fc": {
+"en": "We buy fruit at the market.",
+"kind": "sentence",
+"uz": "Biz mevani bozordan olamiz."
+},
+"s9f7d2dc763": {
+"en": "I get up at seven.",
+"kind": "sentence",
+"uz": "Men soat yettida turaman."
+},
+"s9f87d8c269": {
+"en": "Mass surveillance raises serious concerns.",
+"kind": "sentence",
+"uz": "Ommaviy kuzatuv jiddiy xavotirlarni keltirib chiqaradi."
+},
+"s9fd3c72ee3": {
+"en": "Her dress is very nice.",
+"kind": "sentence",
+"uz": "Uning ko'ylagi juda chiroyli."
+},
+"sa07cc98539": {
+"en": "My sister is very kind and honest.",
+"kind": "sentence",
+"uz": "Opam juda mehribon va rostgo'y."
+},
+"sa0b5d2ba4d": {
+"en": "I do not like meat.",
+"kind": "sentence",
+"uz": "Men go'shtni yoqtirmayman."
+},
+"sa0d565a391": {
+"en": "Fifteen students.",
+"kind": "sentence",
+"uz": "O'n besh talaba."
+},
+"sa142789e4a": {
+"en": "My parents are proud of me.",
+"kind": "sentence",
+"uz": "Ota-onam men bilan faxrlanadi."
+},
+"sa166a8c88e": {
+"en": "I need to hit the books this weekend.",
+"kind": "sentence",
+"uz": "Bu dam olish kunlari astoydil o'qishim kerak."
+},
+"sa1c33c4ada": {
+"en": "How many apples?",
+"kind": "sentence",
+"uz": "Nechta olma?"
+},
+"sa21c7b6f68": {
+"en": "Some people think AI is dangerous.",
+"kind": "sentence",
+"uz": "Ba'zi odamlar sun'iy intellektni xavfli deb o'ylaydi."
+},
+"sa232bc9155": {
+"en": "I am tired.",
+"kind": "sentence",
+"uz": "Men charchadim."
+},
+"sa33c79f66e": {
+"en": "Mars is the planet most similar to Earth.",
+"kind": "sentence",
+"uz": "Mars Yerga eng o'xshash sayyora."
+},
+"sa38ac0c8ec": {
+"en": "It's important to have a monthly budget.",
+"kind": "sentence",
+"uz": "Oylik byudjetga ega bo'lish muhim."
+},
+"sa453bb9ae5": {
+"en": "They have just arrived.",
+"kind": "sentence",
+"uz": "Ular hozirgina yetib kelishdi."
+},
+"sa6b83c72ad": {
+"en": "A good doctor needs to be empathetic.",
+"kind": "sentence",
+"uz": "Yaxshi shifokor hamdard bo'lishi kerak."
+},
+"sa705295eff": {
+"en": "Sorry!",
+"kind": "sentence",
+"uz": "Kechirasiz!"
+},
+"sa78c433b75": {
+"en": "You get a certificate at the end.",
+"kind": "sentence",
+"uz": "Oxirida sertifikat olasiz."
+},
+"sa8ae782ba8": {
+"en": "Support each point with a relevant example.",
+"kind": "sentence",
+"uz": "Har bir fikrni mos misol bilan asoslang."
+},
+"sa9fee4a738": {
+"en": "Can you give me some advice?",
+"kind": "sentence",
+"uz": "Menga maslahat bera olasizmi?"
+},
+"saafc11fb12": {
+"en": "Solar energy is clean and cheap.",
+"kind": "sentence",
+"uz": "Quyosh energiyasi toza va arzon."
+},
+"sac250681a2": {
+"en": "The salary is quite good.",
+"kind": "sentence",
+"uz": "Maoshi ancha yaxshi."
+},
+"sacc435f21e": {
+"en": "What is your job?",
+"kind": "sentence",
+"uz": "Kasbingiz nima?"
+},
+"sacec87ac5e": {
+"en": "We have a dog.",
+"kind": "sentence",
+"uz": "Bizning itimiz bor."
+},
+"sad1e9f2113": {
+"en": "I have a brother.",
+"kind": "sentence",
+"uz": "Mening akam bor."
+},
+"sadf447f1f1": {
+"en": "How much is this?",
+"kind": "sentence",
+"uz": "Bu qancha turadi?"
+},
+"sae39994f54": {
+"en": "Scientists carried out an experiment.",
+"kind": "sentence",
+"uz": "Olimlar tajriba o'tkazishdi."
+},
+"sae55dfc69c": {
+"en": "There is no evidence to support this idea.",
+"kind": "sentence",
+"uz": "Bu g'oyani qo'llab-quvvatlaydigan dalil yo'q."
+},
+"saea3be1cf3": {
+"en": "I eat an apple.",
+"kind": "sentence",
+"uz": "Men olma yeyman."
+},
+"saeb127f069": {
+"en": "Many adverts target young people.",
+"kind": "sentence",
+"uz": "Ko'plab reklamalar yoshlarga qaratilgan."
+},
+"saf6bc2ae03": {
+"en": "This is the book which changed my life.",
+"kind": "sentence",
+"uz": "Bu hayotimni o'zgartirgan kitob."
+},
+"saf79942b17": {
+"en": "It is difficult to assess the long-term effects.",
+"kind": "sentence",
+"uz": "Uzoq muddatli ta'sirlarni baholash qiyin."
+},
+"safbfc31494": {
+"en": "She has beautiful eyes.",
+"kind": "sentence",
+"uz": "Uning ko'zlari chiroyli."
+},
+"sb08f351ff5": {
+"en": "The telephone was invented by Bell.",
+"kind": "sentence",
+"uz": "Telefon Bell tomonidan ixtiro qilingan."
+},
+"sb134e4adaa": {
+"en": "There are three books.",
+"kind": "sentence",
+"uz": "Uchta kitob bor."
+},
+"sb2b05c1b38": {
+"en": "Exercise helps people cope with stress.",
+"kind": "sentence",
+"uz": "Jismoniy mashq odamlarga stressga bardosh berishga yordam beradi."
+},
+"sb3cb66d085": {
+"en": "I study English.",
+"kind": "sentence",
+"uz": "Men ingliz tilini o'qiyman."
+},
+"sb3d8d394ba": {
+"en": "Governments should regulate artificial intelligence.",
+"kind": "sentence",
+"uz": "Hukumatlar sun'iy intellektni tartibga solishi kerak."
+},
+"sb4630b3489": {
+"en": "My mother cooks dinner.",
+"kind": "sentence",
+"uz": "Onam kechki ovqat pishiradi."
+},
+"sb4667210d0": {
+"en": "My grandfather is old.",
+"kind": "sentence",
+"uz": "Mening bobom keksa."
+},
+"sb4ed65da4e": {
+"en": "New treatments are being tested.",
+"kind": "sentence",
+"uz": "Yangi davolash usullari sinovdan o'tkazilmoqda."
+},
+"sb5288ff4f2": {
+"en": "Although it is expensive, it is worth it.",
+"kind": "sentence",
+"uz": "Garchi qimmat bo'lsa ham, bunga arziydi."
+},
+"sb691b2b048": {
+"en": "I have worked here since 2020.",
+"kind": "sentence",
+"uz": "2020-yildan beri shu yerda ishlayman."
+},
+"sb6944a3f16": {
+"en": "I was at home yesterday.",
+"kind": "sentence",
+"uz": "Kecha uyda edim."
+},
+"sb6cfeabdcf": {
+"en": "It is on the right.",
+"kind": "sentence",
+"uz": "U o'ng tomonda."
+},
+"sb6df232fa8": {
+"en": "Where is my hat?",
+"kind": "sentence",
+"uz": "Shlyapam qayerda?"
+},
+"sb76706b929": {
+"en": "I try to eat healthy food.",
+"kind": "sentence",
+"uz": "Men sog'lom ovqat yeyishga harakat qilaman."
+},
+"sb78f0bcd80": {
+"en": "You should apologise to her.",
+"kind": "sentence",
+"uz": "Undan kechirim so'rashingiz kerak."
+},
+"sb7ec7ef294": {
+"en": "Send me a message when you're ready.",
+"kind": "sentence",
+"uz": "Tayyor bo'lganingizda menga xabar yuboring."
+},
+"sb8ecc2b538": {
+"en": "The hotel has a swimming pool.",
+"kind": "sentence",
+"uz": "Mehmonxonada suzish havzasi bor."
+},
+"sb911f5d024": {
+"en": "She listens to music.",
+"kind": "sentence",
+"uz": "U musiqa tinglaydi."
+},
+"sb9e400029e": {
+"en": "Crime has increased in some areas.",
+"kind": "sentence",
+"uz": "Ba'zi hududlarda jinoyatchilik oshgan."
+},
+"sb9f3771ac7": {
+"en": "The course requires a high level of English.",
+"kind": "sentence",
+"uz": "Kurs yuqori darajadagi ingliz tilini talab qiladi."
+},
+"sba6a79c0c0": {
+"en": "We went to an exhibition of modern art.",
+"kind": "sentence",
+"uz": "Biz zamonaviy san'at ko'rgazmasiga bordik."
+},
+"sbc0a88f518": {
+"en": "We can't miss the deadline.",
+"kind": "sentence",
+"uz": "Muddatni o'tkazib yubora olmaymiz."
+},
+"sbc8f531b4f": {
+"en": "Today is Monday.",
+"kind": "sentence",
+"uz": "Bugun dushanba."
+},
+"sbca7d795b3": {
+"en": "Companies need more transparency about how they use data.",
+"kind": "sentence",
+"uz": "Kompaniyalar ma'lumotlardan qanday foydalanishlari haqida shaffofroq bo'lishi kerak."
+},
+"sbd3829f617": {
+"en": "Each paragraph should have one main idea.",
+"kind": "sentence",
+"uz": "Har bir xatboshida bitta asosiy g'oya bo'lishi kerak."
+},
+"sbd98e43b07": {
+"en": "The bank is big.",
+"kind": "sentence",
+"uz": "Bank katta."
+},
+"sbddff528d7": {
+"en": "How much are the potatoes?",
+"kind": "sentence",
+"uz": "Kartoshka qancha turadi?"
+},
+"sbdf4a43b1c": {
+"en": "What motivates you to learn English?",
+"kind": "sentence",
+"uz": "Ingliz tilini o'rganishga sizni nima undaydi?"
+},
+"sbe1b2afe61": {
+"en": "He told me he would be late.",
+"kind": "sentence",
+"uz": "U menga kechikishini aytdi."
+},
+"sbe67a0442e": {
+"en": "Thank you, Tom.",
+"kind": "sentence",
+"uz": "Rahmat, Tom."
+},
+"sbeb7db6e7b": {
+"en": "The exam was a piece of cake.",
+"kind": "sentence",
+"uz": "Imtihon juda oson bo'ldi."
+},
+"sbeb8fff323": {
+"en": "He never sleeps late.",
+"kind": "sentence",
+"uz": "U hech qachon kech uxlamaydi."
+},
+"sbf74dd1aec": {
+"en": "Talking to friends can reduce anxiety.",
+"kind": "sentence",
+"uz": "Do'stlar bilan gaplashish tashvishni kamaytirishi mumkin."
+},
+"sc065b504fd": {
+"en": "There is a bed in my room.",
+"kind": "sentence",
+"uz": "Xonamda karavot bor."
+},
+"sc086a3eee6": {
+"en": "It is late.",
+"kind": "sentence",
+"uz": "Kech bo'ldi."
+},
+"sc27103fcca": {
+"en": "I have to finish this report by Friday.",
+"kind": "sentence",
+"uz": "Bu hisobotni jumagacha tugatishim kerak."
+},
+"sc2df4d334b": {
+"en": "It is difficult to prove this theory.",
+"kind": "sentence",
+"uz": "Bu nazariyani isbotlash qiyin."
+},
+"sc2eb3b679a": {
+"en": "That can't be true.",
+"kind": "sentence",
+"uz": "Bu rost bo'lishi mumkin emas."
+},
+"sc30a5e0073": {
+"en": "I feel ill today.",
+"kind": "sentence",
+"uz": "Bugun o'zimni yomon his qilyapman."
+},
+"sc3246ec76b": {
+"en": "I like bread.",
+"kind": "sentence",
+"uz": "Men nonni yoqtiraman."
+},
+"sc32aa19c09": {
+"en": "Cross the bridge and turn right.",
+"kind": "sentence",
+"uz": "Ko'prikdan o'ting va o'ngga buriling."
+},
+"sc4b2b4eb7e": {
+"en": "Robots can do many boring jobs.",
+"kind": "sentence",
+"uz": "Robotlar ko'plab zerikarli ishlarni bajara oladi."
+},
+"sc540068fa7": {
+"en": "Can I pay by card?",
+"kind": "sentence",
+"uz": "Karta bilan to'lasam bo'ladimi?"
+},
+"sc5c8fb4dde": {
+"en": "Hello, how are you?",
+"kind": "sentence",
+"uz": "Salom, qalaysiz?"
+},
+"sc66439429c": {
+"en": "We go to the sea every summer.",
+"kind": "sentence",
+"uz": "Biz har yozda dengizga boramiz."
+},
+"sc6b6e87ffd": {
+"en": "The homework deadline is on Monday.",
+"kind": "sentence",
+"uz": "Uy vazifasi muddati dushanba kuni."
+},
+"sc71770c5bb": {
+"en": "Here is your money.",
+"kind": "sentence",
+"uz": "Mana pulingiz."
+},
+"sc759161688": {
+"en": "I won't forget.",
+"kind": "sentence",
+"uz": "Unutmayman."
+},
+"sc75b7fab30": {
+"en": "Freedom is a complex concept.",
+"kind": "sentence",
+"uz": "Erkinlik murakkab tushuncha."
+},
+"sc8725fd09c": {
+"en": "I need a high score for my visa.",
+"kind": "sentence",
+"uz": "Vizam uchun yuqori ball kerak."
+},
+"sc9b21adcc9": {
+"en": "My goal is to start my own business.",
+"kind": "sentence",
+"uz": "Maqsadim o'z biznesimni boshlash."
+},
+"scac05b565a": {
+"en": "This is my son.",
+"kind": "sentence",
+"uz": "Bu mening o'g'lim."
+},
+"scba2fa9bad": {
+"en": "You have to persevere to achieve your goals.",
+"kind": "sentence",
+"uz": "Maqsadlaringizga erishish uchun sabr bilan davom etishingiz kerak."
+},
+"scbf8659af4": {
+"en": "Yes, please.",
+"kind": "sentence",
+"uz": "Ha, iltimos."
+},
+"scc485660e3": {
+"en": "The forecast says it will be sunny.",
+"kind": "sentence",
+"uz": "Ob-havo ma'lumotiga ko'ra quyoshli bo'ladi."
+},
+"scc4b1a435e": {
+"en": "The government has introduced new measures.",
+"kind": "sentence",
+"uz": "Hukumat yangi choralarni joriy qildi."
+},
+"scccc3e72b0": {
+"en": "Is it ethical to use personal data in this way?",
+"kind": "sentence",
+"uz": "Shaxsiy ma'lumotlardan shu tarzda foydalanish axloqiymi?"
+},
+"scccdabb921": {
+"en": "This brand is very popular among teenagers.",
+"kind": "sentence",
+"uz": "Bu brend o'smirlar orasida juda mashhur."
+},
+"sccd76672cc": {
+"en": "My family is big.",
+"kind": "sentence",
+"uz": "Mening oilam katta."
+},
+"scd49fdc30e": {
+"en": "We must preserve our cultural heritage.",
+"kind": "sentence",
+"uz": "Madaniy merosimizni saqlab qolishimiz kerak."
+},
+"scfe75083cd": {
+"en": "They discovered a new type of bacteria.",
+"kind": "sentence",
+"uz": "Ular bakteriyaning yangi turini kashf qilishdi."
+},
+"scff1287c0e": {
+"en": "See you tomorrow.",
+"kind": "sentence",
+"uz": "Ertaga ko'rishguncha."
+},
+"sd049c102f8": {
+"en": "They played football after school.",
+"kind": "sentence",
+"uz": "Ular darsdan keyin futbol o'ynashdi."
+},
+"sd05cf4b84b": {
+"en": "Social media influences our opinions.",
+"kind": "sentence",
+"uz": "Ijtimoiy tarmoqlar fikrlarimizga ta'sir qiladi."
+},
+"sd0a9507f51": {
+"en": "She washes her face.",
+"kind": "sentence",
+"uz": "U yuzini yuvadi."
+},
+"sd13ef93850": {
+"en": "Under no circumstances should you share your password.",
+"kind": "sentence",
+"uz": "Hech qanday holatda parolingizni bermang."
+},
+"sd1620297ac": {
+"en": "I need two kilos of tomatoes.",
+"kind": "sentence",
+"uz": "Menga ikki kilo pomidor kerak."
+},
+"sd1792e2659": {
+"en": "The building was designed by a famous architect.",
+"kind": "sentence",
+"uz": "Bino mashhur me'mor tomonidan loyihalangan."
+},
+"sd25878fff3": {
+"en": "Let's take a photo!",
+"kind": "sentence",
+"uz": "Keling, surat olamiz!"
+},
+"sd2a395df7c": {
+"en": "He's shy at first, but very funny.",
+"kind": "sentence",
+"uz": "U avvaliga uyatchan, lekin juda kulgili."
+},
+"sd2c1943765": {
+"en": "His sister is young.",
+"kind": "sentence",
+"uz": "Uning singlisi yosh."
+},
+"sd3921682eb": {
+"en": "I revise my notes every evening.",
+"kind": "sentence",
+"uz": "Har kechqurun qaydlarimni takrorlayman."
+},
+"sd400bbc945": {
+"en": "Every country has its own customs.",
+"kind": "sentence",
+"uz": "Har bir mamlakatning o'z urf-odatlari bor."
+},
+"sd4054c2ce1": {
+"en": "There is a hospital on this street.",
+"kind": "sentence",
+"uz": "Bu ko'chada shifoxona bor."
+},
+"sd474348dca": {
+"en": "Our manager is on holiday this week.",
+"kind": "sentence",
+"uz": "Rahbarimiz bu hafta ta'tilda."
+},
+"sd48ba5e737": {
+"en": "Do you have a large one?",
+"kind": "sentence",
+"uz": "Kattarog'i bormi?"
+},
+"sd498880a17": {
+"en": "She said that she was tired.",
+"kind": "sentence",
+"uz": "U charchaganini aytdi."
+},
+"sd564c64bbb": {
+"en": "Is there a discount today?",
+"kind": "sentence",
+"uz": "Bugun chegirma bormi?"
+},
+"sd56bf970b2": {
+"en": "Good morning!",
+"kind": "sentence",
+"uz": "Xayrli tong!"
+},
+"sd5b95c9b6f": {
+"en": "I applied for a job at a bank.",
+"kind": "sentence",
+"uz": "Bankdagi ishga ariza topshirdim."
+},
+"sd5d64927d5": {
+"en": "If I were rich, I would travel the world.",
+"kind": "sentence",
+"uz": "Agar boy bo'lganimda, dunyo bo'ylab sayohat qilardim."
+},
+"sd6648a3902": {
+"en": "The research took more than ten years.",
+"kind": "sentence",
+"uz": "Tadqiqot o'n yildan ortiq vaqt oldi."
+},
+"sd67d946c75": {
+"en": "We have very similar interests.",
+"kind": "sentence",
+"uz": "Qiziqishlarimiz juda o'xshash."
+},
+"sd683669502": {
+"en": "He goes to work.",
+"kind": "sentence",
+"uz": "U ishga boradi."
+},
+"sd6f32a272a": {
+"en": "There are two chairs.",
+"kind": "sentence",
+"uz": "Ikkita stul bor."
+},
+"sd72d08d804": {
+"en": "We need to reduce our energy use.",
+"kind": "sentence",
+"uz": "Energiya sarfini kamaytirishimiz kerak."
+},
+"sd735172cf7": {
+"en": "Did you see my message?",
+"kind": "sentence",
+"uz": "Xabarimni ko'rdingizmi?"
+},
+"sd85e6a6473": {
+"en": "If I had studied harder, I would have passed.",
+"kind": "sentence",
+"uz": "Agar qattiqroq o'qiganimda, imtihondan o'tgan bo'lardim."
+},
+"sd97f0a3505": {
+"en": "Globalisation has had a huge impact on local cultures.",
+"kind": "sentence",
+"uz": "Globallashuv mahalliy madaniyatlarga katta ta'sir ko'rsatdi."
+},
+"sd99886f881": {
+"en": "The dog is big.",
+"kind": "sentence",
+"uz": "It katta."
+},
+"sda3ca2f626": {
+"en": "We met two years ago.",
+"kind": "sentence",
+"uz": "Biz ikki yil oldin tanishganmiz."
+},
+"sdad76cba2f": {
+"en": "She maintains that she did nothing wrong.",
+"kind": "sentence",
+"uz": "U hech qanday xato qilmaganini qat'iy ta'kidlaydi."
+},
+"sdb45bc9829": {
+"en": "I want juice.",
+"kind": "sentence",
+"uz": "Men sharbat xohlayman."
+},
+"sdb96f8c328": {
+"en": "Poor diet can lead to serious health problems.",
+"kind": "sentence",
+"uz": "Noto'g'ri ovqatlanish jiddiy sog'liq muammolariga olib kelishi mumkin."
+},
+"sdbdf6d4469": {
+"en": "You must obtain a visa before you travel.",
+"kind": "sentence",
+"uz": "Sayohatdan oldin viza olishingiz shart."
+},
+"sdbed52d862": {
+"en": "The poem was written in the fifteenth century.",
+"kind": "sentence",
+"uz": "She'r o'n beshinchi asrda yozilgan."
+},
+"sdc0751c4d3": {
+"en": "They were very tired.",
+"kind": "sentence",
+"uz": "Ular juda charchagan edi."
+},
+"sdc75b65970": {
+"en": "I tend to procrastinate when a task feels too big.",
+"kind": "sentence",
+"uz": "Vazifa juda katta tuyulsa, uni orqaga surishga moyilman."
+},
+"sdcf011ccef": {
+"en": "From an economic perspective, the plan makes sense.",
+"kind": "sentence",
+"uz": "Iqtisodiy nuqtai nazardan reja mantiqli."
+},
+"sdd2b8a15ab": {
+"en": "She wants rice.",
+"kind": "sentence",
+"uz": "U guruch xohlaydi."
+},
+"sdd75745cc5": {
+"en": "International cooperation is needed to tackle climate change.",
+"kind": "sentence",
+"uz": "Iqlim o'zgarishiga qarshi kurashish uchun xalqaro hamkorlik zarur."
+},
+"sdf78cceda9": {
+"en": "I want to buy bread.",
+"kind": "sentence",
+"uz": "Men non sotib olmoqchiman."
+},
+"sdfb3708453": {
+"en": "She is in the kitchen.",
+"kind": "sentence",
+"uz": "U oshxonada."
+},
+"sdfd30737f9": {
+"en": "Unemployment is a serious issue for young people.",
+"kind": "sentence",
+"uz": "Ishsizlik yoshlar uchun jiddiy muammo."
+},
+"se0459a7699": {
+"en": "Could you assist me with this application?",
+"kind": "sentence",
+"uz": "Ushbu ariza bo'yicha menga yordam bera olasizmi?"
+},
+"se0671bfb8f": {
+"en": "The main character is a young doctor.",
+"kind": "sentence",
+"uz": "Bosh qahramon yosh shifokor."
+},
+"se0c9945f42": {
+"en": "I use public transport to save money.",
+"kind": "sentence",
+"uz": "Pul tejash uchun jamoat transportidan foydalanaman."
+},
+"se1ae992549": {
+"en": "This book is better than the film.",
+"kind": "sentence",
+"uz": "Bu kitob filmdan yaxshiroq."
+},
+"se1ca37da4f": {
+"en": "The internet connection is very slow today.",
+"kind": "sentence",
+"uz": "Bugun internet ulanishi juda sekin."
+},
+"se1cb7b7691": {
+"en": "She eats a banana.",
+"kind": "sentence",
+"uz": "U banan yeydi."
+},
+"se1db8c6190": {
+"en": "The shop is near my house.",
+"kind": "sentence",
+"uz": "Do'kon uyim yaqinida."
+},
+"se1e3f47f02": {
+"en": "We need a more sustainable way of living.",
+"kind": "sentence",
+"uz": "Bizga barqarorroq turmush tarzi kerak."
+},
+"se206f0f6e9": {
+"en": "I spend too much time on social media.",
+"kind": "sentence",
+"uz": "Ijtimoiy tarmoqlarda juda ko'p vaqt o'tkazaman."
+},
+"se2317f3860": {
+"en": "I completely disagree with you.",
+"kind": "sentence",
+"uz": "Siz bilan umuman rozi emasman."
+},
+"se2fe4c2e94": {
+"en": "We arrive in London tomorrow.",
+"kind": "sentence",
+"uz": "Biz ertaga Londonga yetib boramiz."
+},
+"se30493a410": {
+"en": "There is still no cure for this disease.",
+"kind": "sentence",
+"uz": "Bu kasallikning hali ham davosi yo'q."
+},
+"se3a35756d4": {
+"en": "These policies are difficult to implement.",
+"kind": "sentence",
+"uz": "Bu siyosatlarni amalga oshirish qiyin."
+},
+"se3c8d48b4d": {
+"en": "Inequality between rich and poor countries is growing.",
+"kind": "sentence",
+"uz": "Boy va kambag'al davlatlar o'rtasidagi tengsizlik oshib bormoqda."
+},
+"se417b77bdb": {
+"en": "I can't afford a new car right now.",
+"kind": "sentence",
+"uz": "Hozir yangi mashinaga qurbim yetmaydi."
+},
+"se451beca75": {
+"en": "I have an interview tomorrow morning.",
+"kind": "sentence",
+"uz": "Ertaga ertalab suhbatim bor."
+},
+"se4c54b5f98": {
+"en": "I only have cash.",
+"kind": "sentence",
+"uz": "Menda faqat naqd pul bor."
+},
+"se5437530ef": {
+"en": "The problem appears to be getting worse.",
+"kind": "sentence",
+"uz": "Muammo og'irlashayotganga o'xshaydi."
+},
+"se599128380": {
+"en": "The sky is blue.",
+"kind": "sentence",
+"uz": "Osmon ko'k."
+},
+"se5b9090c83": {
+"en": "No sooner had we arrived than it started to rain.",
+"kind": "sentence",
+"uz": "Yetib kelishimiz bilanoq yomg'ir yog'a boshladi."
+},
+"se61b119189": {
+"en": "Their performance was amazing.",
+"kind": "sentence",
+"uz": "Ularning chiqishi ajoyib edi."
+},
+"se649e0ba7a": {
+"en": "The sun is hot.",
+"kind": "sentence",
+"uz": "Quyosh issiq."
+},
+"se6c25b8d64": {
+"en": "The number of visitors declined significantly.",
+"kind": "sentence",
+"uz": "Tashrif buyuruvchilar soni sezilarli darajada kamaydi."
+},
+"se727f3ebd6": {
+"en": "Start with a clear introduction.",
+"kind": "sentence",
+"uz": "Aniq kirish qismi bilan boshlang."
+},
+"se74848936c": {
+"en": "I like Sunday.",
+"kind": "sentence",
+"uz": "Men yakshanbani yoqtiraman."
+},
+"se83d04215b": {
+"en": "Never share your password.",
+"kind": "sentence",
+"uz": "Parolingizni hech kimga bermang."
+},
+"se8ac771824": {
+"en": "I see what you mean, but I'm not sure.",
+"kind": "sentence",
+"uz": "Nima demoqchiligingizni tushunaman, lekin ishonchim komil emas."
+},
+"se9b140810e": {
+"en": "I don't get enough sleep.",
+"kind": "sentence",
+"uz": "Men yetarlicha uxlamayman."
+},
+"se9b45840df": {
+"en": "The traffic was terrible this morning.",
+"kind": "sentence",
+"uz": "Bugun ertalab tirbandlik dahshatli edi."
+},
+"se9d907e7ee": {
+"en": "My house is big.",
+"kind": "sentence",
+"uz": "Mening uyim katta."
+},
+"sea1fa3eb29": {
+"en": "I need someone reliable for this job.",
+"kind": "sentence",
+"uz": "Bu ish uchun menga ishonchli odam kerak."
+},
+"seab289ad83": {
+"en": "It is arguably the best solution we have.",
+"kind": "sentence",
+"uz": "Bu, ehtimol, bizdagi eng yaxshi yechim."
+},
+"seb13d37250": {
+"en": "Is it possible to save money on a low salary?",
+"kind": "sentence",
+"uz": "Kam maosh bilan pul jamg'arish mumkinmi?"
+},
+"seb685dfd68": {
+"en": "I want to visit Samarkand.",
+"kind": "sentence",
+"uz": "Men Samarqandga borishni xohlayman."
+},
+"sebb4b60c08": {
+"en": "What do you eat for dinner?",
+"kind": "sentence",
+"uz": "Kechki ovqatga nima yeysiz?"
+},
+"secc47fe4b7": {
+"en": "Researchers analysed data from ten countries.",
+"kind": "sentence",
+"uz": "Tadqiqotchilar o'nta davlat ma'lumotlarini tahlil qilishdi."
+},
+"secdef109e1": {
+"en": "Wash your hands.",
+"kind": "sentence",
+"uz": "Qo'lingizni yuving."
+},
+"sed17bea7b0": {
+"en": "She is the most intelligent student in the class.",
+"kind": "sentence",
+"uz": "U sinfdagi eng aqlli o'quvchi."
+},
+"sede0d0d28c": {
+"en": "The metro is fast.",
+"kind": "sentence",
+"uz": "Metro tez."
+},
+"see724df24f": {
+"en": "Do you drink milk?",
+"kind": "sentence",
+"uz": "Siz sut ichasizmi?"
+},
+"sef4970775d": {
+"en": "This is her son.",
+"kind": "sentence",
+"uz": "Bu uning o'g'li."
+},
+"sef7815ed4e": {
+"en": "Smart phones are very useful.",
+"kind": "sentence",
+"uz": "Smartfonlar juda foydali."
+},
+"sefa4272401": {
+"en": "Fake news spreads faster than the truth.",
+"kind": "sentence",
+"uz": "Soxta yangilik haqiqatdan tezroq tarqaladi."
+},
+"sf156fa72c8": {
+"en": "Here is your change.",
+"kind": "sentence",
+"uz": "Mana qaytimingiz."
+},
+"sf1735b69b9": {
+"en": "What size are you?",
+"kind": "sentence",
+"uz": "O'lchamingiz qanday?"
+},
+"sf17d06d6e7": {
+"en": "We've run out of time.",
+"kind": "sentence",
+"uz": "Vaqtimiz tugab qoldi."
+},
+"sf1cdeed5d1": {
+"en": "The minister denied the reports.",
+"kind": "sentence",
+"uz": "Vazir xabarlarni rad etdi."
+},
+"sf390658559": {
+"en": "Here is your key.",
+"kind": "sentence",
+"uz": "Mana kalitingiz."
+},
+"sf3dab920b3": {
+"en": "It's quiet in the library.",
+"kind": "sentence",
+"uz": "Kutubxonada jimjit."
+},
+"sf3e0b920ff": {
+"en": "My number is twenty.",
+"kind": "sentence",
+"uz": "Mening raqamim yigirma."
+},
+"sf443457b9f": {
+"en": "He told a joke to break the ice.",
+"kind": "sentence",
+"uz": "U muzni eritish uchun hazil aytdi."
+},
+"sf4bfd7e5cf": {
+"en": "Cultural diversity makes cities more interesting.",
+"kind": "sentence",
+"uz": "Madaniy xilma-xillik shaharlarni qiziqarliroq qiladi."
+},
+"sf4de976718": {
+"en": "Living in the suburbs is quieter.",
+"kind": "sentence",
+"uz": "Shahar chekkasida yashash tinchroq."
+},
+"sf5947cb9bb": {
+"en": "He took out a loan to buy a flat.",
+"kind": "sentence",
+"uz": "U kvartira olish uchun kredit oldi."
+},
+"sf6429fe0f1": {
+"en": "What is your name?",
+"kind": "sentence",
+"uz": "Ismingiz nima?"
+},
+"sf718620e6b": {
+"en": "The plot was too complicated for me.",
+"kind": "sentence",
+"uz": "Syujet men uchun juda murakkab edi."
+},
+"sf770d38b01": {
+"en": "Resilient people recover quickly from failure.",
+"kind": "sentence",
+"uz": "Chidamli odamlar muvaffaqiyatsizlikdan tez o'ziga keladi."
+},
+"sf8cd2c38a2": {
+"en": "I hurt my leg yesterday.",
+"kind": "sentence",
+"uz": "Kecha oyog'imni og'ritib oldim."
+},
+"sf8d83f2a58": {
+"en": "Is the museum far from here?",
+"kind": "sentence",
+"uz": "Muzey bu yerdan uzoqmi?"
+},
+"sf8ea46e833": {
+"en": "Imagine a city without cars.",
+"kind": "sentence",
+"uz": "Mashinasiz shaharni tasavvur qiling."
+},
+"sfa2dabeb34": {
+"en": "The company made a huge profit this year.",
+"kind": "sentence",
+"uz": "Kompaniya bu yil katta foyda ko'rdi."
+},
+"sfa506c4885": {
+"en": "Please contact us regarding your order.",
+"kind": "sentence",
+"uz": "Buyurtmangizga oid biz bilan bog'laning."
+},
+"sfa81f8329f": {
+"en": "These shoes are too small.",
+"kind": "sentence",
+"uz": "Bu poyabzal juda kichik."
+},
+"sfabb6f4aad": {
+"en": "Air pollution is a big problem in big cities.",
+"kind": "sentence",
+"uz": "Havo ifloslanishi katta shaharlarda jiddiy muammo."
+},
+"sfafa77963a": {
+"en": "Where is the bathroom?",
+"kind": "sentence",
+"uz": "Hammom qayerda?"
+},
+"sfb8b8bf5c3": {
+"en": "We'll look into the problem immediately.",
+"kind": "sentence",
+"uz": "Muammoni darhol o'rganib chiqamiz."
+},
+"sfc05a94044": {
+"en": "She works in a hospital.",
+"kind": "sentence",
+"uz": "U shifoxonada ishlaydi."
+},
+"sfc08e555fb": {
+"en": "He turned down the offer politely.",
+"kind": "sentence",
+"uz": "U taklifni xushmuomalalik bilan rad etdi."
+},
+"sfc52478cb6": {
+"en": "I have two friends.",
+"kind": "sentence",
+"uz": "Mening ikkita do'stim bor."
+},
+"sfc5999bfa8": {
+"en": "She is going to call you.",
+"kind": "sentence",
+"uz": "U sizga qo'ng'iroq qilmoqchi."
+},
+"sfca0d50ad0": {
+"en": "Let's keep in touch!",
+"kind": "sentence",
+"uz": "Aloqada bo'laylik!"
+},
+"sfdddaf6680": {
+"en": "Close the door.",
+"kind": "sentence",
+"uz": "Eshikni yoping."
+},
+"sfddf23d9d9": {
+"en": "Online privacy is becoming harder to protect.",
+"kind": "sentence",
+"uz": "Internetdagi shaxsiy daxlsizlikni himoya qilish qiyinlashmoqda."
+},
+"sfe99499473": {
+"en": "Where are you from?",
+"kind": "sentence",
+"uz": "Siz qayerdansiz?"
+},
+"sfec30fece5": {
+"en": "My holiday starts next week.",
+"kind": "sentence",
+"uz": "Ta'tilim keyingi hafta boshlanadi."
+},
+"sfef03c9533": {
+"en": "Don't be lazy, get up!",
+"kind": "sentence",
+"uz": "Dangasalik qilma, tur!"
+},
+"sfef7a7be6e": {
+"en": "English is used all over the world.",
+"kind": "sentence",
+"uz": "Ingliz tili butun dunyoda ishlatiladi."
+},
+"sffa643ce92": {
+"en": "He must be very rich.",
+"kind": "sentence",
+"uz": "U juda boy bo'lsa kerak."
+},
+"sffe1442a2f": {
+"en": "I am from Uzbekistan.",
+"kind": "sentence",
+"uz": "Men O'zbekistondanman."
+},
+"t075ef334a1": {
+"en": "Bozorda",
+"kind": "lesson_title",
+"uz": "Bozorda"
+},
+"t09560a9f5e": {
+"en": "Nisbiy gaplar",
+"kind": "lesson_title",
+"uz": "Nisbiy gaplar"
+},
+"t102ae2397d": {
+"en": "Raqamlar 1–10",
+"kind": "lesson_title",
+"uz": "Raqamlar 1–10"
+},
+"t14dd07251b": {
+"en": "To'lov",
+"kind": "lesson_title",
+"uz": "To'lov"
+},
+"t16998cdf01": {
+"en": "Universitet",
+"kind": "lesson_title",
+"uz": "Universitet"
+},
+"t170df9e8d8": {
+"en": "Savol va inkor",
+"kind": "lesson_title",
+"uz": "Savol va inkor"
+},
+"t17462ccf72": {
+"en": "Rasmiy va norasmiy",
+"kind": "lesson_title",
+"uz": "Rasmiy va norasmiy"
+},
+"t189d71d9e4": {
+"en": "Ertalab",
+"kind": "lesson_title",
+"uz": "Ertalab"
+},
+"t1c2c9b52ce": {
+"en": "Mehmonxonada",
+"kind": "lesson_title",
+"uz": "Mehmonxonada"
+},
+"t1c7fee6cc4": {
+"en": "Argument and opinion",
+"kind": "title",
+"uz": "Bahs va fikr"
+},
+"t1e20afed99": {
+"en": "Kiyimlar",
+"kind": "lesson_title",
+"uz": "Kiyimlar"
+},
+"t2285b636b4": {
+"en": "Bor va yo'q",
+"kind": "lesson_title",
+"uz": "Bor va yo'q"
+},
+"t23f89d46c2": {
+"en": "Ob-havo va rejalar",
+"kind": "lesson_title",
+"uz": "Ob-havo va rejalar"
+},
+"t2421c8f6d9": {
+"en": "Ertalab va kechqurun",
+"kind": "lesson_title",
+"uz": "Ertalab va kechqurun"
+},
+"t2558ef968d": {
+"en": "Tana a'zolari",
+"kind": "lesson_title",
+"uz": "Tana a'zolari"
+},
+"t27a2056fcc": {
+"en": "Aeroportda",
+"kind": "lesson_title",
+"uz": "Aeroportda"
+},
+"t2808d71518": {
+"en": "Modal fe'llar (taxmin)",
+"kind": "lesson_title",
+"uz": "Modal fe'llar (taxmin)"
+},
+"t2928b4ac90": {
+"en": "Texnologiya va axloq",
+"kind": "lesson_title",
+"uz": "Texnologiya va axloq"
+},
+"t2b80f09163": {
+"en": "Will",
+"kind": "lesson_title",
+"uz": "Will"
+},
+"t2c4dbe365b": {
+"en": "O'lcham va rang",
+"kind": "lesson_title",
+"uz": "O'lcham va rang"
+},
+"t2cac5eeb14": {
+"en": "Uchinchi shart",
+"kind": "lesson_title",
+"uz": "Uchinchi shart"
+},
+"t2ddc66a597": {
+"en": "Yechimlar taklif qilish",
+"kind": "lesson_title",
+"uz": "Yechimlar taklif qilish"
+},
+"t2fb6419a1a": {
+"en": "Kasblar",
+"kind": "lesson_title",
+"uz": "Kasblar"
+},
+"t325d191c4d": {
+"en": "Bo'sh vaqt",
+"kind": "lesson_title",
+"uz": "Bo'sh vaqt"
+},
+"t33d10db823": {
+"en": "Barqarorlik",
+"kind": "lesson_title",
+"uz": "Barqarorlik"
+},
+"t358c9092f1": {
+"en": "Taqqoslash",
+"kind": "lesson_title",
+"uz": "Taqqoslash"
+},
+"t35cd86affb": {
+"en": "Numbers and time",
+"kind": "title",
+"uz": "Raqamlar va vaqt"
+},
+"t3d09402ee9": {
+"en": "Uy hayvonlari",
+"kind": "lesson_title",
+"uz": "Uy hayvonlari"
+},
+"t40d23cb5b9": {
+"en": "Present perfect",
+"kind": "lesson_title",
+"uz": "Present perfect"
+},
+"t4137ece6a4": {
+"en": "Oshxonada",
+"kind": "lesson_title",
+"uz": "Oshxonada"
+},
+"t44581bcce4": {
+"en": "People and psychology",
+"kind": "title",
+"uz": "Inson va psixologiya"
+},
+"t4508427aba": {
+"en": "The past",
+"kind": "title",
+"uz": "O'tgan kunlar"
+},
+"t480cd409eb": {
+"en": "Xonalar",
+"kind": "lesson_title",
+"uz": "Xonalar"
+},
+"t49c1fbbc43": {
+"en": "Aka-uka va opa-singil",
+"kind": "lesson_title",
+"uz": "Aka-uka va opa-singil"
+},
+"t4a5213e1ba": {
+"en": "Ranglar",
+"kind": "lesson_title",
+"uz": "Ranglar"
+},
+"t4a6750cc2d": {
+"en": "Xulosa chiqarish",
+"kind": "lesson_title",
+"uz": "Xulosa chiqarish"
+},
+"t4c05ae2ec3": {
+"en": "Insho yozish",
+"kind": "lesson_title",
+"uz": "Insho yozish"
+},
+"t4fc57f6ff5": {
+"en": "Taklif qilish",
+"kind": "lesson_title",
+"uz": "Taklif qilish"
+},
+"t51ae6320b0": {
+"en": "Stress va baxt",
+"kind": "lesson_title",
+"uz": "Stress va baxt"
+},
+"t56f1374ae8": {
+"en": "Yo'nalish va xarita",
+"kind": "lesson_title",
+"uz": "Yo'nalish va xarita"
+},
+"t590de415b5": {
+"en": "Health",
+"kind": "title",
+"uz": "Sog'liq"
+},
+"t59e979a22b": {
+"en": "Sog'lom turmush",
+"kind": "lesson_title",
+"uz": "Sog'lom turmush"
+},
+"t5d1b9c0e51": {
+"en": "Relationships",
+"kind": "title",
+"uz": "Munosabatlar"
+},
+"t5d87d405ac": {
+"en": "Fasllar va ob-havo",
+"kind": "lesson_title",
+"uz": "Fasllar va ob-havo"
+},
+"t5fc405e48c": {
+"en": "Yoqtiraman",
+"kind": "lesson_title",
+"uz": "Yoqtiraman"
+},
+"t60a8be3a78": {
+"en": "Ishda va o'qishda",
+"kind": "lesson_title",
+"uz": "Ishda va o'qishda"
+},
+"t6133696800": {
+"en": "Science and discovery",
+"kind": "title",
+"uz": "Fan va kashfiyotlar"
+},
+"t653bdf85d9": {
+"en": "Noto'g'ri fe'llar",
+"kind": "lesson_title",
+"uz": "Noto'g'ri fe'llar"
+},
+"t6568ed6e95": {
+"en": "Globallashuv",
+"kind": "lesson_title",
+"uz": "Globallashuv"
+},
+"t65a422c001": {
+"en": "Biznes",
+"kind": "lesson_title",
+"uz": "Biznes"
+},
+"t66784b9d5a": {
+"en": "Kollokatsiyalar",
+"kind": "lesson_title",
+"uz": "Kollokatsiyalar"
+},
+"t6830bfa0d7": {
+"en": "Money and the economy",
+"kind": "title",
+"uz": "Pul va iqtisod"
+},
+"t6994c667b7": {
+"en": "Ismingiz nima?",
+"kind": "lesson_title",
+"uz": "Ismingiz nima?"
+},
+"t6b85a899f5": {
+"en": "Sun'iy intellekt",
+"kind": "lesson_title",
+"uz": "Sun'iy intellekt"
+},
+"t7107ebee1c": {
+"en": "Kechqurun",
+"kind": "lesson_title",
+"uz": "Kechqurun"
+},
+"t7a911ce676": {
+"en": "Tadqiqot",
+"kind": "lesson_title",
+"uz": "Tadqiqot"
+},
+"t7b452bcbb1": {
+"en": "Work and careers",
+"kind": "title",
+"uz": "Ish va kasb"
+},
+"t7cc4768ec9": {
+"en": "Raqamlar 11–20",
+"kind": "lesson_title",
+"uz": "Raqamlar 11–20"
+},
+"t7e7d70633e": {
+"en": "Meros",
+"kind": "lesson_title",
+"uz": "Meros"
+},
+"t85116ccca0": {
+"en": "Qalaysiz?",
+"kind": "lesson_title",
+"uz": "Qalaysiz?"
+},
+"t865514fd10": {
+"en": "Technology",
+"kind": "title",
+"uz": "Texnologiya"
+},
+"t8820181b47": {
+"en": "Travel",
+"kind": "title",
+"uz": "Sayohat"
+},
+"t89993cba32": {
+"en": "Going to",
+"kind": "lesson_title",
+"uz": "Going to"
+},
+"t8bc65d4a76": {
+"en": "Onlayn o'qish",
+"kind": "lesson_title",
+"uz": "Onlayn o'qish"
+},
+"t8f70bebe1d": {
+"en": "Tabiat",
+"kind": "lesson_title",
+"uz": "Tabiat"
+},
+"t8fd8640781": {
+"en": "Hafta kunlari",
+"kind": "lesson_title",
+"uz": "Hafta kunlari"
+},
+"t915458d5d6": {
+"en": "Inversiya",
+"kind": "lesson_title",
+"uz": "Inversiya"
+},
+"t923b0ffee1": {
+"en": "O'qish odatlari",
+"kind": "lesson_title",
+"uz": "O'qish odatlari"
+},
+"t948921d809": {
+"en": "Society and cities",
+"kind": "title",
+"uz": "Jamiyat va shahar"
+},
+"t95876aa748": {
+"en": "To'g'ri fe'llar",
+"kind": "lesson_title",
+"uz": "To'g'ri fe'llar"
+},
+"t97d7e28d9a": {
+"en": "Plans",
+"kind": "title",
+"uz": "Rejalar"
+},
+"t9a5378ff0a": {
+"en": "Passiv nisbat",
+"kind": "lesson_title",
+"uz": "Passiv nisbat"
+},
+"t9a6a701f32": {
+"en": "Motivatsiya",
+"kind": "lesson_title",
+"uz": "Motivatsiya"
+},
+"t9ad0c7d9d7": {
+"en": "Fikrni kuchli bildirish",
+"kind": "lesson_title",
+"uz": "Fikrni kuchli bildirish"
+},
+"t9be22ab13c": {
+"en": "Kosmos",
+"kind": "lesson_title",
+"uz": "Kosmos"
+},
+"ta0b5a4b394": {
+"en": "Clothes and shopping",
+"kind": "title",
+"uz": "Kiyim va xarid"
+},
+"ta2007904e2": {
+"en": "Shart gaplar",
+"kind": "lesson_title",
+"uz": "Shart gaplar"
+},
+"ta2dc6e04a5": {
+"en": "Salom!",
+"kind": "lesson_title",
+"uz": "Salom!"
+},
+"ta463684825": {
+"en": "Joylar",
+"kind": "lesson_title",
+"uz": "Joylar"
+},
+"ta55cc6ead1": {
+"en": "Ta'tilda",
+"kind": "lesson_title",
+"uz": "Ta'tilda"
+},
+"ta709c88a06": {
+"en": "Musiqa va san'at",
+"kind": "lesson_title",
+"uz": "Musiqa va san'at"
+},
+"ta7389a6d85": {
+"en": "Men va sen",
+"kind": "lesson_title",
+"uz": "Men va sen"
+},
+"tac0b26b0cd": {
+"en": "Ijtimoiy muammolar",
+"kind": "lesson_title",
+"uz": "Ijtimoiy muammolar"
+},
+"tad3db2045b": {
+"en": "Greetings",
+"kind": "title",
+"uz": "Salomlashish"
+},
+"tad49d1603b": {
+"en": "Maslahat berish",
+"kind": "lesson_title",
+"uz": "Maslahat berish"
+},
+"tae3d872f3c": {
+"en": "Do'konda",
+"kind": "lesson_title",
+"uz": "Do'konda"
+},
+"taf4eba22a3": {
+"en": "Sabab va oqibat",
+"kind": "lesson_title",
+"uz": "Sabab va oqibat"
+},
+"tafb9159800": {
+"en": "Academic English",
+"kind": "title",
+"uz": "Akademik ingliz tili"
+},
+"tb0120fff71": {
+"en": "Uydagi narsalar",
+"kind": "lesson_title",
+"uz": "Uydagi narsalar"
+},
+"tb04b8051ea": {
+"en": "The environment",
+"kind": "title",
+"uz": "Atrof-muhit"
+},
+"tb378323a5b": {
+"en": "Ifloslanish",
+"kind": "lesson_title",
+"uz": "Ifloslanish"
+},
+"tb57b7d7e62": {
+"en": "Education",
+"kind": "title",
+"uz": "Ta'lim"
+},
+"tb5a51d9672": {
+"en": "Yangiliklar",
+"kind": "lesson_title",
+"uz": "Yangiliklar"
+},
+"tb918e231b8": {
+"en": "Iqlim",
+"kind": "lesson_title",
+"uz": "Iqlim"
+},
+"tbb472c8a1f": {
+"en": "Idioms and nuance",
+"kind": "title",
+"uz": "Iboralar va nozik til"
+},
+"tbc964814b9": {
+"en": "Reklama",
+"kind": "lesson_title",
+"uz": "Reklama"
+},
+"tbca8005233": {
+"en": "Kundalik iboralar",
+"kind": "lesson_title",
+"uz": "Kundalik iboralar"
+},
+"tbd998c378b": {
+"en": "Bobo va buvi",
+"kind": "lesson_title",
+"uz": "Bobo va buvi"
+},
+"tbe06e0d517": {
+"en": "Tibbiyot",
+"kind": "lesson_title",
+"uz": "Tibbiyot"
+},
+"tbe4e151c6f": {
+"en": "Mevalar",
+"kind": "lesson_title",
+"uz": "Mevalar"
+},
+"tc543c94ebf": {
+"en": "Fikr bildirish",
+"kind": "lesson_title",
+"uz": "Fikr bildirish"
+},
+"tc5a06ebda4": {
+"en": "Ehtiyotkor til",
+"kind": "lesson_title",
+"uz": "Ehtiyotkor til"
+},
+"tc6074ca3fe": {
+"en": "Yo'l so'rash",
+"kind": "lesson_title",
+"uz": "Yo'l so'rash"
+},
+"tc69cc02044": {
+"en": "Ichimliklar",
+"kind": "lesson_title",
+"uz": "Ichimliklar"
+},
+"tc8028cedc8": {
+"en": "Ofisda",
+"kind": "lesson_title",
+"uz": "Ofisda"
+},
+"tc8205c7636": {
+"en": "Internet",
+"kind": "lesson_title",
+"uz": "Internet"
+},
+"tc977c4b086": {
+"en": "Frazali fe'llar",
+"kind": "lesson_title",
+"uz": "Frazali fe'llar"
+},
+"tc9e5fa2d9a": {
+"en": "In the city",
+"kind": "title",
+"uz": "Shaharda"
+},
+"tcc766c20f6": {
+"en": "Xarakter",
+"kind": "lesson_title",
+"uz": "Xarakter"
+},
+"tcec812f9f6": {
+"en": "About me",
+"kind": "title",
+"uz": "Men haqimda"
+},
+"td01667348c": {
+"en": "Kino va kitob",
+"kind": "lesson_title",
+"uz": "Kino va kitob"
+},
+"td058116483": {
+"en": "Madaniy farqlar",
+"kind": "lesson_title",
+"uz": "Madaniy farqlar"
+},
+"td1c3a33799": {
+"en": "Qarama-qarshilik",
+"kind": "lesson_title",
+"uz": "Qarama-qarshilik"
+},
+"td4dfbacdeb": {
+"en": "Family",
+"kind": "title",
+"uz": "Oila"
+},
+"td54c037df6": {
+"en": "Culture and the arts",
+"kind": "title",
+"uz": "Madaniyat va san'at"
+},
+"td6a2a221de": {
+"en": "Kecha",
+"kind": "lesson_title",
+"uz": "Kecha"
+},
+"td6e0ac54cd": {
+"en": "Ota-onam",
+"kind": "lesson_title",
+"uz": "Ota-onam"
+},
+"td707d1b781": {
+"en": "O'zlashtirma gap",
+"kind": "lesson_title",
+"uz": "O'zlashtirma gap"
+},
+"tdb6d548a9a": {
+"en": "Shaxsiy moliya",
+"kind": "lesson_title",
+"uz": "Shaxsiy moliya"
+},
+"tdba08b2774": {
+"en": "Shahar hayoti",
+"kind": "lesson_title",
+"uz": "Shahar hayoti"
+},
+"tdc33f2438d": {
+"en": "Daily life",
+"kind": "title",
+"uz": "Kundalik hayot"
+},
+"tdcb0d87af2": {
+"en": "Biz nima qila olamiz",
+"kind": "lesson_title",
+"uz": "Biz nima qila olamiz"
+},
+"tde2d7c2394": {
+"en": "Iqtisodiyot",
+"kind": "lesson_title",
+"uz": "Iqtisodiyot"
+},
+"tde871ce989": {
+"en": "Hissiyotlar",
+"kind": "lesson_title",
+"uz": "Hissiyotlar"
+},
+"te282e3ac0d": {
+"en": "Global issues",
+"kind": "title",
+"uz": "Global muammolar"
+},
+"te4008a3e7f": {
+"en": "Soat necha?",
+"kind": "lesson_title",
+"uz": "Soat necha?"
+},
+"te44bed5d91": {
+"en": "Do'stlik",
+"kind": "lesson_title",
+"uz": "Do'stlik"
+},
+"te6f33f747d": {
+"en": "Odamlarni tasvirlash",
+"kind": "lesson_title",
+"uz": "Odamlarni tasvirlash"
+},
+"te707b8bf04": {
+"en": "Smartfonlar",
+"kind": "lesson_title",
+"uz": "Smartfonlar"
+},
+"te91d4fc354": {
+"en": "Shifokorda",
+"kind": "lesson_title",
+"uz": "Shifokorda"
+},
+"tea279a56e0": {
+"en": "Qayerdansiz?",
+"kind": "lesson_title",
+"uz": "Qayerdansiz?"
+},
+"tece5eb1867": {
+"en": "Kelajak kasbi",
+"kind": "lesson_title",
+"uz": "Kelajak kasbi"
+},
+"tef88fc5494": {
+"en": "Akademik so'z boyligi",
+"kind": "lesson_title",
+"uz": "Akademik so'z boyligi"
+},
+"tf042a074da": {
+"en": "Ishga kirish",
+"kind": "lesson_title",
+"uz": "Ishga kirish"
+},
+"tf5b319a6e7": {
+"en": "Media and news",
+"kind": "title",
+"uz": "OAV va yangiliklar"
+},
+"tf5f0c488ed": {
+"en": "Transport",
+"kind": "lesson_title",
+"uz": "Transport"
+},
+"tf7602f3405": {
+"en": "Grafiklarni tasvirlash",
+"kind": "lesson_title",
+"uz": "Grafiklarni tasvirlash"
+},
+"tf81efc4032": {
+"en": "My home",
+"kind": "title",
+"uz": "Uyim"
+},
+"tf9f92cee35": {
+"en": "Ikkinchi shart",
+"kind": "lesson_title",
+"uz": "Ikkinchi shart"
+},
+"tfc0d2d43af": {
+"en": "Food and drink",
+"kind": "title",
+"uz": "Ovqat va ichimlik"
+},
+"w00035e6e2a": {
+"en": "launch",
+"kind": "word",
+"uz": "uchirmoq"
+},
+"w005499fb11": {
+"en": "table",
+"kind": "word",
+"uz": "stol"
+},
+"w00b9613ad8": {
+"en": "lead to",
+"kind": "word",
+"uz": "olib kelmoq"
+},
+"w01546c04e2": {
+"en": "online",
+"kind": "word",
+"uz": "onlayn"
+},
+"w0220d36d75": {
+"en": "could",
+"kind": "word",
+"uz": "...a olardi"
+},
+"w02370157e6": {
+"en": "practice",
+"kind": "word",
+"uz": "mashq qilmoq"
+},
+"w02956f9e6e": {
+"en": "an",
+"kind": "word",
+"uz": "bitta (unli oldidan)"
+},
+"w02ae781bcf": {
+"en": "exercise",
+"kind": "word",
+"uz": "jismoniy mashq"
+},
+"w02da273b88": {
+"en": "prepare",
+"kind": "word",
+"uz": "tayyorlanmoq"
+},
+"w02eea61966": {
+"en": "screen",
+"kind": "word",
+"uz": "ekran"
+},
+"w032d1d7b6c": {
+"en": "assert",
+"kind": "word",
+"uz": "ta'kidlamoq"
+},
+"w034d67fb32": {
+"en": "design",
+"kind": "word",
+"uz": "loyihalamoq"
+},
+"w03a703ab72": {
+"en": "far",
+"kind": "word",
+"uz": "uzoq"
+},
+"w04c55b1cef": {
+"en": "diversity",
+"kind": "word",
+"uz": "xilma-xillik"
+},
+"w052b40e622": {
+"en": "preserve",
+"kind": "word",
+"uz": "saqlab qolmoq"
+},
+"w058ee7b586": {
+"en": "phone",
+"kind": "word",
+"uz": "telefon"
+},
+"w05d608e33e": {
+"en": "hardly",
+"kind": "word",
+"uz": "deyarli ... emas"
+},
+"w061947288e": {
+"en": "flight",
+"kind": "word",
+"uz": "parvoz"
+},
+"w064cac9a1a": {
+"en": "film",
+"kind": "word",
+"uz": "film"
+},
+"w0652543430": {
+"en": "sleep",
+"kind": "word",
+"uz": "uxlamoq"
+},
+"w068a016ff5": {
+"en": "improve",
+"kind": "word",
+"uz": "yaxshilamoq"
+},
+"w08255b9bc4": {
+"en": "key",
+"kind": "word",
+"uz": "kalit"
+},
+"w084aafc7a3": {
+"en": "size",
+"kind": "word",
+"uz": "o'lcham"
+},
+"w08a0b89edc": {
+"en": "draw a conclusion",
+"kind": "word",
+"uz": "xulosa chiqarmoq"
+},
+"w08e622188c": {
+"en": "money",
+"kind": "word",
+"uz": "pul"
+},
+"w08e9919445": {
+"en": "ambitious",
+"kind": "word",
+"uz": "intiluvchan"
+},
+"w09658e4d57": {
+"en": "lazy",
+"kind": "word",
+"uz": "dangasa"
+},
+"w09fe2be57a": {
+"en": "one",
+"kind": "word",
+"uz": "bir"
+},
+"w0a698eb218": {
+"en": "delicious",
+"kind": "word",
+"uz": "mazali"
+},
+"w0ad0a3b245": {
+"en": "purchase",
+"kind": "word",
+"uz": "xarid qilmoq"
+},
+"w0aec5d3943": {
+"en": "as soon as",
+"kind": "word",
+"uz": "...shi bilanoq"
+},
+"w0b3e357f7c": {
+"en": "salary",
+"kind": "word",
+"uz": "maosh"
+},
+"w0b6b16ab15": {
+"en": "consumption",
+"kind": "word",
+"uz": "iste'mol"
+},
+"w0bbd0dabcf": {
+"en": "I",
+"kind": "word",
+"uz": "men"
+},
+"w0c410d4d7f": {
+"en": "umbrella",
+"kind": "word",
+"uz": "soyabon"
+},
+"w0c6c1b27c8": {
+"en": "he",
+"kind": "word",
+"uz": "u (o'g'il bola)"
+},
+"w0d7436dded": {
+"en": "animal",
+"kind": "word",
+"uz": "hayvon"
+},
+"w0d7e0860df": {
+"en": "manager",
+"kind": "word",
+"uz": "rahbar"
+},
+"w0de2a54c94": {
+"en": "performance",
+"kind": "word",
+"uz": "chiqish / ijro"
+},
+"w0e748f5c1a": {
+"en": "ate",
+"kind": "word",
+"uz": "yedi"
+},
+"w0ed6567eeb": {
+"en": "rubbish",
+"kind": "word",
+"uz": "chiqindi"
+},
+"w0f1fc1b530": {
+"en": "break the ice",
+"kind": "word",
+"uz": "muzni eritmoq (tanishuvda)"
+},
+"w0f99aea2e4": {
+"en": "produce",
+"kind": "word",
+"uz": "ishlab chiqarmoq"
+},
+"w0fa2337bcd": {
+"en": "name",
+"kind": "word",
+"uz": "ism"
+},
+"w10181274b4": {
+"en": "her",
+"kind": "word",
+"uz": "uning (ayol)"
+},
+"w10523cb2d0": {
+"en": "house",
+"kind": "word",
+"uz": "uy"
+},
+"w1103e99ac1": {
+"en": "likely",
+"kind": "word",
+"uz": "ehtimoli bor"
+},
+"w1149d87d64": {
+"en": "eat",
+"kind": "word",
+"uz": "yemoq"
+},
+"w11854aecf1": {
+"en": "scarcity",
+"kind": "word",
+"uz": "tanqislik"
+},
+"w1194923659": {
+"en": "advertisement",
+"kind": "word",
+"uz": "reklama"
+},
+"w11ec06abbb": {
+"en": "sister",
+"kind": "word",
+"uz": "opa / singil"
+},
+"w12b82a5f1a": {
+"en": "dinner",
+"kind": "word",
+"uz": "kechki ovqat"
+},
+"w12cf50ddf0": {
+"en": "dress",
+"kind": "word",
+"uz": "ayollar ko'ylagi"
+},
+"w13215272fb": {
+"en": "two",
+"kind": "word",
+"uz": "ikki"
+},
+"w136fff9818": {
+"en": "overwhelmed",
+"kind": "word",
+"uz": "og'irlik ostida qolgan"
+},
+"w1384961539": {
+"en": "never",
+"kind": "word",
+"uz": "hech qachon"
+},
+"w14262ac045": {
+"en": "small",
+"kind": "word",
+"uz": "kichik"
+},
+"w1452a226f4": {
+"en": "focus",
+"kind": "word",
+"uz": "diqqat qaratmoq"
+},
+"w14ce040e4d": {
+"en": "did",
+"kind": "word",
+"uz": "(o'tgan zamon yordamchisi)"
+},
+"w15101fea22": {
+"en": "train",
+"kind": "word",
+"uz": "poyezd"
+},
+"w1529368278": {
+"en": "deadline",
+"kind": "word",
+"uz": "topshirish muddati"
+},
+"w1562907d15": {
+"en": "tradition",
+"kind": "word",
+"uz": "an'ana"
+},
+"w1585608bbf": {
+"en": "visited",
+"kind": "word",
+"uz": "borib keldi"
+},
+"w1597700db4": {
+"en": "take responsibility",
+"kind": "word",
+"uz": "mas'uliyatni olmoq"
+},
+"w16107c5885": {
+"en": "habit",
+"kind": "word",
+"uz": "odat"
+},
+"w170bc0c292": {
+"en": "excuse me",
+"kind": "word",
+"uz": "kechirasiz (murojaat)"
+},
+"w179d7583bb": {
+"en": "yesterday",
+"kind": "word",
+"uz": "kecha"
+},
+"w1871b96374": {
+"en": "course",
+"kind": "word",
+"uz": "kurs"
+},
+"w18ba735dc6": {
+"en": "forecast",
+"kind": "word",
+"uz": "ob-havo ma'lumoti"
+},
+"w190867eb3e": {
+"en": "price",
+"kind": "word",
+"uz": "narx"
+},
+"w19c770ad5d": {
+"en": "tomato",
+"kind": "word",
+"uz": "pomidor"
+},
+"w19ef4f97eb": {
+"en": "fifteen",
+"kind": "word",
+"uz": "o'n besh"
+},
+"w1a381520be": {
+"en": "spend",
+"kind": "word",
+"uz": "sarflamoq"
+},
+"w1a5bbd7e4e": {
+"en": "watch",
+"kind": "word",
+"uz": "tomosha qilmoq"
+},
+"w1aaec88374": {
+"en": "ticket",
+"kind": "word",
+"uz": "chipta"
+},
+"w1b7aade176": {
+"en": "night",
+"kind": "word",
+"uz": "tun"
+},
+"w1bfad2f889": {
+"en": "grapes",
+"kind": "word",
+"uz": "uzum"
+},
+"w1c33eda6d5": {
+"en": "watched",
+"kind": "word",
+"uz": "tomosha qildi"
+},
+"w1cac98dadd": {
+"en": "yes",
+"kind": "word",
+"uz": "ha"
+},
+"w1d6a52e62d": {
+"en": "lecture",
+"kind": "word",
+"uz": "ma'ruza"
+},
+"w1daaaad99a": {
+"en": "mountain",
+"kind": "word",
+"uz": "tog'"
+},
+"w1df1825210": {
+"en": "regarding",
+"kind": "word",
+"uz": "...ga oid"
+},
+"w1e045fc496": {
+"en": "English",
+"kind": "word",
+"uz": "ingliz tili"
+},
+"w1e41cb8b0c": {
+"en": "example",
+"kind": "word",
+"uz": "misol"
+},
+"w1e8534c961": {
+"en": "would have",
+"kind": "word",
+"uz": "...gan bo'lardi"
+},
+"w1f228b6f74": {
+"en": "your",
+"kind": "word",
+"uz": "sizning"
+},
+"w1f3d5bdc46": {
+"en": "announced",
+"kind": "word",
+"uz": "e'lon qildi"
+},
+"w1f54abc9a5": {
+"en": "lamp",
+"kind": "word",
+"uz": "chiroq"
+},
+"w1fdd990e9a": {
+"en": "inquire",
+"kind": "word",
+"uz": "so'rab bilmoq"
+},
+"w20dbaba7d9": {
+"en": "she",
+"kind": "word",
+"uz": "u (qiz bola)"
+},
+"w20defe9224": {
+"en": "play",
+"kind": "word",
+"uz": "o'ynamoq"
+},
+"w21b09fb42e": {
+"en": "argue",
+"kind": "word",
+"uz": "da'vo qilmoq"
+},
+"w2345d6bc63": {
+"en": "goodbye",
+"kind": "word",
+"uz": "xayr"
+},
+"w23701d9038": {
+"en": "persuade",
+"kind": "word",
+"uz": "ishontirmoq"
+},
+"w23a63e2a40": {
+"en": "score",
+"kind": "word",
+"uz": "ball"
+},
+"w23f5911292": {
+"en": "coffee",
+"kind": "word",
+"uz": "qahva"
+},
+"w240571b85d": {
+"en": "arrive",
+"kind": "word",
+"uz": "yetib kelmoq"
+},
+"w244352a011": {
+"en": "photo",
+"kind": "word",
+"uz": "surat"
+},
+"w24571e51ca": {
+"en": "consequently",
+"kind": "word",
+"uz": "natijada"
+},
+"w249910bad4": {
+"en": "kind",
+"kind": "word",
+"uz": "mehribon"
+},
+"w25dd32de1a": {
+"en": "in",
+"kind": "word",
+"uz": "ichida"
+},
+"w25eb102074": {
+"en": "sorry",
+"kind": "word",
+"uz": "kechirasiz"
+},
+"w26563ff0e0": {
+"en": "password",
+"kind": "word",
+"uz": "parol"
+},
+"w2686adc49c": {
+"en": "recycle",
+"kind": "word",
+"uz": "qayta ishlamoq"
+},
+"w268cb0c7af": {
+"en": "hypothesis",
+"kind": "word",
+"uz": "gipoteza"
+},
+"w268e52905b": {
+"en": "are",
+"kind": "word",
+"uz": "(bog'lovchi: ...siz)"
+},
+"w271bf88c54": {
+"en": "battery",
+"kind": "word",
+"uz": "batareya"
+},
+"w2793138c20": {
+"en": "peak",
+"kind": "word",
+"uz": "eng yuqori nuqta"
+},
+"w27db4cfa38": {
+"en": "acknowledge",
+"kind": "word",
+"uz": "tan olmoq"
+},
+"w2855ca1362": {
+"en": "rude",
+"kind": "word",
+"uz": "qo'pol"
+},
+"w29224361f8": {
+"en": "meat",
+"kind": "word",
+"uz": "go'sht"
+},
+"w29964aea46": {
+"en": "suggest",
+"kind": "word",
+"uz": "ko'rsatmoq (dalil)"
+},
+"w29beb2a525": {
+"en": "change",
+"kind": "word",
+"uz": "qaytim"
+},
+"w2ab68b884a": {
+"en": "debt",
+"kind": "word",
+"uz": "qarz"
+},
+"w2ac6e5a83f": {
+"en": "shy",
+"kind": "word",
+"uz": "uyatchan"
+},
+"w2b003ab2d2": {
+"en": "unless",
+"kind": "word",
+"uz": "...masa"
+},
+"w2c76d78cd6": {
+"en": "hard-working",
+"kind": "word",
+"uz": "mehnatkash"
+},
+"w2d18a17c7c": {
+"en": "taxi",
+"kind": "word",
+"uz": "taksi"
+},
+"w2d386cc62d": {
+"en": "proud",
+"kind": "word",
+"uz": "faxrlangan"
+},
+"w2d4fed0223": {
+"en": "outweigh",
+"kind": "word",
+"uz": "ustun kelmoq"
+},
+"w2d5fd67647": {
+"en": "angry",
+"kind": "word",
+"uz": "jahldor"
+},
+"w2da4df886d": {
+"en": "head",
+"kind": "word",
+"uz": "bosh"
+},
+"w2daf300f40": {
+"en": "market",
+"kind": "word",
+"uz": "bozor"
+},
+"w2e54851573": {
+"en": "headline",
+"kind": "word",
+"uz": "sarlavha"
+},
+"w2e59da1427": {
+"en": "ancient",
+"kind": "word",
+"uz": "qadimiy"
+},
+"w2e91179d40": {
+"en": "trade",
+"kind": "word",
+"uz": "savdo"
+},
+"w2f7003e8f0": {
+"en": "brother",
+"kind": "word",
+"uz": "aka / uka"
+},
+"w3001d1c778": {
+"en": "under the weather",
+"kind": "word",
+"uz": "biroz betob"
+},
+"w3003df4562": {
+"en": "dog",
+"kind": "word",
+"uz": "it"
+},
+"w3056f72024": {
+"en": "walk",
+"kind": "word",
+"uz": "piyoda yurmoq"
+},
+"w31668eeacf": {
+"en": "hat",
+"kind": "word",
+"uz": "shlyapa"
+},
+"w317361df98": {
+"en": "concert",
+"kind": "word",
+"uz": "konsert"
+},
+"w3192f6cb59": {
+"en": "driver",
+"kind": "word",
+"uz": "haydovchi"
+},
+"w3202727c5a": {
+"en": "inequality",
+"kind": "word",
+"uz": "tengsizlik"
+},
+"w327e565e58": {
+"en": "therefore",
+"kind": "word",
+"uz": "shuning uchun"
+},
+"w32a8c5fa7e": {
+"en": "juice",
+"kind": "word",
+"uz": "sharbat"
+},
+"w333b887950": {
+"en": "solve",
+"kind": "word",
+"uz": "hal qilmoq"
+},
+"w339970c9dc": {
+"en": "long-term",
+"kind": "word",
+"uz": "uzoq muddatli"
+},
+"w3550bc904c": {
+"en": "denied",
+"kind": "word",
+"uz": "rad etdi"
+},
+"w357e339b96": {
+"en": "interview",
+"kind": "word",
+"uz": "suhbat (ishga)"
+},
+"w359a016d1a": {
+"en": "younger",
+"kind": "word",
+"uz": "kichikroq (yoshi)"
+},
+"w35fe3e76a0": {
+"en": "sea",
+"kind": "word",
+"uz": "dengiz"
+},
+"w362cf517de": {
+"en": "surveillance",
+"kind": "word",
+"uz": "kuzatuv"
+},
+"w371c0a8f84": {
+"en": "grandfather",
+"kind": "word",
+"uz": "bobo"
+},
+"w3767f2a824": {
+"en": "passport",
+"kind": "word",
+"uz": "pasport"
+},
+"w3779336333": {
+"en": "profit",
+"kind": "word",
+"uz": "foyda"
+},
+"w388e92fe2d": {
+"en": "noise",
+"kind": "word",
+"uz": "shovqin"
+},
+"w38f137581f": {
+"en": "launch",
+"kind": "word",
+"uz": "ishga tushirmoq"
+},
+"w394e1e711c": {
+"en": "economy",
+"kind": "word",
+"uz": "iqtisodiyot"
+},
+"w3a01fb2237": {
+"en": "who",
+"kind": "word",
+"uz": "...gan (odam)"
+},
+"w3a0954df02": {
+"en": "achieve",
+"kind": "word",
+"uz": "erishmoq"
+},
+"w3a109f3d2b": {
+"en": "seven",
+"kind": "word",
+"uz": "yetti"
+},
+"w3a2169c49c": {
+"en": "paragraph",
+"kind": "word",
+"uz": "xatboshi"
+},
+"w3aeb5e5a2c": {
+"en": "yet",
+"kind": "word",
+"uz": "hali"
+},
+"w3b134a4a66": {
+"en": "music",
+"kind": "word",
+"uz": "musiqa"
+},
+"w3b5b5a7132": {
+"en": "than",
+"kind": "word",
+"uz": "...dan (ko'ra)"
+},
+"w3b5eb38ec3": {
+"en": "agree",
+"kind": "word",
+"uz": "rozi bo'lmoq"
+},
+"w3bc58ba1d3": {
+"en": "use",
+"kind": "word",
+"uz": "ishlatmoq"
+},
+"w3c6ca399b9": {
+"en": "increase",
+"kind": "word",
+"uz": "oshmoq"
+},
+"w3cb2c640cb": {
+"en": "poverty",
+"kind": "word",
+"uz": "qashshoqlik"
+},
+"w3d54d72190": {
+"en": "football",
+"kind": "word",
+"uz": "futbol"
+},
+"w3e0b83efe9": {
+"en": "stem from",
+"kind": "word",
+"uz": "kelib chiqmoq"
+},
+"w3e2db50b58": {
+"en": "resilient",
+"kind": "word",
+"uz": "chidamli"
+},
+"w3e4bc61429": {
+"en": "shoes",
+"kind": "word",
+"uz": "poyabzal"
+},
+"w3e718b2ef3": {
+"en": "promise",
+"kind": "word",
+"uz": "va'da bermoq"
+},
+"w3eab2787d9": {
+"en": "whereas",
+"kind": "word",
+"uz": "holbuki"
+},
+"w3fabb4d432": {
+"en": "bag",
+"kind": "word",
+"uz": "sumka / paket"
+},
+"w4018b2b5a5": {
+"en": "decline",
+"kind": "word",
+"uz": "pasayish"
+},
+"w4059eb8c21": {
+"en": "might",
+"kind": "word",
+"uz": "...shi mumkin"
+},
+"w409d368225": {
+"en": "cross",
+"kind": "word",
+"uz": "kesib o'tmoq"
+},
+"w409e0a76c3": {
+"en": "expensive",
+"kind": "word",
+"uz": "qimmat"
+},
+"w40c97c0443": {
+"en": "century",
+"kind": "word",
+"uz": "asr"
+},
+"w40e57aa7cc": {
+"en": "why",
+"kind": "word",
+"uz": "nega"
+},
+"w4102c24150": {
+"en": "exam",
+"kind": "word",
+"uz": "imtihon"
+},
+"w4131b4be34": {
+"en": "plan",
+"kind": "word",
+"uz": "reja"
+},
+"w41a80cd245": {
+"en": "fit",
+"kind": "word",
+"uz": "to'g'ri kelmoq"
+},
+"w41d6b66f57": {
+"en": "carry out",
+"kind": "word",
+"uz": "amalga oshirmoq"
+},
+"w41d962412d": {
+"en": "rarely",
+"kind": "word",
+"uz": "kamdan-kam"
+},
+"w424f02b414": {
+"en": "nice",
+"kind": "word",
+"uz": "yoqimli"
+},
+"w42675a6902": {
+"en": "convenient",
+"kind": "word",
+"uz": "qulay"
+},
+"w42897b6e53": {
+"en": "city",
+"kind": "word",
+"uz": "shahar"
+},
+"w42d33e37f8": {
+"en": "daughter",
+"kind": "word",
+"uz": "qiz"
+},
+"w42fd56fbbb": {
+"en": "melon",
+"kind": "word",
+"uz": "qovun"
+},
+"w4312451aa2": {
+"en": "architecture",
+"kind": "word",
+"uz": "me'morchilik"
+},
+"w44a08730ac": {
+"en": "discount",
+"kind": "word",
+"uz": "chegirma"
+},
+"w44d093c52e": {
+"en": "his",
+"kind": "word",
+"uz": "uning (erkak)"
+},
+"w44f2155471": {
+"en": "maybe",
+"kind": "word",
+"uz": "balki"
+},
+"w45902b1ed2": {
+"en": "healthy",
+"kind": "word",
+"uz": "sog'lom"
+},
+"w45aaeacc2c": {
+"en": "stayed",
+"kind": "word",
+"uz": "qoldi"
+},
+"w462ed1fa52": {
+"en": "has",
+"kind": "word",
+"uz": "bor (u uchun)"
+},
+"w46a27be312": {
+"en": "turn",
+"kind": "word",
+"uz": "burilmoq"
+},
+"w46c0540b9d": {
+"en": "week",
+"kind": "word",
+"uz": "hafta"
+},
+"w46dab9c5ff": {
+"en": "mistake",
+"kind": "word",
+"uz": "xato"
+},
+"w473c244736": {
+"en": "career",
+"kind": "word",
+"uz": "kasbiy yo'l"
+},
+"w4754f865ed": {
+"en": "once in a blue moon",
+"kind": "word",
+"uz": "juda kamdan-kam"
+},
+"w47980ee472": {
+"en": "download",
+"kind": "word",
+"uz": "yuklab olmoq"
+},
+"w47bbc2143e": {
+"en": "on",
+"kind": "word",
+"uz": "ustida"
+},
+"w47fdd2f287": {
+"en": "obtain",
+"kind": "word",
+"uz": "olmoq (rasmiy)"
+},
+"w485b8dc8c0": {
+"en": "by",
+"kind": "word",
+"uz": "tomonidan"
+},
+"w49040d4e4c": {
+"en": "snow",
+"kind": "word",
+"uz": "qor"
+},
+"w49050fef28": {
+"en": "big",
+"kind": "word",
+"uz": "katta"
+},
+"w4a6026d63b": {
+"en": "Friday",
+"kind": "word",
+"uz": "juma"
+},
+"w4ac2cf5b50": {
+"en": "son",
+"kind": "word",
+"uz": "o'g'il"
+},
+"w4ae3994cbc": {
+"en": "metro",
+"kind": "word",
+"uz": "metro"
+},
+"w4b327ffe75": {
+"en": "suburb",
+"kind": "word",
+"uz": "shahar chekkasi"
+},
+"w4b381e01e4": {
+"en": "plastic",
+"kind": "word",
+"uz": "plastik"
+},
+"w4ba3c288b5": {
+"en": "cheap",
+"kind": "word",
+"uz": "arzon"
+},
+"w4bae3f2004": {
+"en": "buy",
+"kind": "word",
+"uz": "sotib olmoq"
+},
+"w4c47710862": {
+"en": "increase",
+"kind": "word",
+"uz": "oshish"
+},
+"w4c93e6ab78": {
+"en": "go",
+"kind": "word",
+"uz": "bormoq"
+},
+"w4d20f9ab49": {
+"en": "crime",
+"kind": "word",
+"uz": "jinoyat"
+},
+"w4dbdb8feee": {
+"en": "river",
+"kind": "word",
+"uz": "daryo"
+},
+"w4e8d8fd278": {
+"en": "chair",
+"kind": "word",
+"uz": "stul"
+},
+"w4ea4ceb33d": {
+"en": "hello",
+"kind": "word",
+"uz": "salom"
+},
+"w4eaa4bef29": {
+"en": "busy",
+"kind": "word",
+"uz": "band"
+},
+"w4ec378a958": {
+"en": "bought",
+"kind": "word",
+"uz": "sotib oldi"
+},
+"w4f1fb14a26": {
+"en": "savings",
+"kind": "word",
+"uz": "jamg'arma"
+},
+"w4f41f0e53a": {
+"en": "cooked",
+"kind": "word",
+"uz": "pishirdi"
+},
+"w4f46e1536d": {
+"en": "reliable",
+"kind": "word",
+"uz": "ishonchli"
+},
+"w4fe63c6f86": {
+"en": "business",
+"kind": "word",
+"uz": "biznes"
+},
+"w4ff349f8b3": {
+"en": "young",
+"kind": "word",
+"uz": "yosh"
+},
+"w4ff35dd5e5": {
+"en": "arrogant",
+"kind": "word",
+"uz": "takabbur"
+},
+"w516028b46b": {
+"en": "help",
+"kind": "word",
+"uz": "yordam bermoq"
+},
+"w5189b24f96": {
+"en": "report",
+"kind": "word",
+"uz": "xabar qilmoq"
+},
+"w5258fed7d6": {
+"en": "next",
+"kind": "word",
+"uz": "keyingi"
+},
+"w5289152c10": {
+"en": "excited",
+"kind": "word",
+"uz": "hayajonda"
+},
+"w52bdff9df4": {
+"en": "useful",
+"kind": "word",
+"uz": "foydali"
+},
+"w52ea834012": {
+"en": "get up",
+"kind": "word",
+"uz": "turmoq (uyqudan)"
+},
+"w531c232222": {
+"en": "there are",
+"kind": "word",
+"uz": "bor (ko'plik)"
+},
+"w532fca9641": {
+"en": "school",
+"kind": "word",
+"uz": "maktab"
+},
+"w544964af2e": {
+"en": "medicine",
+"kind": "word",
+"uz": "dori"
+},
+"w5468fea07e": {
+"en": "fever",
+"kind": "word",
+"uz": "isitma"
+},
+"w54d24c2fe3": {
+"en": "green",
+"kind": "word",
+"uz": "yashil"
+},
+"w54f47ac1b9": {
+"en": "stubborn",
+"kind": "word",
+"uz": "o'jar"
+},
+"w5510bc6435": {
+"en": "subject",
+"kind": "word",
+"uz": "fan"
+},
+"w557727b20d": {
+"en": "good morning",
+"kind": "word",
+"uz": "xayrli tong"
+},
+"w55a43d8585": {
+"en": "vaccine",
+"kind": "word",
+"uz": "vaksina"
+},
+"w55d06cd417": {
+"en": "water",
+"kind": "word",
+"uz": "suv"
+},
+"w55fdf17ecb": {
+"en": "piece of cake",
+"kind": "word",
+"uz": "juda oson"
+},
+"w5620c12b21": {
+"en": "teacher",
+"kind": "word",
+"uz": "o'qituvchi"
+},
+"w563eff3b50": {
+"en": "upload",
+"kind": "word",
+"uz": "yuklamoq (internetga)"
+},
+"w5691cbf852": {
+"en": "luggage",
+"kind": "word",
+"uz": "yuk"
+},
+"w5740ec70d9": {
+"en": "significantly",
+"kind": "word",
+"uz": "sezilarli darajada"
+},
+"w57920ab720": {
+"en": "minute",
+"kind": "word",
+"uz": "daqiqa"
+},
+"w59c2b33080": {
+"en": "assist",
+"kind": "word",
+"uz": "yordam bermoq (rasmiy)"
+},
+"w59d4aeb6f4": {
+"en": "forget",
+"kind": "word",
+"uz": "unutmoq"
+},
+"w5a54c0946a": {
+"en": "change",
+"kind": "word",
+"uz": "o'zgartirmoq"
+},
+"w5ab7796415": {
+"en": "on the other hand",
+"kind": "word",
+"uz": "boshqa tomondan"
+},
+"w5acc715c91": {
+"en": "shirt",
+"kind": "word",
+"uz": "ko'ylak"
+},
+"w5aded34adc": {
+"en": "twenty",
+"kind": "word",
+"uz": "yigirma"
+},
+"w5afe94f73d": {
+"en": "research",
+"kind": "word",
+"uz": "tadqiqot"
+},
+"w5b6789ddab": {
+"en": "banana",
+"kind": "word",
+"uz": "banan"
+},
+"w5b73de2832": {
+"en": "motivation",
+"kind": "word",
+"uz": "motivatsiya"
+},
+"w5bce627fba": {
+"en": "straight",
+"kind": "word",
+"uz": "to'g'ri"
+},
+"w5c178b62b7": {
+"en": "nevertheless",
+"kind": "word",
+"uz": "shunga qaramay"
+},
+"w5c3769752d": {
+"en": "invite",
+"kind": "word",
+"uz": "taklif qilmoq"
+},
+"w5cfadec3a3": {
+"en": "opinion",
+"kind": "word",
+"uz": "fikr"
+},
+"w5d169afba7": {
+"en": "steadily",
+"kind": "word",
+"uz": "barqaror"
+},
+"w5dbae4dec8": {
+"en": "should",
+"kind": "word",
+"uz": "kerak (maslahat)"
+},
+"w5dbed06864": {
+"en": "didn't",
+"kind": "word",
+"uz": "...madi"
+},
+"w5dffd78c03": {
+"en": "meet a deadline",
+"kind": "word",
+"uz": "muddatga ulgurmoq"
+},
+"w5e141e06e5": {
+"en": "my",
+"kind": "word",
+"uz": "mening"
+},
+"w5e1a2e2831": {
+"en": "raise awareness",
+"kind": "word",
+"uz": "xabardorlikni oshirmoq"
+},
+"w5e26560954": {
+"en": "result",
+"kind": "word",
+"uz": "natija"
+},
+"w5e5106de53": {
+"en": "late",
+"kind": "word",
+"uz": "kech"
+},
+"w5e746755f0": {
+"en": "cold",
+"kind": "word",
+"uz": "sovuq"
+},
+"w5f043f9f40": {
+"en": "would",
+"kind": "word",
+"uz": "...ardi"
+},
+"w5f2230cea0": {
+"en": "regulate",
+"kind": "word",
+"uz": "tartibga solmoq"
+},
+"w5f338506b6": {
+"en": "worried",
+"kind": "word",
+"uz": "xavotirda"
+},
+"w5f7931c800": {
+"en": "invent",
+"kind": "word",
+"uz": "ixtiro qilmoq"
+},
+"w60cb55706b": {
+"en": "write",
+"kind": "word",
+"uz": "yozmoq"
+},
+"w61223c4073": {
+"en": "eleven",
+"kind": "word",
+"uz": "o'n bir"
+},
+"w61425e7a1d": {
+"en": "the most",
+"kind": "word",
+"uz": "eng"
+},
+"w6158d1b689": {
+"en": "pass",
+"kind": "word",
+"uz": "topshirmoq (o'tmoq)"
+},
+"w616258fce1": {
+"en": "plant",
+"kind": "word",
+"uz": "o'simlik / ekmoq"
+},
+"w61b6d15fa9": {
+"en": "Monday",
+"kind": "word",
+"uz": "dushanba"
+},
+"w62106951c6": {
+"en": "solar",
+"kind": "word",
+"uz": "quyosh (energiyasi)"
+},
+"w634e46f503": {
+"en": "study",
+"kind": "word",
+"uz": "o'qimoq"
+},
+"w63b3b83c05": {
+"en": "transparency",
+"kind": "word",
+"uz": "shaffoflik"
+},
+"w63c37bd7eb": {
+"en": "map",
+"kind": "word",
+"uz": "xarita"
+},
+"w63f0c877e0": {
+"en": "inflation",
+"kind": "word",
+"uz": "inflyatsiya"
+},
+"w64297ec944": {
+"en": "stay",
+"kind": "word",
+"uz": "qolmoq / turmoq"
+},
+"w64dc7f9da9": {
+"en": "hurt",
+"kind": "word",
+"uz": "og'rimoq"
+},
+"w64f2606e71": {
+"en": "persevere",
+"kind": "word",
+"uz": "sabr-toqat bilan davom etmoq"
+},
+"w655ed71adf": {
+"en": "planet",
+"kind": "word",
+"uz": "sayyora"
+},
+"w6574951d42": {
+"en": "polite",
+"kind": "word",
+"uz": "xushmuomala"
+},
+"w6580301a14": {
+"en": "website",
+"kind": "word",
+"uz": "veb-sayt"
+},
+"w6593f5f11e": {
+"en": "shop",
+"kind": "word",
+"uz": "do'kon"
+},
+"w65e4403208": {
+"en": "how",
+"kind": "word",
+"uz": "qanday"
+},
+"w666cd62718": {
+"en": "family",
+"kind": "word",
+"uz": "oila"
+},
+"w66d6f81df0": {
+"en": "pay",
+"kind": "word",
+"uz": "to'lamoq"
+},
+"w66ff16e45a": {
+"en": "hotel",
+"kind": "word",
+"uz": "mehmonxona"
+},
+"w6764ea7c95": {
+"en": "anxiety",
+"kind": "word",
+"uz": "tashvish"
+},
+"w68159956e0": {
+"en": "argument",
+"kind": "word",
+"uz": "dalil / bahs"
+},
+"w6840b39db0": {
+"en": "forest",
+"kind": "word",
+"uz": "o'rmon"
+},
+"w6864451df1": {
+"en": "learn",
+"kind": "word",
+"uz": "o'rganmoq"
+},
+"w68a0ce3fc5": {
+"en": "revise",
+"kind": "word",
+"uz": "takrorlamoq"
+},
+"w68db8ff814": {
+"en": "a",
+"kind": "word",
+"uz": "bitta (artikl)"
+},
+"w68fb545b80": {
+"en": "if only",
+"kind": "word",
+"uz": "qaniydi"
+},
+"w6918908402": {
+"en": "funny",
+"kind": "word",
+"uz": "kulgili"
+},
+"w698d446cf6": {
+"en": "cure",
+"kind": "word",
+"uz": "davo"
+},
+"w69ac0cad69": {
+"en": "close",
+"kind": "word",
+"uz": "yaqin"
+},
+"w6a12851fe6": {
+"en": "cleaned",
+"kind": "word",
+"uz": "tozaladi"
+},
+"w6a6695db08": {
+"en": "cat",
+"kind": "word",
+"uz": "mushuk"
+},
+"w6ad748faba": {
+"en": "result in",
+"kind": "word",
+"uz": "natijasiga olib kelmoq"
+},
+"w6b4f691183": {
+"en": "parents",
+"kind": "word",
+"uz": "ota-ona"
+},
+"w6bd24e1632": {
+"en": "conclude",
+"kind": "word",
+"uz": "xulosa qilmoq"
+},
+"w6d03808063": {
+"en": "degree",
+"kind": "word",
+"uz": "daraja (diplom)"
+},
+"w6d91812662": {
+"en": "talented",
+"kind": "word",
+"uz": "iste'dodli"
+},
+"w6dae9965b5": {
+"en": "hand",
+"kind": "word",
+"uz": "qo'l"
+},
+"w6db23e140c": {
+"en": "wellbeing",
+"kind": "word",
+"uz": "farovonlik"
+},
+"w6dffee8f8d": {
+"en": "from",
+"kind": "word",
+"uz": "...dan"
+},
+"w6e006c4a75": {
+"en": "hungry",
+"kind": "word",
+"uz": "och"
+},
+"w6e292c8c7b": {
+"en": "will",
+"kind": "word",
+"uz": "...adi (kelasi zamon)"
+},
+"w6e5556165d": {
+"en": "read",
+"kind": "word",
+"uz": "o'qimoq (matn)"
+},
+"w6fb8223c50": {
+"en": "enough",
+"kind": "word",
+"uz": "yetarli"
+},
+"w6fc2584666": {
+"en": "was",
+"kind": "word",
+"uz": "edi (birlik)"
+},
+"w6fd4e76f9a": {
+"en": "airport",
+"kind": "word",
+"uz": "aeroport"
+},
+"w6fdedf5941": {
+"en": "floor",
+"kind": "word",
+"uz": "qavat"
+},
+"w7060ba66f0": {
+"en": "promotion",
+"kind": "word",
+"uz": "lavozim ko'tarilishi"
+},
+"w708667d938": {
+"en": "at",
+"kind": "word",
+"uz": "...da (vaqt)"
+},
+"w709a27cc6c": {
+"en": "implement",
+"kind": "word",
+"uz": "amalga oshirmoq"
+},
+"w717c0b7133": {
+"en": "can't",
+"kind": "word",
+"uz": "bo'lishi mumkin emas"
+},
+"w72422ae629": {
+"en": "homework",
+"kind": "word",
+"uz": "uy vazifasi"
+},
+"w725e1d8d5a": {
+"en": "despite",
+"kind": "word",
+"uz": "...ga qaramay"
+},
+"w727001f89c": {
+"en": "artist",
+"kind": "word",
+"uz": "rassom / ijrochi"
+},
+"w72971ac5d2": {
+"en": "book",
+"kind": "word",
+"uz": "kitob"
+},
+"w72b257bb54": {
+"en": "eye",
+"kind": "word",
+"uz": "ko'z"
+},
+"w73124ecb8a": {
+"en": "room",
+"kind": "word",
+"uz": "xona"
+},
+"w732013a56d": {
+"en": "lonely",
+"kind": "word",
+"uz": "yolg'iz"
+},
+"w73a36ea0c4": {
+"en": "next to",
+"kind": "word",
+"uz": "yonida"
+},
+"w7548757b23": {
+"en": "student",
+"kind": "word",
+"uz": "talaba"
+},
+"w761dd30826": {
+"en": "astronaut",
+"kind": "word",
+"uz": "kosmonavt"
+},
+"w76993c7d56": {
+"en": "advice",
+"kind": "word",
+"uz": "maslahat"
+},
+"w775f586299": {
+"en": "thank you",
+"kind": "word",
+"uz": "rahmat"
+},
+"w77f236c26f": {
+"en": "sleep",
+"kind": "word",
+"uz": "uyqu / uxlamoq"
+},
+"w7a009214a5": {
+"en": "argue",
+"kind": "word",
+"uz": "bahslashmoq"
+},
+"w7a53aa1aa9": {
+"en": "please",
+"kind": "word",
+"uz": "iltimos"
+},
+"w7a8dd05bbe": {
+"en": "look into",
+"kind": "word",
+"uz": "o'rganib chiqmoq"
+},
+"w7ae5aca415": {
+"en": "certain",
+"kind": "word",
+"uz": "aniq"
+},
+"w7b05a8cca9": {
+"en": "on the fence",
+"kind": "word",
+"uz": "ikkilanib turgan"
+},
+"w7b171fd31e": {
+"en": "bank",
+"kind": "word",
+"uz": "bank"
+},
+"w7bb849fbd9": {
+"en": "played",
+"kind": "word",
+"uz": "o'ynadi"
+},
+"w7bcb10435a": {
+"en": "windy",
+"kind": "word",
+"uz": "shamolli"
+},
+"w7bd0ec10ab": {
+"en": "fish",
+"kind": "word",
+"uz": "baliq"
+},
+"w7bea369c98": {
+"en": "rent",
+"kind": "word",
+"uz": "ijara"
+},
+"w7bf26f193b": {
+"en": "window",
+"kind": "word",
+"uz": "deraza"
+},
+"w7c6b231a3c": {
+"en": "require",
+"kind": "word",
+"uz": "talab qilmoq"
+},
+"w7e998850bc": {
+"en": "summer",
+"kind": "word",
+"uz": "yoz"
+},
+"w7edd1e0996": {
+"en": "source",
+"kind": "word",
+"uz": "manba"
+},
+"w7edd52db4f": {
+"en": "how many",
+"kind": "word",
+"uz": "nechta"
+},
+"w7eef782b89": {
+"en": "thus",
+"kind": "word",
+"uz": "shu tariqa"
+},
+"w7ef737e548": {
+"en": "like",
+"kind": "word",
+"uz": "yoqtirmoq"
+},
+"w7f1c642194": {
+"en": "ethical",
+"kind": "word",
+"uz": "axloqiy"
+},
+"w7f2ac39ca0": {
+"en": "own",
+"kind": "word",
+"uz": "o'z(ining)"
+},
+"w7f3e0d4d79": {
+"en": "evening",
+"kind": "word",
+"uz": "kechqurun"
+},
+"w7f43addaeb": {
+"en": "receipt",
+"kind": "word",
+"uz": "chek"
+},
+"w7fa3681589": {
+"en": "bird",
+"kind": "word",
+"uz": "qush"
+},
+"w8045ec9643": {
+"en": "right",
+"kind": "word",
+"uz": "o'ng"
+},
+"w804dea924c": {
+"en": "black",
+"kind": "word",
+"uz": "qora"
+},
+"w804fd72df7": {
+"en": "painting",
+"kind": "word",
+"uz": "rasm (asar)"
+},
+"w81333eaeac": {
+"en": "chance",
+"kind": "word",
+"uz": "imkoniyat"
+},
+"w8177767568": {
+"en": "company",
+"kind": "word",
+"uz": "kompaniya"
+},
+"w8189869d27": {
+"en": "tomorrow",
+"kind": "word",
+"uz": "ertaga"
+},
+"w819b8d07e6": {
+"en": "contribute to",
+"kind": "word",
+"uz": "hissa qo'shmoq"
+},
+"w81f512e9f4": {
+"en": "scientist",
+"kind": "word",
+"uz": "olim"
+},
+"w822f5eec6b": {
+"en": "problem",
+"kind": "word",
+"uz": "muammo"
+},
+"w8272fc0915": {
+"en": "sugar",
+"kind": "word",
+"uz": "shakar"
+},
+"w82b9213f82": {
+"en": "character",
+"kind": "word",
+"uz": "qahramon"
+},
+"w82ba7c73fc": {
+"en": "charge",
+"kind": "word",
+"uz": "quvvatlamoq"
+},
+"w82d28fdef6": {
+"en": "since",
+"kind": "word",
+"uz": "...dan beri"
+},
+"w831fb6ca0a": {
+"en": "already",
+"kind": "word",
+"uz": "allaqachon"
+},
+"w84c2d39e88": {
+"en": "ill",
+"kind": "word",
+"uz": "kasal"
+},
+"w8507fba2b5": {
+"en": "air",
+"kind": "word",
+"uz": "havo"
+},
+"w864e7bd732": {
+"en": "search",
+"kind": "word",
+"uz": "qidirmoq"
+},
+"w876d57b09c": {
+"en": "good evening",
+"kind": "word",
+"uz": "xayrli kech"
+},
+"w876eebf260": {
+"en": "red",
+"kind": "word",
+"uz": "qizil"
+},
+"w8988a2832e": {
+"en": "pollution",
+"kind": "word",
+"uz": "ifloslanish"
+},
+"w89c9f9de03": {
+"en": "probably",
+"kind": "word",
+"uz": "ehtimol"
+},
+"w8aa13cf1d3": {
+"en": "target",
+"kind": "word",
+"uz": "maqsad qilmoq"
+},
+"w8b06520aaf": {
+"en": "bathroom",
+"kind": "word",
+"uz": "hammom"
+},
+"w8c133e6895": {
+"en": "run out of",
+"kind": "word",
+"uz": "tugab qolmoq"
+},
+"w8c18c71131": {
+"en": "doctor",
+"kind": "word",
+"uz": "shifokor"
+},
+"w8c4290d81d": {
+"en": "winter",
+"kind": "word",
+"uz": "qish"
+},
+"w8c7d4104f8": {
+"en": "there is",
+"kind": "word",
+"uz": "bor (birlik)"
+},
+"w8cb837c70c": {
+"en": "journalist",
+"kind": "word",
+"uz": "jurnalist"
+},
+"w8cba6c9ed3": {
+"en": "father",
+"kind": "word",
+"uz": "ota"
+},
+"w8d6f869f23": {
+"en": "reduce",
+"kind": "word",
+"uz": "kamaytirmoq"
+},
+"w8dcf5aa174": {
+"en": "traffic",
+"kind": "word",
+"uz": "tirbandlik / transport"
+},
+"w8fba675588": {
+"en": "nature",
+"kind": "word",
+"uz": "tabiat"
+},
+"w9084b1bcdc": {
+"en": "work",
+"kind": "word",
+"uz": "ishlamoq / ish"
+},
+"w90a335b032": {
+"en": "consumer",
+"kind": "word",
+"uz": "iste'molchi"
+},
+"w90d38e53f9": {
+"en": "fake",
+"kind": "word",
+"uz": "soxta"
+},
+"w910f841372": {
+"en": "no sooner",
+"kind": "word",
+"uz": "...shi bilanoq"
+},
+"w91508826e6": {
+"en": "shouldn't",
+"kind": "word",
+"uz": "kerak emas"
+},
+"w916020807a": {
+"en": "old",
+"kind": "word",
+"uz": "keksa / eski"
+},
+"w928dc6d9ec": {
+"en": "regret",
+"kind": "word",
+"uz": "afsuslanmoq"
+},
+"w92ceba3494": {
+"en": "convince",
+"kind": "word",
+"uz": "ishontirmoq"
+},
+"w9323b5d11c": {
+"en": "back",
+"kind": "word",
+"uz": "bel / orqa"
+},
+"w93c9be1dea": {
+"en": "bus",
+"kind": "word",
+"uz": "avtobus"
+},
+"w93da95cdb7": {
+"en": "control",
+"kind": "word",
+"uz": "boshqarmoq"
+},
+"w93fe7b7db0": {
+"en": "renewable",
+"kind": "word",
+"uz": "qayta tiklanadigan"
+},
+"w9420554008": {
+"en": "future",
+"kind": "word",
+"uz": "kelajak"
+},
+"w949c67dfc0": {
+"en": "often",
+"kind": "word",
+"uz": "tez-tez"
+},
+"w950b10e2c8": {
+"en": "near",
+"kind": "word",
+"uz": "yaqinida"
+},
+"w9526c4a548": {
+"en": "have",
+"kind": "word",
+"uz": "ega bo'lmoq (bor)"
+},
+"w957040dec8": {
+"en": "similar",
+"kind": "word",
+"uz": "o'xshash"
+},
+"w95771f798f": {
+"en": "tackle",
+"kind": "word",
+"uz": "hal etishga kirishmoq"
+},
+"w959943155d": {
+"en": "dangerous",
+"kind": "word",
+"uz": "xavfli"
+},
+"w95c15b3df5": {
+"en": "explore",
+"kind": "word",
+"uz": "tadqiq qilmoq"
+},
+"w9612f6f010": {
+"en": "save",
+"kind": "word",
+"uz": "tejamoq"
+},
+"w962e515f91": {
+"en": "try on",
+"kind": "word",
+"uz": "kiyib ko'rmoq"
+},
+"w972d4ad478": {
+"en": "patient",
+"kind": "word",
+"uz": "bemor"
+},
+"w9732025c0d": {
+"en": "hot",
+"kind": "word",
+"uz": "issiq"
+},
+"w975fcaf207": {
+"en": "finish",
+"kind": "word",
+"uz": "tugatmoq"
+},
+"w97881fffd6": {
+"en": "book",
+"kind": "word",
+"uz": "bron qilmoq"
+},
+"w97cc9de6f4": {
+"en": "bread",
+"kind": "word",
+"uz": "non"
+},
+"w98336baa9a": {
+"en": "seldom",
+"kind": "word",
+"uz": "kam hollarda"
+},
+"w98470e7c50": {
+"en": "review",
+"kind": "word",
+"uz": "taqriz"
+},
+"w99847d9b8f": {
+"en": "fresh",
+"kind": "word",
+"uz": "yangi (uzilgan)"
+},
+"w9a8a11164d": {
+"en": "turn down",
+"kind": "word",
+"uz": "rad etmoq"
+},
+"w9b292eec44": {
+"en": "appointment",
+"kind": "word",
+"uz": "qabulga yozilish"
+},
+"w9b6398b6eb": {
+"en": "prices",
+"kind": "word",
+"uz": "narxlar"
+},
+"w9bb783a0da": {
+"en": "treatment",
+"kind": "word",
+"uz": "davolash"
+},
+"w9c4a2aadc2": {
+"en": "experiment",
+"kind": "word",
+"uz": "tajriba"
+},
+"w9c7af33bc5": {
+"en": "is",
+"kind": "word",
+"uz": "(bog'lovchi: ...dir)"
+},
+"w9cf7a78081": {
+"en": "growth",
+"kind": "word",
+"uz": "o'sish"
+},
+"w9d23e380df": {
+"en": "number",
+"kind": "word",
+"uz": "raqam"
+},
+"w9e0efd62fe": {
+"en": "hour",
+"kind": "word",
+"uz": "soat (vaqt birligi)"
+},
+"w9e7b51eafc": {
+"en": "friend",
+"kind": "word",
+"uz": "do'st"
+},
+"w9ebb887141": {
+"en": "street",
+"kind": "word",
+"uz": "ko'cha"
+},
+"w9f53e10481": {
+"en": "public transport",
+"kind": "word",
+"uz": "jamoat transporti"
+},
+"wa03ae8bc68": {
+"en": "globalisation",
+"kind": "word",
+"uz": "globallashuv"
+},
+"wa0bfc7269f": {
+"en": "car",
+"kind": "word",
+"uz": "mashina"
+},
+"wa11154222d": {
+"en": "hit the books",
+"kind": "word",
+"uz": "astoydil o'qimoq"
+},
+"wa11d41c910": {
+"en": "colleague",
+"kind": "word",
+"uz": "hamkasb"
+},
+"wa12be0b5a0": {
+"en": "introduction",
+"kind": "word",
+"uz": "kirish"
+},
+"wa19ef7c43f": {
+"en": "loan",
+"kind": "word",
+"uz": "qarz / kredit"
+},
+"wa208d19957": {
+"en": "competition",
+"kind": "word",
+"uz": "raqobat"
+},
+"wa2a93a61f3": {
+"en": "heritage",
+"kind": "word",
+"uz": "meros"
+},
+"wa31d63f8ce": {
+"en": "potato",
+"kind": "word",
+"uz": "kartoshka"
+},
+"wa34c4c3179": {
+"en": "customer",
+"kind": "word",
+"uz": "mijoz"
+},
+"wa3d51e6c87": {
+"en": "robot",
+"kind": "word",
+"uz": "robot"
+},
+"wa41be4d6bf": {
+"en": "boring",
+"kind": "word",
+"uz": "zerikarli"
+},
+"wa48d95f65e": {
+"en": "afford",
+"kind": "word",
+"uz": "qurbi yetmoq"
+},
+"wa49c9ee781": {
+"en": "concept",
+"kind": "word",
+"uz": "tushuncha"
+},
+"wa4e633c151": {
+"en": "product",
+"kind": "word",
+"uz": "mahsulot"
+},
+"wa513a534cc": {
+"en": "where",
+"kind": "word",
+"uz": "...gan joy"
+},
+"wa593f1256d": {
+"en": "plot",
+"kind": "word",
+"uz": "syujet"
+},
+"wa5bc8e158b": {
+"en": "procrastinate",
+"kind": "word",
+"uz": "ishni orqaga surmoq"
+},
+"wa5caf696ee": {
+"en": "custom",
+"kind": "word",
+"uz": "urf-odat"
+},
+"wa64e82372e": {
+"en": "approach",
+"kind": "word",
+"uz": "yondashuv"
+},
+"wa68a1cffbd": {
+"en": "which",
+"kind": "word",
+"uz": "...gan (narsa)"
+},
+"wa73fdd3cd7": {
+"en": "government",
+"kind": "word",
+"uz": "hukumat"
+},
+"wa74a2791ad": {
+"en": "emissions",
+"kind": "word",
+"uz": "chiqindilar (gaz)"
+},
+"wa8369806f7": {
+"en": "address",
+"kind": "word",
+"uz": "hal qilmoq (muammoni)"
+},
+"wa83d5561ac": {
+"en": "no",
+"kind": "word",
+"uz": "yo'q"
+},
+"wa8c535f770": {
+"en": "although",
+"kind": "word",
+"uz": "garchi"
+},
+"wa8deb405fb": {
+"en": "cope with",
+"kind": "word",
+"uz": "bardosh bermoq"
+},
+"wa8e993beb4": {
+"en": "made",
+"kind": "word",
+"uz": "yasalgan"
+},
+"wa902848d40": {
+"en": "tourist",
+"kind": "word",
+"uz": "sayyoh"
+},
+"wa9fade8c19": {
+"en": "report",
+"kind": "word",
+"uz": "hisobot"
+},
+"wa9fcd8f32b": {
+"en": "notes",
+"kind": "word",
+"uz": "qaydlar"
+},
+"waa4aeec747": {
+"en": "told",
+"kind": "word",
+"uz": "aytdi (kimgadir)"
+},
+"waa50a595aa": {
+"en": "measure",
+"kind": "word",
+"uz": "chora"
+},
+"wab8050fe1d": {
+"en": "recover",
+"kind": "word",
+"uz": "tuzalmoq"
+},
+"waba194a354": {
+"en": "vegetables",
+"kind": "word",
+"uz": "sabzavotlar"
+},
+"wac04145c84": {
+"en": "tonight",
+"kind": "word",
+"uz": "bugun kechqurun"
+},
+"waca2fb7aee": {
+"en": "point",
+"kind": "word",
+"uz": "fikr / nuqta"
+},
+"wadc0f53aa8": {
+"en": "pay attention",
+"kind": "word",
+"uz": "e'tibor bermoq"
+},
+"wadc60ae7cb": {
+"en": "party",
+"kind": "word",
+"uz": "bazm"
+},
+"waed74a59f1": {
+"en": "going to",
+"kind": "word",
+"uz": "...moqchi (reja)"
+},
+"waee0d9261e": {
+"en": "breakfast",
+"kind": "word",
+"uz": "nonushta"
+},
+"waf14780d11": {
+"en": "park",
+"kind": "word",
+"uz": "bog'"
+},
+"waf79dbebcc": {
+"en": "social media",
+"kind": "word",
+"uz": "ijtimoiy tarmoqlar"
+},
+"waf83499af3": {
+"en": "blue",
+"kind": "word",
+"uz": "ko'k"
+},
+"wafd1c6524a": {
+"en": "claimed",
+"kind": "word",
+"uz": "da'vo qildi"
+},
+"wafe0ddfae2": {
+"en": "discover",
+"kind": "word",
+"uz": "kashf qilmoq"
+},
+"wb0aa622582": {
+"en": "apple",
+"kind": "word",
+"uz": "olma"
+},
+"wb0dc5cab16": {
+"en": "good night",
+"kind": "word",
+"uz": "xayrli tun"
+},
+"wb0e5e47b72": {
+"en": "this",
+"kind": "word",
+"uz": "bu"
+},
+"wb17b19fd5d": {
+"en": "left",
+"kind": "word",
+"uz": "chap"
+},
+"wb192451fb0": {
+"en": "kilo",
+"kind": "word",
+"uz": "kilogramm"
+},
+"wb216990b34": {
+"en": "misuse",
+"kind": "word",
+"uz": "suiiste'mol qilmoq"
+},
+"wb394b0508f": {
+"en": "privacy",
+"kind": "word",
+"uz": "shaxsiy daxlsizlik"
+},
+"wb3e328b628": {
+"en": "skills",
+"kind": "word",
+"uz": "ko'nikmalar"
+},
+"wb4b6f4909c": {
+"en": "apply",
+"kind": "word",
+"uz": "ariza topshirmoq"
+},
+"wb508599a53": {
+"en": "prove",
+"kind": "word",
+"uz": "isbotlamoq"
+},
+"wb51a447379": {
+"en": "imagine",
+"kind": "word",
+"uz": "tasavvur qilmoq"
+},
+"wb52fe436dd": {
+"en": "baby",
+"kind": "word",
+"uz": "chaqaloq"
+},
+"wb54e2025ba": {
+"en": "explained",
+"kind": "word",
+"uz": "tushuntirdi"
+},
+"wb6561c0069": {
+"en": "medium",
+"kind": "word",
+"uz": "o'rtacha"
+},
+"wb66fbf44bd": {
+"en": "behaviour",
+"kind": "word",
+"uz": "xulq-atvor"
+},
+"wb70afe9166": {
+"en": "succeed",
+"kind": "word",
+"uz": "muvaffaqiyat qozonmoq"
+},
+"wb7c0b67cea": {
+"en": "burnout",
+"kind": "word",
+"uz": "charchab ado bo'lish"
+},
+"wb7dba8b23c": {
+"en": "corner",
+"kind": "word",
+"uz": "burchak"
+},
+"wb80c7d458f": {
+"en": "not only",
+"kind": "word",
+"uz": "nafaqat"
+},
+"wb925b6cb4e": {
+"en": "rain",
+"kind": "word",
+"uz": "yomg'ir"
+},
+"wb9bc4da010": {
+"en": "weekend",
+"kind": "word",
+"uz": "dam olish kunlari"
+},
+"wbb5559088c": {
+"en": "free",
+"kind": "word",
+"uz": "bo'sh"
+},
+"wbbf360c412": {
+"en": "we",
+"kind": "word",
+"uz": "biz"
+},
+"wbbfde86d45": {
+"en": "climate",
+"kind": "word",
+"uz": "iqlim"
+},
+"wbc943ec48b": {
+"en": "significant",
+"kind": "word",
+"uz": "muhim / sezilarli"
+},
+"wbe1e4ddc89": {
+"en": "grandmother",
+"kind": "word",
+"uz": "buvi"
+},
+"wbe45f2085c": {
+"en": "turn off",
+"kind": "word",
+"uz": "o'chirmoq"
+},
+"wbf0ab287d6": {
+"en": "orbit",
+"kind": "word",
+"uz": "orbita"
+},
+"wbf0d16413a": {
+"en": "every day",
+"kind": "word",
+"uz": "har kuni"
+},
+"wbfd956eaad": {
+"en": "Sunday",
+"kind": "word",
+"uz": "yakshanba"
+},
+"wbfdd727146": {
+"en": "cough",
+"kind": "word",
+"uz": "yo'tal"
+},
+"wbfe06e358a": {
+"en": "short",
+"kind": "word",
+"uz": "qisqa"
+},
+"wc009a77309": {
+"en": "drink",
+"kind": "word",
+"uz": "ichmoq"
+},
+"wc0c71ca716": {
+"en": "migration",
+"kind": "word",
+"uz": "migratsiya"
+},
+"wc0deac462a": {
+"en": "interconnected",
+"kind": "word",
+"uz": "o'zaro bog'langan"
+},
+"wc138cfc1b8": {
+"en": "Tashkent",
+"kind": "word",
+"uz": "Toshkent"
+},
+"wc165213c79": {
+"en": "white",
+"kind": "word",
+"uz": "oq"
+},
+"wc35b7c779d": {
+"en": "put off",
+"kind": "word",
+"uz": "kechiktirmoq"
+},
+"wc39bba9c0f": {
+"en": "last",
+"kind": "word",
+"uz": "o'tgan"
+},
+"wc3e59f6461": {
+"en": "cash",
+"kind": "word",
+"uz": "naqd pul"
+},
+"wc4288da168": {
+"en": "protect",
+"kind": "word",
+"uz": "himoya qilmoq"
+},
+"wc4467a8f35": {
+"en": "they",
+"kind": "word",
+"uz": "ular"
+},
+"wc448ceda2d": {
+"en": "ever",
+"kind": "word",
+"uz": "qachondir"
+},
+"wc4b0226997": {
+"en": "because",
+"kind": "word",
+"uz": "chunki"
+},
+"wc55955bb5a": {
+"en": "leg",
+"kind": "word",
+"uz": "oyoq"
+},
+"wc5b5dc3d1b": {
+"en": "egg",
+"kind": "word",
+"uz": "tuxum"
+},
+"wc5f0d9f7d7": {
+"en": "due to",
+"kind": "word",
+"uz": "...tufayli"
+},
+"wc6667e992b": {
+"en": "tea",
+"kind": "word",
+"uz": "choy"
+},
+"wc69e3938ca": {
+"en": "experience",
+"kind": "word",
+"uz": "tajriba"
+},
+"wc71224b225": {
+"en": "come up with",
+"kind": "word",
+"uz": "o'ylab topmoq"
+},
+"wc75b9b50ed": {
+"en": "make a decision",
+"kind": "word",
+"uz": "qaror qabul qilmoq"
+},
+"wc7a446130f": {
+"en": "by",
+"kind": "word",
+"uz": "...da (transport)"
+},
+"wc8906a14cb": {
+"en": "biodiversity",
+"kind": "word",
+"uz": "biologik xilma-xillik"
+},
+"wc93575f213": {
+"en": "for instance",
+"kind": "word",
+"uz": "masalan"
+},
+"wc960ce644f": {
+"en": "rest",
+"kind": "word",
+"uz": "dam olmoq"
+},
+"wca531203e8": {
+"en": "perspective",
+"kind": "word",
+"uz": "nuqtai nazar"
+},
+"wca57667b63": {
+"en": "university",
+"kind": "word",
+"uz": "universitet"
+},
+"wca5d413202": {
+"en": "when",
+"kind": "word",
+"uz": "qachon"
+},
+"wcaaadf13f6": {
+"en": "empathetic",
+"kind": "word",
+"uz": "hamdard"
+},
+"wcad1100f79": {
+"en": "app",
+"kind": "word",
+"uz": "ilova"
+},
+"wcae2552333": {
+"en": "visit",
+"kind": "word",
+"uz": "tashrif buyurmoq"
+},
+"wcb8bb03556": {
+"en": "cook",
+"kind": "word",
+"uz": "oshpaz"
+},
+"wcc2ba4a35b": {
+"en": "good",
+"kind": "word",
+"uz": "yaxshi"
+},
+"wcc3b4bfec5": {
+"en": "balance",
+"kind": "word",
+"uz": "muvozanat"
+},
+"wcc41cb4206": {
+"en": "director",
+"kind": "word",
+"uz": "rejissyor"
+},
+"wcc6ff2fc88": {
+"en": "arguably",
+"kind": "word",
+"uz": "ehtimol (bahsli bo'lsa-da)"
+},
+"wcc8e7c4dc6": {
+"en": "brand",
+"kind": "word",
+"uz": "brend"
+},
+"wcccaf11841": {
+"en": "goal",
+"kind": "word",
+"uz": "maqsad"
+},
+"wcd1609781e": {
+"en": "just",
+"kind": "word",
+"uz": "hozirgina"
+},
+"wcd78cd2eba": {
+"en": "went",
+"kind": "word",
+"uz": "bordi"
+},
+"wcdad5029cc": {
+"en": "bridge",
+"kind": "word",
+"uz": "ko'prik"
+},
+"wce878ed9ad": {
+"en": "milk",
+"kind": "word",
+"uz": "sut"
+},
+"wce9e4c13f5": {
+"en": "discipline",
+"kind": "word",
+"uz": "intizom"
+},
+"wcec5c2798d": {
+"en": "cooperation",
+"kind": "word",
+"uz": "hamkorlik"
+},
+"wd014c54df9": {
+"en": "holiday",
+"kind": "word",
+"uz": "ta'til"
+},
+"wd0435cf516": {
+"en": "were",
+"kind": "word",
+"uz": "edi (ko'plik)"
+},
+"wd0755e69c7": {
+"en": "door",
+"kind": "word",
+"uz": "eshik"
+},
+"wd1216d42c3": {
+"en": "three",
+"kind": "word",
+"uz": "uch"
+},
+"wd14f691868": {
+"en": "better",
+"kind": "word",
+"uz": "yaxshiroq"
+},
+"wd1538a8e6a": {
+"en": "influence",
+"kind": "word",
+"uz": "ta'sir qilmoq"
+},
+"wd1d89fd6c8": {
+"en": "what",
+"kind": "word",
+"uz": "nima"
+},
+"wd24acf6c1c": {
+"en": "cloudy",
+"kind": "word",
+"uz": "bulutli"
+},
+"wd30a87b571": {
+"en": "maintain",
+"kind": "word",
+"uz": "qat'iy turmoq (fikrda)"
+},
+"wd3729c67e1": {
+"en": "recommend",
+"kind": "word",
+"uz": "tavsiya qilmoq"
+},
+"wd3940dc430": {
+"en": "waste",
+"kind": "word",
+"uz": "isrof qilmoq / chiqindi"
+},
+"wd3984c7a0d": {
+"en": "invest",
+"kind": "word",
+"uz": "sarmoya kiritmoq"
+},
+"wd3abcfc5a6": {
+"en": "sun",
+"kind": "word",
+"uz": "quyosh"
+},
+"wd3d7e18375": {
+"en": "if",
+"kind": "word",
+"uz": "agar"
+},
+"wd3e9ddea40": {
+"en": "famous",
+"kind": "word",
+"uz": "mashhur"
+},
+"wd69578c5d3": {
+"en": "appear",
+"kind": "word",
+"uz": "ko'rinmoq"
+},
+"wd74d212598": {
+"en": "impact",
+"kind": "word",
+"uz": "ta'sir"
+},
+"wd82ac6658c": {
+"en": "twelve",
+"kind": "word",
+"uz": "o'n ikki"
+},
+"wd89a85ed22": {
+"en": "as",
+"kind": "word",
+"uz": "kabi / ...dek"
+},
+"wd93c0135ef": {
+"en": "connection",
+"kind": "word",
+"uz": "ulanish"
+},
+"wd968cdc626": {
+"en": "rise",
+"kind": "word",
+"uz": "ko'tarilmoq"
+},
+"wd9bd0ba5df": {
+"en": "ago",
+"kind": "word",
+"uz": "oldin"
+},
+"wda5961a85c": {
+"en": "written",
+"kind": "word",
+"uz": "yozilgan"
+},
+"wda7e8f93ab": {
+"en": "card",
+"kind": "word",
+"uz": "karta"
+},
+"wda944fff9e": {
+"en": "Uzbekistan",
+"kind": "word",
+"uz": "O'zbekiston"
+},
+"wdac105c847": {
+"en": "contend",
+"kind": "word",
+"uz": "iddao qilmoq"
+},
+"wdacc9b036d": {
+"en": "rich",
+"kind": "word",
+"uz": "boy"
+},
+"wdb402e438f": {
+"en": "keep in touch",
+"kind": "word",
+"uz": "aloqada bo'lmoq"
+},
+"wdbb5777da2": {
+"en": "older",
+"kind": "word",
+"uz": "kattaroq (yoshi)"
+},
+"wdc3534ad41": {
+"en": "ten",
+"kind": "word",
+"uz": "o'n"
+},
+"wdc3c5855f5": {
+"en": "weather",
+"kind": "word",
+"uz": "ob-havo"
+},
+"wdc8577610e": {
+"en": "would like",
+"kind": "word",
+"uz": "xohlardim"
+},
+"wdcee761304": {
+"en": "wear",
+"kind": "word",
+"uz": "kiymoq"
+},
+"wde9055e952": {
+"en": "worse",
+"kind": "word",
+"uz": "yomonroq"
+},
+"wde9ae38d9b": {
+"en": "crowded",
+"kind": "word",
+"uz": "odam gavjum"
+},
+"wdeba392712": {
+"en": "mayor",
+"kind": "word",
+"uz": "shahar hokimi"
+},
+"we08871a78e": {
+"en": "and",
+"kind": "word",
+"uz": "va"
+},
+"we0b4fd23c3": {
+"en": "beach",
+"kind": "word",
+"uz": "sohil"
+},
+"we0ebdddb17": {
+"en": "now",
+"kind": "word",
+"uz": "hozir"
+},
+"we195a22ef4": {
+"en": "certificate",
+"kind": "word",
+"uz": "sertifikat"
+},
+"we1e769c3cc": {
+"en": "evidence",
+"kind": "word",
+"uz": "dalil"
+},
+"we245f661df": {
+"en": "message",
+"kind": "word",
+"uz": "xabar"
+},
+"we279eda5bd": {
+"en": "colour",
+"kind": "word",
+"uz": "rang"
+},
+"we2a7a94266": {
+"en": "took",
+"kind": "word",
+"uz": "oldi"
+},
+"we3a47f6e93": {
+"en": "where",
+"kind": "word",
+"uz": "qayer"
+},
+"we3e6555685": {
+"en": "disease",
+"kind": "word",
+"uz": "kasallik"
+},
+"we456bfa609": {
+"en": "analyse",
+"kind": "word",
+"uz": "tahlil qilmoq"
+},
+"we45a2fc70e": {
+"en": "came",
+"kind": "word",
+"uz": "keldi"
+},
+"we5c6a1ea1d": {
+"en": "sustainable",
+"kind": "word",
+"uz": "barqaror"
+},
+"we668c9c0bc": {
+"en": "rice",
+"kind": "word",
+"uz": "guruch"
+},
+"we6b70bf9a8": {
+"en": "orange",
+"kind": "word",
+"uz": "apelsin"
+},
+"we772affb72": {
+"en": "you",
+"kind": "word",
+"uz": "siz"
+},
+"we864c34338": {
+"en": "local",
+"kind": "word",
+"uz": "mahalliy"
+},
+"we8d04ee5f6": {
+"en": "library",
+"kind": "word",
+"uz": "kutubxona"
+},
+"we8f26ea244": {
+"en": "tired",
+"kind": "word",
+"uz": "charchagan"
+},
+"we9f73ed57d": {
+"en": "fail",
+"kind": "word",
+"uz": "muvaffaqiyatsizlikka uchramoq"
+},
+"wea4a66093e": {
+"en": "overall",
+"kind": "word",
+"uz": "umuman olganda"
+},
+"wea657cb60f": {
+"en": "large",
+"kind": "word",
+"uz": "katta"
+},
+"wea7729b75b": {
+"en": "respect",
+"kind": "word",
+"uz": "hurmat"
+},
+"wea7b426757": {
+"en": "job",
+"kind": "word",
+"uz": "ish"
+},
+"web9c0eab62": {
+"en": "reward",
+"kind": "word",
+"uz": "mukofot"
+},
+"wec14582aeb": {
+"en": "budget",
+"kind": "word",
+"uz": "byudjet"
+},
+"wec36c9326e": {
+"en": "won't",
+"kind": "word",
+"uz": "...maydi"
+},
+"wed6d51d25c": {
+"en": "today",
+"kind": "word",
+"uz": "bugun"
+},
+"wed7afadb00": {
+"en": "unemployment",
+"kind": "word",
+"uz": "ishsizlik"
+},
+"weda49d5c96": {
+"en": "possible",
+"kind": "word",
+"uz": "mumkin"
+},
+"wee3beff940": {
+"en": "exhibition",
+"kind": "word",
+"uz": "ko'rgazma"
+},
+"wee71a0ac23": {
+"en": "assess",
+"kind": "word",
+"uz": "baholamoq"
+},
+"wee796544bb": {
+"en": "country",
+"kind": "word",
+"uz": "mamlakat"
+},
+"weeaa35776f": {
+"en": "cook",
+"kind": "word",
+"uz": "ovqat pishirmoq"
+},
+"wef035622a4": {
+"en": "temperature",
+"kind": "word",
+"uz": "harorat"
+},
+"wef19e9ae58": {
+"en": "want",
+"kind": "word",
+"uz": "xohlamoq"
+},
+"wef7c32dd9f": {
+"en": "come home",
+"kind": "word",
+"uz": "uyga kelmoq"
+},
+"wefd34e68a4": {
+"en": "fine",
+"kind": "word",
+"uz": "yaxshi"
+},
+"wefdd6b9b9f": {
+"en": "under",
+"kind": "word",
+"uz": "ostida"
+},
+"wf0250abaec": {
+"en": "saw",
+"kind": "word",
+"uz": "ko'rdi"
+},
+"wf104049d36": {
+"en": "happy",
+"kind": "word",
+"uz": "baxtli"
+},
+"wf1d93f9f4d": {
+"en": "wash",
+"kind": "word",
+"uz": "yuvmoq"
+},
+"wf20d607f3d": {
+"en": "support",
+"kind": "word",
+"uz": "qo'llab-quvvatlamoq"
+},
+"wf27d208f25": {
+"en": "kitchen",
+"kind": "word",
+"uz": "oshxona"
+},
+"wf294e6b618": {
+"en": "hospital",
+"kind": "word",
+"uz": "shifoxona"
+},
+"wf2b5d57908": {
+"en": "mother",
+"kind": "word",
+"uz": "ona"
+},
+"wf2f48fa265": {
+"en": "however",
+"kind": "word",
+"uz": "biroq"
+},
+"wf4e4bcde1c": {
+"en": "apologise",
+"kind": "word",
+"uz": "kechirim so'ramoq"
+},
+"wf4fe756c05": {
+"en": "said",
+"kind": "word",
+"uz": "dedi"
+},
+"wf546bb0974": {
+"en": "disagree",
+"kind": "word",
+"uz": "rozi bo'lmaslik"
+},
+"wf56b92ee88": {
+"en": "o'clock",
+"kind": "word",
+"uz": "soat (aniq)"
+},
+"wf6840c74b8": {
+"en": "furthermore",
+"kind": "word",
+"uz": "bundan tashqari"
+},
+"wf71a7f3539": {
+"en": "whose",
+"kind": "word",
+"uz": "kimning"
+},
+"wf893872f6e": {
+"en": "trust",
+"kind": "word",
+"uz": "ishonmoq"
+},
+"wf91819ff50": {
+"en": "fluctuate",
+"kind": "word",
+"uz": "tebranib turmoq"
+},
+"wf95cd92336": {
+"en": "generally",
+"kind": "word",
+"uz": "umuman olganda"
+},
+"wf969dccf4b": {
+"en": "tend to",
+"kind": "word",
+"uz": "...ga moyil bo'lmoq"
+},
+"wf976b08ff0": {
+"en": "in conclusion",
+"kind": "word",
+"uz": "xulosa qilib aytganda"
+},
+"wf9dd65898a": {
+"en": "hi",
+"kind": "word",
+"uz": "salom (do'stona)"
+},
+"wfa1a2f3945": {
+"en": "replace",
+"kind": "word",
+"uz": "o'rnini egallamoq"
+},
+"wfa818559a4": {
+"en": "must",
+"kind": "word",
+"uz": "...sa kerak (aniq)"
+},
+"wfaf541802f": {
+"en": "time",
+"kind": "word",
+"uz": "vaqt"
+},
+"wfb8eaf9fe6": {
+"en": "to some extent",
+"kind": "word",
+"uz": "ma'lum darajada"
+},
+"wfb8ee2b67f": {
+"en": "five",
+"kind": "word",
+"uz": "besh"
+},
+"wfbd77ff88d": {
+"en": "space",
+"kind": "word",
+"uz": "koinot"
+},
+"wfc0eed6cec": {
+"en": "lunch",
+"kind": "word",
+"uz": "tushlik"
+},
+"wfc9c9f56f4": {
+"en": "factor",
+"kind": "word",
+"uz": "omil"
+},
+"wfcb1aec655": {
+"en": "jacket",
+"kind": "word",
+"uz": "kurtka"
+},
+"wfcdad74c71": {
+"en": "how much",
+"kind": "word",
+"uz": "qancha (narx)"
+},
+"wfd6ba9e2e1": {
+"en": "bedroom",
+"kind": "word",
+"uz": "yotoqxona"
+},
+"wfda1d16487": {
+"en": "honest",
+"kind": "word",
+"uz": "rostgo'y"
+},
+"wfdf92da85d": {
+"en": "energy",
+"kind": "word",
+"uz": "energiya"
+},
+"wfe7b5a296f": {
+"en": "move",
+"kind": "word",
+"uz": "ko'chmoq"
+},
+"wfea5c2dbfb": {
+"en": "under no circumstances",
+"kind": "word",
+"uz": "hech qanday holatda"
+},
+"wfed96a5714": {
+"en": "deadline",
+"kind": "word",
+"uz": "muddat"
+},
+"wfef0b20a75": {
+"en": "smart",
+"kind": "word",
+"uz": "aqlli"
+},
+"wfef3950b9c": {
+"en": "bed",
+"kind": "word",
+"uz": "karavot"
+},
+"wff6998711b": {
+"en": "meeting",
+"kind": "word",
+"uz": "yig'ilish"
+}
+}

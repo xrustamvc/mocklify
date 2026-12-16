@@ -166,6 +166,7 @@ function Result({ tasks, texts, result, onRetry }) {
           );
         })}
         <div className="rt-score"><small>{t("rt.xp")}</small><b>+{result.xp}</b></div>
+        {result.gems > 0 && <div className="rt-score gem"><small>{t("rt.gems")}</small><b>+{result.gems} 💎</b></div>}
       </div>
       <div className="wt-ai-note">{t("wt.ai")}</div>
       <div className="rt-actions">

@@ -984,5 +984,20 @@
  "ec.screenSmall": "Small screen. A computer or tablet is more comfortable for this test.",
  "ec.lostTitle": "You left full screen",
  "ec.lostText": "The timer is still running. Go back to full screen to continue the test.",
- "ec.lostBack": "Back to full screen"
+ "ec.lostBack": "Back to full screen",
+ "lx.sense": "What does this sentence mean?",
+ "lx.tapHear": "Tap what you hear",
+ "lx.toNative": "Translate this sentence",
+ "lx.newWords": "New words",
+ "lx.newWordsTitle": "Words in this lesson",
+ "lx.newWordsSub": "Tap a card to hear the word. Then start the lesson.",
+ "lx.start": "Start lesson",
+ "ls.gems": "Gems",
+ "de.nativeTitle": "Translation language",
+ "de.nativeSub": "Meanings and translations in Daily English will be shown in this language.",
+ "de.nativeSearch": "Search",
+ "de.nativeShort": "Translations in",
+ "de.lessonN": "Lesson {n}",
+ "de.close": "Close",
+ "rt.gems": "Gems earned"
 }
