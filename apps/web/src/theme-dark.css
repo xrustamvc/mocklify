@@ -896,6 +896,9 @@ html[data-theme="dark"] .os-mrow.weak span:first-child { color: #B42318; }
 html[data-theme="dark"] .os-mock-tip, html[data-theme="dark"] .os-hw { background: #17191F; }
 html[data-theme="dark"] .os-stu em { color: var(--slate); }
 html[data-theme="dark"] .os-hold { background: #141F45; }
+html[data-theme="dark"] .os-flood-fill { background: linear-gradient(160deg, #2F5BEA, #7C4DDB); }
+html[data-theme="dark"] .os-flood-btn { box-shadow: 0 0 0 calc(var(--p) * 26px) rgb(255 255 255 / .16), 0 20px 60px rgb(20 30 90 / .35); }
+html[data-theme="dark"] .os-flood-btn .os-hold-ring { background: conic-gradient(rgb(255 255 255) calc(var(--p) * 360deg), rgb(255 255 255 / .28) 0); }
 html[data-theme="dark"] .os-hold-ring { background: conic-gradient(#2F5BEA calc(var(--p) * 360deg), #E4E7EC 0); }
 html[data-theme="dark"] .os-done { background: linear-gradient(160deg, #2F5BEA, #7C4DDB); }
 html[data-theme="dark"] .os-burst i { background: var(--c); }

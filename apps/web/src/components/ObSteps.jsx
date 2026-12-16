@@ -319,17 +319,30 @@ export function CommitStep({ answers, go }) {
   const { t } = useI18n();
   const [p, setP] = useState(0);
   const [done, setDone] = useState(false);
-  const raf = useRef(0), start = useRef(0);
-  const HOLD = 1400;
+  const [rect, setRect] = useState(null);
+  const raf = useRef(0), last = useRef(0), holding = useRef(false), pv = useRef(0), btn = useRef(null), buzz = useRef(0);
+  const HOLD = 2200, BACK = 520;
   const tick = (ts) => {
-    if (!start.current) start.current = ts;
-    const x = Math.min(1, (ts - start.current) / HOLD);
-    setP(x);
-    if (x >= 1) { setDone(true); navigator.vibrate?.(40); later(go, 1700); return; }
+    const dt = last.current ? ts - last.current : 16;
+    last.current = ts;
+    let x = pv.current + (holding.current ? dt / HOLD : -dt / BACK);
+    x = Math.max(0, Math.min(1, x));
+    pv.current = x; setP(x);
+    const step = Math.floor(x * 4);
+    if (holding.current && step > buzz.current) { buzz.current = step; navigator.vibrate?.(12); }
+    if (x >= 1) { holding.current = false; setDone(true); navigator.vibrate?.(40); later(go, 1700); return; }
+    if (x <= 0 && !holding.current) { setRect(null); buzz.current = 0; return; }
     raf.current = requestAnimationFrame(tick);
   };
-  const down = (e) => { if (done) return; e.preventDefault(); start.current = 0; raf.current = requestAnimationFrame(tick); };
-  const up = () => { if (done) return; cancelAnimationFrame(raf.current); setP(0); };
+  const run = () => { cancelAnimationFrame(raf.current); last.current = 0; raf.current = requestAnimationFrame(tick); };
+  const down = (e) => {
+    if (done) return; e.preventDefault();
+    if (e.pointerId != null) btn.current?.setPointerCapture?.(e.pointerId);
+    const r = btn.current?.getBoundingClientRect();
+    if (r) setRect({ x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width });
+    holding.current = true; run();
+  };
+  const up = () => { if (done || !holding.current) return; holding.current = false; run(); };
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
   const confetti = useMemo(() => Array.from({ length: 28 }, (_, i) => ({
     x: Math.cos((i / 28) * Math.PI * 2) * (90 + (i % 4) * 30), y: Math.sin((i / 28) * Math.PI * 2) * (90 + (i % 3) * 34),
@@ -342,16 +355,31 @@ export function CommitStep({ answers, go }) {
       <h1>{t("ob.cm.done")}</h1>
     </div>, document.body
   );
+  // ko'k doira tugmadan boshlanib, sekin butun ekranni egallaydi
+  const e = p * p * (3 - 2 * p);
+  const far = rect ? Math.hypot(Math.max(rect.x, innerWidth - rect.x), Math.max(rect.y, innerHeight - rect.y)) : 0;
+  const rad = rect ? rect.w / 2 + (far - rect.w / 2 + 40) * Math.pow(e, 1.35) : 0;
+  const scale = 1 + 0.14 * e;
+  const mascot = <Examiner size={120} state={p > 0 ? "listening" : "idle"} level={p} />;
   return (
     <div className="os-commit">
       <Head title={t("ob.cm.title", { n: answers.time || 15 })} sub={t("ob.cm.sub")} />
-      <button type="button" className="os-hold" style={{ "--p": p }} onPointerDown={down} onPointerUp={up} onPointerLeave={up} onPointerCancel={up}
-        onKeyDown={(e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) down(e); }} onKeyUp={up} onContextMenu={(e) => e.preventDefault()}
+      <button type="button" ref={btn} className="os-hold" style={{ "--p": p, transform: `scale(${scale})` }} onPointerDown={down} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}
+        onKeyDown={(ev) => { if ((ev.key === " " || ev.key === "Enter") && !ev.repeat) down(ev); }} onKeyUp={up} onContextMenu={(ev) => ev.preventDefault()}
         aria-label={t("ob.cm.hold")}>
         <span className="os-hold-ring" />
-        <span className="os-hold-mascot"><Examiner size={120} state={p > 0 ? "listening" : "idle"} level={p} /></span>
+        <span className="os-hold-mascot">{mascot}</span>
       </button>
-      <p className="os-hold-text">{t("ob.cm.hold")}</p>
+      <p className="os-hold-text" style={p > 0 ? { opacity: Math.max(0, 1 - e * 6), animation: "none" } : undefined}>{t("ob.cm.hold")}</p>
+      {rect && p > 0 && createPortal(
+        <div className="os-flood" aria-hidden="true">
+          <div className="os-flood-fill" style={{ clipPath: `circle(${rad}px at ${rect.x}px ${rect.y}px)` }} />
+          <div className="os-flood-btn" style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.w, transform: `translate(-50%,-50%) scale(${scale})`, "--p": p }}>
+            <span className="os-hold-ring" />
+            <span className="os-hold-mascot">{mascot}</span>
+          </div>
+          <div className="os-flood-pct" style={{ left: rect.x, top: rect.y + rect.w / 2 * scale + 34, opacity: Math.max(0, Math.min(1, (e - 0.18) * 4)) }}>{Math.round(p * 100)}%</div>
+        </div>, document.body)}
     </div>
   );
 }
