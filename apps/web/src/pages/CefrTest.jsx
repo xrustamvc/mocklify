@@ -141,6 +141,7 @@ function Paper({ test, kind, parts, items, answers, setAnswers, onSubmit, onExit
           <h3>{p.title}</h3>
           {kind === "reading" && p.summary && <div className="cf-summary"><b>Summary</b><GapText text={p.summary} qs={qs} answers={answers} set={set} /></div>}
           {kind === "reading" && p.part === 1 && <p className="cf-hint">{t("cf.r.gapsInText")}</p>}
+          {p.options && <div className="cf-q-opts"><OptionList options={p.options} /></div>}
           {qs.map((q) => <CefrQuestion key={q.id} q={q} p={p} kind={kind} value={answers[q.id]} onChange={(v) => set(q.id, v)} />)}
           <div className="cf-nav">
             {part > 1 && <button className="btn-quiet" onClick={() => setPart(part - 1)}>← Part {part - 1}</button>}
@@ -241,6 +242,7 @@ function ReadingMaterial({ p, qs, answers, set }) {
     <>
       {p.heading && <h2 className="cf-heading">{p.heading}</h2>}
       {p.part === 1 && <GapText text={p.text} qs={qs} answers={answers} set={set} />}
+      {p.options && <OptionList options={p.options} />}
       {p.texts && <div className="cf-shorts">{p.texts.map((x) => <div key={x.l} className="cf-short"><b>{x.l}</b><p>{x.t}</p></div>)}</div>}
       {p.paragraphs && <div className="cf-text">{p.paragraphs.map((x, i) => <p key={i}><b className="para">{i + 1}</b>{x}</p>)}</div>}
       {p.part !== 1 && p.text && <div className="cf-text">{p.text.split("\n\n").map((x, i) => <p key={i}>{x}</p>)}</div>}

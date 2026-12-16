@@ -2754,3 +2754,5 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 .cm-secs > div { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--rule); border-radius: 14px; }
 .cm-secs small { color: var(--slate); font-size: 12px; } .cm-secs b { font-size: 20px; } .cm-secs span { font-size: 13px; font-weight: 700; color: #2F5BEA; }
 @media (max-width: 560px) { .cm-secs { grid-template-columns: 1fr 1fr; } }
+.cf-q-opts { display: none; }
+@media (max-width: 860px) { .cf-q-opts { display: block; } .cf-q-opts .cf-optlist { margin-top: 0; } }
