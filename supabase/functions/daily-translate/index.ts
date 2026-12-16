@@ -44,7 +44,8 @@ ${JSON.stringify(entries)}`;
   throw new Error(tried.join(" | "));
 }
 
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+// jsonb kalitlar tartibini o'zgartiradi, shuning uchun maydonlar bo'yicha solishtiramiz
+const same = (a: any, b: any) => !!a && !!b && a.en === b.en && a.uz === b.uz && a.kind === b.kind;
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "method" }, 405);

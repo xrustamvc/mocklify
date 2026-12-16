@@ -29,7 +29,8 @@ export default function DailyEnglish() {
   const { t } = useI18n();
   const { session, refreshProfile } = useAuth();
   const native = useNativeLang();
-  const { dict: gl } = useGlossary(native);
+  const { dict: gl, ready: glReady } = useGlossary(native);
+  const glPct = Math.min(100, Math.round((Object.keys(gl).length / 1366) * 100));
   const [picker, setPicker] = useState(false);
   const [units, setUnits] = useState(null);
   const [done, setDone] = useState(new Set());
@@ -97,6 +98,13 @@ export default function DailyEnglish() {
       {units.length === 0 && <div className="card">{t("de.empty")}</div>}
 
       {pickerEl}
+      {native && glReady && glPct < 98 && (
+        <div className="de-prep" role="status">
+          <b>{t("de.prepTitle", { lang: langInfo(native).name })}</b>
+          <span>{t("de.prepText", { n: glPct })}</span>
+          <button type="button" onClick={() => setPicker(true)}>{t("de.prepPick")}</button>
+        </div>
+      )}
       <p className="de-more">{t("de.more")}</p>
       <div className="de-units">
         {units.map((u, ui) => {

@@ -957,6 +957,8 @@ html[data-theme="dark"] .ls-card.heard { border-color: #2A596F; }
 html[data-theme="dark"] .ls-card b { color: #CCCCCC; }
 html[data-theme="dark"] .ls-card small { color: #777; }
 html[data-theme="dark"] .rt-score.gem b { color: #1899D6; }
+html[data-theme="dark"] .de-prep { background: #4B3C16; border: 1px solid #6F592A; color: #6B4A00; }
+html[data-theme="dark"] .de-prep button { background: none; color: #1899D6; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

@@ -2467,3 +2467,6 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 .ls-stats .gem { --c: #1CB0F6; }
 .rt-score.gem b { color: #1899D6; }
 @media (max-width: 560px) { .ls-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .de-native { padding: 6px 10px; } }
+.de-prep { max-width: 1036px; margin: 0 auto 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 16px; border-radius: 14px; background: #FFF8E6; border: 1px solid #F6DDA8; color: #6B4A00; font-size: 14px; }
+.de-prep b { font-weight: 700; }
+.de-prep button { margin-left: auto; border: 0; background: none; color: #1899D6; font: inherit; font-weight: 700; cursor: pointer; }

@@ -999,5 +999,8 @@
  "de.nativeShort": "Translations in",
  "de.lessonN": "Lesson {n}",
  "de.close": "Close",
- "rt.gems": "Gems earned"
+ "rt.gems": "Gems earned",
+ "de.prepTitle": "Translations into {lang} are being prepared",
+ "de.prepText": "{n}% ready. Until then some exercises in lessons are skipped.",
+ "de.prepPick": "Choose another language"
 }
