@@ -190,7 +190,7 @@ function MapView({ map }) {
       {map.streets.map(([x, y, w, h], i) => <rect key={i} x={x} y={y} width={w} height={h} fill="#fff" stroke="#D5DDE5" />)}
       {map.fixed.map(([name, x, y, w, h]) => (
         <g key={name}>
-          <rect x={x} y={y} width={w} height={h} rx="8" fill={/lake/i.test(name) ? "#BFE3F8" : "#E7E3F7"} stroke="#9AA3B2" />
+          <rect x={x} y={y} width={w} height={h} rx="8" fill={/lake|river|pond/i.test(name) ? "#BFE3F8" : "#E7E3F7"} stroke="#9AA3B2" />
           <text x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" fontSize="14" fontWeight="700" fill="#3B4252">{name}</text>
         </g>
       ))}
