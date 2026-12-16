@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
+import ExamCheck, { FsGuard } from "../components/ExamCheck";
 import WritingChart from "../components/WritingChart";
 
 const countWords = (s) => (s.trim() ? s.trim().split(/\s+/).length : 0);
@@ -48,14 +49,13 @@ export default function WritingTest({ test, onDone }) {
 
   if (stage === "intro") {
     return (
-      <div className="rt-intro">
+      <ExamCheck section="writing" onStart={() => setStage("test")} startLabel={hasDraft ? t("wt.continue") : null} info={<>
         <p>{t("wt.intro")}</p>
         <div className="rt-intro-meta">
           <span><b>2</b> {t("wt.tasks")}</span>
           <span><b>{test.duration_min}</b> {t("sp.min")}</span>
         </div>
-        <button className="submit-btn" onClick={() => setStage("test")}>{hasDraft ? t("wt.continue") : t("rt.start")}</button>
-      </div>
+      </>} />
     );
   }
 
@@ -93,6 +93,7 @@ function Editor({ test, tasks, texts, setTexts, onSubmit, onExit }) {
 
   return (
     <div className="rt wt">
+      <FsGuard />
       <header className="rt-bar">
         <button className="rt-exit" onClick={() => setConfirm("exit")}>{t("rt.exit")}</button>
         <div className="rt-title">{test.number}. {test.title}</div>

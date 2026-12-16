@@ -903,6 +903,45 @@ html[data-theme="dark"] .os-hold-ring { background: conic-gradient(#2F5BEA calc(
 html[data-theme="dark"] .os-done { background: linear-gradient(160deg, #2F5BEA, #7C4DDB); }
 html[data-theme="dark"] .os-burst i { background: var(--c); }
 html[data-theme="dark"] .os-card { border: 2px solid #2C3039; }
+html[data-theme="dark"] .ec-info { border: 1px solid var(--rule); }
+html[data-theme="dark"] .ec-info p { color: var(--slate); }
+html[data-theme="dark"] .ec-head p { color: var(--slate); }
+html[data-theme="dark"] .ec-row { border: 1px solid var(--rule); background: #17191F; }
+html[data-theme="dark"] .ec-row.ok { border-color: #2B6E44; background: #0F1115; }
+html[data-theme="dark"] .ec-row.fail { border-color: #6F2A2C; background: #0F1115; }
+html[data-theme="dark"] .ec-row.warn { border-color: #6F592A; background: #453614; }
+html[data-theme="dark"] .ec-ico { background: #152148; color: #2F5BEA; }
+html[data-theme="dark"] .ec-row.ok .ec-ico { background: #1B5230; color: #12A150; }
+html[data-theme="dark"] .ec-row.fail .ec-ico { background: #4D1616; color: #E5484D; }
+html[data-theme="dark"] .ec-row.warn .ec-ico { background: #544018; color: #C27A06; }
+html[data-theme="dark"] .ec-body > p { color: var(--slate); }
+html[data-theme="dark"] .ec-badge { background: #22252D; color: #A6A8AB; }
+html[data-theme="dark"] .ec-badge.ok { background: #12A150; }
+html[data-theme="dark"] .ec-badge.fail { background: #4D1616; color: #C8333A; }
+html[data-theme="dark"] .ec-badge.warn { background: #544018; color: #9A5D00; }
+html[data-theme="dark"] .ec-badge.run { background: transparent; }
+html[data-theme="dark"] .ec-badge.run i { border: 2.5px solid #2A366F; border-top-color: #2F5BEA; }
+html[data-theme="dark"] .ec-btn { border: 1px solid var(--rule); background: #17191F; color: #E9E9EA; }
+html[data-theme="dark"] .ec-btn:hover { border-color: #2F5BEA; color: #2F5BEA; }
+html[data-theme="dark"] .ec-btn.main, html[data-theme="dark"] .ec-btn.yes { background: #2F5BEA; border-color: #2F5BEA; }
+html[data-theme="dark"] .ec-btn.yes:hover, html[data-theme="dark"] .ec-btn.main:hover { background: #2349C8; }
+html[data-theme="dark"] .ec-play { background: #2F5BEA; }
+html[data-theme="dark"] .ec-lr { border: 1px solid var(--rule); }
+html[data-theme="dark"] .ec-lr button { background: #17191F; color: #A6A8AB; }
+html[data-theme="dark"] .ec-lr button + button { border-left: 1px solid var(--rule); }
+html[data-theme="dark"] .ec-lr button.on { background: #152148; color: #2F5BEA; }
+html[data-theme="dark"] .ec-vol { color: #A6A8AB; }
+html[data-theme="dark"] .ec-vol input { background: linear-gradient(90deg, #2F5BEA var(--v), #E4E7EC var(--v)); }
+html[data-theme="dark"] .ec-vol input::-webkit-slider-thumb { background: #17191F; border: 2px solid #2F5BEA; }
+html[data-theme="dark"] .ec-vol input::-moz-range-thumb { background: #17191F; border: 2px solid #2F5BEA; }
+html[data-theme="dark"] .ec-tip { color: #B4373C !important; }
+html[data-theme="dark"] .ec-meter i { background: #22252D; }
+html[data-theme="dark"] .ec-meter i.on { background: #12A150; }
+html[data-theme="dark"] .ec-input { border: 1px solid var(--rule); background: #17191F; color: #E9E9EA; }
+html[data-theme="dark"] .ec-input:focus { outline: none; border-color: #2F5BEA; }
+html[data-theme="dark"] .ec-start:disabled { background: #22252D; color: #8A909C; }
+html[data-theme="dark"] .ec-fsnote { color: var(--slate); }
+html[data-theme="dark"] .ec-guard p { color: var(--slate); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

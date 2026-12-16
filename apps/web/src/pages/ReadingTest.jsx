@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
+import ExamCheck, { FsGuard } from "../components/ExamCheck";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
@@ -45,14 +46,13 @@ export default function ReadingTest({ test, onDone }) {
 
   if (stage === "intro") {
     return (
-      <div className="rt-intro">
+      <ExamCheck section="reading" onStart={() => { setAnswers({}); setStage("test"); }} info={<>
         <p>{t("rt.intro")}</p>
         <div className="rt-intro-meta">
           <span><b>{questions.length}</b> {t("rt.questions")}</span>
           <span><b>{test.duration_min}</b> {t("sp.min")}</span>
         </div>
-        <button className="submit-btn" onClick={() => { setAnswers({}); setStage("test"); }}>{t("rt.start")}</button>
-      </div>
+      </>} />
     );
   }
 
@@ -100,6 +100,7 @@ function Player({ test, section, questions, answers, setAnswers, onSubmit, onExi
 
   return (
     <div className="rt">
+      <FsGuard />
       <header className="rt-bar">
         <button className="rt-exit" onClick={() => setConfirm("exit")}>{t("rt.exit")}</button>
         <div className="rt-title">{test.number}. {test.title}</div>

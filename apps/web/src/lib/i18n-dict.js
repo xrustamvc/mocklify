@@ -1,6 +1,7 @@
 // Interfeys matnlari: ingliz (asosiy) va o'zbek. Boshqa tillar Supabase'dagi ui_translations jadvalidan yuklanadi.
 import { SHELL } from "./i18n-shell.js";
 import { OB } from "./i18n-ob.js";
+import { EC } from "./i18n-ec.js";
 
 export const DICT = {
   en: {
@@ -605,3 +606,5 @@ Object.assign(DICT.en, SHELL.en);
 Object.assign(DICT.uz, SHELL.uz);
 Object.assign(DICT.en, OB.en);
 Object.assign(DICT.uz, OB.uz);
+Object.assign(DICT.en, EC.en);
+Object.assign(DICT.uz, EC.uz);

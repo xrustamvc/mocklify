@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
+import ExamCheck, { FsGuard } from "../components/ExamCheck";
 import Examiner from "../components/Examiner";
 
 // IELTS Speaking vaqtlari (soniya). TIME_SCALE faqat avtomatik sinov uchun.
@@ -112,21 +113,9 @@ function useLevel(stream) {
 
 function Intro({ items, stream, setStream, onStart }) {
   const { t } = useI18n();
-  const [micErr, setMicErr] = useState(null);
   const level = useLevel(stream);
-  const supported = !!navigator.mediaDevices?.getUserMedia;
-
-  const check = async () => {
-    setMicErr(null);
-    try {
-      setStream(await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }));
-    } catch {
-      setMicErr(t("st.micDenied"));
-    }
-  };
-
   return (
-    <div className="rt-intro sx-intro">
+    <ExamCheck section="speaking" stream={stream} setStream={setStream} onStart={onStart} startLabel={t("sx.start")} info={<div className="sx-intro">
       <div className="sx-intro-face"><Examiner state={stream ? "listening" : "idle"} level={level} size={130} /></div>
       <p>{t("sx.intro")}</p>
       <ul className="sx-rules">
@@ -139,18 +128,7 @@ function Intro({ items, stream, setStream, onStart }) {
         <span><b>11–14</b> {t("sp.min")}</span>
       </div>
       {!SR && <div className="alert note-plain">{t("sx.noCaptions")}</div>}
-      {!supported ? (
-        <div className="alert error">{t("st.unsupported")}</div>
-      ) : (
-        <div className="st-mic">
-          {!stream
-            ? <button className="btn-quiet" onClick={check}>{t("st.checkMic")}</button>
-            : <div className="st-meter"><span>{t("st.micOk")}</span><div className="st-meter-bar"><i style={{ width: `${Math.round(level * 100)}%` }} /></div></div>}
-          {micErr && <div className="alert error">{micErr}</div>}
-        </div>
-      )}
-      <button className="submit-btn" disabled={!stream} onClick={onStart}>{t("sx.start")}</button>
-    </div>
+    </div>} />
   );
 }
 
@@ -373,6 +351,7 @@ function LiveExam({ test, data, engine, onExit, onFinish }) {
 
   return (
     <div className="rt sx">
+      <FsGuard />
       <header className="rt-bar">
         <button className="rt-exit" onClick={() => setConfirm(true)}>{t("rt.exit")}</button>
         <div className="rt-title">{test.number}. {test.title}</div>
