@@ -202,3 +202,8 @@ READING = [
                 ("What does Botsman recommend?", ["Using fewer online platforms", "Trusting people only after meeting them", "Thinking more carefully about how we trust", "Giving honest ratings only to friends"], 2)]},
 },
 ]
+
+# 5–20-testlar alohida fayllarda
+from cefr_reading_b import READING_B
+from cefr_reading_c import READING_C
+READING += READING_B + READING_C
