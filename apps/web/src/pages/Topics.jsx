@@ -37,7 +37,7 @@ export function TopicsList() {
   const all = flatTopics(index);
   const done = all.filter((x) => passed(prog[x.code])).length;
   return (
-    <div className="msm">
+    <div className="msm msm-wide">
       <header className="msm-head">
         <p className="msm-kicker">{t("msm.ws")}</p>
         <h1>{t("msm.title")}</h1>
@@ -47,13 +47,15 @@ export function TopicsList() {
           <span>{t("msm.done", { a: done, b: all.length })}</span>
         </div>
       </header>
-      <ol className="msm-chapters">
-        {index.chapters.map((c) => {
+      <div className="msm-cols">
+      {[index.chapters.slice(0, Math.ceil(index.chapters.length / 2)), index.chapters.slice(Math.ceil(index.chapters.length / 2))].map((col, ci) => (
+      <ol className="msm-chapters" key={ci} start={col[0]?.n}>
+        {col.map((c) => {
           const cd = c.topics.filter((x) => passed(prog[x.code])).length;
           let lastGroup = null;
           return (
             <li key={c.n} className="msm-card msm-ch">
-              <details open={c.n === 1 || undefined}>
+              <details>
                 <summary>
                   <span className="msm-chn">{t("msm.chapter", { n: c.n })}</span>
                   <b>{c.title}</b>
@@ -82,6 +84,8 @@ export function TopicsList() {
           );
         })}
       </ol>
+      ))}
+      </div>
       <p className="msm-note">{t("msm.note")}</p>
     </div>
   );

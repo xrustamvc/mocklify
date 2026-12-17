@@ -22,10 +22,12 @@ export default function BuddyGreeter() {
   const [state, setState] = useState("idle");
   const [level, setLevel] = useState(0);
   const audio = useRef(null);
-  const sat = ["sat", "msmath"].includes(useWorkspace());
+  const ws = useWorkspace();
+  const sat = ws === "sat" || ws === "msmath";
+  const quiet = ws === "msmath";
 
   useEffect(() => {
-    if (loc.pathname !== "/dashboard" || !profile) return;
+    if (quiet || loc.pathname !== "/dashboard" || !profile) return;
     let seen = false;
     try { seen = sessionStorage.getItem("mocklify.greeted") === "1"; sessionStorage.setItem("mocklify.greeted", "1"); } catch { /* yopiq */ }
     if (seen) return;

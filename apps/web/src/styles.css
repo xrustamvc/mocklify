@@ -3203,6 +3203,9 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 .msm-bar { flex: 1; height: 8px; border-radius: 99px; background: #E6E9F2; overflow: hidden; max-width: 420px; }
 .msm-bar i { display: block; height: 100%; background: #1E3A8A; border-radius: 99px; }
 .msm-bar.sm { height: 6px; }
+.msm.msm-wide { max-width: none; }
+.msm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; align-items: start; }
+@media (max-width: 860px) { .msm-cols { grid-template-columns: 1fr; } }
 .msm-chapters { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .msm-ch { padding: 0; }
 .msm-ch summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 16px; }
