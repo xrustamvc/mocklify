@@ -29,7 +29,7 @@ M1 = [
  "Based on the texts, how would Card and Krueger (Text 2) most likely respond to the claim in Text 1?",
  ["By agreeing that higher wages always reduce the number of jobs", "By pointing out that their findings do not support the claim that a higher minimum wage necessarily reduces employment", "By arguing that fast-food restaurants should not be studied by economists", "By suggesting that the minimum wage should be the same in every state"], "B",
  "Their study found no drop in employment after a wage increase, which challenges the claim in Text 1."),
-(CS, "The following text is adapted from a 1913 short story. Margaret had waited all afternoon by the window. Each time a carriage passed, she leaned forward, her hands pressed against the glass, and each time it rolled on without stopping, she sank back into her chair with a small sigh.",
+(CS, "The following text is from a short story set in the early 1900s. Margaret had waited all afternoon by the window. Each time a carriage passed, she leaned forward, her hands pressed against the glass, and each time it rolled on without stopping, she sank back into her chair with a small sigh.",
  "Which choice best describes the overall structure of the text?",
  ["It describes a repeated action that shows a character's hopeful waiting and disappointment.", "It presents a conversation between two characters about a journey.", "It explains why a character decided to leave her home.", "It compares a character's past and present feelings about carriages."], "A",
  "Margaret repeatedly leans forward with hope and sinks back when the carriage does not stop."),
