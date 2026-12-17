@@ -15,7 +15,7 @@ def math_item(t, key, i):
     d, q, opts, a, e = t
     if opts is None:
         assert isinstance(a, list) and a, (key, i)
-        for v in a: assert re.fullmatch(r"-?\d+(\.\d+)?(/\d+)?", v), (key, i, v)
+        for v in a: assert re.fullmatch(r"-?(\d+(\.\d+)?|\.\d+)(/\d+)?", v), (key, i, v)
         return {"type": "numeric", "prompt": q, "content": {"kind": "spr", "domain": d, "question": q}, "answer": {"accepted": a}, "expl": e}
     assert len(opts) == 4 and a in L and len(set(opts)) == 4, (key, i)
     return {"type": "multiple_choice", "prompt": q, "content": {"kind": "mcq", "domain": d, "question": q, "options": opts}, "answer": {"value": a}, "expl": e}
