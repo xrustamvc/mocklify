@@ -4,6 +4,7 @@ import League from "./League";
 import Games from "./Games";
 import CefrMockList from "./CefrMock";
 import SatMockList from "./SatMock";
+import MsMockList from "./MsMock";
 import { useWorkspace } from "../lib/workspace";
 import { Link, useParams } from "react-router-dom";
 import { Icons } from "../components/Icons";
@@ -71,6 +72,7 @@ export function FullMock() {
   const ws = useWorkspace();
   if (ws === "cefr") return <CefrMockList />;
   if (ws === "sat") return <SatMockList />;
+  if (ws === "msmath") return <MsMockList />;
   return <ComingSoon title="Full Mock" text={t("ex.mock")} />;
 }
 

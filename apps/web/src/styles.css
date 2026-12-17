@@ -3304,3 +3304,19 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
   .msm-ch summary { padding: 14px 16px; }
   .msm-best { display: none; }
 }
+
+/* Milliy sertifikat · Matematika Full Mock */
+.msmk .sat-main { max-width: 860px; }
+.msmk-q .sat-qtext { margin-bottom: 14px; }
+.msmk-kind { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #59606B; background: #EEF1F4; border-radius: 999px; padding: 3px 10px; }
+.msmk-stem { background: #F5F7F9; border-left: 4px solid var(--sat, #0F766E); border-radius: 8px; padding: 12px 14px; margin: 0 0 14px; line-height: 1.6; }
+.msmk-fig { margin: 4px 0 18px; text-align: center; }
+.msmk-fig img { max-width: 100%; max-height: 340px; width: auto; height: auto; background: #fff; border-radius: 8px; padding: 6px; }
+.msmk-opts6 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.msmk-part { border: 1px solid #DDE2E7; border-radius: 10px; padding: 14px; margin: 0 0 12px; }
+.msmk-part-q { line-height: 1.6; margin-bottom: 10px; }
+.msmk-in input { width: min(320px, 100%); }
+.msmk-bad { color: #B42318; font-style: normal; font-size: 14px; }
+.sat-grid button.ans.half { background: #fff; color: var(--sat-ink, #1B1F24); border-style: solid; }
+.msmk-res .sat-ans .right .katex { font-size: 1em; }
+@media (max-width: 640px) { .msmk-opts6 { grid-template-columns: 1fr; } }

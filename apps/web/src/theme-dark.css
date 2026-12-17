@@ -1462,3 +1462,10 @@ html[data-theme="dark"] .de-banner { box-shadow: 0 8px 22px -14px rgba(0,0,0,.8)
 html[data-theme="dark"] .sk-target { color: #4ADE80; background: rgba(18,161,80,.16); }
 html[data-theme="dark"] .ls-foot.ok { background: #143D1E; } html[data-theme="dark"] .ls-foot.bad { background: #47181B; }
 html[data-theme="dark"] .ls-foot.ok .ls-fb-ico, html[data-theme="dark"] .ls-foot.bad .ls-fb-ico { background: #0F1115; }
+
+/* Milliy sertifikat · Matematika Full Mock */
+html[data-theme="dark"] .msmk-kind { background: #2A2D31; color: #C9CBCE; }
+html[data-theme="dark"] .msmk-stem { background: #1F2226; }
+html[data-theme="dark"] .msmk-part { border-color: #34383D; }
+html[data-theme="dark"] .msmk-bad { color: #F97066; }
+html[data-theme="dark"] .sat-grid button.ans.half { background: transparent; color: inherit; }
