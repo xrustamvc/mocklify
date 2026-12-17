@@ -7,6 +7,7 @@ import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { LANGUAGES, langInfo, useI18n } from "../lib/i18n";
 import { NativePicker, saveNativeLang, useNativeLang } from "../lib/glossary";
+import { useWorkspace } from "../lib/workspace";
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -55,7 +56,16 @@ export default function Vocabulary() {
   const { t } = useI18n();
   const [tab, setTab] = useState(() => (location.hash === "#translate" ? "tr" : "words"));
   const [session, setSession] = useState(null);
-  useEffect(() => { history.replaceState(null, "", tab === "tr" ? "#translate" : location.pathname); }, [tab]);
+  const sat = useWorkspace() === "sat";
+  useEffect(() => { if (!sat) history.replaceState(null, "", tab === "tr" ? "#translate" : location.pathname); }, [tab, sat]);
+
+  // SAT: faqat tarjimon
+  if (sat) return (
+    <div className="vc">
+      <header className="vc-head"><h1>{t("vc.tab.tr")}</h1><p>{t("sat.tr.sub")}</p></header>
+      <Translator />
+    </div>
+  );
 
   if (session) return <Session {...session} onClose={() => setSession(null)} />;
   return (

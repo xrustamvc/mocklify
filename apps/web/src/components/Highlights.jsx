@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 import { useI18n } from "../lib/i18n";
 import { Icons } from "./Icons";
 import Examiner from "./Examiner";
+import { useWorkspace } from "../lib/workspace";
 
 // Dashboard tepasidagi kichik kartalar: o'zi aylanib turadi, sichqoncha ustida bo'lsa to'xtaydi.
 export default function Highlights({ day }) {
   const { t } = useI18n();
-  const items = [
+  const sat = useWorkspace() === "sat";
+  const all = [
     { to: "/explore/ai-talk", title: "AI Talk", text: t("hl.talk"), cls: "h-talk", art: <Examiner state="idle" size={72} /> },
     { to: "/daily", title: "Daily English", text: t("hl.daily"), cls: "h-daily", num: day, small: t("db.day") },
     { to: "/vocab", title: t("nav.vocab"), text: t("hl.vocab"), cls: "h-vocab", icon: "vocab" },
@@ -19,6 +21,12 @@ export default function Highlights({ day }) {
     { to: "/explore/leaderboard", title: t("nav.leaderboard"), text: t("hl.board"), cls: "h-board", icon: "leaderboard" },
     { to: "/explore/shop", title: t("nav.shop"), text: t("hl.shop"), cls: "h-shop", icon: "shop" },
   ];
+  // SAT: faqat amaliyot, Full Mock, tarjimon, reyting va do'kon
+  const SAT_HIDE = new Set(["/explore/ai-talk", "/daily", "/explore/shadowing", "/explore/speaking", "/explore/games"]);
+  const items = sat
+    ? all.filter((x) => !SAT_HIDE.has(x.to)).map((x) => (x.to === "/mock" ? { ...x, num: "1600", small: "SAT" }
+        : x.to === "/vocab" ? { ...x, to: "/vocab#translate", text: t("sat.hl.tr") } : x))
+    : all;
   const track = useRef(null);
   const [paused, setPaused] = useState(false);
   const [page, setPage] = useState(0);

@@ -9,8 +9,10 @@ import ListeningTest from "./ListeningTest";
 import SpeakingTest from "./SpeakingTest";
 import { CefrPaper, CefrSpeaking, CefrWriting } from "./CefrTest";
 import { useWorkspace } from "../lib/workspace";
+import SatTest from "./SatTest";
 
-const SECTIONS = ["listening", "reading", "writing", "speaking"];
+const IELTS_SECTIONS = ["listening", "reading", "writing", "speaking"];
+const SAT_SECTIONS = ["rw", "math"];
 const LEVEL_RANK = { intermediate: 1, upper: 2, advanced: 3 };
 const SORTS = ["number", "duration", "level", "hard"];
 
@@ -28,9 +30,11 @@ export default function SectionPractice() {
   const [open, setOpen] = useState(null); // "sort" | "filter" | null
   const ws = useWorkspace();
   const cefr = ws === "cefr";
+  const sat = ws === "sat";
+  const SECTIONS = sat ? SAT_SECTIONS : IELTS_SECTIONS;
 
   useEffect(() => {
-    setTests(null);
+    setTests(null); setTab("all");
     supabase.rpc("practice_tests", { p_track: ws }).then(({ data, error: e }) => {
       if (e) setError(e.message);
       else setTests(data || []);
@@ -41,7 +45,7 @@ export default function SectionPractice() {
     const c = { all: tests?.length || 0 };
     SECTIONS.forEach((s) => { c[s] = (tests || []).filter((x) => x.section === s).length; });
     return c;
-  }, [tests]);
+  }, [tests, SECTIONS]);
 
   const visible = useMemo(() => {
     if (!tests) return [];
@@ -84,9 +88,9 @@ export default function SectionPractice() {
   return (
     <div className="practice">
       <header className="sp-head">
-        <h1>{cefr ? "CEFR Section Practice" : t("sp.title")}</h1>
-        <p>{cefr ? t("cf.sub") : t("sp.sub")}</p>
-        <Link to="/profile" className="sp-ws">{cefr ? "CEFR (Multilevel)" : "IELTS"} · {t("cf.change")}</Link>
+        <h1>{sat ? "SAT Section Practice" : cefr ? "CEFR Section Practice" : t("sp.title")}</h1>
+        <p>{sat ? t("sat.sub") : cefr ? t("cf.sub") : t("sp.sub")}</p>
+        <Link to="/profile" className="sp-ws">{sat ? "Digital SAT" : cefr ? "CEFR (Multilevel)" : "IELTS"} · {t("cf.change")}</Link>
       </header>
 
       <div className="sp-tabs" role="tablist">
@@ -112,7 +116,7 @@ export default function SectionPractice() {
         </Menu>
         <Menu open={open === "filter"} onToggle={() => setOpen(open === "filter" ? null : "filter")} onClose={() => setOpen(null)}
               label={t("sp.filter")} icon={<FilterIcon />} active={filtersOn}>
-          {!cefr && (
+          {!cefr && !sat && (
           <div className="menu-group">
             <span>{t("sp.f.level")}</span>
             <div className="seg">
@@ -163,8 +167,10 @@ export default function SectionPractice() {
                 <span className="title"><span className="num">{x.number}.</span> {x.title}</span>
                 <span className={`sec ${x.section}`}>{t(`sp.${x.section}`)}</span>
                 <span className="dur">{x.duration_min} {t("sp.min")}</span>
-                <span className="best">{x.best_score != null ? <>{t("sp.best")} {cefr ? `${Math.round(x.best_score)}/75` : Number(x.best_score).toFixed(1)}</> : <i>–</i>}</span>
-                {cefr
+                <span className="best">{x.best_score != null ? <>{t("sp.best")} {sat ? `${Math.round(x.best_score)}/800` : cefr ? `${Math.round(x.best_score)}/75` : Number(x.best_score).toFixed(1)}</> : <i>–</i>}</span>
+                {sat
+                  ? <span className="lvl upper">{t("sat.adaptive")} <small>200–800</small></span>
+                  : cefr
                   ? <span className="lvl upper">B1–C1 <small>Multilevel</small></span>
                   : <span className={`lvl ${x.level}`}>{t(`sp.lvl.${x.level}`)} <small>{Number(x.target_band).toFixed(1)}</small></span>}
                 <button className={`fav ${x.favorite ? "on" : ""}`} onClick={(e) => toggleFav(e, x)}
@@ -187,6 +193,7 @@ export function PracticeTest() {
   const [test, setTest] = useState(null);
   const ws = useWorkspace();
   const cefr = ws === "cefr";
+  const sat = ws === "sat";
 
   useEffect(() => {
     supabase.rpc("practice_tests", { p_track: ws }).then(({ data }) => setTest((data || []).find((x) => x.id === id) || false));
@@ -194,6 +201,7 @@ export function PracticeTest() {
 
   if (test === null) return <div className="loader" />;
   if (!test) return <div className="empty">404</div>;
+  if (sat && test.has_content) return <SatTest test={test} />;
 
   return (
     <div className="practice pt">

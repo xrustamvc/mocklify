@@ -8,6 +8,7 @@ import Avatar from "./Avatar";
 import UserSearch from "./UserSearch";
 import { supabase } from "../lib/supabase";
 import BuddyGreeter from "./BuddyGreeter";
+import { useWorkspace } from "../lib/workspace";
 
 export const GemIcon = (p) => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" {...p}>
@@ -22,6 +23,7 @@ export default function Layout() {
   const { profile } = useAuth();
   const loc = useLocation();
   const [sheet, setSheet] = useState(false);
+  const sat = useWorkspace() === "sat";
   const inPractice = loc.pathname.startsWith("/practice") || loc.pathname.startsWith("/mock");
 
   useEffect(() => setSheet(false), [loc.pathname]);
@@ -43,7 +45,7 @@ export default function Layout() {
           </Link>
           <nav className="hdr-nav" aria-label="Main">
             <PracticeMenu active={inPractice} />
-            <NavLink to="/daily" className="hdr-link">{t("nav.daily")}</NavLink>
+            {!sat && <NavLink to="/daily" className="hdr-link">{t("nav.daily")}</NavLink>}
             <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
             <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
           </nav>
@@ -68,7 +70,9 @@ export default function Layout() {
         <button className={`bnav-link ${inPractice ? "active" : ""}`} onClick={() => setSheet(true)} aria-haspopup="dialog">
           <Icons.practice /><span>{t("nav.practice")}</span>
         </button>
-        <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("nav.dailyShort")}</span></NavLink>
+        {sat
+          ? <NavLink to="/vocab#translate" className="bnav-link"><Icons.vocab /><span>{t("sat.nav.tr")}</span></NavLink>
+          : <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("nav.dailyShort")}</span></NavLink>}
         <NavLink to="/explore/shop" className="bnav-link"><Icons.shop /><span>{t("nav.shop")}</span></NavLink>
         <button className="bnav-link" onClick={() => setSheet("more")}><Icons.explore /><span>{t("nav.more")}</span></button>
       </nav>
@@ -97,9 +101,13 @@ export const SIDE = [
   ["/explore/leaderboard", "nav.leaderboard", "leaderboard"],
   ["/vocab", "nav.vocab", "vocab"],
 ];
+// SAT'da kerak bo'lmagan bo'limlar
+const SAT_HIDDEN = new Set(["/explore/ai-talk", "/explore/shadowing", "/explore/games", "/explore/speaking"]);
 function SideLinks({ withProfile }) {
   const { t } = useI18n();
-  const items = withProfile ? [...SIDE, ["/profile", "nav.profile", "profile"]] : SIDE;
+  const sat = useWorkspace() === "sat";
+  const side = sat ? SIDE.filter(([to]) => !SAT_HIDDEN.has(to)).map((x) => (x[0] === "/vocab" ? ["/vocab#translate", "sat.nav.tr", "vocab"] : x)) : SIDE;
+  const items = withProfile ? [...side, ["/profile", "nav.profile", "profile"]] : side;
   return (
     <nav className="side-links">
       {items.map(([to, label, icon]) => {

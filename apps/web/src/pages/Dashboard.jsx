@@ -5,6 +5,7 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { Icons } from "../components/Icons";
 import Highlights from "../components/Highlights";
+import { useWorkspace } from "../lib/workspace";
 
 const SECTIONS = ["listening", "reading", "writing", "speaking"];
 const WEEK_GOAL = 5;
@@ -33,9 +34,20 @@ function recommend(tests, today, placement) {
   return { picks, bands, level: known.length || placement != null ? Math.round(level * 2) / 2 : null };
 }
 
+// SAT: har bo'limdan bittadan yechilmagan (yoki bugun yechilgan) test
+function recommendSat(tests, today) {
+  const picks = ["rw", "math"].map((s) => {
+    const pool = tests.filter((x) => x.section === s && x.has_content);
+    const pick = pool.find((x) => today.includes(x.id)) || pool.find((x) => !x.solved) || pool[0];
+    return pick ? { ...pick, reason: pick.solved && !today.includes(pick.id) ? "level" : "first", done: today.includes(pick.id) } : null;
+  }).filter(Boolean);
+  return { picks, bands: {}, level: null };
+}
+
 export default function Dashboard() {
   const { t, lang, locale } = useI18n();
   const { session, profile } = useAuth();
+  const sat = useWorkspace() === "sat";
   const [sum, setSum] = useState(null);
   const [tests, setTests] = useState(null);
   const [board, setBoard] = useState([]);
@@ -46,7 +58,7 @@ export default function Dashboard() {
     (async () => {
       const [s, p, b] = await Promise.all([
         supabase.rpc("dashboard_summary"),
-        supabase.rpc("practice_tests", { p_track: "ielts" }),
+        supabase.rpc("practice_tests", { p_track: sat ? "sat" : "ielts" }),
         supabase.rpc("weekly_leaderboard", { p_limit: 5 }),
       ]);
       if (s.error || p.error) return setError((s.error || p.error).message);
@@ -64,17 +76,17 @@ export default function Dashboard() {
       (lv || []).forEach((l) => [...l.units].sort(by).forEach((u) => [...u.lessons].sort(by).forEach((ls) => flat.push(ls))));
       setLesson(flat.find((x) => !done.has(x.id)) || null);
     })();
-  }, [session.user.id]);
+  }, [session.user.id, sat]);
 
-  const rec = useMemo(() => (tests && sum ? recommend(tests, sum.tests_today || [], num(profile.placement_band)) : null), [tests, sum, profile.placement_band]);
+  const rec = useMemo(() => (tests && sum ? (sat ? recommendSat(tests, sum.tests_today || []) : recommend(tests, sum.tests_today || [], num(profile.placement_band))) : null), [tests, sum, profile.placement_band, sat]);
 
   if (error) return <div className="alert error">{error}</div>;
   if (!sum || !rec || lesson === undefined) return <div className="loader" />;
 
   const h = new Date().getHours();
   const hello = t(h < 12 ? "db.morning" : h < 18 ? "db.afternoon" : "db.evening", { name: profile.first_name || (profile.full_name || "").split(" ")[0] || "" });
-  const planDone = (sum.daily_done_today ? 1 : 0) + rec.picks.filter((x) => x.done).length;
-  const planTotal = 1 + rec.picks.length;
+  const planDone = (!sat && sum.daily_done_today ? 1 : 0) + rec.picks.filter((x) => x.done).length;
+  const planTotal = Math.max(1, (sat ? 0 : 1) + rec.picks.length);
   const date = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(new Date());
 
   return (
@@ -97,18 +109,18 @@ export default function Dashboard() {
             <div className="card-head">
               <div>
                 <h2>{t("db.plan")}</h2>
-                <p>{rec.level ? t("db.planLevel", { band: rec.level.toFixed(1) }) : t("db.planNew")}</p>
+                <p>{sat ? t("sat.plan") : rec.level ? t("db.planLevel", { band: rec.level.toFixed(1) }) : t("db.planNew")}</p>
               </div>
               <div className="plan-count"><b>{planDone}</b>/{planTotal}</div>
             </div>
             <div className="plan-bar"><i style={{ width: `${(planDone / planTotal) * 100}%` }} /></div>
             <ul className="plan-list">
-              <PlanItem done={sum.daily_done_today} to={lesson ? `/daily/lesson/${lesson.id}` : "/daily"} kind="daily"
-                        title={lesson ? lesson.title : t("db.dailyAll")} meta={t("db.dailyMeta")} tag={t("db.tag.streak")} />
+              {!sat && <PlanItem done={sum.daily_done_today} to={lesson ? `/daily/lesson/${lesson.id}` : "/daily"} kind="daily"
+                        title={lesson ? lesson.title : t("db.dailyAll")} meta={t("db.dailyMeta")} tag={t("db.tag.streak")} />}
               {rec.picks.map((x) => (
                 <PlanItem key={x.id} done={x.done} to={`/practice/${x.id}`} kind={x.section}
                           title={`${x.number}. ${x.title}`}
-                          meta={`${t(`sp.${x.section}`)} · ${x.duration_min} ${t("sp.min")} · ${t(`sp.lvl.${x.level}`)}`}
+                          meta={sat ? `${t(`sp.${x.section}`)} · ${x.duration_min} ${t("sp.min")}` : `${t(`sp.${x.section}`)} · ${x.duration_min} ${t("sp.min")} · ${t(`sp.lvl.${x.level}`)}`}
                           tag={t(`db.tag.${x.reason}`)} warn={x.reason === "weak"} />
               ))}
             </ul>
@@ -121,7 +133,7 @@ export default function Dashboard() {
               <p>{t("db.mock.text")}</p>
             </div>
             <div className="mock-art" aria-hidden="true">
-              <span>IELTS</span><b>9.0</b>
+              <span>{sat ? "SAT" : "IELTS"}</span><b>{sat ? "1600" : "9.0"}</b>
             </div>
           </Link>
 
@@ -131,7 +143,7 @@ export default function Dashboard() {
 
         <aside className="db-rail">
           <StreakCard sum={sum} />
-          <SkillCard bands={rec.bands} target={num(profile.target_band)} />
+          {!sat && <SkillCard bands={rec.bands} target={num(profile.target_band)} />}
           <WeekCard n={sum.tests_week} />
           <BoardCard board={board} me={session.user.id} />
         </aside>
