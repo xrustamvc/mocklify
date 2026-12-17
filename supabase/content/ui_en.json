@@ -1209,6 +1209,7 @@
  "sat.hl.tr": "Translate a word or sentence in any language",
  "sat.nav.tr": "Translator",
  "sat.tr.sub": "Translate a word or a sentence. For a single word you also get its meanings, pronunciation and examples.",
+ "sat.fictionNote": "These passages were written for practice. Literary quotations come from real public-domain works; most researchers, studies and figures in the passages are invented.",
  "sat.intro.rw": "You'll answer two modules of short passages, each followed by one question. Each module has 27 questions and lasts 32 minutes.",
  "sat.intro.math": "You'll answer two modules of math questions. Each module has 22 questions and lasts 35 minutes. A calculator and a reference sheet are available on every question.",
  "sat.modules": "modules",

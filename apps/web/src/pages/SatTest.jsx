@@ -103,6 +103,7 @@ export default function SatTest({ test, mock, onMockDone, onExitMock }) {
           <span><b>{(m1.content?.time || 32) * 2}</b> {t("sp.min")}</span>
         </div>
         <p className="sat-adapt">{t("sat.adaptNote")}</p>
+        {sec === "rw" && <p className="sat-adapt">{t("sat.fictionNote")}</p>}
       </>} />
     </div>
   );
