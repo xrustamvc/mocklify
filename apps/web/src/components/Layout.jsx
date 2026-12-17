@@ -44,7 +44,6 @@ export default function Layout() {
           <nav className="hdr-nav" aria-label="Main">
             <PracticeMenu active={inPractice} />
             <NavLink to="/daily" className="hdr-link">{t("nav.daily")}</NavLink>
-            <NavLink to="/vocab" className="hdr-link">{t("nav.vocab")}</NavLink>
             <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
             <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
           </nav>
@@ -93,10 +92,10 @@ export default function Layout() {
 
 // Yon panel: qo'shimcha bo'limlar
 export const SIDE = [
-  ["/vocab", "nav.vocab", "vocab"],
   ["/explore/ai-talk", "AI Talk", "aiTalk"], ["/explore/shadowing", "Shadowing", "shadowing"],
   ["/explore/games", "nav.games", "games"], ["/explore/speaking", "Speaking Online", "speaking"],
   ["/explore/leaderboard", "nav.leaderboard", "leaderboard"],
+  ["/vocab", "nav.vocab", "vocab"],
 ];
 function SideLinks({ withProfile }) {
   const { t } = useI18n();
