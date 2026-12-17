@@ -9,7 +9,7 @@ Mavzu: {"code", "title", "group" (ixtiyoriy), "theory": [...], "examples": [...]
      tekshiruv — Python ifodasi; True bo'lishi shart (to'g'ri javob kod bilan hisoblanadi).
 Ishlatish: python3 build_msm.py
 """
-import importlib, json, os, sys, glob, math, re
+import importlib, json, os, sys, glob, math, re, random
 from fractions import Fraction as F
 import sympy as sp
 
@@ -33,6 +33,11 @@ def check_balanced(s, where):
 index, total_items, problems = [], 0, 0
 os.makedirs(OUT, exist_ok=True)
 seen_codes = set()
+TARGET = 20
+GEN = {}
+for gp in sorted(glob.glob(os.path.join(HERE, "gen[0-9][0-9].py"))):
+    GEN.update(importlib.import_module(os.path.basename(gp)[:-3]).GEN)
+generated = 0
 for path in sorted(glob.glob(os.path.join(HERE, "ch[0-9][0-9].py"))):
     mod = importlib.import_module(os.path.basename(path)[:-3])
     ch = mod.CH
@@ -64,6 +69,16 @@ for path in sorted(glob.glob(os.path.join(HERE, "ch[0-9][0-9].py"))):
             assert ok is True or ok == True, (where, "JAVOB TEKSHIRUVDAN O'TMADI", chk)
             practice.append({"q": q, "o": opts, "a": letter, "s": sol})
             problems += 1
+        if code in GEN:
+            from gen import many
+            need = TARGET - len(practice)
+            extra = many(random.Random("msm-" + code), need, GEN[code], avoid={p["q"] + "|" + "|".join(sorted(p["o"])) for p in practice})
+            for i, (q, opts, letter, sol, _) in enumerate(extra):
+                where = f"{code} qo'shimcha {i+1}"
+                assert len(opts) == 4 and len(set(opts)) == 4 and letter in L, (where, "variantlar", opts)
+                for s_ in [q, sol, *opts]: check_balanced(s_, where)
+                practice.append({"q": q, "o": opts, "a": letter, "s": sol})
+                generated += 1
         assert len(practice) >= 4, (code, "mashq kam")
         total_items += len(examples) + len(practice)
         out_topics.append({"code": code, "title": t["title"], "group": t.get("group"), "theory": theory, "examples": examples, "practice": practice})
@@ -74,4 +89,6 @@ for path in sorted(glob.glob(os.path.join(HERE, "ch[0-9][0-9].py"))):
     print(f"{ch['n']:2}-bob: {ch['title']} — {len(out_topics)} mavzu")
 
 json.dump({"chapters": index}, open(os.path.join(OUT, "index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-print(f"Jami: {sum(len(c['topics']) for c in index)} mavzu, {total_items} misol/mashq, {problems} ta mashq javobi kod bilan tekshirildi")
+print(f"Jami: {sum(len(c['topics']) for c in index)} mavzu, {total_items} misol/mashq; {problems} ta qo'lda yozilgan mashq tekshirildi, {generated} ta mashq kod bilan hisoblab yasaldi")
+short = [t["code"] for c in index for t in c["topics"] if t["n"] < TARGET]
+print("20 tadan kam mashqli mavzular:", len(short), short[:6])
