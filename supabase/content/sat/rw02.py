@@ -15,7 +15,7 @@ M1 = [
 (CS, "Text 1\nSome historians argue that the Great Wall of China was built mainly to stop invading armies.\n\nText 2\nHistorian Julia Lovell notes that the wall was often easy to cross and that armies sometimes passed through it. She suggests that the wall was also used to control trade and to collect taxes from merchants.",
  "Based on the texts, how would Lovell (Text 2) most likely respond to the historians in Text 1?",
  ["By arguing that the wall had other important purposes besides stopping armies", "By agreeing that the wall stopped every invasion", "By claiming that the wall was built only recently", "By suggesting that merchants built the wall"], "A", "Lovell says the wall was easy to cross and served trade and tax purposes."),
-(CS, "The following text is from a 1905 novel. Lily stood at the edge of the ballroom, smiling at everyone and speaking to no one. She had learned long ago that a pleasant face could hide almost any feeling.",
+(CS, "The following text is adapted from a 1905 novel. Lily stood at the edge of the ballroom, smiling at everyone and speaking to no one. She had learned long ago that a pleasant face could hide almost any feeling.",
  "Based on the text, what is true about Lily?",
  ["She often hides her true feelings behind a pleasant expression.", "She enjoys talking with everyone at the party.", "She has never attended a ballroom before.", "She is angry at the people around her."], "A", "The text says she smiles and that a pleasant face can hide feelings."),
 (II, "Psychologist Ellen Choi asked students to study a text either by rereading it three times or by reading it once and then testing themselves. A week later, students who had tested themselves remembered about 50 percent more of the material.",
