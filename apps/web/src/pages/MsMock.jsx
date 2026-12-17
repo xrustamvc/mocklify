@@ -46,7 +46,7 @@ export default function MsMockList() {
       <div className="cm-grid">
         {list?.map((m) => (
           <button key={m.id} className="cm-card" onClick={() => setOpen(m)}>
-            <span className="cm-num">Mock {m.number}</span>
+            <span className="cm-num">{mockName(m)}</span>
             <b>{m.title}</b>
             <span className="cm-meta">{t("msmk.meta", { min: m.duration })}{m.tries > 0 && <> · {t("cm.tries", { n: m.tries })}</>}</span>
             {m.source && <span className="cm-meta">{t("msmk.source", { s: m.source })}</span>}
@@ -120,7 +120,7 @@ function MockRun({ mock, onClose }) {
   if (stage === "check") return (
     <div className="practice pt">
       <button className="back-link" onClick={onClose}>← {t("cm.back")}</button>
-      <h1>Full Mock {mock.number}</h1>
+      <h1>Full Mock · {mockName(mock)}</h1>
       <ExamCheck section="reading" onStart={start} startLabel={saved.current ? t("msmk.resume") : t("msmk.go")} info={<>
         <p>{t("msmk.intro", { min: mock.duration })}</p>
         <div className="rt-intro-meta">
@@ -179,7 +179,7 @@ function ExamView({ mock, items, answers, setAnswers, endsAt, onFinish, onExit }
   return (
     <div className="sat math msmk">
       <header className="sat-bar">
-        <div className="sat-bar-l"><b>{t("msm.ws")}</b><span>Full Mock {mock.number}</span></div>
+        <div className="sat-bar-l"><b>{t("msm.ws")}</b><span>Full Mock · {mockName(mock)}</span></div>
         <div className={`sat-timer ${warn ? "warn" : ""}`} role="timer" aria-live={warn ? "polite" : "off"}>
           {!hide && <span>{fmt(left)}</span>}
           <button onClick={() => setHide((h) => !h)}>{hide ? t("sat.show") : t("sat.hide")}</button>
@@ -348,6 +348,11 @@ function OpenInput({ value, onChange, label }) {
   );
 }
 
+// Kartochka va sarlavhadagi nom: manbadagi nom (masalan, "30-noyabr, 1-smena"), bo'lmasa "Mock N".
+function mockName(m) {
+  return m?.label || `Mock ${m?.number ?? ""}`;
+}
+
 function showResp(r) {
   if (r == null) return "—";
   if (Array.isArray(r)) return null;
@@ -365,7 +370,7 @@ function MsResult({ mock, items, answers, result, onClose }) {
       <section className="sat-score">
         <div>
           <span className="sec math">{t("msm.ws")}</span>
-          <h1>Full Mock {mock.number}</h1>
+          <h1>Full Mock · {mockName(mock)}</h1>
           <p>{mock.title}</p>
         </div>
         <div className="sat-score-num"><b>{result?.total}</b><span>{t("msmk.of", { n: result?.max })}</span></div>
@@ -409,6 +414,7 @@ function MsResult({ mock, items, answers, result, onClose }) {
                         <b>{k ? "b)" : "a)"}</b> <Rich text={p} /> — {t("sat.right")}: <Rich text={`$${r?.correct_answer?.[k] ?? ""}$`} />
                       </li>
                     ))}</ul>}
+                    {r?.explanation && <div className="msmk-sol"><b>{t("msmk.sol")}</b><Rich as="div" text={r.explanation} /></div>}
                   </div>
                 )}
               </li>

@@ -1468,4 +1468,6 @@ html[data-theme="dark"] .msmk-kind { background: #2A2D31; color: #C9CBCE; }
 html[data-theme="dark"] .msmk-stem { background: #1F2226; }
 html[data-theme="dark"] .msmk-part { border-color: #34383D; }
 html[data-theme="dark"] .msmk-bad { color: #F97066; }
+html[data-theme="dark"] .msmk-sol { background: #17251E; border-color: #2B4A3A; }
+html[data-theme="dark"] .msmk-sol > b { color: #6CD3A0; }
 html[data-theme="dark"] .sat-grid button.ans.half { background: transparent; color: inherit; }

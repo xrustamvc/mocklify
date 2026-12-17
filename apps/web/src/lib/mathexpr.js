@@ -1,5 +1,5 @@
 // Ochiq javob uchun kichik ifoda tahlilchisi: sonlar (vergul yoki nuqta bilan), + − × · / ÷, ^, sqrt yoki √, pi yoki π,
-// qavslar, yonma-yon ko'paytirish (4√3, 7pi/3, 2(3+1)) va aralash son ("170 2/3").
+// qavslar, yonma-yon ko'paytirish (4√3, 7pi/3, 2(3+1)), aralash son ("170 2/3") va oxiridagi ° belgisi.
 // parseAnswer(text) → { value, tex } yoki null. eval ishlatilmaydi.
 
 const OPS = { "×": "*", "·": "*", "⋅": "*", "÷": "/", "−": "-", "–": "-", ":": "/" };
@@ -108,7 +108,10 @@ function tex(n) {
 }
 
 export function parseAnswer(text) {
-  const src = String(text ?? "").trim();
+  let src = String(text ?? "").trim();
+  // Burchak javobi "60°" ko'rinishida yozilsa: qiymati 60, ko'rinishi 60^\circ.
+  const deg = /°$/.test(src) && !/°./.test(src);
+  if (deg) src = src.slice(0, -1).trim();
   if (!src || src.length > 60) return null;
   try {
     const mixed = /^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/.exec(src);
@@ -118,7 +121,7 @@ export function parseAnswer(text) {
     let value = val(node);
     if (mixed && node.neg) value = -value;
     if (!Number.isFinite(value)) return null;
-    return { value, tex: (mixed && node.neg ? "-" : "") + tex(node) };
+    return { value, tex: (mixed && node.neg ? "-" : "") + tex(node) + (deg ? "^\\circ" : "") };
   } catch {
     return null;
   }

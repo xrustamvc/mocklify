@@ -26,6 +26,10 @@ def img(n, name, where):
     assert (PUB / str(n) / name).is_file(), f"{where}: rasm yo'q {name}"
     return f"/msmock/{n}/{name}"
 
+def expl(sol, where):
+    if sol is None: return None
+    check_text(sol, where + " yechim"); return sol
+
 def value(expr, where):
     assert re.fullmatch(r"[0-9a-z+\-*/(). ]+", expr), f"{where}: ifoda {expr}"
     v = float(eval(expr, SAFE, {}))
@@ -34,30 +38,34 @@ def value(expr, where):
 
 def build(m):
     meta = m.META; n = meta["n"]; items = []; q = 0
-    for i, (text, opts, ans, pic) in enumerate(m.CLOSED, 1):
+    for row in m.CLOSED:
+        text, opts, ans, pic = row[:4]; sol = row[4] if len(row) > 4 else None
         q += 1; w = f"mock{n} #{q}"; check_text(text, w)
         assert len(opts) == 4 and ans in "ABCD" and len(ans) == 1, w
         for o in opts: check_text(o, w)
         items.append({"type": "multiple_choice", "prompt": text, "points": 1,
                       "content": {"kind": "mcq", "n": q, "question": text, "options": opts, "image": img(n, pic, w)},
-                      "answer": {"value": ans}})
+                      "answer": {"value": ans}, "expl": expl(sol, w)})
     mt = m.MATCH; check_text(mt["stem"], f"mock{n} match")
     assert len(mt["options"]) == 6
     for o in mt["options"]: check_text(o, f"mock{n} match")
-    for text, ans in mt["items"]:
+    mpic = img(n, mt.get("image"), f"mock{n} match")
+    for row in mt["items"]:
+        text, ans = row[:2]; sol = row[2] if len(row) > 2 else None
         q += 1; w = f"mock{n} #{q}"; check_text(text, w); assert ans in "ABCDEF" and len(ans) == 1, w
         items.append({"type": "matching", "prompt": text, "points": 1,
-                      "content": {"kind": "match", "n": q, "stem": mt["stem"], "question": text, "options": mt["options"]},
-                      "answer": {"value": ans}})
-    for text, parts, answers, pic in m.OPEN:
+                      "content": {"kind": "match", "n": q, "stem": mt["stem"], "question": text, "options": mt["options"], "image": mpic},
+                      "answer": {"value": ans}, "expl": expl(sol, w)})
+    for row in m.OPEN:
+        text, parts, answers, pic = row[:4]; sol = row[4] if len(row) > 4 else None
         q += 1; w = f"mock{n} #{q}"; check_text(text, w)
         assert len(parts) == 2 and len(answers) == 2, w
         for p in parts: check_text(p, w)
         items.append({"type": "numeric", "prompt": text, "points": 2,
                       "content": {"kind": "open", "n": q, "question": text, "parts": parts, "image": img(n, pic, w)},
-                      "answer": {"parts": [{"v": value(e, w), "tex": t} for e, t in answers]}})
+                      "answer": {"parts": [{"v": value(e, w), "tex": t} for e, t in answers]}, "expl": expl(sol, w)})
     assert q == 45, f"mock{n}: {q} ta savol (45 kerak)"
-    return {"n": n, "title": meta["title"], "duration": meta["duration"], "source": meta["source"], "date": meta["date"], "items": items}
+    return {"n": n, "label": meta.get("label") or f"{n}-mock", "title": meta["title"], "duration": meta["duration"], "source": meta["source"], "date": meta["date"], "items": items}
 
 def main():
     mocks = [build(load(p)) for p in sorted(HERE.glob("mock[0-9]*.py"), key=lambda p: int(re.sub(r"\D", "", p.stem)))]

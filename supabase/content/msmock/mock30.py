@@ -4,7 +4,7 @@
 # Matematik yozuv $...$ ichida (KaTeX). <b>...</b> — manbadagi qalin matn.
 #
 # CLOSED: (savol, [A, B, C, D], javob harfi, rasm yoki None)            — 1–32
-# MATCH:  {"stem", "options": [A..F], "items": [(savol, javob harfi)]}   — 33–35
+# MATCH:  {"stem", "options": [A..F], "image" (ixtiyoriy), "items": [(savol, javob harfi[, yechim])]}   — 33–35
 # OPEN:   (savol, [a) qism, b) qism], [a) javob, b) javob], rasm yoki None) — 36–45
 #         javob — (sympy ifodasi, kalitdagi LaTeX ko'rinishi); build_msmock.py qiymatini hisoblaydi.
 

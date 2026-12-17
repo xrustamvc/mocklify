@@ -31,7 +31,7 @@ const EN = {
   "msmk.unanswered": "{n} tasks are unanswered or only half answered. Missing answers count as wrong.",
   "msmk.exitText": "The timer keeps running. You can come back and continue on this device while time is left.",
   "msmk.failTitle": "The mock wasn't submitted", "msmk.failText": "Your answers are still saved on this device. Check your connection and try again.",
-  "msmk.fig": "Figure for task {n}", "msmk.of": "of {n}", "msmk.answers": "Your answers",
+  "msmk.fig": "Figure for task {n}", "msmk.of": "of {n}", "msmk.answers": "Your answers", "msmk.sol": "Solution",
   "msmk.scoreNote": "This is your number of correct answers (each open part counts as one). The official certificate score is calculated with a different scale, so it isn't shown here.",
 };
 const UZ = {
@@ -66,7 +66,7 @@ const UZ = {
   "msmk.unanswered": "{n} ta topshiriq javobsiz yoki chala. Javob yozilmagan qismlar xato hisoblanadi.",
   "msmk.exitText": "Vaqt to'xtamaydi. Vaqt qolgan bo'lsa, shu qurilmada qaytib kelib davom ettirishingiz mumkin.",
   "msmk.failTitle": "Mock topshirilmadi", "msmk.failText": "Javoblaringiz shu qurilmada saqlanib turibdi. Internetni tekshirib, qayta urinib ko'ring.",
-  "msmk.fig": "{n}-topshiriq rasmi", "msmk.of": "{n} dan", "msmk.answers": "Javoblaringiz",
+  "msmk.fig": "{n}-topshiriq rasmi", "msmk.of": "{n} dan", "msmk.answers": "Javoblaringiz", "msmk.sol": "Yechim",
   "msmk.scoreNote": "Bu to'g'ri javoblaringiz soni (ochiq topshiriqning har bir qismi bittadan). Rasmiy sertifikat bali boshqa shkala bilan hisoblanadi, shuning uchun bu yerda ko'rsatilmaydi.",
 };
 export const MSM = { en: EN, uz: UZ };

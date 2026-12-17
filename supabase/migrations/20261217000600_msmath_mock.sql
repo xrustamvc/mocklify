@@ -18,8 +18,8 @@ end $$;
 -- Ro'yxat: chop etilgan mocklar va foydalanuvchining eng yaxshi natijasi
 create or replace function public.msm_mocks() returns jsonb
 language sql stable security definer set search_path = '' as $$
-  select coalesce(jsonb_agg(x order by (x ->> 'number')::int), '[]'::jsonb) from (
-    select jsonb_build_object('id', e.id, 'number', e.number, 'title', e.title, 'duration', e.duration_min,
+  select coalesce(jsonb_agg(x order by x ->> 'date', (x ->> 'number')::int), '[]'::jsonb) from (
+    select jsonb_build_object('id', e.id, 'number', e.number, 'label', e.scoring ->> 'label', 'title', e.title, 'duration', e.duration_min,
       'source', e.scoring ->> 'source', 'date', e.scoring ->> 'date', 'max', (e.scoring ->> 'max')::int,
       'best', (select max(overall) from public.mock_results m where m.user_id = auth.uid() and m.track = 'msmath' and m.number = e.number),
       'tries', (select count(*) from public.mock_results m where m.user_id = auth.uid() and m.track = 'msmath' and m.number = e.number)) x
@@ -45,7 +45,7 @@ begin
 
   insert into public.attempts (user_id, exam_id, status) values (uid, p_exam, 'in_progress') returning id into att;
   for it in
-    select i.exercise_id, i.points, e.content, a.answer
+    select i.exercise_id, i.points, e.content, a.answer, a.explanation
     from public.exam_sections s join public.exam_items i on i.section_id = s.id
     join public.exercises e on e.id = i.exercise_id join public.exercise_answers a on a.exercise_id = e.id
     where s.exam_id = p_exam order by s.sort_order, i.sort_order
@@ -64,13 +64,14 @@ begin
       ok := pts = jsonb_array_length(it.answer -> 'parts');
       results := results || jsonb_build_object('exercise_id', it.exercise_id, 'n', it.content -> 'n', 'kind', qk,
         'correct', ok, 'parts', oks, 'response', resp,
-        'correct_answer', (select jsonb_agg(p -> 'tex') from jsonb_array_elements(it.answer -> 'parts') p));
+        'correct_answer', (select jsonb_agg(p -> 'tex') from jsonb_array_elements(it.answer -> 'parts') p),
+        'explanation', it.explanation);
     else
       ok := resp is not null and jsonb_typeof(resp) = 'string' and upper(trim(resp #>> '{}')) = upper(it.answer ->> 'value');
       pts := case when ok then 1 else 0 end;
       if ok then if qk = 'match' then c_match := c_match + 1; else c_closed := c_closed + 1; end if; end if;
       results := results || jsonb_build_object('exercise_id', it.exercise_id, 'n', it.content -> 'n', 'kind', qk,
-        'correct', ok, 'response', resp, 'correct_answer', it.answer -> 'value');
+        'correct', ok, 'response', resp, 'correct_answer', it.answer -> 'value', 'explanation', it.explanation);
     end if;
     insert into public.attempt_answers (attempt_id, exercise_id, response, is_correct, points)
     values (att, it.exercise_id, coalesce(resp, 'null'::jsonb), ok, pts);
@@ -88,7 +89,8 @@ begin
     'xp', rw -> 'xp', 'gems', rw -> 'gems', 'results', results);
 end $$;
 
--- Import (faqat admin). p: {"n", "title", "duration", "source", "date", "items": [{"type", "prompt", "points", "content", "answer"}]}
+-- Import (faqat admin). p: {"n", "label", "title", "duration", "source", "date", "items": [{"type", "prompt", "points", "content", "answer", "expl"}]}
+-- expl — manbadagi yechim (bo'lsa); natijada javob bilan birga ko'rsatiladi.
 -- supabase/content/msmock/build_msmock.py shu formatni supabase/content/msmock_import.json ga yozadi.
 create or replace function public.import_msm_mock(p jsonb) returns int
 language plpgsql security definer set search_path = '' as $$
@@ -102,11 +104,11 @@ begin
   if v_exam is null then
     insert into public.exams (track_id, kind, title, duration_min, is_published, is_premium, section, number, scoring)
     values (v_track, 'mock', p->>'title', (p->>'duration')::int, true, false, 'math', (p->>'n')::int,
-            jsonb_build_object('source', p->>'source', 'date', p->>'date', 'max', mx))
+            jsonb_build_object('source', p->>'source', 'date', p->>'date', 'label', p->>'label', 'max', mx))
     returning id into v_exam;
   else
     update public.exams set title = p->>'title', duration_min = (p->>'duration')::int, is_published = true,
-      scoring = jsonb_build_object('source', p->>'source', 'date', p->>'date', 'max', mx) where id = v_exam;
+      scoring = jsonb_build_object('source', p->>'source', 'date', p->>'date', 'label', p->>'label', 'max', mx) where id = v_exam;
   end if;
   delete from public.exam_sections s where s.exam_id = v_exam;
   delete from public.exercises where content->>'source_key' like key || '/%';
@@ -118,7 +120,7 @@ begin
     insert into public.exercises (type, prompt, content, status, source, sort_order)
     values ((x->>'type')::public.exercise_type, x->>'prompt', (x->'content') || jsonb_build_object('source_key', key || '/' || num),
             'approved', 'manual', num) returning id into ex;
-    insert into public.exercise_answers values (ex, x->'answer', null);
+    insert into public.exercise_answers (exercise_id, answer, explanation) values (ex, x->'answer', nullif(x->>'expl', ''));
     insert into public.exam_items (section_id, exercise_id, sort_order, points) values (sec, ex, num, coalesce((x->>'points')::int, 1));
   end loop;
   return num;

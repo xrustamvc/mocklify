@@ -3317,6 +3317,9 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 .msmk-part-q { line-height: 1.6; margin-bottom: 10px; }
 .msmk-in input { width: min(320px, 100%); }
 .msmk-bad { color: #B42318; font-style: normal; font-size: 14px; }
+.msmk-sol { margin-top: 14px; background: #F2F8F5; border: 1px solid #CFE6DA; border-radius: 10px; padding: 12px 14px; line-height: 1.65; overflow-x: auto; }
+.msmk-sol > b { display: block; color: #1B7F4E; margin-bottom: 6px; }
+.msmk-sol .katex-display { margin: 8px 0; overflow-x: auto; overflow-y: hidden; }
 .sat-grid button.ans.half { background: #fff; color: var(--sat-ink, #1B1F24); border-style: solid; }
 .msmk-res .sat-ans .right .katex { font-size: 1em; }
 @media (max-width: 640px) { .msmk-opts6 { grid-template-columns: 1fr; } }
