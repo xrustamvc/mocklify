@@ -677,6 +677,7 @@ html[data-theme="dark"] .us-sheet-top { border-bottom: 1px solid #2C3039; }
 html[data-theme="dark"] .us-cancel { background: none; color: #2F5BEA; }
 html[data-theme="dark"] .us-sheet .us-pop { box-shadow: none; }
 @media (max-width: 860px) { html[data-theme="dark"] .us-mobile-btn { background: none; color: #C5C6C8; } }
+@media (min-width: 861px) and (max-width: 1180px) { html[data-theme="dark"] .shell.no-side .us-mobile-btn { background: none; color: #C5C6C8; } }
 html[data-theme="dark"] .pp { --ink: #E9E9EA; --slate: #989A9E; --rule: #2C3039; --wash: #22252D; color: var(--ink); }
 html[data-theme="dark"] .pp-avatar .av { border: 1px solid var(--rule); }
 html[data-theme="dark"] .pp-btn { background: #22252D; color: var(--ink); }

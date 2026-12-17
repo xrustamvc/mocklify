@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
@@ -79,14 +80,15 @@ export default function UserSearch() {
       <button className="us-mobile-btn" onClick={() => setMobile(true)} aria-label={t("sr.placeholder")}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
       </button>
-      {mobile && (
+      {mobile && createPortal(
         <div className="us-sheet" role="dialog" aria-modal="true" aria-label={t("sr.placeholder")}>
           <div className="us-sheet-top">
             {field}
             <button className="us-cancel" onClick={() => setMobile(false)}>{t("sr.cancel")}</button>
           </div>
           {list}
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

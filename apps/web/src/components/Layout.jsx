@@ -36,7 +36,7 @@ export default function Layout() {
   }, [profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="shell">
+    <div className={`shell ${sat ? "no-side" : ""}`}>
       <header className="hdr">
         <div className="hdr-in">
           <Link to="/dashboard" className="hdr-logo" aria-label="Mocklify">
@@ -48,6 +48,8 @@ export default function Layout() {
             <NavLink to="/daily" className="hdr-link">{sat ? t("sd.nav") : t("nav.daily")}</NavLink>
             <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
             <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
+            {sat && <NavLink to="/explore/leaderboard" className="hdr-link">{t("nav.leaderboard")}</NavLink>}
+            {sat && <NavLink to="/vocab" className="hdr-link">{t("sat.nav.tr")}</NavLink>}
           </nav>
           <UserSearch />
           <div className="hdr-right">
@@ -59,7 +61,7 @@ export default function Layout() {
       </header>
 
       <div className="body">
-        <SideNav />
+        {!sat && <SideNav />}
         <main className="content">
           <Outlet />
         </main>
