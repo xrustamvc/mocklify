@@ -51,6 +51,7 @@ for path in sorted(glob.glob(os.path.join(HERE, "ch[0-9][0-9].py"))):
         examples = []
         for i, (q, steps, ans) in enumerate(t["examples"]):
             for s in [q, ans, *steps]: check_balanced(s, f"{code} misol {i+1}")
+            assert steps and all(st.strip() for st in steps), (code, f"misol {i+1}: bo'sh yechim qadami")
             examples.append({"q": q, "steps": steps, "a": ans})
         practice = []
         for i, item in enumerate(t["practice"]):
