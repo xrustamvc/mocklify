@@ -9,6 +9,7 @@ import Layout from "./components/Layout";
 import Auth from "./pages/Auth";
 import Onboarding from "./pages/Onboarding";
 import ResetPassword from "./pages/ResetPassword";
+import Vocabulary from "./pages/Vocabulary";
 import DailyEnglish from "./pages/DailyEnglish";
 import Lesson from "./pages/Lesson";
 import { Explore, ExploreFeature, FullMock } from "./pages/Simple";
@@ -43,6 +44,7 @@ function App() {
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/daily" element={<DailyEnglish />} />
+        <Route path="/vocab" element={<Vocabulary />} />
         <Route path="/practice" element={<SectionPractice />} />
         <Route path="/practice/:id" element={<PracticeTest />} />
         <Route path="/mock" element={<FullMock />} />

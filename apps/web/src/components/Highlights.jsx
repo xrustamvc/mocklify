@@ -10,6 +10,7 @@ export default function Highlights({ day }) {
   const items = [
     { to: "/explore/ai-talk", title: "AI Talk", text: t("hl.talk"), cls: "h-talk", art: <Examiner state="idle" size={72} /> },
     { to: "/daily", title: "Daily English", text: t("hl.daily"), cls: "h-daily", num: day, small: t("db.day") },
+    { to: "/vocab", title: t("nav.vocab"), text: t("hl.vocab"), cls: "h-vocab", icon: "vocab" },
     { to: "/practice", title: "Section Practice", text: t("hl.section"), cls: "h-section", icon: "practice" },
     { to: "/mock", title: "Full Mock", text: t("hl.mock"), cls: "h-mock", num: "9.0", small: "IELTS" },
     { to: "/explore/shadowing", title: "Shadowing", text: t("hl.shadow"), cls: "h-shadow", icon: "shadowing" },

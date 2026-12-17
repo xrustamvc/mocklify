@@ -18,6 +18,7 @@ alter table public.vocab_words enable row level security;
 drop policy if exists "vocab: hamma o'qiydi" on public.vocab_words;
 create policy "vocab: hamma o'qiydi" on public.vocab_words for select to authenticated using (true);
 grant select on public.vocab_words to authenticated;
+grant select on public.vocab_words to service_role;
 
 create table if not exists public.vocab_tr (
   word_id int not null references public.vocab_words(id) on delete cascade,
