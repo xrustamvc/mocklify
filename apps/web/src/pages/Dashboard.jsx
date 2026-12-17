@@ -128,9 +128,9 @@ export default function Dashboard() {
 
           <Link to="/mock" className="mockcard">
             <div>
-              <span className="mock-badge">{t("db.soon")}</span>
+              {!sat && <span className="mock-badge">{t("db.soon")}</span>}
               <h3>{t("db.mock")}</h3>
-              <p>{t("db.mock.text")}</p>
+              <p>{t(sat ? "db.mock.sat" : "db.mock.text")}</p>
             </div>
             <div className="mock-art" aria-hidden="true">
               <span>{sat ? "SAT" : "IELTS"}</span><b>{sat ? "1600" : "9.0"}</b>
@@ -152,11 +152,11 @@ export default function Dashboard() {
   );
 }
 
-const KIND_ICON = { daily: "daily", listening: "practice", reading: "practice", writing: "practice", speaking: "practice" };
+const KIND_ICON = { daily: "daily", listening: "practice", reading: "practice", writing: "practice", speaking: "practice", rw: "practice", math: "practice" };
 
 function PlanItem({ done, to, kind, title, meta, tag, warn }) {
   const { t } = useI18n();
-  const Icon = Icons[KIND_ICON[kind]];
+  const Icon = Icons[KIND_ICON[kind]] || Icons.practice;
   return (
     <li>
       <Link to={to} className={`plan-item ${done ? "done" : ""}`}>

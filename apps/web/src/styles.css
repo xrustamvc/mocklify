@@ -1102,7 +1102,7 @@ h1, h2, h3 { margin: 0 0 .4em; font-weight: 900; letter-spacing: -.01em; }
 .plan-item:hover { background: var(--wash); }
 .plan-ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; color: #fff; }
 .plan-ico svg { width: 22px; height: 22px; }
-.k-daily { background: #E8590C; } .k-listening { background: var(--c-listening); } .k-reading { background: var(--c-reading); }
+.k-daily { background: #E8590C; } .k-rw { background: #0F766E; } .k-math { background: #B45309; } .k-listening { background: var(--c-listening); } .k-reading { background: var(--c-reading); }
 .k-writing { background: var(--c-writing); } .k-speaking { background: var(--c-speaking); }
 .plan-txt { flex: 1; min-width: 0; }
 .plan-txt b { display: block; font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
