@@ -14,7 +14,7 @@ const LETTERS = ["A", "B", "C", "D"];
 const SEC_NAME = { rw: "Reading and Writing", math: "Math" };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-// Matn: $...$ va $$...$$ — KaTeX, <u>...</u> — tagiga chizilgan, \n — yangi qator
+// Matn: $...$ va $$...$$ — KaTeX, <u>...</u> — tagiga chizilgan, <b>...</b> — qalin, \n — yangi qator
 function renderRich(text) {
   if (!text) return "";
   const parts = []; let i = 0; const s = String(text);
@@ -29,7 +29,7 @@ function renderRich(text) {
     if (p.m != null) {
       try { return katex.renderToString(p.m, { displayMode: p.block, throwOnError: false }); } catch { return esc(p.m); }
     }
-    return esc(p.t).replace(/&lt;u&gt;/g, "<u>").replace(/&lt;\/u&gt;/g, "</u>").replace(/\n/g, "<br/>");
+    return esc(p.t).replace(/&lt;(\/?)(u|b)&gt;/g, "<$1$2>").replace(/\n/g, "<br/>");
   }).join("");
 }
 export function Rich({ text, as: Tag = "span", className }) {

@@ -2,10 +2,10 @@
 import { supabase } from "./supabase";
 import { useAuth } from "./auth";
 
-export const WORKSPACES = ["ielts", "cefr", "sat"];
+export const WORKSPACES = ["ielts", "cefr", "sat", "msmath"];
 export function useWorkspace() {
   const { profile } = useAuth();
-  return profile?.workspace === "cefr" || profile?.workspace === "sat" ? profile.workspace : "ielts";
+  return ["cefr", "sat", "msmath"].includes(profile?.workspace) ? profile.workspace : "ielts";
 }
 export async function setWorkspace(ws) {
   const { error } = await supabase.rpc("set_workspace", { p_ws: ws });

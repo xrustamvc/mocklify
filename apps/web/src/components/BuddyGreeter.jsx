@@ -6,7 +6,7 @@ import Examiner from "./Examiner";
 import { useWorkspace } from "../lib/workspace";
 
 // Yuqori menyudagi Buddy: Dashboardga kirganda salomlashadi (har seansda bir marta), bosilsa AI Talk ochiladi.
-// SAT'da AI Talk yo'q: Buddy faqat bezak sifatida turadi va bosilmaydi.
+// SAT va Milliy sertifikat'da AI Talk yo'q: Buddy faqat bezak sifatida turadi va bosilmaydi.
 export function greetingKey(streak) {
   const h = new Date().getHours();
   if (streak > 1) return "streak";
@@ -22,7 +22,7 @@ export default function BuddyGreeter() {
   const [state, setState] = useState("idle");
   const [level, setLevel] = useState(0);
   const audio = useRef(null);
-  const sat = useWorkspace() === "sat";
+  const sat = ["sat", "msmath"].includes(useWorkspace());
 
   useEffect(() => {
     if (loc.pathname !== "/dashboard" || !profile) return;

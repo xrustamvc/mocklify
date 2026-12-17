@@ -23,7 +23,11 @@ export default function Highlights({ day }) {
   ];
   // SAT: SAT Daily, amaliyot, Full Mock, tarjimon, reyting va do'kon
   const SAT_HIDE = new Set(["/explore/ai-talk", "/explore/shadowing", "/explore/speaking", "/explore/games"]);
-  const items = sat
+  const msm = useWorkspace() === "msmath";
+  const items = msm
+    ? [{ to: "/topics", title: t("msm.title"), text: t("msm.hl"), cls: "h-section", icon: "practice" },
+       ...all.filter((x) => x.to === "/explore/leaderboard" || x.to === "/explore/shop")]
+    : sat
     ? all.filter((x) => !SAT_HIDE.has(x.to)).map((x) => (x.to === "/mock" ? { ...x, num: "1600", small: "SAT" }
         : x.to === "/daily" ? { ...x, title: t("sd.title"), text: t("sd.hl"), num: undefined, small: undefined, icon: "daily" }
         : x.to === "/vocab" ? { ...x, to: "/vocab#translate", text: t("sat.hl.tr") } : x))

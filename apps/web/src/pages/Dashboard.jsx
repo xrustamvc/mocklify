@@ -1,3 +1,4 @@
+import { loadIndex, loadProgress, flatTopics, passed } from "./Topics";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
@@ -45,6 +46,10 @@ function recommendSat(tests, today) {
 }
 
 export default function Dashboard() {
+  return useWorkspace() === "msmath" ? <MsDashboard /> : <MainDashboard />;
+}
+
+function MainDashboard() {
   const { t, lang, locale } = useI18n();
   const { session, profile } = useAuth();
   const sat = useWorkspace() === "sat";
@@ -328,5 +333,85 @@ function BoardCard({ board, me }) {
         </ol>
       )}
     </section>
+  );
+}
+
+// Milliy sertifikat · Matematika: salomlashish, keyingi mavzu, boblar bo'yicha natija, faollik va reyting
+function MsDashboard() {
+  const { t, locale } = useI18n();
+  const { session, profile } = useAuth();
+  const [sum, setSum] = useState(null);
+  const [board, setBoard] = useState([]);
+  const [index, setIndex] = useState(null);
+  const [prog, setProg] = useState(null);
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    Promise.all([supabase.rpc("dashboard_summary"), supabase.rpc("weekly_leaderboard", { p_limit: 5 }), loadIndex(), loadProgress()])
+      .then(([s, b, ix, p]) => { if (s.error) return setError(s.error.message); setSum(s.data); setBoard(b.data || []); setIndex(ix); setProg(p); })
+      .catch((e) => setError(String(e.message || e)));
+  }, [session.user.id]);
+  if (error) return <div className="alert error">{error}</div>;
+  if (!sum || !index || !prog) return <div className="loader" />;
+
+  const h = new Date().getHours();
+  const hello = t(h < 12 ? "db.morning" : h < 18 ? "db.afternoon" : "db.evening", { name: profile.first_name || (profile.full_name || "").split(" ")[0] || "" });
+  const date = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  const all = flatTopics(index);
+  const done = all.filter((x) => passed(prog[x.code])).length;
+  const next = all.find((x) => !passed(prog[x.code]));
+  const chTitle = (n) => index.chapters.find((c) => c.n === n)?.title;
+
+  return (
+    <div className="db">
+      <div className="db-hero">
+        <div>
+          <p className="db-date">{date}</p>
+          <h1>{hello}</h1>
+          <p className="db-sub">{sum.current_streak > 0 ? t("db.streakOn", { n: sum.current_streak }) : t("db.streakOff")}</p>
+        </div>
+      </div>
+      <Highlights day={Math.max(1, sum.current_streak)} />
+      <div className="db-grid">
+        <div className="db-main">
+          <section className="card msm-next">
+            <p className="msm-kicker">{t("msm.continue")}</p>
+            {next ? (
+              <Link to={`/topics/${next.code}`} className="msm-next-row">
+                <span className="msm-code">{next.code}</span>
+                <span><b>{next.title}</b><small>{t("msm.chapter", { n: next.ch })}. {chTitle(next.ch)}</small></span>
+                <span className="msm-next-go" aria-hidden="true">›</span>
+              </Link>
+            ) : <p>{t("msm.allDone")}</p>}
+            <div className="msm-total">
+              <div className="msm-bar"><i style={{ width: `${(done / Math.max(1, all.length)) * 100}%` }} /></div>
+              <span>{t("msm.done", { a: done, b: all.length })}</span>
+            </div>
+          </section>
+          <section className="card msm-chgrid">
+            <h2>{t("msm.progress")}</h2>
+            <ul>
+              {index.chapters.map((c) => {
+                const cd = c.topics.filter((x) => passed(prog[x.code])).length;
+                return (
+                  <li key={c.n}>
+                    <Link to="/topics">
+                      <span className="msm-chn">{t("msm.chapter", { n: c.n })}</span>
+                      <b>{c.title}</b>
+                      <div className="msm-bar sm"><i style={{ width: `${(cd / c.topics.length) * 100}%` }} /></div>
+                      <small>{cd}/{c.topics.length}</small>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          <Heatmap activity={sum.activity} best={sum.best_streak} current={sum.current_streak} />
+        </div>
+        <aside className="db-rail">
+          <StreakCard sum={sum} />
+          <BoardCard board={board} me={session.user.id} />
+        </aside>
+      </div>
+    </div>
   );
 }

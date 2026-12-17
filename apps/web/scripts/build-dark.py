@@ -127,6 +127,13 @@ html[data-theme="dark"] .sat-btn.ghost, html[data-theme="dark"] .sat-tool:hover,
 html[data-theme="dark"] .sat-btn.ghost { box-shadow: inset 0 0 0 2px #5EEAD4; }
 html[data-theme="dark"] .sat-opt.on { border-color: #5EEAD4; box-shadow: inset 0 0 0 1px #5EEAD4; }
 html[data-theme="dark"] .sat-mark.on, html[data-theme="dark"] .sat-timer.warn span { color: #F87171; }
+/* Milliy sertifikat: Mavzular (to'q ko'k rang qorong'ida ochroq) */
+html[data-theme="dark"] .msm-kicker, html[data-theme="dark"] .msm-chn, html[data-theme="dark"] .msm-code, html[data-theme="dark"] .msm-crumbs a, html[data-theme="dark"] .msm-exn, html[data-theme="dark"] .msm-link, html[data-theme="dark"] .msm-next-go, html[data-theme="dark"] .msm-score b { color: #93B4FF; }
+html[data-theme="dark"] .msm-bar i { background: #5B83F0; }
+html[data-theme="dark"] .msm-rule { border-left-color: #5B83F0; }
+html[data-theme="dark"] .msm-btn.ghost { color: #93B4FF; box-shadow: inset 0 0 0 2px #93B4FF; }
+html[data-theme="dark"] .msm-opt.on { border-color: #93B4FF; }
+html[data-theme="dark"] .msm-fb.ok b, html[data-theme="dark"] .msm-saved { color: #4ADE80; } html[data-theme="dark"] .msm-fb.bad b { color: #F87171; }
 /* SAT Daily */
 html[data-theme="dark"] .sd-btn.ghost { color: #5EEAD4; box-shadow: inset 0 0 0 2px #5EEAD4; }
 html[data-theme="dark"] .sd-facts b, html[data-theme="dark"] .sd-score { color: #5EEAD4; }

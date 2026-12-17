@@ -12,6 +12,7 @@ import ResetPassword from "./pages/ResetPassword";
 import Vocabulary from "./pages/Vocabulary";
 import DailyEnglish from "./pages/DailyEnglish";
 import SatDaily from "./pages/SatDaily";
+import { TopicsList, TopicPage } from "./pages/Topics";
 import { useWorkspace } from "./lib/workspace";
 function DailyRoute() { return useWorkspace() === "sat" ? <SatDaily /> : <DailyEnglish />; }
 import Lesson from "./pages/Lesson";
@@ -48,6 +49,8 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/daily" element={<DailyRoute />} />
         <Route path="/vocab" element={<Vocabulary />} />
+        <Route path="/topics" element={<TopicsList />} />
+        <Route path="/topics/:code" element={<TopicPage />} />
         <Route path="/practice" element={<SectionPractice />} />
         <Route path="/practice/:id" element={<PracticeTest />} />
         <Route path="/mock" element={<FullMock />} />

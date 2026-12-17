@@ -23,7 +23,10 @@ export default function Layout() {
   const { profile } = useAuth();
   const loc = useLocation();
   const [sheet, setSheet] = useState(false);
-  const sat = useWorkspace() === "sat";
+  const ws = useWorkspace();
+  const sat = ws === "sat";
+  const msm = ws === "msmath";
+  const wide = sat || msm;
   const inPractice = loc.pathname.startsWith("/practice") || loc.pathname.startsWith("/mock");
 
   useEffect(() => setSheet(false), [loc.pathname]);
@@ -36,7 +39,7 @@ export default function Layout() {
   }, [profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className={`shell ${sat ? "no-side" : ""}`}>
+    <div className={`shell ${wide ? "no-side" : ""}`}>
       <header className="hdr">
         <div className="hdr-in">
           <Link to="/dashboard" className="hdr-logo" aria-label="Mocklify">
@@ -44,12 +47,23 @@ export default function Layout() {
             <span>Mocklify</span>
           </Link>
           <nav className="hdr-nav" aria-label="Main">
-            <PracticeMenu active={inPractice} />
-            <NavLink to="/daily" className="hdr-link">{sat ? t("sd.nav") : t("nav.daily")}</NavLink>
-            <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
-            <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
-            {sat && <NavLink to="/explore/leaderboard" className="hdr-link">{t("nav.leaderboard")}</NavLink>}
-            {sat && <NavLink to="/vocab" className="hdr-link">{t("sat.nav.tr")}</NavLink>}
+            {msm ? (
+              <>
+                <NavLink to="/topics" className="hdr-link">{t("msm.nav.topics")}</NavLink>
+                <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
+                <NavLink to="/explore/leaderboard" className="hdr-link">{t("nav.leaderboard")}</NavLink>
+                <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
+              </>
+            ) : (
+              <>
+                <PracticeMenu active={inPractice} />
+                <NavLink to="/daily" className="hdr-link">{sat ? t("sd.nav") : t("nav.daily")}</NavLink>
+                <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
+                <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
+                {sat && <NavLink to="/explore/leaderboard" className="hdr-link">{t("nav.leaderboard")}</NavLink>}
+                {sat && <NavLink to="/vocab" className="hdr-link">{t("sat.nav.tr")}</NavLink>}
+              </>
+            )}
           </nav>
           <UserSearch />
           <div className="hdr-right">
@@ -61,7 +75,7 @@ export default function Layout() {
       </header>
 
       <div className="body">
-        {!sat && <SideNav />}
+        {!wide && <SideNav />}
         <main className="content">
           <Outlet />
         </main>
@@ -69,10 +83,16 @@ export default function Layout() {
 
       <nav className="bnav" aria-label="Main">
         <NavLink to="/dashboard" className="bnav-link"><Icons.explore /><span>{t("nav.home")}</span></NavLink>
-        <button className={`bnav-link ${inPractice ? "active" : ""}`} onClick={() => setSheet(true)} aria-haspopup="dialog">
-          <Icons.practice /><span>{t("nav.practice")}</span>
-        </button>
-        <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("nav.dailyShort")}</span></NavLink>
+        {msm ? (
+          <NavLink to="/topics" className="bnav-link"><Icons.practice /><span>{t("msm.nav.topics")}</span></NavLink>
+        ) : (
+          <>
+            <button className={`bnav-link ${inPractice ? "active" : ""}`} onClick={() => setSheet(true)} aria-haspopup="dialog">
+              <Icons.practice /><span>{t("nav.practice")}</span>
+            </button>
+            <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("nav.dailyShort")}</span></NavLink>
+          </>
+        )}
         <NavLink to="/explore/shop" className="bnav-link"><Icons.shop /><span>{t("nav.shop")}</span></NavLink>
         <button className="bnav-link" onClick={() => setSheet("more")}><Icons.explore /><span>{t("nav.more")}</span></button>
       </nav>
@@ -105,8 +125,10 @@ export const SIDE = [
 const SAT_HIDDEN = new Set(["/explore/ai-talk", "/explore/shadowing", "/explore/games", "/explore/speaking"]);
 function SideLinks({ withProfile }) {
   const { t } = useI18n();
-  const sat = useWorkspace() === "sat";
-  const side = sat ? SIDE.filter(([to]) => !SAT_HIDDEN.has(to)).map((x) => (x[0] === "/vocab" ? ["/vocab#translate", "sat.nav.tr", "vocab"] : x)) : SIDE;
+  const ws = useWorkspace();
+  const sat = ws === "sat";
+  const side = ws === "msmath" ? SIDE.filter(([to]) => !SAT_HIDDEN.has(to) && to !== "/vocab")
+    : sat ? SIDE.filter(([to]) => !SAT_HIDDEN.has(to)).map((x) => (x[0] === "/vocab" ? ["/vocab#translate", "sat.nav.tr", "vocab"] : x)) : SIDE;
   const items = withProfile ? [...side, ["/profile", "nav.profile", "profile"]] : side;
   return (
     <nav className="side-links">

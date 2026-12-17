@@ -8,6 +8,7 @@ const OPTS = [
   { id: "ielts", name: "IELTS", color: "#E5484D", d: "ws.ielts" },
   { id: "cefr", name: "CEFR (Multilevel)", color: "#2F5BEA", d: "ws.cefr" },
   { id: "sat", name: "Digital SAT", color: "#0F766E", d: "ws.sat" },
+  { id: "msmath", name: "Milliy sertifikat · Matematika", color: "#1E3A8A", d: "ws.msmath" },
 ];
 
 export function WorkspaceSwitch() {

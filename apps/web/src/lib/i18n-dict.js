@@ -7,6 +7,7 @@ import { GM } from "./i18n-gm.js";
 import { VC } from "./i18n-vc.js";
 import { SAT } from "./i18n-sat.js";
 import { CF } from "./i18n-cf.js";
+import { MSM } from "./i18n-msm.js";
 
 export const DICT = {
   en: {
@@ -623,3 +624,5 @@ Object.assign(DICT.en, VC.en);
 Object.assign(DICT.uz, VC.uz);
 Object.assign(DICT.en, SAT.en);
 Object.assign(DICT.uz, SAT.uz);
+Object.assign(DICT.en, MSM.en);
+Object.assign(DICT.uz, MSM.uz);
