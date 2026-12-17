@@ -21,7 +21,10 @@ ENV = {"F": F, "math": math, "sp": sp, "gcd": math.gcd, "lcm": math.lcm, "sqrt":
        "x": sp.Symbol("x"), "y": sp.Symbol("y"), "a": sp.Symbol("a"), "b": sp.Symbol("b"), "n": sp.Symbol("n"), "pi": math.pi,
        "isprime": sp.isprime, "Rational": sp.Rational, "simplify": sp.simplify, "expand": sp.expand, "factor": sp.factor,
        "solve": sp.solve, "S": sp.S, "nsqrt": sp.sqrt, "log": math.log, "sin": math.sin, "cos": math.cos, "tan": math.tan,
-       "close": lambda u, v: abs(float(u) - float(v)) < 1e-9}
+       "close": lambda u, v: abs(float(u) - float(v)) < 1e-9,
+       "Interval": sp.Interval, "Union": sp.Union, "oo": sp.oo, "FiniteSet": sp.FiniteSet, "Abs": sp.Abs,
+       "ineq": lambda e: sp.solve_univariate_inequality(e, sp.Symbol("x"), relational=False),
+       "Eq": sp.Eq, "nsolve_real": lambda e: sorted(r for r in sp.solve(e, sp.Symbol("x")) if r.is_real)}
 
 def check_balanced(s, where):
     assert s.count("$") % 2 == 0, (where, "toq $ belgisi", s)
