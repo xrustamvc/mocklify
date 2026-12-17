@@ -947,6 +947,9 @@ h1, h2, h3 { margin: 0 0 .4em; font-weight: 900; letter-spacing: -.01em; }
 /* SAT: yon menyu yo'q, sahifa to'liq kenglikda */
 .shell.no-side .body { padding-left: 0; }
 .shell.no-side .hdr-logo { width: auto; padding-right: 20px; }
+.shell.no-side .content { max-width: none; padding-left: 40px; padding-right: 40px; }
+.shell.no-side .hl { flex: 1 0 214px; }
+@media (max-width: 860px) { .shell.no-side .content { padding-left: 16px; padding-right: 16px; } }
 .shell .content:has(> .de) { max-width: none; padding: 0; }
 .shell .content:has(> .daily:not(.de), > .profile, .explore-grid, > .at, > .at-start) { max-width: 820px; }
 .hdr { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(10px);
@@ -1698,8 +1701,9 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
   .us { display: none; }
   .us-mobile-btn { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: #3B3F4A; flex-shrink: 0; }
 }
+@media (min-width: 1401px) and (max-width: 1600px) { .shell.no-side .us { width: min(260px, 18vw); } }
 /* SAT (yon menyusiz): o'rta ekranlarda yuqori menyu sig'ishi uchun qidiruv tugmaga aylanadi */
-@media (min-width: 861px) and (max-width: 1180px) {
+@media (min-width: 861px) and (max-width: 1400px) {
   .shell.no-side .us { display: none; }
   .shell.no-side .us-mobile-btn { display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%; background: none; color: #3B3F4A; flex-shrink: 0; margin-left: auto; }
   .shell.no-side .hdr-link { padding: 0 10px; }
@@ -1710,6 +1714,11 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
   .shell.no-side .hdr-link { padding: 0 8px; }
   .shell.no-side .hdr-right { gap: 8px; }
   .shell.no-side .hdr-stats { gap: 4px; }
+}
+@media (min-width: 861px) and (max-width: 940px) {
+  .shell.no-side .hdr-link { padding: 0 6px; }
+  .shell.no-side .pill { padding: 0 8px; }
+  .shell.no-side .hdr-logo { padding: 0 8px 0 14px; }
 }
 
 /* ============ Profil (Instagram uslubida) ============ */

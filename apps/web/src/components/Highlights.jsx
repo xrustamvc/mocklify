@@ -88,7 +88,7 @@ export default function Highlights({ day }) {
           );
         })}
       </div>
-      <div className="hl-ctrl">
+      {pages > 1 && <div className="hl-ctrl">
         <div className="hl-dots" aria-hidden="true">
           {Array.from({ length: pages }, (_, i) => <i key={i} className={i === page ? "on" : ""} />)}
         </div>
@@ -98,7 +98,7 @@ export default function Highlights({ day }) {
         <button className="hl-btn" onClick={() => go(1)} aria-label={t("hl.next")}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
         </button>
-      </div>
+      </div>}
     </section>
   );
 }
