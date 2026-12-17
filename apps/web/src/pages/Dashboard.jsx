@@ -85,8 +85,8 @@ export default function Dashboard() {
 
   const h = new Date().getHours();
   const hello = t(h < 12 ? "db.morning" : h < 18 ? "db.afternoon" : "db.evening", { name: profile.first_name || (profile.full_name || "").split(" ")[0] || "" });
-  const planDone = (!sat && sum.daily_done_today ? 1 : 0) + rec.picks.filter((x) => x.done).length;
-  const planTotal = Math.max(1, (sat ? 0 : 1) + rec.picks.length);
+  const planDone = (sum.daily_done_today ? 1 : 0) + rec.picks.filter((x) => x.done).length;
+  const planTotal = Math.max(1, 1 + rec.picks.length);
   const date = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(new Date());
 
   return (
@@ -115,8 +115,10 @@ export default function Dashboard() {
             </div>
             <div className="plan-bar"><i style={{ width: `${(planDone / planTotal) * 100}%` }} /></div>
             <ul className="plan-list">
-              {!sat && <PlanItem done={sum.daily_done_today} to={lesson ? `/daily/lesson/${lesson.id}` : "/daily"} kind="daily"
-                        title={lesson ? lesson.title : t("db.dailyAll")} meta={t("db.dailyMeta")} tag={t("db.tag.streak")} />}
+              {sat
+                ? <PlanItem done={sum.daily_done_today} to="/daily" kind="daily" title={t("sd.title")} meta={t("sd.meta")} tag={t("db.tag.streak")} />
+                : <PlanItem done={sum.daily_done_today} to={lesson ? `/daily/lesson/${lesson.id}` : "/daily"} kind="daily"
+                            title={lesson ? lesson.title : t("db.dailyAll")} meta={t("db.dailyMeta")} tag={t("db.tag.streak")} />}
               {rec.picks.map((x) => (
                 <PlanItem key={x.id} done={x.done} to={`/practice/${x.id}`} kind={x.section}
                           title={`${x.number}. ${x.title}`}

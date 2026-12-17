@@ -11,6 +11,9 @@ import Onboarding from "./pages/Onboarding";
 import ResetPassword from "./pages/ResetPassword";
 import Vocabulary from "./pages/Vocabulary";
 import DailyEnglish from "./pages/DailyEnglish";
+import SatDaily from "./pages/SatDaily";
+import { useWorkspace } from "./lib/workspace";
+function DailyRoute() { return useWorkspace() === "sat" ? <SatDaily /> : <DailyEnglish />; }
 import Lesson from "./pages/Lesson";
 import { Explore, ExploreFeature, FullMock } from "./pages/Simple";
 import ProfilePage, { MyProfile } from "./pages/ProfilePage";
@@ -43,7 +46,7 @@ function App() {
       <Route element={<Protected><Layout /></Protected>}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/daily" element={<DailyEnglish />} />
+        <Route path="/daily" element={<DailyRoute />} />
         <Route path="/vocab" element={<Vocabulary />} />
         <Route path="/practice" element={<SectionPractice />} />
         <Route path="/practice/:id" element={<PracticeTest />} />

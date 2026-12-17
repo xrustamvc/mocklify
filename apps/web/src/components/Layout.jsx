@@ -45,7 +45,7 @@ export default function Layout() {
           </Link>
           <nav className="hdr-nav" aria-label="Main">
             <PracticeMenu active={inPractice} />
-            {!sat && <NavLink to="/daily" className="hdr-link">{t("nav.daily")}</NavLink>}
+            <NavLink to="/daily" className="hdr-link">{sat ? t("sd.nav") : t("nav.daily")}</NavLink>
             <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
             <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
           </nav>
@@ -70,9 +70,7 @@ export default function Layout() {
         <button className={`bnav-link ${inPractice ? "active" : ""}`} onClick={() => setSheet(true)} aria-haspopup="dialog">
           <Icons.practice /><span>{t("nav.practice")}</span>
         </button>
-        {sat
-          ? <NavLink to="/vocab#translate" className="bnav-link"><Icons.vocab /><span>{t("sat.nav.tr")}</span></NavLink>
-          : <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("nav.dailyShort")}</span></NavLink>}
+        <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("nav.dailyShort")}</span></NavLink>
         <NavLink to="/explore/shop" className="bnav-link"><Icons.shop /><span>{t("nav.shop")}</span></NavLink>
         <button className="bnav-link" onClick={() => setSheet("more")}><Icons.explore /><span>{t("nav.more")}</span></button>
       </nav>

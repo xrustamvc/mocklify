@@ -127,6 +127,12 @@ html[data-theme="dark"] .sat-btn.ghost, html[data-theme="dark"] .sat-tool:hover,
 html[data-theme="dark"] .sat-btn.ghost { box-shadow: inset 0 0 0 2px #5EEAD4; }
 html[data-theme="dark"] .sat-opt.on { border-color: #5EEAD4; box-shadow: inset 0 0 0 1px #5EEAD4; }
 html[data-theme="dark"] .sat-mark.on, html[data-theme="dark"] .sat-timer.warn span { color: #F87171; }
+/* SAT Daily */
+html[data-theme="dark"] .sd-btn.ghost { color: #5EEAD4; box-shadow: inset 0 0 0 2px #5EEAD4; }
+html[data-theme="dark"] .sd-facts b, html[data-theme="dark"] .sd-score { color: #5EEAD4; }
+html[data-theme="dark"] .sd-fb.ok b, html[data-theme="dark"] .sd-verdict.ok, html[data-theme="dark"] .sd-opt.right .sd-mark { color: #4ADE80; }
+html[data-theme="dark"] .sd-fb.bad b, html[data-theme="dark"] .sd-verdict.bad, html[data-theme="dark"] .sd-opt.wrongpick .sd-mark, html[data-theme="dark"] .sd-err { color: #F87171; }
+html[data-theme="dark"] .sd-opt.on, html[data-theme="dark"] .sd-dot.cur { border-color: #2DD4BF; }
 html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select { background-color: #17191F; color: #E8EAF0; }
 html[data-theme="dark"] .week-num { fill: #E8EAF0; }
 html[data-theme="dark"] .shp-pill.shp-play, html[data-theme="dark"] .sh-add, html[data-theme="dark"] .sh-chips button.on, html[data-theme="dark"] .shp-toast { background: #E8EAF0; color: #0F1115; }

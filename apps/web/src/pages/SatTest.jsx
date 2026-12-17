@@ -330,7 +330,7 @@ function Question({ q, n, sec, value, onAnswer, marked, onMark, elim, onElim, st
     </div>
   );
 }
-function DataTable({ table }) {
+export function DataTable({ table }) {
   return (
     <figure className="sat-table">
       {table.title && <figcaption>{table.title}</figcaption>}
@@ -341,7 +341,7 @@ function DataTable({ table }) {
     </figure>
   );
 }
-function SprInput({ value, onChange }) {
+export function SprInput({ value, onChange }) {
   const { t } = useI18n();
   const max = String(value).startsWith("-") ? 6 : 5;
   const clean = (v) => v.replace(/[^0-9./-]/g, "").slice(0, String(v).startsWith("-") ? 6 : 5);
