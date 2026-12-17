@@ -3,8 +3,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import Examiner from "./Examiner";
+import { useWorkspace } from "../lib/workspace";
 
 // Yuqori menyudagi Buddy: Dashboardga kirganda salomlashadi (har seansda bir marta), bosilsa AI Talk ochiladi.
+// SAT'da AI Talk yo'q: Buddy faqat bezak sifatida turadi va bosilmaydi.
 export function greetingKey(streak) {
   const h = new Date().getHours();
   if (streak > 1) return "streak";
@@ -20,6 +22,7 @@ export default function BuddyGreeter() {
   const [state, setState] = useState("idle");
   const [level, setLevel] = useState(0);
   const audio = useRef(null);
+  const sat = useWorkspace() === "sat";
 
   useEffect(() => {
     if (loc.pathname !== "/dashboard" || !profile) return;
@@ -44,6 +47,13 @@ export default function BuddyGreeter() {
   }, [loc.pathname, profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const open = () => { audio.current?.pause(); setBubble(null); nav("/explore/ai-talk"); };
+
+  if (sat) return (
+    <div className="buddy">
+      <span className="buddy-btn static" aria-hidden="true"><Examiner state={state} level={level} size={44} /></span>
+      {bubble && <div className="buddy-bubble static" role="status"><span>{bubble}</span></div>}
+    </div>
+  );
 
   return (
     <div className="buddy">

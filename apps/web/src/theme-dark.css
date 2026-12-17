@@ -394,6 +394,7 @@ html[data-theme="dark"] .more-item.danger { color: #C4320A; }
 html[data-theme="dark"] .buddy-btn { background: none; }
 html[data-theme="dark"] .buddy-btn:hover { background: var(--wash); }
 html[data-theme="dark"] .buddy-word small { color: var(--accent); }
+html[data-theme="dark"] .buddy-btn.static:hover { background: none; }
 html[data-theme="dark"] .buddy-bubble { background: #17181C; color: #fff; }
 html[data-theme="dark"] .buddy-bubble::before { background: #17181C; }
 html[data-theme="dark"] .buddy-bubble small { color: #A9B6F7; }
