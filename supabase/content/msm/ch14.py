@@ -1,0 +1,132 @@
+# 14-bob. Hosila va integral. Mavzular tartibi kitob mundarijasi bo'yicha; matn va misollar Mocklify uchun yozilgan.
+CH = {
+"n": 14, "title": "Hosila va integral",
+"topics": [
+{"code": "14.1", "title": "Elementar funksiyalarning hosilasi",
+ "theory": [
+  ("ul", ["$(C)' = 0$, $\\;(x^n)' = nx^{n-1}$, $\\;(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}$", "$(\\sin x)' = \\cos x$, $\\;(\\cos x)' = -\\sin x$, $\\;(\\operatorname{tg} x)' = \\dfrac{1}{\\cos^2 x}$", "$(e^x)' = e^x$, $\\;(a^x)' = a^x \\ln a$, $\\;(\\ln x)' = \\dfrac{1}{x}$"]),
+  ("f", "(u \\pm v)' = u' \\pm v', \\quad (uv)' = u'v + uv', \\quad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}"),
+  ("rule", "O'zgarmas ko'paytuvchi hosila belgisidan tashqariga chiqadi: $(5x^3)' = 5 \\cdot 3x^2 = 15x^2$."),
+ ],
+ "examples": [
+  ("$f(x) = 3x^4 - 2x^2 + 5x - 1$ ning hosilasini toping.", ["Har bir hadni alohida: $12x^3 - 4x + 5$."], "$12x^3 - 4x + 5$"),
+  ("$f(x) = x^2 \\sin x$ uchun $f'(x)$ ni toping.", ["Ko'paytmaning hosilasi: $(x^2)'\\sin x + x^2(\\sin x)'$.", "$2x\\sin x + x^2\\cos x$."], "$2x\\sin x + x^2\\cos x$"),
+ ],
+ "practice": [
+  ("$f(x) = x^3 - 4x$ bo'lsa, $f'(2)$ ni toping.", ["$4$", "$8$", "$12$", "$0$"], "B", "$f'(x) = 3x^2 - 4$; $f'(2) = 8$.", "diff(x**3 - 4*x, x).subs(x, 2) == 8"),
+  ("$f(x) = 5x^2 + 3x - 7$ ning hosilasi?", ["$10x + 3$", "$5x + 3$", "$10x - 7$", "$10x^2 + 3$"], "A", "$(5x^2)' = 10x$, $(3x)' = 3$.", "diff(5*x**2 + 3*x - 7, x) == 10*x + 3"),
+  ("$f(x) = \\sqrt{x}$ bo'lsa, $f'(4)$ ni toping.", ["$\\dfrac{1}{4}$", "$\\dfrac{1}{2}$", "$2$", "$4$"], "A", "$\\dfrac{1}{2\\sqrt{4}} = \\dfrac{1}{4}$.", "diff(nsqrt(x), x).subs(x, 4) == Rational(1, 4)"),
+  ("$f(x) = \\dfrac{x}{x + 1}$ ning hosilasi?", ["$\\dfrac{1}{(x + 1)^2}$", "$\\dfrac{-1}{(x + 1)^2}$", "$\\dfrac{2x + 1}{(x + 1)^2}$", "$1$"], "A", "$\\dfrac{1 \\cdot (x + 1) - x \\cdot 1}{(x + 1)^2}$.", "simplify(diff(x/(x + 1), x) - 1/(x + 1)**2) == 0"),
+  ("$f(x) = \\sin x + \\cos x$ bo'lsa, $f'(0)$ ni toping.", ["$0$", "$1$", "$-1$", "$2$"], "B", "$f'(x) = \\cos x - \\sin x$; $f'(0) = 1$.", "diff(ssin(x) + scos(x), x).subs(x, 0) == 1"),
+  ("$f(x) = x \\ln x$ ning hosilasi?", ["$\\ln x$", "$\\ln x + 1$", "$\\dfrac{1}{x}$", "$x + \\ln x$"], "B", "$1 \\cdot \\ln x + x \\cdot \\dfrac{1}{x}$.", "simplify(diff(x*slog(x), x) - (slog(x) + 1)) == 0"),
+ ]},
+{"code": "14.1.1", "title": "Murakkab funksiyaning hosilasi",
+ "theory": [
+  ("f", "\\left(f(g(x))\\right)' = f'(g(x)) \\cdot g'(x)"),
+  ("p", "Ya'ni tashqi funksiyaning hosilasi (ichki ifoda o'zgarmagan holda) ichki funksiyaning hosilasiga ko'paytiriladi."),
+  ("ul", ["$\\left((kx + b)^n\\right)' = nk(kx + b)^{n-1}$", "$(\\sin kx)' = k\\cos kx$", "$\\left(e^{kx}\\right)' = ke^{kx}$", "$\\left(\\ln g(x)\\right)' = \\dfrac{g'(x)}{g(x)}$"]),
+  ("rule", "Ichki funksiyaning hosilasiga ko'paytirishni unutmang — bu eng ko'p uchraydigan xato."),
+ ],
+ "examples": [
+  ("$f(x) = (3x - 1)^5$ ning hosilasini toping.", ["Tashqi: $5(3x - 1)^4$, ichki: $(3x - 1)' = 3$.", "$15(3x - 1)^4$."], "$15(3x - 1)^4$"),
+  ("$f(x) = \\sin^2 x$ ning hosilasini toping.", ["$2\\sin x \\cdot \\cos x$.", "$= \\sin 2x$."], "$\\sin 2x$"),
+ ],
+ "practice": [
+  ("$f(x) = (2x + 1)^3$ bo'lsa, $f'(0)$ ni toping.", ["$3$", "$6$", "$2$", "$12$"], "B", "$f'(x) = 6(2x + 1)^2$; $f'(0) = 6$.", "diff((2*x + 1)**3, x).subs(x, 0) == 6"),
+  ("$f(x) = \\cos 3x$ ning hosilasi?", ["$-3\\sin 3x$", "$3\\sin 3x$", "$-\\sin 3x$", "$-3\\cos 3x$"], "A", "$-\\sin 3x \\cdot 3$.", "diff(scos(3*x), x) == -3*ssin(3*x)"),
+  ("$f(x) = \\sqrt{x^2 + 9}$ bo'lsa, $f'(4)$ ni toping.", ["$\\dfrac{4}{5}$", "$\\dfrac{1}{10}$", "$\\dfrac{8}{5}$", "$\\dfrac{2}{5}$"], "A", "$f'(x) = \\dfrac{x}{\\sqrt{x^2 + 9}}$; $\\dfrac{4}{5}$.", "diff(nsqrt(x**2 + 9), x).subs(x, 4) == Rational(4, 5)"),
+  ("$f(x) = e^{2x}$ bo'lsa, $f'(0)$ ni toping.", ["$1$", "$2$", "$e^2$", "$0$"], "B", "$2e^{2x}$; $x = 0$ da $2$.", "diff(sexp(2*x), x).subs(x, 0) == 2"),
+  ("$f(x) = \\ln(x^2 + 1)$ ning hosilasi?", ["$\\dfrac{2x}{x^2 + 1}$", "$\\dfrac{1}{x^2 + 1}$", "$\\dfrac{2}{x^2 + 1}$", "$2x\\ln x$"], "A", "$\\dfrac{(x^2 + 1)'}{x^2 + 1}$.", "simplify(diff(slog(x**2 + 1), x) - 2*x/(x**2 + 1)) == 0"),
+  ("$f(x) = (x^2 - 3)^4$ bo'lsa, $f'(2)$ ni toping.", ["$4$", "$16$", "$8$", "$32$"], "B", "$4(x^2 - 3)^3 \\cdot 2x$; $4 \\cdot 1 \\cdot 4 = 16$.", "diff((x**2 - 3)**4, x).subs(x, 2) == 16"),
+ ]},
+{"code": "14.2", "title": "Funksiyani hosila yordamida tekshirish. Maksimum va minimum",
+ "theory": [
+  ("ul", ["$f'(x) > 0$ oraliqda — funksiya o'sadi; $f'(x) < 0$ — kamayadi.", "Kritik nuqtalar: $f'(x) = 0$ yoki $f'(x)$ mavjud emas.", "Hosila ishorasi $+$ dan $-$ ga o'zgarsa — maksimum nuqta; $-$ dan $+$ ga — minimum nuqta."]),
+  ("rule", "Kesmadagi eng katta va eng kichik qiymat: kritik nuqtalardagi va kesma uchlaridagi qiymatlarni hisoblab, taqqoslang."),
+ ],
+ "examples": [
+  ("$f(x) = x^3 - 3x$ ning ekstremum nuqtalarini toping.", ["$f'(x) = 3x^2 - 3 = 0$, $x = \\pm 1$.", "$x = -1$ da $+ \\to -$: maksimum; $x = 1$ da $- \\to +$: minimum."], "max: $x = -1$, min: $x = 1$"),
+  ("$f(x) = x^2 - 4x + 1$ ning $[0; 3]$ dagi eng kichik qiymati?", ["$f'(x) = 2x - 4 = 0$, $x = 2$.", "$f(0) = 1$, $f(2) = -3$, $f(3) = -2$; eng kichigi $-3$."], "$-3$"),
+ ],
+ "practice": [
+  ("$f(x) = x^2 - 6x + 5$ qaysi oraliqda kamayadi?", ["$(-\\infty; 3)$", "$(3; +\\infty)$", "$(1; 5)$", "$(-\\infty; +\\infty)$"], "A", "$f'(x) = 2x - 6 < 0$, $x < 3$.", "ineq(diff(x**2 - 6*x + 5, x) < 0) == Interval.open(-oo, 3)"),
+  ("$f(x) = x^3 - 12x$ ning maksimum nuqtasi?", ["$-2$", "$2$", "$0$", "$12$"], "A", "$3x^2 - 12 = 0$, $x = \\pm 2$; $x = -2$ da ishora $+ \\to -$.", "diff(x**3 - 12*x, x, 2).subs(x, -2) < 0"),
+  ("$f(x) = 2x^3 - 6x$ ning $[0; 2]$ dagi eng katta qiymati?", ["$4$", "$-4$", "$0$", "$8$"], "A", "Kritik $x = 1$: $f(1) = -4$; $f(0) = 0$, $f(2) = 4$.", "max(2*t**3 - 6*t for t in (0, 1, 2)) == 4"),
+  ("$f(x) = -x^2 + 4x + 3$ ning eng katta qiymati?", ["$3$", "$5$", "$7$", "$9$"], "C", "$f'(x) = -2x + 4 = 0$, $x = 2$; $f(2) = 7$.", "(-x**2 + 4*x + 3).subs(x, 2) == 7 and diff(-x**2 + 4*x + 3, x).subs(x, 2) == 0"),
+  ("$f(x) = x^3 - 3x^2$ ning nechta kritik nuqtasi bor?", ["$1$", "$2$", "$3$", "$0$"], "B", "$3x^2 - 6x = 0$: $x = 0$ va $x = 2$.", "len(solve(diff(x**3 - 3*x**2, x), x)) == 2"),
+  ("$f(x) = x + \\dfrac{4}{x}$ ($x > 0$) ning eng kichik qiymati?", ["$2$", "$4$", "$5$", "$8$"], "B", "$1 - \\dfrac{4}{x^2} = 0$, $x = 2$; $f(2) = 4$.", "(x + 4/x).subs(x, 2) == 4 and diff(x + 4/x, x).subs(x, 2) == 0"),
+ ]},
+{"code": "14.3", "title": "Hosilaning geometrik va mexanik ma'nosi. Urinma va tezlik",
+ "theory": [
+  ("p", "<b>Geometrik ma'no</b>: $f'(x_0)$ — $x_0$ nuqtadagi urinmaning burchak koeffitsiyenti. Urinma tenglamasi:"),
+  ("f", "y = f(x_0) + f'(x_0)(x - x_0)"),
+  ("p", "<b>Mexanik ma'no</b>: harakat qonuni $s(t)$ bo'lsa, tezlik $v(t) = s'(t)$, tezlanish $a(t) = v'(t) = s''(t)$."),
+  ("rule", "Urinma $Ox$ o'qiga parallel bo'lsa, $f'(x_0) = 0$; berilgan to'g'ri chiziqqa parallel bo'lsa, $f'(x_0)$ shu chiziqning burchak koeffitsiyentiga teng."),
+ ],
+ "examples": [
+  ("$y = x^2$ ga $x_0 = 3$ nuqtada o'tkazilgan urinma tenglamasini toping.", ["$f(3) = 9$, $f'(x) = 2x$, $f'(3) = 6$.", "$y = 9 + 6(x - 3) = 6x - 9$."], "$y = 6x - 9$"),
+  ("$s(t) = t^3 - 2t^2 + 5$ (m). $t = 2$ s dagi tezlikni toping.", ["$v(t) = 3t^2 - 4t$.", "$v(2) = 12 - 8 = 4$ m/s."], "$4$ m/s"),
+ ],
+ "practice": [
+  ("$y = x^3$ ga $x_0 = 1$ nuqtada o'tkazilgan urinmaning burchak koeffitsiyenti?", ["$1$", "$3$", "$6$", "$0$"], "B", "$y' = 3x^2$; $y'(1) = 3$.", "diff(x**3, x).subs(x, 1) == 3"),
+  ("$y = x^2 - 4x$ ga qaysi nuqtada o'tkazilgan urinma $Ox$ ga parallel?", ["$x = 0$", "$x = 2$", "$x = 4$", "$x = -2$"], "B", "$y' = 2x - 4 = 0$.", "solve(diff(x**2 - 4*x, x), x) == [2]"),
+  ("$s(t) = 4t^2 + t$ bo'lsa, $t = 3$ dagi tezlik?", ["$25$", "$37$", "$24$", "$8$"], "A", "$v = 8t + 1$; $v(3) = 25$.", "diff(4*x**2 + x, x).subs(x, 3) == 25"),
+  ("$y = x^2 + 1$ ga $x_0 = 1$ dagi urinma tenglamasi?", ["$y = 2x$", "$y = 2x + 1$", "$y = x + 1$", "$y = 2x - 1$"], "A", "$f(1) = 2$, $f'(1) = 2$: $y = 2 + 2(x - 1) = 2x$.", "expand(2 + 2*(x - 1)) == 2*x"),
+  ("$s(t) = t^3 - 6t^2$ bo'lsa, tezlanish qaysi vaqtda nolga teng?", ["$t = 1$", "$t = 2$", "$t = 3$", "$t = 4$"], "B", "$a = s'' = 6t - 12 = 0$.", "solve(diff(x**3 - 6*x**2, x, 2), x) == [2]"),
+  ("$y = x^2$ ga o'tkazilgan qaysi urinma $y = 4x + 1$ ga parallel? Urinish nuqtasi abssissasi?", ["$1$", "$2$", "$4$", "$\\dfrac{1}{2}$"], "B", "$2x_0 = 4$.", "solve(diff(x**2, x) - 4, x) == [2]"),
+ ]},
+{"code": "14.4", "title": "Boshlang'ich funksiya va integral",
+ "theory": [
+  ("p", "$F'(x) = f(x)$ bo'lsa, $F(x)$ — $f(x)$ ning boshlang'ich funksiyasi. Barcha boshlang'ich funksiyalar $F(x) + C$ (aniqmas integral)."),
+  ("ul", ["$\\int x^n dx = \\dfrac{x^{n+1}}{n + 1} + C$ ($n \\ne -1$)", "$\\int \\dfrac{dx}{x} = \\ln|x| + C$", "$\\int \\sin x\\, dx = -\\cos x + C$, $\\;\\int \\cos x\\, dx = \\sin x + C$", "$\\int e^x dx = e^x + C$, $\\;\\int (kx + b)^n dx = \\dfrac{(kx + b)^{n+1}}{k(n + 1)} + C$"]),
+  ("rule", "Natijani tekshirish oson: topilgan boshlang'ich funksiyaning hosilasini olib, dastlabki funksiya chiqishini tekshiring."),
+ ],
+ "examples": [
+  ("$f(x) = 6x^2 - 4x + 3$ ning boshlang'ich funksiyasini toping.", ["Har bir hadni integrallaymiz: $2x^3 - 2x^2 + 3x$.", "$F(x) = 2x^3 - 2x^2 + 3x + C$."], "$2x^3 - 2x^2 + 3x + C$"),
+  ("$f(x) = 2x$ ning $(1; 4)$ nuqtadan o'tuvchi boshlang'ich funksiyasini toping.", ["$F(x) = x^2 + C$; $1 + C = 4$.", "$C = 3$: $F(x) = x^2 + 3$."], "$x^2 + 3$"),
+ ],
+ "practice": [
+  ("$f(x) = 3x^2$ ning boshlang'ich funksiyalaridan biri?", ["$x^3$", "$6x$", "$3x^3$", "$x^2$"], "A", "$(x^3)' = 3x^2$.", "diff(x**3, x) == 3*x**2"),
+  ("$\\int (4x^3 + 2x)\\,dx$ ni toping.", ["$x^4 + x^2 + C$", "$12x^2 + 2 + C$", "$4x^4 + 2x^2 + C$", "$x^4 + 2x^2 + C$"], "A", "$\\dfrac{4x^4}{4} + \\dfrac{2x^2}{2}$.", "integrate(4*x**3 + 2*x, x) == x**4 + x**2"),
+  ("$f(x) = \\cos x$ ning boshlang'ich funksiyasi?", ["$-\\sin x + C$", "$\\sin x + C$", "$-\\cos x + C$", "$\\cos x + C$"], "B", "$(\\sin x)' = \\cos x$.", "integrate(scos(x), x) == ssin(x)"),
+  ("$f(x) = 4x - 1$ ning $(1; 5)$ nuqtadan o'tuvchi boshlang'ich funksiyasi uchun $C$ ni toping.", ["$2$", "$4$", "$3$", "$5$"], "B", "$F(x) = 2x^2 - x + C$; $2 - 1 + C = 5$, $C = 4$.", "solve(2 - 1 + a - 5, a) == [4]"),
+  ("$\\int \\dfrac{dx}{x^2}$ ni toping.", ["$-\\dfrac{1}{x} + C$", "$\\dfrac{1}{x} + C$", "$\\ln x^2 + C$", "$-\\dfrac{2}{x^3} + C$"], "A", "$\\int x^{-2}dx = \\dfrac{x^{-1}}{-1}$.", "integrate(1/x**2, x) == -1/x"),
+  ("$\\int (2x + 1)^3\\,dx$ ni toping.", ["$\\dfrac{(2x + 1)^4}{8} + C$", "$\\dfrac{(2x + 1)^4}{4} + C$", "$6(2x + 1)^2 + C$", "$(2x + 1)^4 + C$"], "A", "$\\dfrac{(2x + 1)^4}{2 \\cdot 4}$.", "simplify(diff((2*x + 1)**4/8, x) - (2*x + 1)**3) == 0"),
+ ]},
+{"code": "14.4.1", "title": "Aniq integral",
+ "theory": [
+  ("f", "\\int_a^b f(x)\\,dx = F(b) - F(a) \\quad (\\text{Nyuton–Leybnits formulasi})"),
+  ("p", "Agar $f(x) \\ge 0$ bo'lsa, aniq integral $y = f(x)$ grafigi, $Ox$ o'qi va $x = a$, $x = b$ to'g'ri chiziqlar bilan chegaralangan egri chiziqli trapetsiyaning yuziga teng."),
+  ("rule", "Ikki chiziq orasidagi yuz: $S = \\int_a^b (f(x) - g(x))\\,dx$, bunda $[a; b]$ da $f(x) \\ge g(x)$; $a$ va $b$ — kesishish nuqtalari."),
+ ],
+ "examples": [
+  ("$\\int_1^3 2x\\,dx$ ni hisoblang.", ["$F(x) = x^2$.", "$9 - 1 = 8$."], "$8$"),
+  ("$y = x^2$ va $y = 4$ bilan chegaralangan yuzni toping.", ["Kesishish: $x = \\pm 2$. $S = \\int_{-2}^{2}(4 - x^2)dx$.", "$\\left[4x - \\dfrac{x^3}{3}\\right]_{-2}^{2} = \\dfrac{16}{3} - \\left(-\\dfrac{16}{3}\\right) = \\dfrac{32}{3}$."], "$\\dfrac{32}{3}$"),
+ ],
+ "practice": [
+  ("$\\int_0^2 3x^2\\,dx$ ni hisoblang.", ["$6$", "$8$", "$12$", "$4$"], "B", "$[x^3]_0^2 = 8$.", "integrate(3*x**2, (x, 0, 2)) == 8"),
+  ("$\\int_1^4 \\dfrac{dx}{\\sqrt{x}}$ ni hisoblang.", ["$1$", "$2$", "$3$", "$4$"], "B", "$[2\\sqrt{x}]_1^4 = 4 - 2 = 2$.", "integrate(1/nsqrt(x), (x, 1, 4)) == 2"),
+  ("$\\int_0^{\\pi} \\sin x\\,dx$ ni hisoblang.", ["$0$", "$1$", "$2$", "$\\pi$"], "C", "$[-\\cos x]_0^{\\pi} = 1 + 1 = 2$.", "integrate(ssin(x), (x, 0, spi)) == 2"),
+  ("$y = x^2$, $x = 0$, $x = 3$ va $Ox$ o'qi bilan chegaralangan yuz?", ["$3$", "$6$", "$9$", "$27$"], "C", "$\\left[\\dfrac{x^3}{3}\\right]_0^3 = 9$.", "integrate(x**2, (x, 0, 3)) == 9"),
+  ("$\\int_{-1}^{1} (x^3 + 1)\\,dx$ ni hisoblang.", ["$0$", "$1$", "$2$", "$\\dfrac{1}{2}$"], "C", "$x^3$ toq funksiya, integrali $0$; $\\int_{-1}^1 1\\,dx = 2$.", "integrate(x**3 + 1, (x, -1, 1)) == 2"),
+  ("$y = x$ va $y = x^2$ chiziqlar bilan chegaralangan yuz?", ["$\\dfrac{1}{2}$", "$\\dfrac{1}{3}$", "$\\dfrac{1}{6}$", "$1$"], "C", "Kesishish $0$ va $1$; $\\int_0^1 (x - x^2)dx = \\dfrac{1}{2} - \\dfrac{1}{3}$.", "integrate(x - x**2, (x, 0, 1)) == Rational(1, 6)"),
+ ]},
+{"code": "14.5", "title": "Maxsus yo'l bilan yechiladigan masalalar",
+ "theory": [
+  ("p", "Ba'zi masalalarni odatiy yo'l bilan yechish uzoq, lekin maxsus usul bilan bir necha qadamda yechiladi:"),
+  ("ul", ["<b>Funksiyaning chegaralanganligi</b>: $\\sin x \\le 1$ va $x^2 + 1 \\ge 1$ — tenglama faqat ikkalasi $1$ bo'lganda bajariladi.", "<b>Monotonlik</b>: o'suvchi funksiya har bir qiymatni faqat bir marta qabul qiladi — ildizni tanlab topib, yagonaligini isbotlash kifoya.", "<b>Simmetriya</b>: toq funksiyaning simmetrik oraliqdagi integrali nolga teng.", "<b>Hosila orqali baholash</b>: eng katta va eng kichik qiymatni hosila yordamida topish."]),
+  ("rule", "Tenglama standart turga tushmasa, chap va o'ng tomonlarning qiymatlar sohasini solishtiring — ko'pincha ular faqat bitta nuqtada ustma-ust tushadi."),
+ ],
+ "examples": [
+  ("$2^x + x = 3$ ni yeching.", ["Chap tomon o'suvchi funksiya, demak ildiz bittadan oshmaydi.", "$x = 1$: $2 + 1 = 3$ — ildiz."], "$x = 1$"),
+  ("$\\cos x = x^2 + 1$ ni yeching.", ["$\\cos x \\le 1$, $x^2 + 1 \\ge 1$.", "Tenglik faqat ikkalasi $1$ bo'lganda: $x = 0$."], "$x = 0$"),
+ ],
+ "practice": [
+  ("$3^x + x = 4$ ning ildizi?", ["$0$", "$1$", "$2$", "$-1$"], "B", "Chap tomon o'suvchi; $x = 1$: $3 + 1 = 4$.", "3**1 + 1 == 4"),
+  ("$\\sin x = x^2 + 1$ tenglamaning nechta ildizi bor?", ["$0$", "$1$", "$2$", "cheksiz"], "A", "$\\sin x \\le 1$, $x^2 + 1 \\ge 1$ — tenglik uchun $x = 0$ kerak, lekin $\\sin 0 = 0 \\ne 1$.", "abs(sin(0) - 1) > 0"),
+  ("$\\int_{-2}^{2} x^5\\,dx$ ni hisoblang.", ["$0$", "$\\dfrac{32}{3}$", "$64$", "$\\dfrac{64}{3}$"], "A", "$x^5$ toq funksiya, simmetrik oraliq.", "integrate(x**5, (x, -2, 2)) == 0"),
+  ("$x^5 + x = 2$ ning haqiqiy ildizi?", ["$0$", "$1$", "$2$", "$-1$"], "B", "$x^5 + x$ o'suvchi; $1 + 1 = 2$.", "nsolve_real(x**5 + x - 2) == [1]"),
+  ("$\\sqrt{x - 1} + \\sqrt{1 - x} = 0$ ni yeching.", ["$0$", "$1$", "$-1$", "yechim yo'q"], "B", "Aniqlanish sohasi: $x - 1 \\ge 0$ va $1 - x \\ge 0$, ya'ni faqat $x = 1$; tekshiruv: $0 + 0 = 0$.", "solve(nsqrt(x - 1) + nsqrt(1 - x), x) == [1]"),
+  ("$|x - 3| + (y + 2)^2 = 0$ bo'lsa, $x + y$ ni toping.", ["$1$", "$5$", "$-1$", "$-5$"], "A", "Ikkala qo'shiluvchi manfiy emas, yig'indisi $0$ — demak har biri $0$: $x = 3$, $y = -2$.", "3 + (-2) == 1"),
+ ]},
+]}
