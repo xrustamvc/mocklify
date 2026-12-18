@@ -133,6 +133,18 @@ html[data-theme="dark"] .msm-bar i { background: #5B83F0; }
 html[data-theme="dark"] .msm-rule { border-left-color: #5B83F0; }
 html[data-theme="dark"] .msm-btn.ghost { color: #93B4FF; box-shadow: inset 0 0 0 2px #93B4FF; }
 html[data-theme="dark"] .msm-opt.on { border-color: #93B4FF; }
+html[data-theme="dark"] .mmk-format b, html[data-theme="dark"] .mmk-big b, html[data-theme="dark"] .mmk-num, html[data-theme="dark"] .mmk-timer { color: #A8C2FF; }
+html[data-theme="dark"] .mmk-num, html[data-theme="dark"] .mmk-timer, html[data-theme="dark"] .mmk-bar { background: #1E2740; }
+html[data-theme="dark"] .mmk-timer.warn { background: #3A1C1C; color: #FDA29B; }
+html[data-theme="dark"] .mmk-bar i { background: #6F95FF; }
+html[data-theme="dark"] .mmk-stem { background: #1C2030; }
+html[data-theme="dark"] .mmk-part.ok { background: #0F2A1C; border-color: #2E9E5E; }
+html[data-theme="dark"] .mmk-part.bad { background: #2E1717; border-color: #D9534F; }
+html[data-theme="dark"] .mmk-dot.done { background: #3557C8; border-color: #3557C8; }
+html[data-theme="dark"] .mmk-dot.alt:not(.done) { border-color: #5B6FA8; }
+html[data-theme="dark"] .mmk-tag.ok { background: #0F2A1C; color: #6CE9A6; }
+html[data-theme="dark"] .mmk-tag.bad { background: #2E1717; color: #FDA29B; }
+html[data-theme="dark"] .mmk-best, html[data-theme="dark"] .mmk-reward { color: #6CE9A6; }
 html[data-theme="dark"] .msm-fb.ok b, html[data-theme="dark"] .msm-saved { color: #4ADE80; } html[data-theme="dark"] .msm-fb.bad b { color: #F87171; }
 /* SAT Daily */
 html[data-theme="dark"] .sd-btn.ghost { color: #5EEAD4; box-shadow: inset 0 0 0 2px #5EEAD4; }

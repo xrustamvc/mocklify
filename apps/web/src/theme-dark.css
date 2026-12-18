@@ -1412,6 +1412,39 @@ html[data-theme="dark"] .msm-next-go { color: #1E3A8A; }
 html[data-theme="dark"] .msm-chgrid a { border: 1px solid var(--line); }
 html[data-theme="dark"] .msm-chgrid a:hover { border-color: #1E3A8A; }
 html[data-theme="dark"] .msm-chgrid small { color: var(--muted); }
+html[data-theme="dark"] .msm-mockcard small { color: var(--muted); }
+html[data-theme="dark"] .msm-mockic { background: #1E3A8A; color: #fff; }
+html[data-theme="dark"] .mmk-format li { background: var(--card); border: 1px solid var(--line); }
+html[data-theme="dark"] .mmk-format b { color: #1E3A8A; }
+html[data-theme="dark"] .mmk-num { background: #152549; color: #1E3A8A; }
+html[data-theme="dark"] .mmk-best { color: #12A150; }
+html[data-theme="dark"] .mmk-exam { background: var(--bg); }
+html[data-theme="dark"] .mmk-top { background: var(--card); border-bottom: 1px solid var(--line); }
+html[data-theme="dark"] .mmk-timer { background: #152549; color: #1E3A8A; }
+html[data-theme="dark"] .mmk-timer.warn { background: #0F1115; color: #B42318; }
+html[data-theme="dark"] .mmk-save { color: var(--muted); }
+html[data-theme="dark"] .mmk-save.error { color: #B42318; }
+html[data-theme="dark"] .mmk-stem { background: #0F1115; }
+html[data-theme="dark"] .mmk-dot { border: 1px solid var(--line); background: var(--card); }
+html[data-theme="dark"] .mmk-dot.alt { border: 2px solid #8EA2D6; }
+html[data-theme="dark"] .mmk-dot.done { background: #1E3A8A; border-color: #1E3A8A; color: #fff; }
+html[data-theme="dark"] .mmk-dot.cur { outline: 3px solid #F79009; }
+html[data-theme="dark"] .mmk-part { border: 1px solid var(--line); }
+html[data-theme="dark"] .mmk-part.ok { border-color: #12A150; background: #15492B; }
+html[data-theme="dark"] .mmk-part.bad { border-color: #D92D20; background: #0F1115; }
+html[data-theme="dark"] .mmk-input input { border: 2px solid var(--line); background: var(--card); }
+html[data-theme="dark"] .mmk-input input:focus { outline: none; border-color: #1E3A8A; }
+html[data-theme="dark"] .mmk-keys button { border: 1px solid var(--line); background: var(--card); }
+html[data-theme="dark"] .mmk-keys button:hover { border-color: #1E3A8A; }
+html[data-theme="dark"] .mmk-val { color: var(--muted); }
+html[data-theme="dark"] .mmk-val.bad { color: #B42318; }
+html[data-theme="dark"] .mmk-big b { color: #1E3A8A; }
+html[data-theme="dark"] .mmk-big span { color: var(--muted); }
+html[data-theme="dark"] .mmk-bar { background: #152549; }
+html[data-theme="dark"] .mmk-bar i { background: #1E3A8A; }
+html[data-theme="dark"] .mmk-reward { color: #12A150; }
+html[data-theme="dark"] .mmk-tag.ok { background: #15492B; color: #067647; }
+html[data-theme="dark"] .mmk-tag.bad { background: #0F1115; color: #B42318; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
@@ -1434,6 +1467,18 @@ html[data-theme="dark"] .msm-bar i { background: #5B83F0; }
 html[data-theme="dark"] .msm-rule { border-left-color: #5B83F0; }
 html[data-theme="dark"] .msm-btn.ghost { color: #93B4FF; box-shadow: inset 0 0 0 2px #93B4FF; }
 html[data-theme="dark"] .msm-opt.on { border-color: #93B4FF; }
+html[data-theme="dark"] .mmk-format b, html[data-theme="dark"] .mmk-big b, html[data-theme="dark"] .mmk-num, html[data-theme="dark"] .mmk-timer { color: #A8C2FF; }
+html[data-theme="dark"] .mmk-num, html[data-theme="dark"] .mmk-timer, html[data-theme="dark"] .mmk-bar { background: #1E2740; }
+html[data-theme="dark"] .mmk-timer.warn { background: #3A1C1C; color: #FDA29B; }
+html[data-theme="dark"] .mmk-bar i { background: #6F95FF; }
+html[data-theme="dark"] .mmk-stem { background: #1C2030; }
+html[data-theme="dark"] .mmk-part.ok { background: #0F2A1C; border-color: #2E9E5E; }
+html[data-theme="dark"] .mmk-part.bad { background: #2E1717; border-color: #D9534F; }
+html[data-theme="dark"] .mmk-dot.done { background: #3557C8; border-color: #3557C8; }
+html[data-theme="dark"] .mmk-dot.alt:not(.done) { border-color: #5B6FA8; }
+html[data-theme="dark"] .mmk-tag.ok { background: #0F2A1C; color: #6CE9A6; }
+html[data-theme="dark"] .mmk-tag.bad { background: #2E1717; color: #FDA29B; }
+html[data-theme="dark"] .mmk-best, html[data-theme="dark"] .mmk-reward { color: #6CE9A6; }
 html[data-theme="dark"] .msm-fb.ok b, html[data-theme="dark"] .msm-saved { color: #4ADE80; } html[data-theme="dark"] .msm-fb.bad b { color: #F87171; }
 /* SAT Daily */
 html[data-theme="dark"] .sd-btn.ghost { color: #5EEAD4; box-shadow: inset 0 0 0 2px #5EEAD4; }

@@ -8,6 +8,7 @@ import { useWorkspace } from "../lib/workspace";
 import { Link, useParams } from "react-router-dom";
 import { Icons } from "../components/Icons";
 import { useI18n } from "../lib/i18n";
+import { MsmMockList } from "./MsmMock";
 
 export const EXPLORE = [
   { slug: "shadowing", title: "Shadowing", icon: "shadowing", color: "#ff8a3d" },
@@ -71,6 +72,7 @@ export function FullMock() {
   const ws = useWorkspace();
   if (ws === "cefr") return <CefrMockList />;
   if (ws === "sat") return <SatMockList />;
+  if (ws === "msmath") return <MsmMockList />;
   return <ComingSoon title="Full Mock" text={t("ex.mock")} />;
 }
 

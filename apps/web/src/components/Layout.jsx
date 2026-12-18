@@ -50,6 +50,7 @@ export default function Layout() {
             {msm ? (
               <>
                 <NavLink to="/topics" className="hdr-link">{t("msm.nav.topics")}</NavLink>
+                <NavLink to="/mock" className="hdr-link">{t("msm.nav.mock")}</NavLink>
                 <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
                 <NavLink to="/explore/leaderboard" className="hdr-link">{t("nav.leaderboard")}</NavLink>
                 <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
@@ -84,7 +85,10 @@ export default function Layout() {
       <nav className="bnav" aria-label="Main">
         <NavLink to="/dashboard" className="bnav-link"><Icons.explore /><span>{t("nav.home")}</span></NavLink>
         {msm ? (
-          <NavLink to="/topics" className="bnav-link"><Icons.practice /><span>{t("msm.nav.topics")}</span></NavLink>
+          <>
+            <NavLink to="/topics" className="bnav-link"><Icons.practice /><span>{t("msm.nav.topics")}</span></NavLink>
+            <NavLink to="/mock" className="bnav-link"><Icons.daily /><span>{t("msm.nav.mock")}</span></NavLink>
+          </>
         ) : (
           <>
             <button className={`bnav-link ${inPractice ? "active" : ""}`} onClick={() => setSheet(true)} aria-haspopup="dialog">

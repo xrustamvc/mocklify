@@ -17,6 +17,7 @@ import { useWorkspace } from "./lib/workspace";
 function DailyRoute() { return useWorkspace() === "sat" ? <SatDaily /> : <DailyEnglish />; }
 import Lesson from "./pages/Lesson";
 import { Explore, ExploreFeature, FullMock } from "./pages/Simple";
+import { MsmMockPlayer, MsmMockReview } from "./pages/MsmMock";
 import ProfilePage, { MyProfile } from "./pages/ProfilePage";
 import { ShadowPlayer } from "./pages/Shadowing";
 import SectionPractice, { PracticeTest } from "./pages/SectionPractice";
@@ -44,6 +45,7 @@ function App() {
       <Route path="/onboarding" element={<Protected allowNotOnboarded><Onboarding /></Protected>} />
       <Route path="/placement" element={<Protected allowNoPlacement><Placement /></Protected>} />
       <Route path="/daily/lesson/:id" element={<Protected><Lesson /></Protected>} />
+      <Route path="/mock/msm/:n" element={<Protected><MsmMockPlayer /></Protected>} />
       <Route element={<Protected><Layout /></Protected>}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<Dashboard />} />
@@ -54,6 +56,7 @@ function App() {
         <Route path="/practice" element={<SectionPractice />} />
         <Route path="/practice/:id" element={<PracticeTest />} />
         <Route path="/mock" element={<FullMock />} />
+        <Route path="/mock/msm/r/:id" element={<MsmMockReview />} />
         <Route path="/explore" element={<Explore />} />
         <Route path="/explore/:slug" element={<ExploreFeature />} />
         <Route path="/profile" element={<MyProfile />} />

@@ -387,6 +387,11 @@ function MsDashboard() {
               <span>{t("msm.done", { a: done, b: all.length })}</span>
             </div>
           </section>
+          <Link to="/mock" className="card msm-mockcard">
+            <span className="msm-mockic" aria-hidden="true">45</span>
+            <span><b>{t("db.msmMock")}</b><small>{t("db.msmMockSub")}</small></span>
+            <span className="msm-next-go" aria-hidden="true">›</span>
+          </Link>
           <section className="card msm-chgrid">
             <h2>{t("msm.progress")}</h2>
             <ul>
