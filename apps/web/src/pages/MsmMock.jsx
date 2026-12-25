@@ -165,6 +165,12 @@ function OpenPart({ label, part, value, onChange, review }) {
   );
 }
 
+function Fig({ svg }) {
+  if (!svg) return null;
+  // Chizmalar o'zimizning tekshirilgan kontentimizdan (build_mocks.py), skriptsiz SVG.
+  return <div className="mmk-fig" dangerouslySetInnerHTML={{ __html: svg }} />;
+}
+
 function Question({ q, ans, setAns, review }) {
   const { t } = useI18n();
   if (q.t === "open") {
@@ -172,6 +178,7 @@ function Question({ q, ans, setAns, review }) {
     return (
       <div className="mmk-q">
         <Rich as="p" className="msm-q" text={q.q} />
+        <Fig svg={q.fig} />
         <OpenPart label={q.pa} value={a.a} onChange={(v) => setAns({ ...a, a: v })} review={review && { ok: review.oka, t: review.pa }} />
         <OpenPart label={q.pb} value={a.b} onChange={(v) => setAns({ ...a, b: v })} review={review && { ok: review.okb, t: review.pb }} />
       </div>
@@ -181,6 +188,7 @@ function Question({ q, ans, setAns, review }) {
     <div className="mmk-q">
       {q.t === "match" && <Rich as="p" className="mmk-stem" text={q.stem} />}
       <Rich as="p" className="msm-q" text={q.q} />
+      <Fig svg={q.fig} />
       <OptionGrid letters={q.t === "match" ? L6 : L4} opts={q.o} value={ans} onPick={setAns} review={review && { a: review.a }} />
       {q.t === "match" && !review && <p className="muted mmk-small">{t("mmk.matchHint")}</p>}
     </div>

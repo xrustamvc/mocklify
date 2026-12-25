@@ -1,5 +1,5 @@
 # 2-variant. Original masalalar.
-M = {"n": 2, "title": "2-variant", "items": [
+M = {"n": 2, "title": "2-variant (eski, soddaroq)", "active": False, "items": [
 {"t": "mc", "q": "$2^{10} \\cdot 5^{7}$ soni necha xonali?", "o": ["$7$", "$8$", "$10$", "$17$"], "a": "B",
  "s": "$2^{10} \\cdot 5^7 = 2^3 \\cdot 10^7 = 8 \\cdot 10^7$ — $8$ xonali.", "c": "len(str(2**10 * 5**7)) == 8"},
 {"t": "mc", "q": "Hisoblang: $\\sqrt{7 + 4\\sqrt3} - \\sqrt3$.", "o": ["$4$", "$2\\sqrt3$", "$2$", "$1$"], "a": "C",

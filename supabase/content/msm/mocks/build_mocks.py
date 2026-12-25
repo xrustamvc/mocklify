@@ -94,7 +94,7 @@ def build(M):
             for s in [it["q"], it["s"], *o]: chk_text(s, w)
             assert it["q"] not in seen, (w, "takror savol"); seen.add(it["q"])
             ev(it["c"], w)
-            qs.append({"n": num, "t": "mc", "q": it["q"], "o": o})
+            qs.append({"n": num, "t": "mc", "q": it["q"], "o": o, **({"fig": it["fig"]} if it.get("fig") else {})})
             key[str(num)] = {"a": it["a"], "s": it["s"]}
         elif it["t"] == "match":
             o = it["o"]; assert len(o) == 6 and len(set(o)) == 6, (n, "match variantlar")
@@ -104,7 +104,7 @@ def build(M):
                 assert sq["a"] in "ABCDEF", w
                 for s in [sq["q"], sq["s"]]: chk_text(s, w)
                 ev(sq["c"], w)
-                qs.append({"n": num, "t": "match", "stem": it["stem"], "q": sq["q"], "o": o})
+                qs.append({"n": num, "t": "match", "stem": it["stem"], "q": sq["q"], "o": o, **({"fig": it["fig"]} if it.get("fig") else {})})
                 key[str(num)] = {"a": sq["a"], "s": sq["s"]}
             assert len({sq["a"] for sq in it["qs"]}) == 3, (n, "match javoblari takrorlanmasin")
         else:
@@ -118,10 +118,12 @@ def build(M):
                 assert v.is_real, (w, p, "qiymat haqiqiy emas")
                 parts[p] = {"t": pt, "v": float(v)}
             ev(it["c"], w)
-            qs.append({"n": num, "t": "open", "q": it["q"], "pa": it["pa"][0], "pb": it["pb"][0]})
+            qs.append({"n": num, "t": "open", "q": it["q"], "pa": it["pa"][0], "pb": it["pb"][0], **({"fig": it["fig"]} if it.get("fig") else {})})
             key[str(num)] = {"pa": parts["pa"], "pb": parts["pb"], "s": it["s"]}
     assert num == 45
-    return {"number": n, "title": M["title"], "minutes": 150, "questions": qs, "key": key}
+    for q in qs:
+        if "fig" in q: assert q["fig"].startswith("<svg") and "<script" not in q["fig"] and len(q["fig"]) < 60000, (n, q["n"], "chizma")
+    return {"number": n, "title": M["title"], "minutes": 150, "questions": qs, "key": key, "active": M.get("active", True), "sort": M.get("sort")}
 
 def main():
     out = []

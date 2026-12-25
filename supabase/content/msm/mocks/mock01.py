@@ -1,5 +1,5 @@
 # 1-variant. Barcha topshiriqlar Mocklify uchun yozilgan original masalalar.
-M = {"n": 1, "title": "1-variant", "items": [
+M = {"n": 1, "title": "1-variant (eski, soddaroq)", "active": False, "items": [
 {"t": "mc", "q": "$3600$ sonining natural bo'luvchilari nechta?", "o": ["$45$", "$30$", "$36$", "$60$"], "a": "A",
  "s": "$3600 = 2^4 \\cdot 3^2 \\cdot 5^2$, bo'luvchilar soni $(4+1)(2+1)(2+1) = 45$.", "c": "len(divisors(3600)) == 45"},
 {"t": "mc", "q": "Hisoblang: $(2\\sqrt{3} + \\sqrt{2})^2 - 4\\sqrt{6}$.", "o": ["$10$", "$14$", "$14 + 8\\sqrt{6}$", "$12$"], "a": "B",

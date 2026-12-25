@@ -3385,3 +3385,6 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
   .mmk-timer { font-size: 18px; }
   .msm-opts.six { grid-template-columns: 1fr 1fr; }
 }
+
+.mmk-fig { display: flex; justify-content: center; color: inherit; }
+.mmk-fig svg { width: 100%; max-width: 340px; height: auto; }

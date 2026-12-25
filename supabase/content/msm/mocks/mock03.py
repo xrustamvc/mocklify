@@ -1,5 +1,5 @@
 # 3-variant. Original masalalar.
-M = {"n": 3, "title": "3-variant", "items": [
+M = {"n": 3, "title": "3-variant (eski, soddaroq)", "active": False, "items": [
 {"t": "mc", "q": "$3^{100}$ ni $7$ ga bo'lgandagi qoldiqni toping.", "o": ["$1$", "$3$", "$4$", "$2$"], "a": "C",
  "s": "$3^6 \\equiv 1 \\pmod 7$, $100 = 6 \\cdot 16 + 4$; $3^4 = 81 \\equiv 4$.", "c": "pow(3, 100, 7) == 4"},
 {"t": "mc", "q": "Hisoblang: $\\sqrt{11 - 6\\sqrt2} + \\sqrt2$.", "o": ["$3$", "$2\\sqrt2$", "$3 + 2\\sqrt2$", "$1$"], "a": "A",

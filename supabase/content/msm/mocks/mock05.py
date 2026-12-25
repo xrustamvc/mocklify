@@ -1,5 +1,5 @@
 # 5-variant. Original masalalar.
-M = {"n": 5, "title": "5-variant", "items": [
+M = {"n": 5, "title": "5-variant (eski, soddaroq)", "active": False, "items": [
 {"t": "mc", "q": "$50!$ soni nechta nol bilan tugaydi?", "o": ["$10$", "$11$", "$12$", "$5$"], "a": "C",
  "s": "$5$ ning darajasi: $\\left[\\dfrac{50}{5}\\right] + \\left[\\dfrac{50}{25}\\right] = 10 + 2 = 12$.", "c": "len(str(factorial(50))) - len(str(factorial(50)).rstrip('0')) == 12"},
 {"t": "mc", "q": "Hisoblang: $\\sqrt{9 - 4\\sqrt5} - \\sqrt5$.", "o": ["$-2$", "$2$", "$2\\sqrt5 - 2$", "$4$"], "a": "A",

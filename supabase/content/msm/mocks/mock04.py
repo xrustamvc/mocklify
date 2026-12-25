@@ -1,5 +1,5 @@
 # 4-variant. Original masalalar.
-M = {"n": 4, "title": "4-variant", "items": [
+M = {"n": 4, "title": "4-variant (eski, soddaroq)", "active": False, "items": [
 {"t": "mc", "q": "$12$, $18$ va $30$ sonlarining har biriga qoldiqsiz bo'linadigan eng kichik natural sonni toping.", "o": ["$360$", "$180$", "$90$", "$540$"], "a": "B",
  "s": "$\\text{EKUK}(12; 18; 30) = 2^2 \\cdot 3^2 \\cdot 5 = 180$.", "c": "sp.ilcm(12, 18, 30) == 180"},
 {"t": "mc", "q": "Hisoblang: $\\left(\\left(\\dfrac13\\right)^{-2} - 2^3\\right) \\cdot 0{,}5^{-1}$.", "o": ["$1$", "$34$", "$2$", "$0$"], "a": "C",
