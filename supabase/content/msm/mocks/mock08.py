@@ -10,12 +10,13 @@ def f20():
     return F.svg()
 
 def f24():
-    A, B, C = (0, 4.6), (-1.0, 0), (1.0, 0)
-    t = 0.347  # D on AC with BD = BC
-    D = (A[0] + (C[0] - A[0]) * (1 - t), A[1] + (C[1] - A[1]) * (1 - t))
-    F = Fig(-1.6, 1.6, -0.5, 5.0, w=200)
+    h = 1 / math.tan(math.radians(10))
+    A, B, C = (0, h), (-1.0, 0), (1.0, 0)
+    dc = 2 * 2 * math.cos(math.radians(80)); ac = math.hypot(1, h)
+    D = (C[0] + (A[0] - C[0]) * dc / ac, C[1] + (A[1] - C[1]) * dc / ac)
+    F = Fig(-1.8, 1.8, -0.6, h + 0.5, w=190)
     F.poly([A, B, C]); F.seg(B, D)
-    for p, s, dx, dy in [(A, "A", -4, -8), (B, "B", -14, 12), (C, "C", 6, 12), (D, "D", 6, 0)]: F.dot(p, s, dx, dy)
+    for p, s_, dx, dy in [(A, "A", -4, -8), (B, "B", -14, 12), (C, "C", 6, 12), (D, "D", 6, 0)]: F.dot(p, s_, dx, dy)
     return F.svg()
 
 def f29():
@@ -27,13 +28,13 @@ def f29():
 
 def f33():
     import math as m
-    A, B = (0, 0, 0), (6, 0, 0); C = (3, 3 * m.sqrt(3), 0); O = (3, m.sqrt(3), 0); S = (3, m.sqrt(3), m.sqrt(13))
-    Q = {k: iso(v, k=0.5) for k, v in dict(A=A, B=B, C=C, S=S, O=O).items()}
-    F = Fig(-0.6, 8.1, -0.5, 5.4, w=280)
-    F.seg(Q["A"], Q["B"]); F.seg(Q["B"], Q["C"]); F.seg(Q["A"], Q["C"], dash=True)
-    for v in "ABC": F.seg(Q["S"], Q[v])
+    A, B = (0, 0, 0), (6, 0, 0); C = (0.6, 3 * m.sqrt(3), 0); O = ((0 + 6 + 0.6) / 3, m.sqrt(3), 0); S = (O[0], O[1], 1.6 * m.sqrt(13))
+    Q = {k: iso(v, k=0.42) for k, v in dict(A=A, B=B, C=C, S=S, O=O).items()}
+    F = Fig(-0.6, 7.2, -0.5, 6.9, w=250)
+    F.seg(Q["A"], Q["B"]); F.seg(Q["B"], Q["C"], dash=True); F.seg(Q["A"], Q["C"], dash=True)
+    F.seg(Q["S"], Q["A"]); F.seg(Q["S"], Q["B"]); F.seg(Q["S"], Q["C"], dash=True)
     F.seg(Q["S"], Q["O"], dash=True)
-    for k, (dx, dy) in {"A": (-12, 12), "B": (6, 12), "C": (6, 0), "S": (-4, -8), "O": (6, 10)}.items(): F.dot(Q[k], k, dx, dy)
+    for k, (dx, dy) in {"A": (-12, 12), "B": (6, 12), "C": (6, -2), "S": (-4, -8), "O": (6, 10)}.items(): F.dot(Q[k], k, dx, dy)
     return F.svg()
 
 def f42():
