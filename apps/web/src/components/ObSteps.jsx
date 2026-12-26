@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../lib/i18n";
 import { LEVELS, SCALES, SECTIONS, TOPICS } from "../lib/onboarding";
 import { SubjectIcon } from "./PickVisuals";
 import Examiner from "./Examiner";
+import { ObIcon, OptIcon } from "./ObIcons";
 
 // Onboarding qadamlari: har bir turdagi savol o'z ko'rinishi va animatsiyasi bilan.
 // Har bir komponent: value (joriy javob), set(v) va go() (keyingi qadamga o'tish).
@@ -23,7 +23,7 @@ export function ChoiceStep({ step, value, set, go, title, sub, label }) {
         {step.options.map((o, i) => (
           <button key={o.k} type="button" role="radio" aria-checked={value === o.k} style={{ "--i": i }}
             className={`os-choice${value === o.k ? " on" : ""}`} onClick={() => { set(o.k); later(go); }}>
-            {o.subject ? <SubjectIcon id={o.k} /> : o.icon && <span className="os-emo" aria-hidden="true">{o.icon}</span>}
+            {o.subject ? <SubjectIcon id={o.k} /> : o.icon && <OptIcon k={o.k} />}
             <span>{label ? label(o.k) : t(`ob.o.${step.key}.${o.k}`)}</span>
             <span className="os-radio" aria-hidden="true" />
           </button>
@@ -45,7 +45,7 @@ export function MultiStep({ step, value = [], set, title }) {
           const on = value.includes(o.k);
           return (
             <button key={o.k} type="button" aria-pressed={on} style={{ "--i": i }} className={`os-check${on ? " on" : ""}`} onClick={() => toggle(o.k)}>
-              <span className="os-emo" aria-hidden="true">{o.icon}</span>
+              <OptIcon k={o.k} />
               <span>{t(`ob.o.${step.key}.${o.k}`)}</span>
               <span className="os-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7" /></svg></span>
             </button>
@@ -135,23 +135,26 @@ export function ScoreStep({ step, value, set, go, title, sub, answers }) {
   );
 }
 
-/* Muddat: vaqt chizig'i bo'ylab maskot tanlangan nuqtaga yuguradi */
+/* Muddat: vaqt shkalasi, tanlangan nuqtaga belgi siljiydi */
 export function DeadlineStep({ step, value, set, go, title, sub, prefix = "ob.dl" }) {
   const { t } = useI18n();
-  const pos = { m1: 0.18, m3: 0.42, m6: 0.66, m12: 0.9, none: 0.98, unbooked: 0.98 }[value] ?? 0.04;
+  const n = step.options.length;
+  const at = step.options.indexOf(value);
+  const pos = at < 0 ? 0 : (at + 1) / n;
   return (
     <>
       <Head title={title} sub={sub} />
       <div className="os-timeline" aria-hidden="true">
         <span className="os-tl-line"><i style={{ width: `${pos * 100}%` }} /></span>
-        <span className="os-tl-runner" style={{ left: `${pos * 100}%` }}><Examiner size={54} state={value ? "speaking" : "idle"} level={0.5} /></span>
-        <span className="os-tl-flag" style={{ left: `${pos * 100}%` }}>🚩</span>
+        {step.options.map((k, i) => <span key={k} className={`os-tl-tick${i <= at ? " on" : ""}`} style={{ left: `${((i + 1) / n) * 100}%` }} />)}
+        <span className={`os-tl-dot${at < 0 ? " idle" : ""}`} style={{ left: `${pos * 100}%` }} />
         <small className="os-tl-today">{t("ob.f.today")}</small>
+        {at >= 0 && <small className="os-tl-goal" key={value} style={{ left: `${pos * 100}%`, transform: `translateX(-${pos * 100}%)` }}>{t(`${prefix}.${value}`)}</small>}
       </div>
       <div className="os-choices">
         {step.options.map((k, i) => (
           <button key={k} type="button" style={{ "--i": i }} className={`os-choice${value === k ? " on" : ""}`} onClick={() => { set(k); later(go, 650); }}>
-            <span className="os-emo" aria-hidden="true">{{ m1: "⚡", m3: "🏃", m6: "🚶", m12: "🧭", none: "🌿", unbooked: "📅" }[k]}</span>
+            <span className="os-ico" aria-hidden="true"><ObIcon name={k === "none" ? "spark" : k === "unbooked" ? "calendar" : "clock"} /></span>
             <span>{t(`${prefix}.${k}`)}</span><span className="os-radio" aria-hidden="true" />
           </button>
         ))}
@@ -160,19 +163,22 @@ export function DeadlineStep({ step, value, set, go, title, sub, prefix = "ob.dl
   );
 }
 
-/* His-tuyg'u: emoji shkalasi (sudraladigan) */
+/* His-tuyg'u: besh bosqichli shkala */
 export function FeelingStep({ value, set, title, sub }) {
   const { t } = useI18n();
-  const faces = ["😣", "😕", "😐", "🙂", "😎"];
   const v = value || 3;
   return (
     <>
       <Head title={title} sub={sub} />
       <div className="os-feel">
-        <span className="os-feel-face" key={v} aria-hidden="true">{faces[v - 1]}</span>
-        <b className="os-feel-label">{t(`ob.fl.${v}`)}</b>
-        <input type="range" min="1" max="5" step="1" value={v} onChange={(e) => set(+e.target.value)} aria-label={t(`ob.fl.${v}`)} style={{ "--p": (v - 1) / 4 }} />
-        <div className="os-feel-ends"><span>{faces[0]}</span><span>{faces[4]}</span></div>
+        <b className="os-feel-num" key={`n${v}`}>{v}<small>/5</small></b>
+        <b className="os-feel-label" key={v}>{t(`ob.fl.${v}`)}</b>
+        <div className="os-seg" role="radiogroup" aria-label={title}>
+          {[1, 2, 3, 4, 5].map((k) => (
+            <button key={k} type="button" role="radio" aria-checked={v === k} aria-label={t(`ob.fl.${k}`)} className={`os-seg-b${k <= v ? " f" : ""}${k === v ? " on" : ""}`} onClick={() => set(k)} />
+          ))}
+        </div>
+        <div className="os-feel-ends"><span>{t("ob.fl.1")}</span><span>{t("ob.fl.5")}</span></div>
       </div>
     </>
   );
@@ -183,13 +189,12 @@ export function CountStep({ value, set, title, sub }) {
   const { t } = useI18n();
   const v = value || 20;
   const dots = Math.min(40, Math.round(v / 5) + 1);
-  const colors = ["#2F5BEA", "#12A150", "#E5484D", "#F59E0B", "#7C4DDB", "#0E9384"];
-  return (
+    return (
     <>
       <Head title={title} sub={sub} />
       <div className="os-count">
         <div className="os-crowd" aria-hidden="true">
-          {Array.from({ length: dots }, (_, i) => <i key={i} style={{ "--c": colors[i % 6], "--i": i }} />)}
+          {Array.from({ length: dots }, (_, i) => <i key={i} style={{ "--i": i }} />)}
         </div>
         <b className="os-count-num">{v}{v >= 200 ? "+" : ""} <small>{t("ob.st.unit")}</small></b>
         <input type="range" min="1" max="200" value={v} onChange={(e) => set(+e.target.value)} aria-label={t("ob.st.unit")} style={{ "--p": (v - 1) / 199 }} />
@@ -218,7 +223,6 @@ export function ProjectionStep({ step, answers, title, sub }) {
         </svg>
         <span className="os-proj-badge">{step.variant === "language" ? (answers.target || "").toUpperCase() : answers.target === "?" ? "" : answers.target}</span>
         <div className="os-proj-legend"><span className="w">{t("ob.pj.with")}</span><span className="a">{t("ob.pj.alone")}</span></div>
-        <span className="os-proj-mascot" aria-hidden="true"><Examiner size={64} /></span>
       </div>
     </>
   );
@@ -250,12 +254,12 @@ export function ShowcaseStep({ step, answers, picks, title }) {
         )}
         {step.variant === "teacher" && (
           <div className="os-class">
-            {[["Aziza", 92, "#12A150"], ["Bekzod", 74, "#2F5BEA"], ["Dilnoza", 86, "#7C4DDB"], ["Jasur", 58, "#F59E0B"]].map(([n, p, c], i) => (
+            {[["Aziza", 92, "#2F5BEA"], ["Bekzod", 74, "#2F5BEA"], ["Dilnoza", 86, "#2F5BEA"], ["Jasur", 58, "#D97706"]].map(([n, p, c], i) => (
               <div key={n} className="os-stu" style={{ "--d": `${i * 0.25}s`, "--p": `${p}%`, "--c": c }}>
-                <span className="os-av" style={{ background: c }}>{n[0]}</span><b>{n}</b><span className="os-bar"><i /></span><em>{p}%</em>
+                <span className="os-av">{n[0]}</span><b>{n}</b><span className="os-bar"><i /></span><em>{p}%</em>
               </div>
             ))}
-            <div className="os-hw" style={{ "--d": "1.4s" }}>✅ {t("ob.sc.teacher.hw")} · 24/26</div>
+            <div className="os-hw" style={{ "--d": "1.4s" }}><ObIcon name="check" size={18} /> {t("ob.sc.teacher.hw")} · 24/26</div>
           </div>
         )}
         {picks && null}
@@ -271,15 +275,15 @@ function MockDemo({ cert }) {
   return (
     <div className="os-mock">
       <div className="os-mock-top"><small>{t("ob.sc.overall")}</small><b>{big}</b></div>
-      {secs.map(([k, icon], i) => {
+      {secs.map(([k], i) => {
         const p = [82, 74, 58, 69][i % 4];
         return (
           <div key={k} className={`os-mrow${p < 60 ? " weak" : ""}`} style={{ "--d": `${0.2 + i * 0.25}s`, "--p": `${p}%` }}>
-            <span>{icon} {t(`ob.sec.${k}`)}</span><span className="os-bar"><i /></span>
+            <span><ObIcon name={k} size={18} /> {t(`ob.sec.${k}`)}</span><span className="os-bar"><i /></span>
           </div>
         );
       })}
-      <p className="os-mock-tip" style={{ "--d": "1.4s" }}>💡 {t("ob.sc.mock.tip")}</p>
+      <p className="os-mock-tip" style={{ "--d": "1.4s" }}>{t("ob.sc.mock.tip")}</p>
     </div>
   );
 }
@@ -314,72 +318,48 @@ export function TimeStep({ step, value, set, title, sub }) {
   );
 }
 
-/* Va'da: maskotni bosib turish, halqa to'ladi, keyin konfetti */
+/* Va'da: tugmani bosib turish — halqa to'ladi, keyin belgi chiziladi */
 export function CommitStep({ answers, go }) {
   const { t } = useI18n();
   const [p, setP] = useState(0);
   const [done, setDone] = useState(false);
-  const [rect, setRect] = useState(null);
-  const raf = useRef(0), last = useRef(0), holding = useRef(false), pv = useRef(0), btn = useRef(null), buzz = useRef(0);
-  const HOLD = 2200, BACK = 520;
+  const raf = useRef(0), last = useRef(0), holding = useRef(false), pv = useRef(0), btn = useRef(null);
+  const HOLD = 1600, BACK = 450;
   const tick = (ts) => {
     const dt = last.current ? ts - last.current : 16;
     last.current = ts;
-    let x = pv.current + (holding.current ? dt / HOLD : -dt / BACK);
-    x = Math.max(0, Math.min(1, x));
+    const x = Math.max(0, Math.min(1, pv.current + (holding.current ? dt / HOLD : -dt / BACK)));
     pv.current = x; setP(x);
-    const step = Math.floor(x * 4);
-    if (holding.current && step > buzz.current) { buzz.current = step; navigator.vibrate?.(12); }
-    if (x >= 1) { holding.current = false; setDone(true); navigator.vibrate?.(40); later(go, 1700); return; }
-    if (x <= 0 && !holding.current) { setRect(null); buzz.current = 0; return; }
+    if (x >= 1) { holding.current = false; setDone(true); navigator.vibrate?.(20); later(go, 1300); return; }
+    if (x <= 0 && !holding.current) return;
     raf.current = requestAnimationFrame(tick);
   };
   const run = () => { cancelAnimationFrame(raf.current); last.current = 0; raf.current = requestAnimationFrame(tick); };
   const down = (e) => {
     if (done) return; e.preventDefault();
     if (e.pointerId != null) btn.current?.setPointerCapture?.(e.pointerId);
-    const r = btn.current?.getBoundingClientRect();
-    if (r) setRect({ x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width });
     holding.current = true; run();
   };
   const up = () => { if (done || !holding.current) return; holding.current = false; run(); };
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
-  const confetti = useMemo(() => Array.from({ length: 28 }, (_, i) => ({
-    x: Math.cos((i / 28) * Math.PI * 2) * (90 + (i % 4) * 30), y: Math.sin((i / 28) * Math.PI * 2) * (90 + (i % 3) * 34),
-    c: ["#2F5BEA", "#12A150", "#F59E0B", "#E5484D", "#7C4DDB"][i % 5], r: (i * 47) % 360,
-  })), []);
-  if (done) return createPortal(
-    <div className="os-done" role="status">
-      <div className="os-burst" aria-hidden="true">{confetti.map((c, i) => <i key={i} style={{ "--x": `${c.x}px`, "--y": `${c.y}px`, "--c": c.c, "--r": `${c.r}deg` }} />)}</div>
-      <Examiner size={150} state="speaking" level={0.8} />
-      <h1>{t("ob.cm.done")}</h1>
-    </div>, document.body
-  );
-  // ko'k doira tugmadan boshlanib, sekin butun ekranni egallaydi
-  const e = p * p * (3 - 2 * p);
-  const far = rect ? Math.hypot(Math.max(rect.x, innerWidth - rect.x), Math.max(rect.y, innerHeight - rect.y)) : 0;
-  const rad = rect ? rect.w / 2 + (far - rect.w / 2 + 40) * Math.pow(e, 1.35) : 0;
-  const scale = 1 + 0.14 * e;
-  const mascot = <Examiner size={120} state={p > 0 ? "listening" : "idle"} level={p} />;
+  const R = 70, C = 2 * Math.PI * R;
   return (
-    <div className="os-commit">
+    <div className={`os-commit${done ? " done" : ""}`}>
       <Head title={t("ob.cm.title", { n: answers.time || 15 })} sub={t("ob.cm.sub")} />
-      <button type="button" ref={btn} className="os-hold" style={{ "--p": p, transform: `scale(${scale})` }} onPointerDown={down} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}
+      <button type="button" ref={btn} className={`os-hold${p > 0 ? " active" : ""}`} onPointerDown={down} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}
         onKeyDown={(ev) => { if ((ev.key === " " || ev.key === "Enter") && !ev.repeat) down(ev); }} onKeyUp={up} onContextMenu={(ev) => ev.preventDefault()}
-        aria-label={t("ob.cm.hold")}>
-        <span className="os-hold-ring" />
-        <span className="os-hold-mascot">{mascot}</span>
+        aria-label={t("ob.cm.hold")} disabled={done}>
+        <svg viewBox="0 0 160 160" className="os-hold-svg" aria-hidden="true">
+          <circle cx="80" cy="80" r={R} className="os-hold-track" />
+          <circle cx="80" cy="80" r={R} className="os-hold-fill" strokeDasharray={C} strokeDashoffset={C * (1 - p)} />
+        </svg>
+        <span className="os-hold-core">
+          {done
+            ? <svg viewBox="0 0 24 24" width="44" height="44" className="os-hold-check" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+            : <span className="os-hold-pct">{p > 0 ? `${Math.round(p * 100)}%` : <ObIcon name="spark" size={30} />}</span>}
+        </span>
       </button>
-      <p className="os-hold-text" style={p > 0 ? { opacity: Math.max(0, 1 - e * 6), animation: "none" } : undefined}>{t("ob.cm.hold")}</p>
-      {rect && p > 0 && createPortal(
-        <div className="os-flood" aria-hidden="true">
-          <div className="os-flood-fill" style={{ clipPath: `circle(${rad}px at ${rect.x}px ${rect.y}px)` }} />
-          <div className="os-flood-btn" style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.w, transform: `translate(-50%,-50%) scale(${scale})`, "--p": p }}>
-            <span className="os-hold-ring" />
-            <span className="os-hold-mascot">{mascot}</span>
-          </div>
-          <div className="os-flood-pct" style={{ left: rect.x, top: rect.y + rect.w / 2 * scale + 34, opacity: Math.max(0, Math.min(1, (e - 0.18) * 4)) }}>{Math.round(p * 100)}%</div>
-        </div>, document.body)}
+      <p className="os-hold-text" role="status">{done ? t("ob.cm.done") : t("ob.cm.hold")}</p>
     </div>
   );
 }

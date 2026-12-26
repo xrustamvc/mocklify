@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
-import Examiner from "../components/Examiner";
+import { Logo } from "../components/AuthShell";
+import { ObIcon } from "../components/ObIcons";
+import { LangSwitch } from "../lib/i18n";
 
 // 18 savollik daraja testi. To'g'ri javoblar serverda (submit_placement) tekshiriladi.
 const PASSAGE = "Urban beekeeping has grown rapidly in the past decade. Supporters argue that rooftop hives help pollinate city gardens and raise awareness of declining bee populations. However, some ecologists warn that adding large numbers of honeybees may increase competition for limited flowers, harming wild bee species that are already under pressure. They suggest that planting more flowering plants would benefit pollinators more than simply adding hives.";
@@ -31,6 +33,36 @@ const QUESTIONS = [
 
 const NAMES = { 9: "Expert", 8: "Very good", 7: "Good", 6: "Competent", 5: "Modest", 4: "Limited", 3: "Extremely limited", 2: "Intermittent", 1: "Non-user" };
 
+// Umumiy qobiq: tepada brend va (test paytida) progress chizig'i
+function Shell({ children, progress, wide }) {
+  return (
+    <div className="pl">
+      <header className="pl-head">
+        <div className="pl-head-in">
+          <span />
+          <a href="/" className="pl-brand"><Logo size={26} /><span className="wordmark">Mocklify</span></a>
+          <span className="pl-lang"><LangSwitch /></span>
+        </div>
+        <span className="pl-line" style={{ "--p": progress ?? 0 }} />
+      </header>
+      <main className={`pl-main${wide ? " wide" : ""}`}>{children}</main>
+    </div>
+  );
+}
+
+// Natija raqami 0 dan sanab chiqadi
+function useCount(to, ms = 900) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setV(to); return; }
+    let raf, t0;
+    const step = (ts) => { t0 ??= ts; const k = Math.min(1, (ts - t0) / ms); setV(to * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to, ms]);
+  return v;
+}
+
 export default function Placement() {
   const { t } = useI18n();
   const { profile, refreshProfile } = useAuth();
@@ -52,11 +84,11 @@ export default function Placement() {
   };
 
   if (step === "intro") return (
-    <div className="pl">
-      <div className="pl-card pl-intro">
-        <Examiner state="idle" size={96} />
+    <Shell>
+      <div className="pl-intro pl-in">
+        <span className="pl-ico"><ObIcon name="doc" size={26} /></span>
         <h1>{t("pl.title")}</h1>
-        <p>{t("pl.intro")}</p>
+        <p className="pl-lead">{t("pl.intro")}</p>
         <ul className="pl-facts">
           <li><b>18</b><span>{t("pl.f.q")}</span></li>
           <li><b>~10</b><span>{t("pl.f.min")}</span></li>
@@ -66,7 +98,7 @@ export default function Placement() {
         <button className="pl-link" onClick={() => submit(true)} disabled={busy}>{t("pl.skip")}</button>
         {error && <p className="pl-err">{error}</p>}
       </div>
-    </div>
+    </Shell>
   );
 
   if (step === "test") {
@@ -74,23 +106,24 @@ export default function Placement() {
     const last = i === QUESTIONS.length - 1;
     const pick = (k) => setAnswers((a) => a.map((x, j) => (j === i ? k : x)));
     return (
-      <div className="pl">
-        <div className="pl-card pl-test">
+      <Shell progress={(i + 1) / QUESTIONS.length}>
+        <div className="pl-test">
           <div className="pl-top">
             <button className="pl-back" onClick={() => (i ? setI(i - 1) : setStep("intro"))} aria-label={t("pl.back")}>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
             </button>
-            <div className="pl-prog" role="progressbar" aria-valuemin={0} aria-valuemax={18} aria-valuenow={i + 1}><i style={{ width: `${((i + 1) / QUESTIONS.length) * 100}%` }} /></div>
-            <span className="pl-count">{i + 1}/{QUESTIONS.length}</span>
+            <span className="pl-count" role="progressbar" aria-valuemin={1} aria-valuemax={18} aria-valuenow={i + 1}><b>{i + 1}</b> / {QUESTIONS.length}</span>
           </div>
+          <div className="pl-q" key={i}>
           {q.passage && <blockquote className="pl-passage">{PASSAGE}</blockquote>}
           <h2>{q.q}</h2>
           <div className="pl-opts" role="radiogroup">
             {q.o.map((o, k) => (
-              <button key={k} role="radio" aria-checked={answers[i] === k} className={`pl-opt ${answers[i] === k ? "on" : ""}`} onClick={() => pick(k)}>
+              <button key={k} role="radio" style={{ "--i": k }} aria-checked={answers[i] === k} className={`pl-opt ${answers[i] === k ? "on" : ""}`} onClick={() => pick(k)}>
                 <span className="pl-key">{"ABCD"[k]}</span>{o}
               </button>
             ))}
+          </div>
           </div>
           <div className="pl-foot">
             <button className="pl-link" onClick={() => { const a = answers.map((x, j) => (j === i ? -1 : x)); setAnswers(a); last ? submit(false, a) : setI(i + 1); }} disabled={busy}>{t("pl.dontknow")}</button>
@@ -99,24 +132,33 @@ export default function Placement() {
           </div>
           {error && <p className="pl-err">{error}</p>}
         </div>
-      </div>
+      </Shell>
     );
   }
 
-  if (step === "result") return (
-    <div className="pl">
-      <div className="pl-card pl-result">
-        <p className="pl-kicker">{t("pl.yourLevel")}</p>
-        <div className="pl-band">{result.band.toFixed(1)}</div>
-        <p className="pl-name">{NAMES[Math.floor(result.band)]} user</p>
-        <p>{t("pl.correct", { n: result.correct, total: 18 })}</p>
-        <p className="pl-note">{t("pl.resultNote")}</p>
-        <button className="pl-btn" onClick={() => setStep("goal")}>{t("pl.setGoal")}</button>
-      </div>
-    </div>
-  );
+  if (step === "result") return <Result result={result} t={t} onNext={() => setStep("goal")} />;
 
   return <GoalStep current={result?.band ?? null} initial={profile?.target_band} onDone={async () => { await refreshProfile(); nav("/dashboard", { replace: true }); }} />;
+}
+
+function Result({ result, t, onNext }) {
+  const v = useCount(result.band);
+  return (
+    <Shell progress={1}>
+      <div className="pl-result pl-in">
+        <p className="pl-kicker">{t("pl.yourLevel")}</p>
+        <div className="pl-band">{v.toFixed(1)}</div>
+        <p className="pl-name">{NAMES[Math.floor(result.band)]} user</p>
+        <div className="pl-scale" aria-hidden="true">
+          <span className="pl-scale-bar"><i style={{ width: `${(result.band / 9) * 100}%` }} /></span>
+          <span className="pl-scale-ax">{[0, 3, 6, 9].map((x) => <small key={x}>{x}</small>)}</span>
+        </div>
+        {result.correct != null && <p className="pl-sub">{t("pl.correct", { n: result.correct, total: 18 })}</p>}
+        <p className="pl-note">{t("pl.resultNote")}</p>
+        <button className="pl-btn" onClick={onNext}>{t("pl.setGoal")}</button>
+      </div>
+    </Shell>
+  );
 }
 
 const STOPS = Array.from({ length: 19 }, (_, k) => k * 0.5);
@@ -138,8 +180,8 @@ function GoalStep({ current, initial, onDone }) {
   };
 
   return (
-    <div className="pl">
-      <div className="pl-card pl-goal">
+    <Shell progress={1}>
+      <div className="pl-goal pl-in">
         <h1>{t("pl.goalTitle")}</h1>
         <p>{current != null ? t("pl.goalSub") : t("pl.goalSubSkip")}</p>
 
@@ -148,7 +190,7 @@ function GoalStep({ current, initial, onDone }) {
             const cls = current != null && b <= current ? "done" : b <= target ? "todo" : "";
             return (
               <button key={b} tabIndex={-1} className={`gc-col ${cls} ${b === target ? "is-target" : ""} ${b === current ? "is-now" : ""}`}
-                      style={{ "--h": `${8 + b * 9.5}%` }} onClick={() => setTarget(Math.max(1, b))}>
+                      style={{ "--h": `${8 + b * 9.5}%`, "--d": b * 50 }} onClick={() => setTarget(Math.max(1, b))}>
                 {b === current && <span className="gc-tag now">{t("pl.now")} {b.toFixed(1)}</span>}
                 {b === target && <span className="gc-tag goal">{t("pl.goal")} {b.toFixed(1)}</span>}
                 <i />
@@ -177,6 +219,6 @@ function GoalStep({ current, initial, onDone }) {
         <button className="pl-btn" onClick={save} disabled={busy}>{t("pl.save")}</button>
         {error && <p className="pl-err">{error}</p>}
       </div>
-    </div>
+    </Shell>
   );
 }
