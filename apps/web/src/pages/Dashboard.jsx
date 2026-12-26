@@ -299,8 +299,8 @@ function WeekCard({ n }) {
   return (
     <section className="card week">
       <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">
-        <circle cx="36" cy="36" r={r} fill="none" stroke="#EAF6F2" strokeWidth="8" />
-        <circle cx="36" cy="36" r={r} fill="none" stroke="#059669" strokeWidth="8" strokeLinecap="round"
+        <circle cx="36" cy="36" r={r} fill="none" stroke="#E8ECF8" strokeWidth="8" />
+        <circle cx="36" cy="36" r={r} fill="none" stroke="#2F5BEA" strokeWidth="8" strokeLinecap="round"
                 strokeDasharray={`${c * f} ${c}`} transform="rotate(-90 36 36)" />
         <text x="36" y="41" textAnchor="middle" className="week-num">{Math.min(n, 99)}</text>
       </svg>

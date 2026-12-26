@@ -11,10 +11,10 @@ export default function Examiner({ state = "idle", level = 0, size = 200 }) {
          aria-label={speaking ? "Examiner is speaking" : listening ? "Examiner is listening" : "Examiner"}>
       <ellipse className="ex-shadow" cx="100" cy="166" ry="7"
                rx={state === "thinking" ? 48 : 50 + lv * (listening ? 18 : 8)}
-               fill={listening ? "#F59E0B" : "#059669"} opacity={listening ? 0.25 + lv * 0.35 : 0.18} />
+               fill={listening ? "#1D9E75" : "#2F5BEA"} opacity={listening ? 0.25 + lv * 0.35 : 0.18} />
       <g className="ex-body" transform={`translate(0 ${lift})`}>
-        <path d="M24 62c26-12 52-12 74 4v92c-22-14-48-14-74-4z" fill="#059669" transform={`rotate(${-flap} 98 158)`} />
-        <path d="M176 62c-26-12-52-12-74 4v92c22-14 48-14 74-4z" fill="#34D399" transform={`rotate(${flap} 102 158)`} />
+        <path d="M24 62c26-12 52-12 74 4v92c-22-14-48-14-74-4z" fill="#2F5BEA" transform={`rotate(${-flap} 98 158)`} />
+        <path d="M176 62c-26-12-52-12-74 4v92c22-14 48-14 74-4z" fill="#5B80F0" transform={`rotate(${flap} 102 158)`} />
         <path d="M30 70c22-8 44-8 62 3" stroke="#fff" strokeOpacity=".25" strokeWidth="4" strokeLinecap="round" fill="none" />
         <g transform={listening || state === "thinking" ? "translate(0 -3)" : undefined}>
           <g className="ex-eyes" fill="#fff">
