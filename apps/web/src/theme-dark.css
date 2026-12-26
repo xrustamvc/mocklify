@@ -928,13 +928,25 @@ html[data-theme="dark"] .os .ob-idea { border: 1px solid var(--rule); background
 html[data-theme="dark"] .os .ob-idea:hover { border-color: #384B61; background: var(--wash); }
 html[data-theme="dark"] .gk { color: var(--ink); background: #17191F; border: 1px solid var(--rule); }
 html[data-theme="dark"] .gk:hover:not(:disabled) { border-color: #384B61; }
-html[data-theme="dark"] .gk-ico { background: var(--accent-soft); color: var(--accent); }
-html[data-theme="dark"] .gk-arrow { color: #94A3B8; }
-html[data-theme="dark"] .gk:hover:not(:disabled) .gk-arrow { color: #FFFFFF; background: var(--accent); }
 html[data-theme="dark"] .gk-sub { color: var(--slate); }
-html[data-theme="dark"] .gk-tags span { color: #B0B3B9; background: #22252D; }
+html[data-theme="dark"] .gk-arrow { color: #94A3B8; border: 1px solid var(--rule); }
+html[data-theme="dark"] .gk:hover:not(:disabled) .gk-arrow, html[data-theme="dark"] .gk.picking .gk-arrow { color: #FFFFFF; background: var(--accent); border-color: var(--accent); }
 html[data-theme="dark"] .gk.picking { border-color: var(--accent); }
-html[data-theme="dark"] .gk.picking .gk-arrow { color: #FFFFFF; background: var(--accent); }
+html[data-theme="dark"] .gv { background: var(--wash); border-bottom: 1px solid #2C3039; }
+html[data-theme="dark"] .gv-greet { background: #17191F; border: 1px solid var(--rule); color: var(--ink); }
+html[data-theme="dark"] .gv-tile { background: #17191F; border: 1px solid var(--rule); }
+html[data-theme="dark"] .gv-tile small { color: var(--slate); }
+html[data-theme="dark"] .gv-paper { background: #17191F; border: 1px solid var(--rule); }
+html[data-theme="dark"] .gv-paper-hd { border-bottom: 1px solid #2C3039; }
+html[data-theme="dark"] .gv-paper-hd small { color: var(--slate); }
+html[data-theme="dark"] .gv-paper-hd b { color: var(--accent); }
+html[data-theme="dark"] .gv-row { color: #C1C4CA; }
+html[data-theme="dark"] .gv-row i { background: #22252D; }
+html[data-theme="dark"] .gv-row u { background: var(--accent); }
+html[data-theme="dark"] .gv-row em { color: var(--slate); }
+html[data-theme="dark"] .gv-av { background: var(--accent-soft); color: var(--accent); }
+html[data-theme="dark"] :root[data-theme="dark"] .gv-greet, html[data-theme="dark"] :root[data-theme="dark"] .gv-tile, html[data-theme="dark"] :root[data-theme="dark"] .gv-paper { box-shadow: none; }
+html[data-theme="dark"] :root[data-theme="dark"] .gv-av { color: #8EA9FF; }
 html[data-theme="dark"] .ob-pickstep .ob-group legend { color: var(--slate); }
 html[data-theme="dark"] .pk { color: var(--ink); border: 1px solid var(--rule); background: #17191F; }
 html[data-theme="dark"] .pk:hover:not(:disabled) { border-color: #384B61; background: var(--wash); }
