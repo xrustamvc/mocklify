@@ -4,7 +4,6 @@
 Audio: /audio/cefr/l{n}-p{part}.mp3 (listening), /audio/cefr/s{n}-{kalit}.mp3 (speaking savollari)."""
 import json, sys
 from cefr_listening import LISTENING
-from cefr_reading import READING as READING_OLD
 from cefr_reading_v2 import READING as READING_V2
 from cefr_writing import WRITING
 from cefr_speaking import SPEAKING
@@ -208,7 +207,7 @@ def speaking(n, t):
 def all_tests():
     out = []
     out += [listening(i + 1, t) for i, t in enumerate(LISTENING)]
-    out += [reading_v2(i + 1, t) if i < len(READING_V2) else reading(i + 1, t) for i, t in enumerate(READING_V2 + READING_OLD[len(READING_V2):])]
+    out += [reading_v2(i + 1, t) for i, t in enumerate(READING_V2)]
     out += [writing(i + 1, t) for i, t in enumerate(WRITING)]
     out += [speaking(i + 1, t) for i, t in enumerate(SPEAKING)]
     return out
