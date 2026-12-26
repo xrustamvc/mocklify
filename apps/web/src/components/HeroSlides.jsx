@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CertSample } from "./PickVisuals";
+import { CertSample, Flag, SubjectIcon } from "./PickVisuals";
 
 // Kirish sahifasining boshi: har bir imtihon uchun o'z rangidagi slayd.
 // Yangi slayd o'ngdan supurib kiradi (orqaga bo'lsa chapdan), matn va sertifikat namunasi harakat bilan joyiga tushadi.
@@ -8,8 +8,47 @@ const SLIDES = [
   { id: "cefr", theme: "teal", cert: "cefr", certName: "CEFR", mark: "CEFR" },
   { id: "sat", theme: "dark", cert: "sat", certName: "SAT", mark: "SAT" },
   { id: "ms", theme: "light", cert: "ms", certName: "Milliy sertifikat", mark: "A+" },
+  { id: "lang", theme: "violet", kind: "lang", mark: "Hello" },
+  { id: "subj", theme: "orange", kind: "subj", mark: "x²" },
 ];
-const AUTO_MS = 6500, WIPE_MS = 950;
+const AUTO_MS = 5000, WIPE_MS = 950;
+
+const GREET = [["en", "Hello!", "English"], ["ko", "안녕하세요!", "한국어"], ["ru", "Привет!", "Русский"], ["tr", "Merhaba!", "Türkçe"]];
+const SUBJ = ["math", "physics", "chemistry", "biology", "history", "geography"];
+
+// Slayd o'rtasidagi rasm: sertifikat namunasi, tillar kartasi yoki fanlar kartasi
+function Visual({ x, next, t }) {
+  if (x.kind === "lang") return (
+    <>
+      <span className="hs-card back"><span className="hs-lang">{GREET.slice(2).map(([c, w]) => <span key={c}><Flag code={c} /><b>{w}</b></span>)}</span></span>
+      <span className="hs-card front">
+        <span className="hs-card-hd"><b>{t("hs.lang.card")}</b><small>{t("hs.lang.lvl")}</small></span>
+        <span className="hs-lang">{GREET.map(([c, w, n], i) => <span key={c} style={{ "--k": i }}><Flag code={c} /><b>{w}</b><small>{n}</small></span>)}</span>
+      </span>
+    </>
+  );
+  if (x.kind === "subj") return (
+    <>
+      <span className="hs-card back"><span className="hs-formula">E = mc²</span></span>
+      <span className="hs-card front">
+        <span className="hs-card-hd"><b>{t("hs.subj.card")}</b><small>{t("hs.subj.lvl")}</small></span>
+        <span className="hs-subj">{SUBJ.map((k, i) => <span key={k} style={{ "--k": i }}><SubjectIcon id={k} /></span>)}</span>
+        <span className="hs-formula small">x² − 5x + 6 = 0 → x = 2; 3</span>
+      </span>
+    </>
+  );
+  return (
+    <>
+      {next.cert && <span className="hs-cert back"><CertSample id={next.cert} name={next.certName} /></span>}
+      <span className="hs-cert front"><CertSample id={x.cert} name={x.certName} /></span>
+    </>
+  );
+}
+
+const nameOf = (x, t) => (x.id === "ms" ? t("hs.ms.name") : x.kind ? t(`hs.${x.id}.name`) : x.certName);
+const Thumb = ({ x }) => (x.kind === "lang" ? <span className="hs-thumb-flags"><Flag code="en" /><Flag code="ko" /><Flag code="ru" /></span>
+  : x.kind === "subj" ? <span className="hs-thumb-subj"><SubjectIcon id="math" /><SubjectIcon id="physics" /></span>
+  : <CertSample id={x.cert} name={x.certName} />);
 
 export default function HeroSlides({ t, onStart, onSignin }) {
   const [cur, setCur] = useState(0);
@@ -45,7 +84,7 @@ export default function HeroSlides({ t, onStart, onSignin }) {
           <div className="hs-body">
             <div className="hs-copy">
               <p className="hs-kicker">{t(`hs.${x.id}.k`)}</p>
-              <h1 className="hs-title"><span>{x.certName === "Milliy sertifikat" ? t("hs.ms.name") : x.certName}</span><span>{t(`hs.${x.id}.h`)}</span></h1>
+              <h1 className="hs-title"><span>{nameOf(x, t)}</span><span>{t(`hs.${x.id}.h`)}</span></h1>
               <p className="hs-lead">{t(`hs.${x.id}.p`)}</p>
               <div className="hs-cta">
                 <button type="button" className="hs-btn" onClick={onStart} tabIndex={i === cur ? undefined : -1}>
@@ -57,8 +96,7 @@ export default function HeroSlides({ t, onStart, onSignin }) {
             </div>
             <div className="hs-visual" aria-hidden="true">
               <span className="hs-shadow" />
-              <span className="hs-cert back"><CertSample id={SLIDES[(i + 1) % SLIDES.length].cert} name={SLIDES[(i + 1) % SLIDES.length].certName} /></span>
-              <span className="hs-cert front"><CertSample id={x.cert} name={x.certName} /></span>
+              <Visual x={x} next={SLIDES[(i + 1) % SLIDES.length]} t={t} />
             </div>
           </div>
         </div>
@@ -73,8 +111,8 @@ export default function HeroSlides({ t, onStart, onSignin }) {
         <div className="hs-picks" role="tablist">
           {SLIDES.map((x, i) => (
             <button key={x.id} type="button" role="tab" aria-selected={i === cur} className={`hs-pick${i === cur ? " on" : ""}`} onClick={() => go(i)}>
-              <span className="hs-pick-img"><CertSample id={x.cert} name={x.certName} /></span>
-              <span className="hs-pick-txt"><b>{x.id === "ms" ? t("hs.ms.name") : x.certName}</b><small>{t(`hs.${x.id}.m`)}</small></span>
+              <span className="hs-pick-img"><Thumb x={x} /></span>
+              <span className="hs-pick-txt"><b>{nameOf(x, t)}</b><small>{t(`hs.${x.id}.m`)}</small></span>
               {i === cur && !paused && !reduce && <i className="hs-pick-bar" key={`b${run}`} style={{ animationDuration: `${AUTO_MS}ms` }} />}
             </button>
           ))}

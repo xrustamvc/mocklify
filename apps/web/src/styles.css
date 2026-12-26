@@ -3811,3 +3811,48 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 :root[data-theme="dark"] .hs-layer.t-light .hs-btn { background: rgb(15 23 42); color: rgb(255 255 255); }
 :root[data-theme="dark"] .hs.t-light .hs-pick.on { background: rgb(255 255 255); }
 :root[data-theme="dark"] .hs.t-light .hs-pick-img { background: rgb(238 242 247); }
+/* tillar va fanlar slaydlari */
+.hs-layer.t-violet { background: radial-gradient(70% 90% at 70% 40%, #9F6BFF 0%, #7C3AED 45%, #4C1D95 100%); }
+.hs-layer.t-orange { background: radial-gradient(70% 90% at 70% 40%, #FFA24D 0%, #F26B1D 45%, #B8410A 100%); }
+.hs-card { position: absolute; display: grid; gap: 14px; width: min(430px, 36vw); padding: 22px; border-radius: 22px; background: rgb(255 255 255); color: rgb(15 23 42);
+  box-shadow: 0 30px 50px -20px rgba(0,0,0,.45); }
+.hs-card.front { transform: rotate(-7deg) translateY(-10px); animation: hs-float 6s ease-in-out infinite; }
+.hs-card.back { width: min(300px, 26vw); transform: rotate(7deg) translate(110px, -120px) scale(.8); opacity: .5; filter: blur(1.5px); }
+.hs-card-hd { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid rgb(238 242 246); }
+.hs-card-hd b { font-size: 17px; font-weight: 700; } .hs-card-hd small { font-size: 12.5px; font-weight: 600; color: rgb(100 116 139); background: rgb(241 245 249); padding: 3px 8px; border-radius: 6px; }
+.hs-lang { display: grid; gap: 10px; }
+.hs-lang > span { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: rgb(248 250 252); }
+.hs-lang .pk-flag { width: 40px; height: 27px; }
+.hs-lang b { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.hs-lang small { font-size: 12.5px; color: rgb(100 116 139); }
+.hs-layer.in .hs-card.front .hs-lang > span, .hs-layer.in .hs-subj > span { animation: hs-row .5s var(--ease-w) calc(var(--k) * 70ms + .55s) both; }
+@keyframes hs-row { from { opacity: 0; transform: translateX(24px); } }
+.hs-subj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hs-subj > span { display: grid; place-items: center; height: 76px; border-radius: 14px; background: rgb(248 250 252); }
+.hs-subj .pk-sicon { width: 48px; height: 48px; border-radius: 12px; }
+.hs-subj .pk-sicon svg { width: 26px; height: 26px; }
+.hs-formula { display: block; font: 700 34px/1.2 "Onest", sans-serif; letter-spacing: -.02em; text-align: center; padding: 18px 8px; }
+.hs-formula.small { font-size: 17px; font-weight: 600; padding: 10px 12px; border-radius: 12px; background: rgb(255 247 237); color: rgb(194 65 12); text-align: left; }
+.hs-thumb-flags, .hs-thumb-subj { display: flex; align-items: center; justify-content: center; }
+.hs-thumb-flags .pk-flag { width: 30px; height: 20px; margin-left: -8px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); border-radius: 4px; }
+.hs-thumb-flags .pk-flag:first-child { margin-left: 0; }
+.hs-thumb-subj { gap: 4px; } .hs-thumb-subj .pk-sicon { width: 28px; height: 28px; border-radius: 8px; } .hs-thumb-subj .pk-sicon svg { width: 16px; height: 16px; }
+.hs-picks { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.hs-pick { gap: 10px; padding: 10px 12px 10px 10px; }
+.hs-pick-img { width: 64px; height: 56px; }
+.hs-pick-img .pk-cert { width: 60px; }
+.hs-bar { max-width: 1320px; }
+@media (max-width: 1100px) { .hs-pick-txt small { display: none; } .hs-pick-img { width: 52px; } .hs-pick-img .pk-cert { width: 48px; } }
+@media (max-width: 860px) {
+  .hs-card { width: min(320px, 80vw); padding: 16px; } .hs-card.back { display: none; }
+  .hs-lang b { font-size: 15px; } .hs-subj > span { height: 60px; }
+  .hs-pick { flex-basis: 190px; } .hs-pick-txt small { display: block; }
+}
+@media (max-width: 860px) {
+  .hs-visual { height: 300px; margin-top: 12px; }
+  .hs-card { width: min(290px, 78vw); padding: 14px; gap: 10px; }
+  .hs-card.front { transform: rotate(-5deg); }
+  .hs-lang { gap: 7px; } .hs-lang > span { padding: 7px 10px; grid-template-columns: 32px 1fr auto; gap: 10px; } .hs-lang .pk-flag { width: 32px; height: 22px; }
+  .hs-subj > span { height: 54px; } .hs-subj .pk-sicon { width: 38px; height: 38px; }
+  .hs-formula.small { font-size: 14px; }
+}

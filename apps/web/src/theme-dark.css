@@ -1681,6 +1681,8 @@ html[data-theme="dark"] .hs.t-light .hs-pick.on { background: #17191F; }
 html[data-theme="dark"] .hs.t-light .hs-pick-img { background: #22252D; }
 html[data-theme="dark"] :root[data-theme="dark"] .hs-layer.t-light { background: radial-gradient(70% 90% at 70% 40%, #17191F 0%, #22252D 50%, #28374A 100%); }
 html[data-theme="dark"] :root[data-theme="dark"] .hs.t-light, html[data-theme="dark"] :root[data-theme="dark"] .hs-layer.t-light { color: #E3E5EA; }
+html[data-theme="dark"] .hs-layer.t-violet { background: radial-gradient(70% 90% at 70% 40%, #9F6BFF 0%, #7C3AED 45%, #4C1D95 100%); }
+html[data-theme="dark"] .hs-layer.t-orange { background: radial-gradient(70% 90% at 70% 40%, #FFA24D 0%, #F26B1D 45%, #B8410A 100%); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
