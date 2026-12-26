@@ -1,7 +1,7 @@
 """CEFR (Multilevel) testlarini import uchun JSON'ga aylantiradi.
   python3 build_cefr.py json  > cefr_import.json     (barcha testlar; import_cefr_test uchun)
   python3 build_cefr.py audio                        (audio uchun matnlar ro'yxati; make_cefr_audio.py ishlatadi)
-Audio: /audio/cefr/l{n}-p{part}.mp3 (listening), /audio/cefr/s{n}-{kalit}.mp3 (speaking savollari)."""
+Audio: /audio/cefr/v2-l{n}-p{part}.mp3 (listening), /audio/cefr/s{n}-{kalit}.mp3 (speaking savollari)."""
 import json, sys
 from cefr_listening_v2 import LISTENING
 from cefr_reading_v2 import READING as READING_V2
