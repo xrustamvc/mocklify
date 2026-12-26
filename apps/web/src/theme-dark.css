@@ -1637,6 +1637,34 @@ html[data-theme="dark"] :root[data-theme="dark"] .side-link:hover { color: #E2E8
 html[data-theme="dark"] :root[data-theme="dark"] .side-link.active { color: #A9BEFF; }
 html[data-theme="dark"] :root[data-theme="dark"] .side-link.active svg { color: #A9BEFF; }
 html[data-theme="dark"] :root[data-theme="dark"] .side-profile, html[data-theme="dark"] :root[data-theme="dark"] .side-profile:hover { background: none; }
+html[data-theme="dark"] .sk-btn { background: none; }
+html[data-theme="dark"] .sk-btn:hover, html[data-theme="dark"] .sk-btn[aria-expanded="true"] { background: #4A2C16; }
+html[data-theme="dark"] .sk-btn:not(.lit) svg { color: #94A3B8; }
+html[data-theme="dark"] .sk-btn:focus-visible { outline: 2px solid var(--accent); }
+html[data-theme="dark"] .sk-pop { background: #17191F; border: 1px solid var(--rule); }
+html[data-theme="dark"] .sk-flame path { fill: #304053; }
+html[data-theme="dark"] .sk-flame .in { fill: #253447; }
+html[data-theme="dark"] .sk-flame.lit path { fill: #F97316; }
+html[data-theme="dark"] .sk-flame.lit .in { fill: #FDBA74; }
+html[data-theme="dark"] .sk-pop h3 { color: var(--ink); }
+html[data-theme="dark"] .sk-best { color: var(--slate); }
+html[data-theme="dark"] .sk-week small { color: #94A3B8; }
+html[data-theme="dark"] .sk-week .today small { color: var(--ink); }
+html[data-theme="dark"] .sk-week i { background: #22252D; color: #FFFFFF; }
+html[data-theme="dark"] .sk-week .on i { background: #F97316; }
+html[data-theme="dark"] .sk-week .today:not(.on) i { background: #17191F; box-shadow: inset 0 0 0 2px #F97316; }
+html[data-theme="dark"] .sk-week .future i { background: #0F1115; }
+html[data-theme="dark"] .sk-hint { color: var(--slate); }
+html[data-theme="dark"] :root[data-theme="dark"] .sk-pop { background: #1C1D22; border-color: #2A2C33; }
+html[data-theme="dark"] :root[data-theme="dark"] .sk-pop h3 { color: #F1F5F9; }
+html[data-theme="dark"] :root[data-theme="dark"] .sk-week i { background: #2A2C33; }
+html[data-theme="dark"] :root[data-theme="dark"] .sk-week .future i { background: #24262C; }
+html[data-theme="dark"] :root[data-theme="dark"] .sk-week .today:not(.on) i { background: transparent; }
+html[data-theme="dark"] :root[data-theme="dark"] .sk-week .today small { color: #F1F5F9; }
+html[data-theme="dark"] :root[data-theme="dark"] .sk-flame path { fill: #4B5060; }
+html[data-theme="dark"] :root[data-theme="dark"] .sk-flame .in { fill: #5C6273; }
+html[data-theme="dark"] :root[data-theme="dark"] .sk-flame.lit path { fill: #F97316; }
+html[data-theme="dark"] :root[data-theme="dark"] .sk-flame.lit .in { fill: #FDBA74; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

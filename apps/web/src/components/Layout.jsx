@@ -194,9 +194,65 @@ function Stats({ profile }) {
   const { t } = useI18n();
   return (
     <div className="hdr-stats">
-      <span className="stat flame" title={t("stat.streak")}><Icons.flame /><b>{profile?.streak_days ?? 0}</b></span>
+      <StreakButton n={profile?.streak_days ?? 0} />
       <span className="stat xp" title={t("stat.xp")}><Icons.bolt /><b>{profile?.xp ?? 0}</b></span>
       <span className="stat gem" title={t("stat.gems")}><GemIcon /><b>{profile?.gems ?? 0}</b></span>
+    </div>
+  );
+}
+
+// Streak bosilganda: olov, joriy va eng uzun streak, shu haftaning kunlari va maslahat
+const UZ_WD = ["D", "S", "C", "P", "J", "Sh", "Y"];
+const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function StreakButton({ n }) {
+  const { t, lang, locale } = useI18n();
+  const [open, setOpen] = useState(false);
+  const [sum, setSum] = useState(null);
+  const ref = useRef(null);
+  const loc = useLocation();
+  useEffect(() => setOpen(false), [loc.pathname]);
+  useEffect(() => {
+    if (!open) return;
+    if (!sum) supabase.rpc("dashboard_summary").then(({ data }) => data && setSum(data));
+    const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false); };
+    const esc = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", close); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", esc); };
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cur = sum?.current_streak ?? n;
+  const set = new Set((sum?.activity || []).filter((a) => a.xp > 0).map((a) => a.d));
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  const wd = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(mon); d.setDate(mon.getDate() + i);
+    return { label: lang === "uz" ? UZ_WD[i] : wd.format(d), on: set.has(dayKey(d)), today: +d === +now, future: d > now };
+  });
+  const doneToday = days.find((d) => d.today)?.on;
+  const lit = cur > 0;
+  return (
+    <div className="sk-wrap" ref={ref}>
+      <button type="button" className={`stat flame sk-btn${lit ? " lit" : ""}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="dialog" title={t("stat.streak")}>
+        <Icons.flame /><b>{n}</b>
+      </button>
+      {open && (
+        <div className="sk-pop" role="dialog" aria-label={t("stat.streak")}>
+          <span className={`sk-flame${lit ? " lit" : ""}`} aria-hidden="true">
+            <svg viewBox="0 0 48 56" width="54" height="62"><path d="M24 2c3 10 14 15 14 30a14 14 0 0 1-28 0c0-7 3-11 6-14 0 5 2 8 5 9-1-10 1-18 3-25z" /><path className="in" d="M24 30c2 4 6 6 6 12a6 6 0 0 1-12 0c0-5 4-7 6-12z" /></svg>
+          </span>
+          <h3>{lit ? t("sk.days", { n: cur }) : t("sk.start")}</h3>
+          <p className="sk-best">{t("sk.best", { n: sum?.best_streak ?? cur })}</p>
+          <div className="sk-week">
+            {days.map((d, i) => (
+              <span key={i} className={`${d.on ? "on" : ""}${d.today ? " today" : ""}${d.future ? " future" : ""}`} style={{ "--k": i }}>
+                <small>{d.label}</small>
+                <i>{d.on && <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>}</i>
+              </span>
+            ))}
+          </div>
+          <p className="sk-hint">{doneToday ? t("sk.hintDone") : lit ? t("sk.hintKeep") : t("sk.hint0")}</p>
+        </div>
+      )}
     </div>
   );
 }
