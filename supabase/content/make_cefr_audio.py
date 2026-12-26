@@ -13,7 +13,7 @@ k = Kokoro(model, voices)
 SR = 24000
 NUM = ["one", "two", "three", "four", "five", "six", "seven", "eight"]
 
-def say(text, voice, speed=0.95):
+def say(text, voice, speed=0.84):
     a, sr = k.create(text, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
     return a
 def sil(sec): return np.zeros(int(SR * sec), dtype=np.float32)
