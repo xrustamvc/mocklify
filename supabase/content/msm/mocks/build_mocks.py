@@ -7,7 +7,7 @@ Har bir mock (mockNN.py) da M = {"n", "title", "items": [...]} bor:
 "c" — mustaqil hisoblaydigan Python ifoda, aynan True chiqishi shart.
 Tuzilma: 1–32 mc, 33–35 match, 36–45 open (jami 45).
 """
-import glob, importlib, itertools, json, math, os, re, sys
+import glob, importlib, itertools, json, math, os, random, re, sys
 from fractions import Fraction as F
 import sympy as sp
 
@@ -94,18 +94,24 @@ def build(M):
             for s in [it["q"], it["s"], *o]: chk_text(s, w)
             assert it["q"] not in seen, (w, "takror savol"); seen.add(it["q"])
             ev(it["c"], w)
+            # Javob harfi oldindan bilinmasligi uchun variantlar barqaror (seed'li) aralashtiriladi
+            perm = list(range(4)); random.Random(f"msm-{n}-{num}").shuffle(perm)
+            o = [it["o"][p] for p in perm]; ans = "ABCD"[perm.index("ABCD".index(it["a"]))]
             qs.append({"n": num, "t": "mc", "q": it["q"], "o": o, **({"fig": it["fig"]} if it.get("fig") else {})})
-            key[str(num)] = {"a": it["a"], "s": it["s"]}
+            key[str(num)] = {"a": ans, "s": it["s"]}
         elif it["t"] == "match":
             o = it["o"]; assert len(o) == 6 and len(set(o)) == 6, (n, "match variantlar")
             chk_text(it["stem"], f"mock{n} match")
+            mperm = list(range(6)); random.Random(f"msm-{n}-match").shuffle(mperm)
+            o = [it["o"][p] for p in mperm]
+            remap = lambda L: "ABCDEF"[mperm.index("ABCDEF".index(L))]
             for sq in it["qs"]:
                 num += 1; w = f"mock{n} #{num}"
                 assert sq["a"] in "ABCDEF", w
                 for s in [sq["q"], sq["s"]]: chk_text(s, w)
                 ev(sq["c"], w)
                 qs.append({"n": num, "t": "match", "stem": it["stem"], "q": sq["q"], "o": o, **({"fig": it["fig"]} if it.get("fig") else {})})
-                key[str(num)] = {"a": sq["a"], "s": sq["s"]}
+                key[str(num)] = {"a": remap(sq["a"]), "s": sq["s"]}
             assert len({sq["a"] for sq in it["qs"]}) == 3, (n, "match javoblari takrorlanmasin")
         else:
             num += 1; w = f"mock{n} #{num}"

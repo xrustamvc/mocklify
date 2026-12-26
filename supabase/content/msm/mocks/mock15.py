@@ -1,0 +1,155 @@
+# Imtihon darajasidagi 10-variant (original masalalar).
+from figs import Fig, iso
+import math
+
+def f20():
+    F = Fig(-1.8, 4.4, -2.4, 3.8, w=250)
+    F.axes(ticks=[("x", -1, "−1"), ("x", 1, "1"), ("x", 3, "3"), ("y", 1, "1"), ("y", 2, "2"), ("y", 3, "3")])
+    F.curve(lambda t: math.log2(t + 1) + 1, -0.82, 4.3)
+    F.seg((-1, -2.3), (-1, 3.7), dash=True)
+    for p in [(0, 1), (1, 2), (3, 3)]: F.dot(p, "", 0, 0)
+    return F.svg()
+
+def f29():
+    L = math.log(3)
+    F = Fig(-0.5, 1.6, -0.4, 3.6, w=200)
+    F.axes(ticks=[("x", L, "ln 3"), ("y", 1, "1"), ("y", 3, "3")])
+    F.region(lambda t: math.exp(t), lambda t: 0, 0, L)
+    F.curve(lambda t: math.exp(t), -0.45, 1.25); F.seg((L, 0), (L, 3), dash=True)
+    return F.svg()
+
+def f40():
+    F = Fig(-0.4, 3.3, -0.4, 1.6, w=260)
+    F.axes(ticks=[("x", 1, "1"), ("x", math.e, "e"), ("y", 1, "1")])
+    F.region(lambda t: 1 / t, lambda t: 0, 1, math.e)
+    F.curve(lambda t: 1 / t, 0.65, 3.2); F.seg((1, 0), (1, 1), dash=True); F.seg((math.e, 0), (math.e, 1 / math.e), dash=True)
+    return F.svg()
+
+M = {"n": 15, "title": "10-variant", "sort": 10, "items": [
+{"t": "mc", "q": "$7^{2026}$ sonining oxirgi raqamini toping.", "o": ["$7$", "$9$", "$3$", "$1$"], "a": "B",
+ "s": "Oxirgi raqamlar davri $7, 9, 3, 1$ (uzunligi $4$); $2026 = 4 \\cdot 506 + 2$, demak $9$.", "c": "pow(7, 2026, 10) == 9"},
+{"t": "mc", "q": "Hisoblang: $\\left(1 - \\dfrac14\\right)\\left(1 - \\dfrac19\\right)\\left(1 - \\dfrac1{16}\\right) \\cdots \\left(1 - \\dfrac{1}{100}\\right)$.", "o": ["$\\dfrac12$", "$\\dfrac{9}{10}$", "$\\dfrac{11}{20}$", "$\\dfrac{101}{200}$"], "a": "C",
+ "s": "$1 - \\dfrac1{k^2} = \\dfrac{(k - 1)(k + 1)}{k \\cdot k}$; ko'paytma $\\dfrac12 \\cdot \\dfrac{11}{10} = \\dfrac{11}{20}$.", "c": "sp.prod([1 - R(1, i*i) for i in range(2, 11)]) == R(11,20)"},
+{"t": "mc", "q": "Ikki usta birgalikda ishni $12$ kunda bajaradi. Ular birga $8$ kun ishlagach, birinchisi ketdi va ikkinchisi qolgan ishni $10$ kunda tugatdi. Ikkinchi usta butun ishni yolg'iz necha kunda bajarar edi?", "o": ["$24$", "$20$", "$36$", "$30$"], "a": "D",
+ "s": "$8$ kunda $\\dfrac23$ qism bajarildi; qolgan $\\dfrac13$ ni ikkinchisi $10$ kunda — butun ishni $30$ kunda.", "c": "10/(1 - R(8,12)) == 30"},
+{"t": "mc", "q": "$60\\%$ li eritmadan $2$ litr va $40\\%$ li eritmadan $3$ litr aralashtirildi. Hosil bo'lgan eritmaning konsentratsiyasini toping.", "o": ["$48\\%$", "$50\\%$", "$52\\%$", "$45\\%$"], "a": "A",
+ "s": "$\\dfrac{1{,}2 + 1{,}2}{5} = 0{,}48$.", "c": "(R(6,10)*2 + R(4,10)*3)/5 == R(48,100)"},
+{"t": "mc", "q": "Hisoblang: $\\dfrac{3^{-2} + 3^{-3}}{3^{-4}}$.", "o": ["$9$", "$12$", "$6$", "$36$"], "a": "B",
+ "s": "$3^2 + 3^1 = 12$.", "c": "(R(1,9) + R(1,27))/R(1,81) == 12"},
+{"t": "mc", "q": "Hisoblang: $\\sqrt{6 + 2\\sqrt6 - 2\\sqrt3 - 2\\sqrt2}$.", "o": ["$\\sqrt3 - \\sqrt2 + 1$", "$\\sqrt6 - 1$", "$\\sqrt3 + \\sqrt2 - 1$", "$\\sqrt2 + 1 - \\sqrt3$"], "a": "C",
+ "s": "$(\\sqrt3 + \\sqrt2 - 1)^2 = 6 + 2\\sqrt6 - 2\\sqrt3 - 2\\sqrt2$, ifoda musbat.", "c": "expand((sqrt(3) + sqrt(2) - 1)**2) == 6 + 2*sqrt(6) - 2*sqrt(3) - 2*sqrt(2)"},
+{"t": "mc", "q": "Hisoblang: $\\sqrt[3]{38 + 17\\sqrt5} + \\sqrt[3]{38 - 17\\sqrt5}$.", "o": ["$2\\sqrt5$", "$2$", "$5$", "$4$"], "a": "D",
+ "s": "$38 \\pm 17\\sqrt5 = (2 \\pm \\sqrt5)^3$; yig'indi $(2 + \\sqrt5) + (2 - \\sqrt5) = 4$.", "c": "expand((2 + sqrt(5))**3) == 38 + 17*sqrt(5) and expand((2 - sqrt(5))**3) == 38 - 17*sqrt(5)"},
+{"t": "mc", "q": "Hisoblang: $\\log_2\\left(2 \\cdot 4 \\cdot 8 \\cdot \\ldots \\cdot 2^{20}\\right)$.", "o": ["$210$", "$200$", "$220$", "$190$"], "a": "A",
+ "s": "$1 + 2 + \\dots + 20 = 210$.", "c": "sum(range(1, 21)) == 210"},
+{"t": "mc", "q": "Geometrik progressiyada $b_1 = 2$, $S_3 = 26$. $b_4$ ning mumkin bo'lgan qiymatlari yig'indisini toping.", "o": ["$54$", "$-74$", "$-128$", "$182$"], "a": "B",
+ "s": "$2(1 + q + q^2) = 26$, $q = 3$ yoki $-4$; $b_4 = 54$ yoki $-128$. Yig'indi $-74$.", "c": "sum(2*v**3 for v in solve(2*(1 + t + t**2) - 26, t)) == -74"},
+{"t": "mc", "q": "$\\dfrac xy = \\dfrac23$ bo'lsa, $\\dfrac{x^2 + xy}{y^2 - xy}$ ni toping.", "o": ["$\\dfrac3{10}$", "$\\dfrac53$", "$\\dfrac{10}3$", "$2$"], "a": "C",
+ "s": "$y^2$ ga bo'lamiz: $\\dfrac{\\frac49 + \\frac23}{1 - \\frac23} = \\dfrac{10/9}{1/3} = \\dfrac{10}3$.", "c": "simplify((x**2 + x*y)/(y**2 - x*y)).subs(x, R(2,3)*y) == R(10,3)"},
+{"t": "mc", "q": "$x > 0$ va $x^3 + \\dfrac1{x^3} = 18$ bo'lsa, $x^2 + \\dfrac1{x^2}$ ni toping.", "o": ["$9$", "$6$", "$5$", "$7$"], "a": "D",
+ "s": "$t = x + \\dfrac1x$: $t^3 - 3t = 18$, $t = 3$; $x^2 + \\dfrac1{x^2} = 9 - 2 = 7$.", "c": "[v for v in solve(t**3 - 3*t - 18, t) if v.is_real] == [3]"},
+{"t": "mc", "q": "Hisoblang: $\\sin 10^\\circ \\sin 50^\\circ \\sin 70^\\circ$.", "o": ["$\\dfrac18$", "$\\dfrac14$", "$\\dfrac{\\sqrt3}{8}$", "$\\dfrac1{16}$"], "a": "A",
+ "s": "$\\sin\\alpha\\sin(60^\\circ - \\alpha)\\sin(60^\\circ + \\alpha) = \\dfrac14\\sin 3\\alpha$; $\\alpha = 10^\\circ$: $\\dfrac14 \\cdot \\dfrac12 = \\dfrac18$.", "c": "close(sin(10*deg)*sin(50*deg)*sin(70*deg), R(1,8))"},
+{"t": "mc", "q": "$\\cos 2x = \\sin x$ tenglamaning $[0; 3\\pi]$ oraliqdagi ildizlari nechta?", "o": ["$4$", "$5$", "$6$", "$7$"], "a": "B",
+ "s": "$2\\sin^2 x + \\sin x - 1 = 0$: $\\sin x = \\dfrac12$ — $\\dfrac\\pi6, \\dfrac{5\\pi}6, \\dfrac{13\\pi}6, \\dfrac{17\\pi}6$; $\\sin x = -1$ — $\\dfrac{3\\pi}2$. Jami $5$.",
+ "c": "len(roots_in(2*sin(x) - 1, 0, 3*pi)) == 4 and len([j for j in range(-3, 4) if 0 <= 3*pi/2 + 2*pi*j <= 3*pi]) == 1 and close(cos(2*(3*pi/2)) - sin(3*pi/2), 0)"},
+{"t": "mc", "q": "$4^x - 10 \\cdot 2^x + 16 = 0$ tenglama ildizlari yig'indisini toping.", "o": ["$3$", "$10$", "$4$", "$2$"], "a": "C",
+ "s": "$t = 2^x$: $t^2 - 10t + 16 = 0$, $t = 2$ yoki $8$; $x = 1$ yoki $3$. Yig'indi $4$.", "c": "sorted(solve(t**2 - 10*t + 16, t)) == [2, 8] and 4**1 - 10*2 + 16 == 0 and 4**3 - 10*8 + 16 == 0"},
+{"t": "mc", "q": "$\\log_{x - 1}(x^2 - 5x + 10) = 2$ tenglamani yeching.", "o": ["$2$", "$4$", "$5$", "$3$"], "a": "D",
+ "s": "$x^2 - 5x + 10 = (x - 1)^2$, $-3x + 9 = 0$, $x = 3$; asos $2 > 0$, $2 \\ne 1$ — mos.", "c": "solve(x**2 - 5*x + 10 - (x - 1)**2, x) == [3] and close(log(9 - 15 + 10, 2), 2)"},
+{"t": "mc", "q": "$x^2 + \\dfrac4{x^2} = 3\\left(x + \\dfrac2x\\right)$ tenglamaning haqiqiy ildizlari yig'indisini toping.", "o": ["$4$", "$3$", "$-1$", "$5$"], "a": "A",
+ "s": "$t = x + \\dfrac2x$, $x^2 + \\dfrac4{x^2} = t^2 - 4$: $t^2 - 3t - 4 = 0$, $t = 4$ yoki $-1$. $x^2 - 4x + 2 = 0$ — ikki haqiqiy ildiz, yig'indi $4$; $x^2 + x + 2 = 0$ — haqiqiy ildiz yo'q.",
+ "c": "simplify(sum(r for r in solve(x**2 + 4/x**2 - 3*(x + 2/x), x) if r.is_real)) == 4"},
+{"t": "mc", "q": "$\\sqrt{2x + 5} < x + 1$ tengsizlikning $[-5; 6]$ oraliqdagi butun yechimlari nechta?", "o": ["$3$", "$4$", "$5$", "$6$"], "a": "B",
+ "s": "$x + 1 > 0$ va $2x + 5 < (x + 1)^2$: $x^2 > 4$, $x > 2$. Butun yechimlar $3, 4, 5, 6$.", "c": "len([m for m in range(-2, 7) if sqrt(2*m + 5) < m + 1]) == 4"},
+{"t": "mc", "q": "$\\sqrt{x^2 + x + 4} + x^2 + x = 8$ tenglama ildizlari ko'paytmasini toping.", "o": ["$5$", "$-1$", "$-5$", "$-8$"], "a": "C",
+ "s": "$t = \\sqrt{x^2 + x + 4} \\ge 0$: $t + t^2 - 4 = 8$, $t = 3$. $x^2 + x - 5 = 0$, ko'paytma $-5$.", "c": "(lambda rs: len(rs) == 2 and simplify(rs[0]*rs[1]) == -5)(solve(sqrt(x**2 + x + 4) + x**2 + x - 8, x))"},
+{"t": "mc", "q": "$(x^2 - 1)\\sqrt{3 - x} \\le 0$ tengsizlikning butun yechimlari nechta?", "o": ["$3$", "$5$", "$2$", "$4$"], "a": "D",
+ "s": "Soha $x \\le 3$; $x = 3$ — yechim. $x < 3$ da $x^2 \\le 1$: $-1 \\le x \\le 1$. Butun yechimlar $-1, 0, 1, 3$.",
+ "c": "len([m for m in range(-100, 4) if (m*m - 1)*sqrt(3 - m) <= 0]) == 4"},
+{"t": "mc", "q": "Rasmda $y = \\log_2(x + a) + b$ funksiya grafigi tasvirlangan: asimptotasi $x = -1$, grafik $(0; 1)$ va $(1; 2)$ nuqtalardan o'tadi. $a + b$ ni toping.", "fig": f20(), "o": ["$2$", "$0$", "$1$", "$3$"], "a": "A",
+ "s": "$a = 1$; $\\log_2 1 + b = 1$, $b = 1$. Tekshiruv: $\\log_2 2 + 1 = 2$. $a + b = 2$.", "c": "close(log(0 + 1, 2) + 1, 1) and close(log(1 + 1, 2) + 1, 2) and close(log(3 + 1, 2) + 1, 3)"},
+{"t": "mc", "q": "$x > 0$ da $f(x) = \\dfrac{x}{x^2 + 9}$ funksiyaning eng katta qiymatini toping.", "o": ["$\\dfrac13$", "$\\dfrac16$", "$\\dfrac19$", "$\\dfrac1{18}$"], "a": "B",
+ "s": "$x^2 + 9 \\ge 6x$, demak $f(x) \\le \\dfrac16$; $x = 3$ da tenglik.", "c": "sp.maximum(x/(x**2 + 9), x, sp.Interval.open(0, oo)) == R(1,6)"},
+{"t": "mc", "q": "$f(x) = \\dfrac{x^2 + 1}{x - 1}$ bo'lsa, $f'(3)$ ni toping.", "o": ["$2$", "$\\dfrac54$", "$\\dfrac12$", "$-\\dfrac12$"], "a": "C",
+ "s": "$f'(x) = \\dfrac{2x(x - 1) - (x^2 + 1)}{(x - 1)^2}$, $f'(3) = \\dfrac{12 - 10}{4} = \\dfrac12$.", "c": "diff((x**2 + 1)/(x - 1), x).subs(x, 3) == R(1,2)"},
+{"t": "mc", "q": "Hisoblang: $\\displaystyle\\int_0^1 x\\sqrt{1 - x^2}\\,dx$.", "o": ["$\\dfrac12$", "$\\dfrac23$", "$\\dfrac\\pi4$", "$\\dfrac13$"], "a": "D",
+ "s": "$t = 1 - x^2$: $\\dfrac12\\displaystyle\\int_0^1 \\sqrt t\\,dt = \\dfrac12 \\cdot \\dfrac23 = \\dfrac13$.", "c": "integrate(x*sqrt(1 - x**2), (x, 0, 1)) == R(1,3)"},
+{"t": "mc", "q": "Radiuslari $1$ ga teng uchta aylana juft-jufti bilan tashqi urinadi. Ularning orasidagi bo'shliqda uchalasiga ham tashqi urinadigan aylana radiusini toping.", "o": ["$\\dfrac{2\\sqrt3}{3} - 1$", "$\\sqrt3 - 1$", "$\\dfrac13$", "$2 - \\sqrt3$"], "a": "A",
+ "s": "Markazlar tomoni $2$ ga teng muntazam uchburchak uchlarida; uning markazigacha masofa $\\dfrac{2}{\\sqrt3}$. $r = \\dfrac{2}{\\sqrt3} - 1 = \\dfrac{2\\sqrt3}3 - 1$.",
+ "c": "simplify(Triangle(Point(0,0), Point(2,0), Point(1, sqrt(3))).circumradius - 1 - (2*sqrt(3)/3 - 1)) == 0"},
+{"t": "mc", "q": "Aylana ichida $AB$ va $CD$ vatarlar $P$ nuqtada kesishadi. $AC$ yoy $80^\\circ$, $BD$ yoy $40^\\circ$ (burchakka ichki tomondan tiralgan yoylar). $\\angle APC$ ni toping.", "o": ["$40^\\circ$", "$60^\\circ$", "$120^\\circ$", "$80^\\circ$"], "a": "B",
+ "s": "Kesishuvchi vatarlar orasidagi burchak tiralgan yoylar yig'indisining yarmi: $\\dfrac{80^\\circ + 40^\\circ}2 = 60^\\circ$.", "c": "(80 + 40)//2 == 60"},
+{"t": "mc", "q": "$ABCD$ trapetsiyada $AD = 12$, $BC = 6$ — asoslar, diagonallar $O$ nuqtada kesishadi, $BOC$ uchburchak yuzi $8$. Trapetsiya yuzini toping.", "o": ["$64$", "$48$", "$72$", "$54$"], "a": "C",
+ "s": "$k = 2$: $S_{AOD} = 32$, $S_{AOB} = S_{COD} = 16$; jami $8 + 32 + 16 + 16 = 72$.",
+ "c": "(lambda O: abs(Triangle(Point(4,8), O, Point(10,8)).area) == 8 and abs(Polygon(Point(0,0), Point(12,0), Point(10,8), Point(4,8)).area) == 72)(Line(Point(0,0), Point(10,8)).intersection(Line(Point(12,0), Point(4,8)))[0])"},
+{"t": "mc", "q": "Radiusi $5$ bo'lgan aylanaga asoslari $6$ va $8$ bo'lgan teng yonli trapetsiya ichki chizilgan, markaz asoslar orasida joylashgan. Trapetsiya yuzini toping.", "o": ["$7$", "$14$", "$98$", "$49$"], "a": "D",
+ "s": "Markazdan asoslargacha: $\\sqrt{25 - 9} = 4$ va $\\sqrt{25 - 16} = 3$; balandlik $7$. $S = \\dfrac{6 + 8}2 \\cdot 7 = 49$.", "c": "abs(Polygon(Point(-4,-3), Point(4,-3), Point(3,4), Point(-3,4)).area) == 49 and Point(3,4).distance(Point(0,0)) == 5 and Point(4,-3).distance(Point(0,0)) == 5"},
+{"t": "mc", "q": "Muntazam oltiburchakning yuzi $54\\sqrt3$. Uning katta diagonalini toping.", "o": ["$12$", "$6\\sqrt3$", "$6$", "$18$"], "a": "A",
+ "s": "$\\dfrac{3\\sqrt3}{2}a^2 = 54\\sqrt3$, $a = 6$; katta diagonal $2a = 12$.", "c": "[v for v in solve(3*sqrt(3)/2*t**2 - 54*sqrt(3), t) if v > 0] == [6]"},
+{"t": "mc", "q": "Rasmda $y = e^x$, $y = 0$, $x = 0$ va $x = \\ln 3$ chiziqlar bilan chegaralangan soha shtrixlangan. Uning yuzini toping.", "fig": f29(), "o": ["$3$", "$2$", "$\\ln 3$", "$e$"], "a": "B",
+ "s": "$\\displaystyle\\int_0^{\\ln 3} e^x\\,dx = 3 - 1 = 2$.", "c": "integrate(exp(x), (x, 0, log(3))) == 2"},
+{"t": "mc", "q": "Tekislikdan $6$ masofadagi nuqtadan tekislikka uzunligi $12$ ga teng og'ma o'tkazilgan. Og'maning tekislikdagi proyeksiyasini toping.", "o": ["$6$", "$12$", "$6\\sqrt3$", "$6\\sqrt2$"], "a": "C",
+ "s": "$\\sqrt{144 - 36} = 6\\sqrt3$.", "c": "sqrt(144 - 36) == 6*sqrt(3)"},
+{"t": "mc", "q": "$A = \\{x \\in \\mathbb Z \\mid |x| \\le 3\\}$, $B = \\{x \\in \\mathbb Z \\mid x^2 \\ge 4\\}$. $A \\setminus B$ to'plam necha elementdan iborat?", "o": ["$4$", "$7$", "$2$", "$3$"], "a": "D",
+ "s": "$A = \\{-3; \\dots; 3\\}$; $B$ dan tashqaridagilar $\\{-1; 0; 1\\}$ — $3$ ta.", "c": "len({m for m in range(-3, 4)} - {m for m in range(-10, 11) if m*m >= 4}) == 3"},
+{"t": "mc", "q": "\"MATEMATIKA\" so'zidagi harflarning o'rnini almashtirib nechta turli \"so'z\" (harflar ketma-ketligi) hosil qilish mumkin?", "o": ["$151\\,200$", "$302\\,400$", "$75\\,600$", "$3\\,628\\,800$"], "a": "A",
+ "s": "$10$ ta harf: M — $2$, A — $3$, T — $2$, E, I, K — bittadan. $\\dfrac{10!}{2! \\cdot 3! \\cdot 2!} = 151\\,200$.", "c": "factorial(10)/(factorial(2)*factorial(3)*factorial(2)) == 151200"},
+{"t": "match", "stem": "Topshiriqlar (33–35) va javob variantlarini (A–F) o'zaro moslashtiring. Konusning asos radiusi $5$, balandligi $12$.",
+ "o": ["$13$", "$65\\pi$", "$100\\pi$", "$90\\pi$", "$300\\pi$", "$17$"],
+ "qs": [
+  {"q": "Konus yasovchisini toping.", "a": "A", "s": "$\\sqrt{25 + 144} = 13$.", "c": "sqrt(25 + 144) == 13"},
+  {"q": "Konusning yon sirti yuzini toping.", "a": "B", "s": "$\\pi \\cdot 5 \\cdot 13 = 65\\pi$.", "c": "pi*5*13 == 65*pi"},
+  {"q": "Konus hajmini toping.", "a": "C", "s": "$\\dfrac13\\pi \\cdot 25 \\cdot 12 = 100\\pi$.", "c": "R(1,3)*pi*25*12 == 100*pi"},
+ ]},
+{"t": "open", "q": "$\\dfrac1x + \\dfrac1y = \\dfrac14$ tenglamaning natural sonlardagi yechimlari $(x; y)$ qaraladi.",
+ "pa": ("a) Yechimlar juftlari nechta?", "$5$", "5"),
+ "pb": ("b) $x + y$ ning eng katta qiymatini toping.", "$25$", "25"),
+ "s": "$(x - 4)(y - 4) = 16$; $16$ ning natural bo'luvchilari $1, 2, 4, 8, 16$ — a) $5$ ta juft. b) $(5; 20)$ yoki $(20; 5)$: $25$.",
+ "c": "(lambda S: len(S) == 5 and max(p + q for p, q in S) == 25)([(p, q) for p in range(1, 60) for q in range(1, 60) if R(1, p) + R(1, q) == R(1, 4)])"},
+{"t": "open", "q": "$\\cos x + \\cos 3x = 0$ tenglama berilgan.",
+ "pa": ("a) Tenglamaning $[0; \\pi]$ oraliqdagi ildizlari nechta?", "$3$", "3"),
+ "pb": ("b) Shu ildizlar yig'indisini toping.", "$\\dfrac{3\\pi}{2}$", "3*pi/2"),
+ "s": "$2\\cos 2x\\cos x = 0$. $\\cos 2x = 0$: $\\dfrac\\pi4, \\dfrac{3\\pi}4$; $\\cos x = 0$: $\\dfrac\\pi2$. a) $3$. b) $\\dfrac{3\\pi}2$.",
+ "c": "len(roots_in(cos(x) + cos(3*x), 0, pi)) == 3 and close(sum(roots_in(cos(x) + cos(3*x), 0, pi)), 3*pi/2)"},
+{"t": "open", "q": "Barcha haqiqiy $x$ uchun $f(2x + 1) = 4x^2 + 2x$ bo'lgan $f$ funksiya berilgan.",
+ "pa": ("a) $f(3)$ ni toping.", "$6$", "6"),
+ "pb": ("b) $f(x) = 2$ tenglama ildizlari yig'indisini toping.", "$1$", "1"),
+ "s": "$u = 2x + 1$: $f(u) = (u - 1)^2 + (u - 1) = u^2 - u$. a) $9 - 3 = 6$. b) $x^2 - x - 2 = 0$, yig'indi $1$.",
+ "c": "(lambda f: expand(f(2*x + 1) - (4*x**2 + 2*x)) == 0 and f(3) == 6 and sum(solve(f(x) - 2, x)) == 1)(lambda u: u**2 - u)"},
+{"t": "open", "q": "$(0; -3)$ nuqtadan $y = x^2 + 1$ parabolaga ikkita urinma o'tkazilgan.",
+ "pa": ("a) Urinish nuqtalaridan birining musbat abssissasini toping.", "$2$", "2"),
+ "pb": ("b) Urinmalar orasidagi burchak tangensini toping.", "$\\dfrac{8}{15}$", "R(8,15)"),
+ "s": "Urinma $y = 2x_0x - x_0^2 + 1$; $(0; -3)$: $x_0^2 = 4$. a) $2$. b) Koeffitsiyentlar $\\pm4$: $\\operatorname{tg}\\varphi = \\left|\\dfrac{4 - (-4)}{1 - 16}\\right| = \\dfrac8{15}$.",
+ "c": "sorted(solve(-x**2 + 1 + 3, x)) == [-2, 2] and abs(R(4 - (-4), 1 + 4*(-4))) == R(8,15)"},
+{"t": "open", "q": "Rasmda $y = \\dfrac1x$, $y = 0$, $x = 1$ va $x = e$ chiziqlar bilan chegaralangan soha shtrixlangan.", "fig": f40(),
+ "pa": ("a) Soha yuzini toping.", "$1$", "1"),
+ "pb": ("b) Sohani $Ox$ o'qi atrofida aylantirishdan hosil bo'lgan jism hajmini toping.", "$\\pi - \\dfrac{\\pi}{e}$", "pi - pi/E"),
+ "s": "a) $\\displaystyle\\int_1^e \\dfrac{dx}x = 1$. b) $\\pi\\displaystyle\\int_1^e \\dfrac{dx}{x^2} = \\pi\\left(1 - \\dfrac1e\\right)$.",
+ "c": "integrate(1/x, (x, 1, E)) == 1 and simplify(pi*integrate(1/x**2, (x, 1, E)) - (pi - pi/E)) == 0"},
+{"t": "open", "q": "Uchburchakning tomonlari $7$, $8$ va $13$.",
+ "pa": ("a) Uchburchakning eng katta burchagini gradusda toping.", "$120$", "120"),
+ "pb": ("b) Uchburchak yuzini toping.", "$14\\sqrt3$", "14*sqrt(3)"),
+ "s": "a) $\\cos\\gamma = \\dfrac{49 + 64 - 169}{112} = -\\dfrac12$, $\\gamma = 120^\\circ$. b) $\\dfrac12 \\cdot 7 \\cdot 8 \\cdot \\dfrac{\\sqrt3}2 = 14\\sqrt3$.",
+ "c": "R(49 + 64 - 169, 112) == R(-1,2) and simplify(28*sin(120*deg) - 14*sqrt(3)) == 0"},
+{"t": "open", "q": "To'g'ri burchakli uchburchakda to'g'ri burchak uchidan tushirilgan balandlik gipotenuzani $4$ va $9$ ga teng kesmalarga ajratadi.",
+ "pa": ("a) Uchburchak yuzini toping.", "$39$", "39"),
+ "pb": ("b) Kichik katetni toping.", "$2\\sqrt{13}$", "2*sqrt(13)"),
+ "s": "Balandlik $\\sqrt{4 \\cdot 9} = 6$. a) $\\dfrac{13 \\cdot 6}2 = 39$. b) $\\sqrt{4 \\cdot 13} = 2\\sqrt{13}$.",
+ "c": "abs(Triangle(Point(-4,0), Point(9,0), Point(0,6)).area) == 39 and Point(-4,0).distance(Point(0,6)) == 2*sqrt(13) and (Point(-4,0) - Point(0,6)).dot(Point(9,0) - Point(0,6)) == 0"},
+{"t": "open", "q": "Radiusi $6$ bo'lgan aylanaga $P$ nuqtadan o'tkazilgan ikki urinma orasidagi burchak $60^\\circ$, $O$ — markaz.",
+ "pa": ("a) $OP$ ni toping.", "$12$", "12"),
+ "pb": ("b) $P$, ikki urinish nuqtasi va $O$ hosil qilgan to'rtburchak yuzini toping.", "$36\\sqrt3$", "36*sqrt(3)"),
+ "s": "a) $OP = \\dfrac{6}{\\sin 30^\\circ} = 12$. b) Urinma $6\\sqrt3$; to'rtburchak ikkita to'g'ri burchakli uchburchak: $2 \\cdot \\dfrac12 \\cdot 6 \\cdot 6\\sqrt3 = 36\\sqrt3$.",
+ "c": "6/sin(30*deg) == 12 and 6*sqrt(144 - 36) == 36*sqrt(3)"},
+{"t": "open", "q": "Barcha qirralari $6$ ga teng muntazam uchburchakli piramida (tetraedr) berilgan.",
+ "pa": ("a) Ichki chizilgan shar radiusini toping.", "$\\dfrac{\\sqrt6}{2}$", "sqrt(6)/2"),
+ "pb": ("b) Tashqi chizilgan shar radiusini toping.", "$\\dfrac{3\\sqrt6}{2}$", "3*sqrt(6)/2"),
+ "s": "Balandlik $h = 2\\sqrt6$; muntazam tetraedrda $r = \\dfrac h4 = \\dfrac{\\sqrt6}2$, $R = \\dfrac{3h}4 = \\dfrac{3\\sqrt6}2$.",
+ "c": "(lambda S, A: simplify(S.distance(A) - 3*sqrt(6)/2) == 0 and simplify(S.z - sqrt(6)/2) == 0)(sp.Point3D(3, sqrt(3), sqrt(6)/2), sp.Point3D(0,0,0)) and simplify(sp.Point3D(3, sqrt(3), sqrt(6)/2).distance(sp.Point3D(3, sqrt(3), 2*sqrt(6))) - 3*sqrt(6)/2) == 0"},
+{"t": "open", "q": "Yasovchisi $3\\sqrt3$ ga teng konuslar orasidan hajmi eng kattasi izlanmoqda.",
+ "pa": ("a) Shu konusning balandligini toping.", "$3$", "3"),
+ "pb": ("b) Eng katta hajmni toping.", "$18\\pi$", "18*pi"),
+ "s": "$r^2 = 27 - h^2$, $V = \\dfrac\\pi3(27 - h^2)h$, $V' = \\dfrac\\pi3(27 - 3h^2) = 0$: $h = 3$. a) $3$. b) $r^2 = 18$, $V = \\dfrac\\pi3 \\cdot 18 \\cdot 3 = 18\\pi$.",
+ "c": "[v for v in solve(diff(pi/3*(27 - x**2)*x, x), x) if v > 0] == [3] and (pi/3*(27 - x**2)*x).subs(x, 3) == 18*pi"},
+]}
