@@ -1617,6 +1617,7 @@ html[data-theme="dark"] .pm-pop { background: #17191F; border: 1px solid var(--r
 @media (max-width: 960px) and (min-width: 861px) { html[data-theme="dark"] .shell .us-mobile-btn { background: none; color: #B0B3B9; } }
 html[data-theme="dark"] :root[data-theme="dark"] .hdr-link.active { color: #8EA9FF; }
 html[data-theme="dark"] .shell .side-link, html[data-theme="dark"] .shell .side-link.active { box-shadow: none; }
+html[data-theme="dark"] .hl::before { background: radial-gradient(closest-side, rgba(255,255,255,.22), transparent); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
