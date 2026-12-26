@@ -45,6 +45,16 @@ function recommendSat(tests, today) {
   return { picks, bands: {}, level: null };
 }
 
+
+// Sana: o'zbek tilida brauzerlarda ko'pincha ma'lumot yo'q, shuning uchun o'zimiz yozamiz
+const UZ_DAYS = ["yakshanba", "dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba"];
+const UZ_MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+const today = (lang, locale) => {
+  const d = new Date();
+  if (lang === "uz") return `${UZ_DAYS[d.getDay()]}, ${d.getDate()}-${UZ_MONTHS[d.getMonth()]}`;
+  return new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(d);
+};
+
 export default function Dashboard() {
   return useWorkspace() === "msmath" ? <MsDashboard /> : <MainDashboard />;
 }
@@ -92,7 +102,7 @@ function MainDashboard() {
   const hello = t(h < 12 ? "db.morning" : h < 18 ? "db.afternoon" : "db.evening", { name: profile.first_name || (profile.full_name || "").split(" ")[0] || "" });
   const planDone = (sum.daily_done_today ? 1 : 0) + rec.picks.filter((x) => x.done).length;
   const planTotal = Math.max(1, 1 + rec.picks.length);
-  const date = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  const date = today(lang, locale);
 
   return (
     <div className="db">
@@ -338,7 +348,7 @@ function BoardCard({ board, me }) {
 
 // Milliy sertifikat · Matematika: salomlashish, keyingi mavzu, boblar bo'yicha natija, faollik va reyting
 function MsDashboard() {
-  const { t, locale } = useI18n();
+  const { t, lang, locale } = useI18n();
   const { session, profile } = useAuth();
   const [sum, setSum] = useState(null);
   const [board, setBoard] = useState([]);
@@ -355,7 +365,7 @@ function MsDashboard() {
 
   const h = new Date().getHours();
   const hello = t(h < 12 ? "db.morning" : h < 18 ? "db.afternoon" : "db.evening", { name: profile.first_name || (profile.full_name || "").split(" ")[0] || "" });
-  const date = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  const date = today(lang, locale);
   const all = flatTopics(index);
   const done = all.filter((x) => passed(prog[x.code])).length;
   const next = all.find((x) => !passed(prog[x.code]));
@@ -387,16 +397,6 @@ function MsDashboard() {
               <span>{t("msm.done", { a: done, b: all.length })}</span>
             </div>
           </section>
-          <Link to="/daily" className={`card msm-mockcard mdl-card ${sum.msm_daily_done_today ? "done" : ""}`}>
-            <span className="msm-mockic" aria-hidden="true">{sum.msm_daily_done_today ? "✓" : "10"}</span>
-            <span><b>{t("db.mdl")}</b><small>{sum.msm_daily_done_today ? t("db.mdlDone") : t("db.mdlSub")}</small></span>
-            <span className="msm-next-go" aria-hidden="true">›</span>
-          </Link>
-          <Link to="/mock" className="card msm-mockcard">
-            <span className="msm-mockic" aria-hidden="true">45</span>
-            <span><b>{t("db.msmMock")}</b><small>{t("db.msmMockSub")}</small></span>
-            <span className="msm-next-go" aria-hidden="true">›</span>
-          </Link>
           <section className="card msm-chgrid">
             <h2>{t("msm.progress")}</h2>
             <ul>

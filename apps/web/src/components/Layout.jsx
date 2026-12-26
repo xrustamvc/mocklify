@@ -17,7 +17,31 @@ export const GemIcon = (p) => (
   </svg>
 );
 
-// Ilovaning umumiy ko'rinishi: yuqori menyu (noutbuk) va pastki menyu (telefon)
+const WS_NAME = { ielts: "IELTS", cefr: "CEFR", sat: "Digital SAT", msmath: "Milliy sertifikat" };
+const SIDE_KEY = "mocklify.side";
+const HomeIcon = () => (<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z" /></svg>);
+const PanelIcon = () => (<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M9.5 4.5v15" /></svg>);
+
+// Ish maydoniga qarab chap panel bo'limlari: [manzil, matn kaliti, belgi]
+function navGroups(ws, t) {
+  const community = [["/explore/leaderboard", "nav.leaderboard", "leaderboard"], ["/explore/shop", "nav.shop", "shop"]];
+  if (ws === "msmath") return [
+    [null, [["/dashboard", "nav.dashboard", "home"], ["/topics", "msm.nav.topics", "practice"], ["/daily", "mdl.nav", "daily"], ["/mock", "msm.nav.mock", "mock"]]],
+    ["nav.g.community", community],
+  ];
+  if (ws === "sat") return [
+    [null, [["/dashboard", "nav.dashboard", "home"], ["/practice", "nav.section", "practice"], ["/mock", "nav.mock", "mock"], ["/daily", "sd.nav", "daily"]]],
+    ["nav.g.tools", [["/vocab#translate", "sat.nav.tr", "vocab"]]],
+    ["nav.g.community", community],
+  ];
+  return [
+    [null, [["/dashboard", "nav.dashboard", "home"], ["/practice", "nav.section", "practice"], ["/mock", "nav.mock", "mock"], ["/daily", "nav.daily", "daily"]]],
+    ["nav.g.tools", [["/explore/ai-talk", "AI Talk", "aiTalk"], ["/explore/shadowing", "Shadowing", "shadowing"], ["/explore/speaking", "Speaking Online", "speaking"], ["/explore/games", "nav.games", "games"], ["/vocab", "nav.vocab", "vocab"]]],
+    ["nav.g.community", community],
+  ];
+}
+
+// Ilova qobig'i: chap panel (yig'iladi), tepada qidiruv va profil; telefonda pastki menyu
 export default function Layout() {
   const { t } = useI18n();
   const { profile } = useAuth();
@@ -28,6 +52,8 @@ export default function Layout() {
   const msm = ws === "msmath";
   const wide = sat || msm;
   const inPractice = loc.pathname.startsWith("/practice") || loc.pathname.startsWith("/mock");
+  const [folded, setFolded] = useState(() => { try { return localStorage.getItem(SIDE_KEY) === "1"; } catch { return false; } });
+  const fold = () => setFolded((f) => { try { localStorage.setItem(SIDE_KEY, f ? "0" : "1"); } catch { /* yo'q */ } return !f; });
 
   useEffect(() => setSheet(false), [loc.pathname]);
   // Til: qurilmada tanlangan bo'lsa profilga yozamiz, bo'lmasa profildagi tilni olamiz
@@ -39,52 +65,62 @@ export default function Layout() {
   }, [profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className={`shell ${wide ? "no-side" : ""}`}>
-      <header className="hdr">
-        <div className="hdr-in">
-          <Link to="/dashboard" className="hdr-logo" aria-label="Mocklify">
-            <img src="/logo.svg" alt="" width="30" height="30" />
-            <span>Mocklify</span>
+    <div className={`shell${wide ? " wide" : ""}${folded ? " folded" : ""}`}>
+      <aside className="side" aria-label="Main">
+        <div className="side-top">
+          <Link to="/dashboard" className="side-brand" aria-label="Mocklify">
+            <img src="/logo.svg" alt="" width="28" height="28" /><span>Mocklify</span>
           </Link>
-          <nav className="hdr-nav" aria-label="Main">
-            {msm ? (
-              <>
-                <NavLink to="/topics" className="hdr-link">{t("msm.nav.topics")}</NavLink>
-                <NavLink to="/daily" className="hdr-link">{t("mdl.nav")}</NavLink>
-                <NavLink to="/mock" className="hdr-link">{t("msm.nav.mock")}</NavLink>
-                <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
-                <NavLink to="/explore/leaderboard" className="hdr-link">{t("nav.leaderboard")}</NavLink>
-                <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
-              </>
-            ) : (
-              <>
-                <PracticeMenu active={inPractice} />
-                <NavLink to="/daily" className="hdr-link">{sat ? t("sd.nav") : t("nav.daily")}</NavLink>
-                <NavLink to="/explore/shop" className="hdr-link">{t("nav.shop")}</NavLink>
-                <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
-                {sat && <NavLink to="/explore/leaderboard" className="hdr-link">{t("nav.leaderboard")}</NavLink>}
-                {sat && <NavLink to="/vocab" className="hdr-link">{t("sat.nav.tr")}</NavLink>}
-              </>
-            )}
-          </nav>
-          <UserSearch />
-          <div className="hdr-right">
-            <Stats profile={profile} />
-            <MoreMenu profile={profile} />
-            <BuddyGreeter />
-          </div>
+          <button type="button" className="side-fold" onClick={fold} aria-pressed={folded} aria-label={t(folded ? "nav.expand" : "nav.collapse")} data-tip={t(folded ? "nav.expand" : "nav.collapse")}>
+            <PanelIcon />
+          </button>
         </div>
-      </header>
+        <Link to="/profile#ws" className="side-ws" data-tip={t("ws.title")}>
+          <span className="side-ws-dot" aria-hidden="true">{(WS_NAME[ws] || "M")[0]}</span>
+          <span className="side-ws-txt"><small>{t("ws.short")}</small><b>{WS_NAME[ws] || "IELTS"}</b></span>
+          <svg className="side-ws-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m8 10 4-4 4 4M8 14l4 4 4-4" /></svg>
+        </Link>
+        <nav className="side-nav">
+          {navGroups(ws, t).map(([title, items], gi) => (
+            <div key={gi} className="side-group">
+              {title && <p className="side-label">{t(title)}</p>}
+              {items.map(([to, label, icon]) => {
+                const Icon = icon === "home" ? HomeIcon : Icons[icon];
+                return (
+                  <NavLink key={to} to={to} end={to === "/dashboard"} className={({ isActive }) => `side-link${isActive && !to.includes("#") ? " active" : ""}`} data-tip={t(label)}>
+                    <Icon /><span>{t(label)}</span>
+                  </NavLink>
+                );
+              })}
+            </div>
+          ))}
+        </nav>
+        <NavLink to="/profile" className="side-link side-profile" data-tip={t("nav.profile")}>
+          <Avatar user={profile} size={28} /><span>{profile?.full_name || t("nav.profile")}</span>
+        </NavLink>
+      </aside>
 
       <div className="body">
-        {!wide && <SideNav />}
+        <header className="hdr">
+          <div className="hdr-in">
+            <Link to="/dashboard" className="hdr-logo" aria-label="Mocklify">
+              <img src="/logo.svg" alt="" width="26" height="26" /><span>Mocklify</span>
+            </Link>
+            <UserSearch />
+            <div className="hdr-right">
+              <Stats profile={profile} />
+              <BuddyGreeter />
+              <MoreMenu profile={profile} />
+            </div>
+          </div>
+        </header>
         <main className="content">
           <Outlet />
         </main>
       </div>
 
       <nav className="bnav" aria-label="Main">
-        <NavLink to="/dashboard" className="bnav-link"><Icons.explore /><span>{t("nav.home")}</span></NavLink>
+        <NavLink to="/dashboard" className="bnav-link"><HomeIcon /><span>{t("nav.home")}</span></NavLink>
         {msm ? (
           <>
             <NavLink to="/topics" className="bnav-link"><Icons.practice /><span>{t("msm.nav.topics")}</span></NavLink>
@@ -99,7 +135,6 @@ export default function Layout() {
             <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("nav.dailyShort")}</span></NavLink>
           </>
         )}
-        {/* Matematikada pastki menyuda joy Daily'ga berildi; Do'kon "Ko'proq" ichida */}
         {!msm && <NavLink to="/explore/shop" className="bnav-link"><Icons.shop /><span>{t("nav.shop")}</span></NavLink>}
         <button className="bnav-link" onClick={() => setSheet("more")}><Icons.explore /><span>{t("nav.more")}</span></button>
       </nav>
@@ -146,23 +181,13 @@ function SideLinks({ withProfile }) {
     </nav>
   );
 }
-function SideNav() {
-  const { t } = useI18n();
-  return (
-    <aside className="side">
-      <SideLinks />
-      <NavLink to="/profile" className="side-link side-profile"><Icons.profile /><span>{t("nav.profile")}</span></NavLink>
-    </aside>
-  );
-}
-
 function Stats({ profile }) {
   const { t } = useI18n();
   return (
     <div className="hdr-stats">
-      <span className="pill flame" title={t("stat.streak")}><Icons.flame /> {profile?.streak_days ?? 0}</span>
-      <span className="pill xp" title={t("stat.xp")}><Icons.bolt /> {profile?.xp ?? 0}</span>
-      <span className="pill gem" title={t("stat.gems")}><GemIcon /> {profile?.gems ?? 0}</span>
+      <span className="stat flame" title={t("stat.streak")}><Icons.flame /><b>{profile?.streak_days ?? 0}</b></span>
+      <span className="stat xp" title={t("stat.xp")}><Icons.bolt /><b>{profile?.xp ?? 0}</b></span>
+      <span className="stat gem" title={t("stat.gems")}><GemIcon /><b>{profile?.gems ?? 0}</b></span>
     </div>
   );
 }
@@ -179,27 +204,6 @@ function PracticeOptions() {
         <span className="pm-ico mock"><Icons.mock /></span>
         <span><b>{t("nav.mock")}</b><small>{t("nav.mock.text")}</small></span>
       </Link>
-    </div>
-  );
-}
-
-// Practice ustiga borilganda ikkiga ajraladi: Section Practice va Full Mock
-function PracticeMenu({ active }) {
-  const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const timer = useRef(null);
-  const loc = useLocation();
-  useEffect(() => setOpen(false), [loc.pathname]);
-  const show = () => { clearTimeout(timer.current); setOpen(true); };
-  const hide = () => { timer.current = setTimeout(() => setOpen(false), 120); };
-  return (
-    <div className="pm" onMouseEnter={show} onMouseLeave={hide}
-         onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
-      <button className={`hdr-link ${active ? "active" : ""}`} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
-        {t("nav.practice")}
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-      </button>
-      {open && <div className="pm-pop" onFocus={show} onBlur={hide}><PracticeOptions /></div>}
     </div>
   );
 }

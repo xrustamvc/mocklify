@@ -1,5 +1,5 @@
 // Profilda: qaysi imtihonga tayyorlanish (Section Practice va Full Mock shunga qarab o'zgaradi)
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { setWorkspace, useWorkspace } from "../lib/workspace";
@@ -16,6 +16,8 @@ export function WorkspaceSwitch() {
   const { refreshProfile } = useAuth();
   const ws = useWorkspace();
   const [busy, setBusy] = useState(null);
+  const box = useRef(null);
+  useEffect(() => { if (window.location.hash === "#ws") box.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, []);
   const pick = async (id) => {
     if (id === ws || busy) return;
     setBusy(id);
@@ -23,7 +25,7 @@ export function WorkspaceSwitch() {
     setBusy(null);
   };
   return (
-    <section className="ws-box" aria-labelledby="ws-title">
+    <section className="ws-box" id="ws" ref={box} aria-labelledby="ws-title">
       <div className="ws-head">
         <h2 id="ws-title">{t("ws.title")}</h2>
         <p>{t("ws.sub")}</p>
