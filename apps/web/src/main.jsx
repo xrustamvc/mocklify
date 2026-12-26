@@ -12,9 +12,10 @@ import ResetPassword from "./pages/ResetPassword";
 import Vocabulary from "./pages/Vocabulary";
 import DailyEnglish from "./pages/DailyEnglish";
 import SatDaily from "./pages/SatDaily";
+import MsmDaily from "./pages/MsmDaily";
 import { TopicsList, TopicPage } from "./pages/Topics";
 import { useWorkspace } from "./lib/workspace";
-function DailyRoute() { return useWorkspace() === "sat" ? <SatDaily /> : <DailyEnglish />; }
+function DailyRoute() { const ws = useWorkspace(); return ws === "sat" ? <SatDaily /> : ws === "msmath" ? <MsmDaily /> : <DailyEnglish />; }
 import Lesson from "./pages/Lesson";
 import { Explore, ExploreFeature, FullMock } from "./pages/Simple";
 import { MsmMockPlayer, MsmMockReview } from "./pages/MsmMock";

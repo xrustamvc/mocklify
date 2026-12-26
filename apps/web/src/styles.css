@@ -3309,6 +3309,10 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 .msm-mockcard { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
 .msm-mockcard small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
 .msm-mockic { width: 46px; height: 46px; border-radius: 12px; background: #1E3A8A; color: #fff; font-weight: 800; font-size: 17px; display: grid; place-items: center; }
+.mdl-card .msm-mockic { background: #B45309; }
+.mdl-card.done .msm-mockic { background: #15803D; font-size: 20px; }
+.mdl-open { margin: 6px 0 4px; }
+.mdl-open .mmk-val { margin: 6px 2px 0; }
 .mmk-format { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
 .mmk-format li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.45; }
 .mmk-format b { display: block; font-size: 17px; color: #1E3A8A; }

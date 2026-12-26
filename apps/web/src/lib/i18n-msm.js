@@ -37,6 +37,15 @@ const EN = {
   "mmk.note": "Every test question and every part of a written task counts as one point (55 in total). The real exam is scored with the Rasch model, so your certificate score may differ.",
   "mmk.analysis": "Review", "mmk.onlyWrong": "Show only mistakes", "mmk.right": "Correct", "mmk.wrong": "Wrong", "mmk.half": "Partly correct",
   "mmk.yours": "Your answer", "mmk.correct": "Correct answer", "mmk.skipped": "No answer given.", "mmk.solution": "Solution", "mmk.notFound": "Result not found.",
+
+  "mdl.nav": "Daily Math", "mdl.title": "Daily Math", "mdl.sub": "Ten exam-level questions a day, new every day and matched to your level.",
+  "mdl.introText": "Answer each question and check it right away. You'll see the correct answer and a worked solution before moving on. For written answers type a number or an expression, for example 7√3/3 or 3π/2.",
+  "mdl.questions": "questions", "mdl.areas": "exam areas", "mdl.level": "Level", "mdl.days": "Days done",
+  "mdl.yourAnswer": "Your answer", "mdl.toTopics": "Go to topics",
+  "mdl.dom.numbers": "Numbers", "mdl.dom.algebra": "Algebra", "mdl.dom.equations": "Equations and inequalities",
+  "mdl.dom.functions": "Functions", "mdl.dom.calculus": "Derivative and integral", "mdl.dom.geometry": "Geometry",
+  "mdl.dom.combinatorics": "Combinatorics and probability",
+  "db.mdl": "Daily Math", "db.mdlSub": "10 questions a day, matched to your level", "db.mdlDone": "Done for today — come back tomorrow",
 };
 const UZ = {
   "ws.msmath": "Milliy sertifikat imtihoni uchun matematika: mavzular, tushuntirishlar va mashqlar.",
@@ -76,5 +85,14 @@ const UZ = {
   "mmk.note": "Har bir test savoli va yozma topshiriqning har bir qismi bir ball (jami 55). Haqiqiy imtihon Rash modeli bilan baholanadi, shuning uchun sertifikat balli boshqacha chiqishi mumkin.",
   "mmk.analysis": "Tahlil", "mmk.onlyWrong": "Faqat xatolarni ko'rsatish", "mmk.right": "To'g'ri", "mmk.wrong": "Noto'g'ri", "mmk.half": "Qisman to'g'ri",
   "mmk.yours": "Sizning javobingiz", "mmk.correct": "To'g'ri javob", "mmk.skipped": "Javob berilmagan.", "mmk.solution": "Yechim", "mmk.notFound": "Natija topilmadi.",
+
+  "mdl.nav": "Daily Math", "mdl.title": "Daily Math", "mdl.sub": "Har kuni imtihon darajasidagi 10 ta savol: har kuni yangi va darajangizga moslashadi.",
+  "mdl.introText": "Har bir savolga javob bering va darhol tekshiring. Keyingisiga o'tishdan oldin to'g'ri javob va yechimni ko'rasiz. Yozma javobga son yoki ifoda yozing, masalan 7√3/3 yoki 3π/2.",
+  "mdl.questions": "savol", "mdl.areas": "imtihon bo'limi", "mdl.level": "Daraja", "mdl.days": "Bajarilgan kunlar",
+  "mdl.yourAnswer": "Javobingiz", "mdl.toTopics": "Mavzularga o'tish",
+  "mdl.dom.numbers": "Sonlar", "mdl.dom.algebra": "Algebra", "mdl.dom.equations": "Tenglama va tengsizliklar",
+  "mdl.dom.functions": "Funksiyalar", "mdl.dom.calculus": "Hosila va integral", "mdl.dom.geometry": "Geometriya",
+  "mdl.dom.combinatorics": "Kombinatorika va ehtimollik",
+  "db.mdl": "Daily Math", "db.mdlSub": "Har kuni 10 ta savol, darajangizga mos", "db.mdlDone": "Bugungisi bajarildi — ertaga qayting",
 };
 export const MSM = { en: EN, uz: UZ };

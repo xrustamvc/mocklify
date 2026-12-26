@@ -1,0 +1,4466 @@
+[
+{
+"code": "n1-0",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$12^{5}$ sonining natural bo'luvchilari nechta?",
+"options": [
+"$50$",
+"$66$",
+"$61$",
+"$71$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$12^{5} = 2^{10} \\cdot 3^{5}$; bo'luvchilar soni $11 \\cdot 6 = 66$."
+},
+{
+"code": "n1-1",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$18^{4}$ sonining natural bo'luvchilari nechta?",
+"options": [
+"$41$",
+"$49$",
+"$45$",
+"$32$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$18^{4} = 2^{4} \\cdot 3^{8}$; bo'luvchilar soni $5 \\cdot 9 = 45$."
+},
+{
+"code": "n1-2",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$20^{6}$ sonining natural bo'luvchilari nechta?",
+"options": [
+"$91$",
+"$85$",
+"$97$",
+"$72$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$20^{6} = 2^{12} \\cdot 5^{6}$; bo'luvchilar soni $13 \\cdot 7 = 91$."
+},
+{
+"code": "n1-3",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$45^{3}$ sonining natural bo'luvchilari nechta?",
+"options": [
+"$18$",
+"$31$",
+"$28$",
+"$25$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$45^{3} = 3^{6} \\cdot 5^{3}$; bo'luvchilar soni $7 \\cdot 4 = 28$."
+},
+{
+"code": "n1-4",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$24^{5}$ sonining natural bo'luvchilari nechta?",
+"options": [
+"$91$",
+"$101$",
+"$75$",
+"$96$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$24^{5} = 2^{15} \\cdot 3^{5}$; bo'luvchilar soni $16 \\cdot 6 = 96$."
+},
+{
+"code": "n1-5",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$28^{4}$ sonining natural bo'luvchilari nechta?",
+"options": [
+"$32$",
+"$45$",
+"$49$",
+"$41$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$28^{4} = 2^{8} \\cdot 7^{4}$; bo'luvchilar soni $9 \\cdot 5 = 45$."
+},
+{
+"code": "n1-6",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$50^{3}$ sonining natural bo'luvchilari nechta?",
+"options": [
+"$18$",
+"$31$",
+"$25$",
+"$28$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$50^{3} = 2^{3} \\cdot 5^{6}$; bo'luvchilar soni $4 \\cdot 7 = 28$."
+},
+{
+"code": "n1-7",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$36^{5}$ sonining natural bo'luvchilari nechta?",
+"options": [
+"$100$",
+"$116$",
+"$126$",
+"$121$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$36^{5} = 2^{10} \\cdot 3^{10}$; bo'luvchilar soni $11 \\cdot 11 = 121$."
+},
+{
+"code": "n2-0",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$3^{100}$ ni $7$ ga bo'lgandagi qoldiqni toping.",
+"options": [
+"$4$",
+"$3$",
+"$5$",
+"$6$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$3^{6} \\equiv 1 \\pmod{7}$, $100 = 6 \\cdot 16 + 4$, shuning uchun qoldiq $3^{4}$ ning qoldig'i, ya'ni $4$."
+},
+{
+"code": "n2-1",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$2^{50}$ ni $9$ ga bo'lgandagi qoldiqni toping.",
+"options": [
+"$6$",
+"$4$",
+"$5$",
+"$3$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$2^{6} \\equiv 1 \\pmod{9}$, $50 = 6 \\cdot 8 + 2$, shuning uchun qoldiq $2^{2}$ ning qoldig'i, ya'ni $4$."
+},
+{
+"code": "n2-2",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$5^{77}$ ni $6$ ga bo'lgandagi qoldiqni toping.",
+"options": [
+"$5$",
+"$0$",
+"$4$",
+"$1$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$5^{2} \\equiv 1 \\pmod{6}$, $77 = 2 \\cdot 38 + 1$, shuning uchun qoldiq $5^{1}$ ning qoldig'i, ya'ni $5$."
+},
+{
+"code": "n2-3",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$7^{2025}$ ni $9$ ga bo'lgandagi qoldiqni toping.",
+"options": [
+"$1$",
+"$2$",
+"$3$",
+"$0$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$7^{3} \\equiv 1 \\pmod{9}$, $2025 = 3 \\cdot 675 + 0$, shuning uchun qoldiq $7^{0}$ ning qoldig'i, ya'ni $1$."
+},
+{
+"code": "n2-4",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$4^{101}$ ni $11$ ga bo'lgandagi qoldiqni toping.",
+"options": [
+"$3$",
+"$4$",
+"$6$",
+"$5$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$4^{5} \\equiv 1 \\pmod{11}$, $101 = 5 \\cdot 20 + 1$, shuning uchun qoldiq $4^{1}$ ning qoldig'i, ya'ni $4$."
+},
+{
+"code": "n2-5",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$6^{64}$ ni $13$ ga bo'lgandagi qoldiqni toping.",
+"options": [
+"$10$",
+"$11$",
+"$9$",
+"$8$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$6^{12} \\equiv 1 \\pmod{13}$, $64 = 12 \\cdot 5 + 4$, shuning uchun qoldiq $6^{4}$ ning qoldig'i, ya'ni $9$."
+},
+{
+"code": "n2-6",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$3^{2026}$ ni $8$ ga bo'lgandagi qoldiqni toping.",
+"options": [
+"$3$",
+"$2$",
+"$1$",
+"$0$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$3^{2} \\equiv 1 \\pmod{8}$, $2026 = 2 \\cdot 1013 + 0$, shuning uchun qoldiq $3^{0}$ ning qoldig'i, ya'ni $1$."
+},
+{
+"code": "n2-7",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$2^{1000}$ ni $5$ ga bo'lgandagi qoldiqni toping.",
+"options": [
+"$3$",
+"$2$",
+"$0$",
+"$1$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$2^{4} \\equiv 1 \\pmod{5}$, $1000 = 4 \\cdot 250 + 0$, shuning uchun qoldiq $2^{0}$ ning qoldig'i, ya'ni $1$."
+},
+{
+"code": "n3-0",
+"domain": "numbers",
+"difficulty": 3,
+"question": "$40!$ soni $2^n$ ga qoldiqsiz bo'linadigan eng katta natural $n$ ni toping.",
+"options": null,
+"answer": {
+"v": 38.0,
+"t": "$38$"
+},
+"explanation": "Lejandr formulasi: $\\left[\\dfrac{40}{2}\\right] + \\left[\\dfrac{40}{4}\\right] + \\left[\\dfrac{40}{8}\\right] + \\left[\\dfrac{40}{16}\\right] + \\left[\\dfrac{40}{32}\\right] = 20 + 10 + 5 + 2 + 1 = 38$."
+},
+{
+"code": "n3-1",
+"domain": "numbers",
+"difficulty": 3,
+"question": "$60!$ soni $3^n$ ga qoldiqsiz bo'linadigan eng katta natural $n$ ni toping.",
+"options": null,
+"answer": {
+"v": 28.0,
+"t": "$28$"
+},
+"explanation": "Lejandr formulasi: $\\left[\\dfrac{60}{3}\\right] + \\left[\\dfrac{60}{9}\\right] + \\left[\\dfrac{60}{27}\\right] = 20 + 6 + 2 = 28$."
+},
+{
+"code": "n3-2",
+"domain": "numbers",
+"difficulty": 3,
+"question": "$200!$ soni $5^n$ ga qoldiqsiz bo'linadigan eng katta natural $n$ ni toping.",
+"options": null,
+"answer": {
+"v": 49.0,
+"t": "$49$"
+},
+"explanation": "Lejandr formulasi: $\\left[\\dfrac{200}{5}\\right] + \\left[\\dfrac{200}{25}\\right] + \\left[\\dfrac{200}{125}\\right] = 40 + 8 + 1 = 49$."
+},
+{
+"code": "n3-3",
+"domain": "numbers",
+"difficulty": 3,
+"question": "$75!$ soni $2^n$ ga qoldiqsiz bo'linadigan eng katta natural $n$ ni toping.",
+"options": null,
+"answer": {
+"v": 71.0,
+"t": "$71$"
+},
+"explanation": "Lejandr formulasi: $\\left[\\dfrac{75}{2}\\right] + \\left[\\dfrac{75}{4}\\right] + \\left[\\dfrac{75}{8}\\right] + \\left[\\dfrac{75}{16}\\right] + \\left[\\dfrac{75}{32}\\right] + \\left[\\dfrac{75}{64}\\right] = 37 + 18 + 9 + 4 + 2 + 1 = 71$."
+},
+{
+"code": "n3-4",
+"domain": "numbers",
+"difficulty": 3,
+"question": "$100!$ soni $3^n$ ga qoldiqsiz bo'linadigan eng katta natural $n$ ni toping.",
+"options": null,
+"answer": {
+"v": 48.0,
+"t": "$48$"
+},
+"explanation": "Lejandr formulasi: $\\left[\\dfrac{100}{3}\\right] + \\left[\\dfrac{100}{9}\\right] + \\left[\\dfrac{100}{27}\\right] + \\left[\\dfrac{100}{81}\\right] = 33 + 11 + 3 + 1 = 48$."
+},
+{
+"code": "n3-5",
+"domain": "numbers",
+"difficulty": 3,
+"question": "$100!$ soni $7^n$ ga qoldiqsiz bo'linadigan eng katta natural $n$ ni toping.",
+"options": null,
+"answer": {
+"v": 16.0,
+"t": "$16$"
+},
+"explanation": "Lejandr formulasi: $\\left[\\dfrac{100}{7}\\right] + \\left[\\dfrac{100}{49}\\right] = 14 + 2 = 16$."
+},
+{
+"code": "n3-6",
+"domain": "numbers",
+"difficulty": 3,
+"question": "$30!$ soni $2^n$ ga qoldiqsiz bo'linadigan eng katta natural $n$ ni toping.",
+"options": null,
+"answer": {
+"v": 26.0,
+"t": "$26$"
+},
+"explanation": "Lejandr formulasi: $\\left[\\dfrac{30}{2}\\right] + \\left[\\dfrac{30}{4}\\right] + \\left[\\dfrac{30}{8}\\right] + \\left[\\dfrac{30}{16}\\right] = 15 + 7 + 3 + 1 = 26$."
+},
+{
+"code": "n3-7",
+"domain": "numbers",
+"difficulty": 3,
+"question": "$130!$ soni $5^n$ ga qoldiqsiz bo'linadigan eng katta natural $n$ ni toping.",
+"options": null,
+"answer": {
+"v": 32.0,
+"t": "$32$"
+},
+"explanation": "Lejandr formulasi: $\\left[\\dfrac{130}{5}\\right] + \\left[\\dfrac{130}{25}\\right] + \\left[\\dfrac{130}{125}\\right] = 26 + 5 + 1 = 32$."
+},
+{
+"code": "n4-0",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$3^{2026}$ sonining oxirgi raqamini toping.",
+"options": [
+"$1$",
+"$3$",
+"$9$",
+"$7$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Oxirgi raqamlar davri $3, 9, 7, 1$ (uzunligi $4$); $2026$ ni $4$ ga bo'lgandagi qoldiq $2$, demak oxirgi raqam $9$."
+},
+{
+"code": "n4-1",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$7^{2025}$ sonining oxirgi raqamini toping.",
+"options": [
+"$7$",
+"$3$",
+"$1$",
+"$9$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Oxirgi raqamlar davri $7, 9, 3, 1$ (uzunligi $4$); $2025$ ni $4$ ga bo'lgandagi qoldiq $1$, demak oxirgi raqam $7$."
+},
+{
+"code": "n4-2",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$2^{2027}$ sonining oxirgi raqamini toping.",
+"options": [
+"$7$",
+"$8$",
+"$1$",
+"$3$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Oxirgi raqamlar davri $2, 4, 8, 6$ (uzunligi $4$); $2027$ ni $4$ ga bo'lgandagi qoldiq $3$, demak oxirgi raqam $8$."
+},
+{
+"code": "n4-3",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$8^{1001}$ sonining oxirgi raqamini toping.",
+"options": [
+"$3$",
+"$8$",
+"$7$",
+"$1$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Oxirgi raqamlar davri $8, 4, 2, 6$ (uzunligi $4$); $1001$ ni $4$ ga bo'lgandagi qoldiq $1$, demak oxirgi raqam $8$."
+},
+{
+"code": "n4-4",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$9^{2024}$ sonining oxirgi raqamini toping.",
+"options": [
+"$9$",
+"$7$",
+"$1$",
+"$3$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Oxirgi raqamlar davri $9, 1$ (uzunligi $2$); $2024$ ni $2$ ga bo'lgandagi qoldiq $0$, demak oxirgi raqam $1$."
+},
+{
+"code": "n4-5",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$4^{999}$ sonining oxirgi raqamini toping.",
+"options": [
+"$4$",
+"$1$",
+"$7$",
+"$3$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Oxirgi raqamlar davri $4, 6$ (uzunligi $2$); $999$ ni $2$ ga bo'lgandagi qoldiq $1$, demak oxirgi raqam $4$."
+},
+{
+"code": "n4-6",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$13^{50}$ sonining oxirgi raqamini toping.",
+"options": [
+"$3$",
+"$9$",
+"$7$",
+"$1$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Oxirgi raqamlar davri $3, 9, 7, 1$ (uzunligi $4$); $50$ ni $4$ ga bo'lgandagi qoldiq $2$, demak oxirgi raqam $9$."
+},
+{
+"code": "n4-7",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$17^{2023}$ sonining oxirgi raqamini toping.",
+"options": [
+"$3$",
+"$9$",
+"$7$",
+"$1$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Oxirgi raqamlar davri $7, 9, 3, 1$ (uzunligi $4$); $2023$ ni $4$ ga bo'lgandagi qoldiq $3$, demak oxirgi raqam $3$."
+},
+{
+"code": "n5-0",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$72$ sonining barcha natural bo'luvchilari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 195.0,
+"t": "$195$"
+},
+"explanation": "$72 = 2^{3} \\cdot 3^{2}$; yig'indi $(1 + 2 + 4 + 8) \\cdot (1 + 3 + 9) = 195$."
+},
+{
+"code": "n5-1",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$96$ sonining barcha natural bo'luvchilari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 252.0,
+"t": "$252$"
+},
+"explanation": "$96 = 2^{5} \\cdot 3$; yig'indi $(1 + 2 + 4 + 8 + 16 + 32) \\cdot (1 + 3) = 252$."
+},
+{
+"code": "n5-2",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$120$ sonining barcha natural bo'luvchilari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 360.0,
+"t": "$360$"
+},
+"explanation": "$120 = 2^{3} \\cdot 3 \\cdot 5$; yig'indi $(1 + 2 + 4 + 8) \\cdot (1 + 3) \\cdot (1 + 5) = 360$."
+},
+{
+"code": "n5-3",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$180$ sonining barcha natural bo'luvchilari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 546.0,
+"t": "$546$"
+},
+"explanation": "$180 = 2^{2} \\cdot 3^{2} \\cdot 5$; yig'indi $(1 + 2 + 4) \\cdot (1 + 3 + 9) \\cdot (1 + 5) = 546$."
+},
+{
+"code": "n5-4",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$200$ sonining barcha natural bo'luvchilari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 465.0,
+"t": "$465$"
+},
+"explanation": "$200 = 2^{3} \\cdot 5^{2}$; yig'indi $(1 + 2 + 4 + 8) \\cdot (1 + 5 + 25) = 465$."
+},
+{
+"code": "n5-5",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$84$ sonining barcha natural bo'luvchilari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 224.0,
+"t": "$224$"
+},
+"explanation": "$84 = 2^{2} \\cdot 3 \\cdot 7$; yig'indi $(1 + 2 + 4) \\cdot (1 + 3) \\cdot (1 + 7) = 224$."
+},
+{
+"code": "n5-6",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$150$ sonining barcha natural bo'luvchilari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 372.0,
+"t": "$372$"
+},
+"explanation": "$150 = 2 \\cdot 3 \\cdot 5^{2}$; yig'indi $(1 + 2) \\cdot (1 + 3) \\cdot (1 + 5 + 25) = 372$."
+},
+{
+"code": "n5-7",
+"domain": "numbers",
+"difficulty": 2,
+"question": "$108$ sonining barcha natural bo'luvchilari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 280.0,
+"t": "$280$"
+},
+"explanation": "$108 = 2^{2} \\cdot 3^{3}$; yig'indi $(1 + 2 + 4) \\cdot (1 + 3 + 9 + 27) = 280$."
+},
+{
+"code": "n6-0",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$84$ va $120$ sonlarining EKUK va EKUB lari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 852.0,
+"t": "$852$"
+},
+"explanation": "EKUB$(84; 120) = 12$, EKUK$ = \\dfrac{84 \\cdot 120}{12} = 840$; yig'indi $852$."
+},
+{
+"code": "n6-1",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$90$ va $126$ sonlarining EKUK va EKUB lari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 648.0,
+"t": "$648$"
+},
+"explanation": "EKUB$(90; 126) = 18$, EKUK$ = \\dfrac{90 \\cdot 126}{18} = 630$; yig'indi $648$."
+},
+{
+"code": "n6-2",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$72$ va $108$ sonlarining EKUK va EKUB lari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 252.0,
+"t": "$252$"
+},
+"explanation": "EKUB$(72; 108) = 36$, EKUK$ = \\dfrac{72 \\cdot 108}{36} = 216$; yig'indi $252$."
+},
+{
+"code": "n6-3",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$60$ va $135$ sonlarining EKUK va EKUB lari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 555.0,
+"t": "$555$"
+},
+"explanation": "EKUB$(60; 135) = 15$, EKUK$ = \\dfrac{60 \\cdot 135}{15} = 540$; yig'indi $555$."
+},
+{
+"code": "n6-4",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$48$ va $180$ sonlarining EKUK va EKUB lari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 732.0,
+"t": "$732$"
+},
+"explanation": "EKUB$(48; 180) = 12$, EKUK$ = \\dfrac{48 \\cdot 180}{12} = 720$; yig'indi $732$."
+},
+{
+"code": "n6-5",
+"domain": "numbers",
+"difficulty": 1,
+"question": "$150$ va $210$ sonlarining EKUK va EKUB lari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 1080.0,
+"t": "$1080$"
+},
+"explanation": "EKUB$(150; 210) = 30$, EKUK$ = \\dfrac{150 \\cdot 210}{30} = 1050$; yig'indi $1080$."
+},
+{
+"code": "a1-0",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Hisoblang: $\\dfrac{2^{23} - 2^{20}}{2^{21} + 2^{19}}$.",
+"options": [
+"$\\dfrac{7}{2}$",
+"$\\dfrac{14}{5}$",
+"$3$",
+"$\\dfrac{28}{5}$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Surat va maxrajdan $2^{19}$ ni chiqaramiz: $\\dfrac{2^{4} - 2^{1}}{2^{2} + 1} = \\dfrac{14}{5}$."
+},
+{
+"code": "a1-1",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Hisoblang: $\\dfrac{3^{17} - 3^{15}}{3^{16} + 3^{14}}$.",
+"options": [
+"$\\dfrac{12}{5}$",
+"$\\dfrac{36}{5}$",
+"$\\dfrac{5}{2}$",
+"$\\dfrac{8}{3}$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Surat va maxrajdan $3^{14}$ ni chiqaramiz: $\\dfrac{3^{3} - 3^{1}}{3^{2} + 1} = \\dfrac{12}{5}$."
+},
+{
+"code": "a1-2",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Hisoblang: $\\dfrac{5^{32} - 5^{30}}{5^{32} + 5^{28}}$.",
+"options": [
+"$1$",
+"$\\dfrac{300}{313}$",
+"$\\dfrac{24}{25}$",
+"$\\dfrac{1500}{313}$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Surat va maxrajdan $5^{28}$ ni chiqaramiz: $\\dfrac{5^{4} - 5^{2}}{5^{4} + 1} = \\dfrac{300}{313}$."
+},
+{
+"code": "a1-3",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Hisoblang: $\\dfrac{2^{41} - 2^{40}}{2^{43} + 2^{37}}$.",
+"options": [
+"$\\dfrac{1}{8}$",
+"$\\dfrac{1}{3}$",
+"$\\dfrac{8}{65}$",
+"$\\dfrac{16}{65}$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Surat va maxrajdan $2^{37}$ ni chiqaramiz: $\\dfrac{2^{4} - 2^{3}}{2^{6} + 1} = \\dfrac{8}{65}$."
+},
+{
+"code": "a1-4",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Hisoblang: $\\dfrac{3^{15} - 3^{12}}{3^{13} + 3^{11}}$.",
+"options": [
+"$\\dfrac{117}{5}$",
+"$\\dfrac{26}{3}$",
+"$\\dfrac{39}{5}$",
+"$7$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Surat va maxrajdan $3^{11}$ ni chiqaramiz: $\\dfrac{3^{4} - 3^{1}}{3^{2} + 1} = \\dfrac{39}{5}$."
+},
+{
+"code": "a1-5",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Hisoblang: $\\dfrac{7^{12} - 7^{10}}{7^{11} + 7^{9}}$.",
+"options": [
+"$\\dfrac{48}{7}$",
+"$\\dfrac{1176}{25}$",
+"$\\dfrac{25}{4}$",
+"$\\dfrac{168}{25}$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Surat va maxrajdan $7^{9}$ ni chiqaramiz: $\\dfrac{7^{3} - 7^{1}}{7^{2} + 1} = \\dfrac{168}{25}$."
+},
+{
+"code": "a2-0",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\sqrt{8 + 2\\sqrt{15}} + \\sqrt{8 - 2\\sqrt{15}}$.",
+"options": [
+"$\\sqrt{3} + \\sqrt{5}$",
+"$2 \\sqrt{5}$",
+"$4 \\sqrt{2}$",
+"$2 \\sqrt{3}$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$8 \\pm 2\\sqrt{15} = (\\sqrt{5} \\pm \\sqrt{3})^2$, va $\\sqrt{5} > \\sqrt{3}$: yig'indi $2 \\sqrt{5}$."
+},
+{
+"code": "a2-1",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\sqrt{9 + 2\\sqrt{14}} + \\sqrt{9 - 2\\sqrt{14}}$.",
+"options": [
+"$\\sqrt{2} + \\sqrt{7}$",
+"$2 \\sqrt{2}$",
+"$6$",
+"$2 \\sqrt{7}$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$9 \\pm 2\\sqrt{14} = (\\sqrt{7} \\pm \\sqrt{2})^2$, va $\\sqrt{7} > \\sqrt{2}$: yig'indi $2 \\sqrt{7}$."
+},
+{
+"code": "a2-2",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\sqrt{11 + 2\\sqrt{30}} + \\sqrt{11 - 2\\sqrt{30}}$.",
+"options": [
+"$2 \\sqrt{11}$",
+"$2 \\sqrt{6}$",
+"$2 \\sqrt{5}$",
+"$\\sqrt{5} + \\sqrt{6}$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$11 \\pm 2\\sqrt{30} = (\\sqrt{6} \\pm \\sqrt{5})^2$, va $\\sqrt{6} > \\sqrt{5}$: yig'indi $2 \\sqrt{6}$."
+},
+{
+"code": "a2-3",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\sqrt{11 + 2\\sqrt{24}} + \\sqrt{11 - 2\\sqrt{24}}$.",
+"options": [
+"$\\sqrt{3} + 2 \\sqrt{2}$",
+"$4 \\sqrt{2}$",
+"$2 \\sqrt{3}$",
+"$2 \\sqrt{11}$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$11 \\pm 2\\sqrt{24} = (\\sqrt{8} \\pm \\sqrt{3})^2$, va $\\sqrt{8} > \\sqrt{3}$: yig'indi $4 \\sqrt{2}$."
+},
+{
+"code": "a2-4",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\sqrt{13 + 2\\sqrt{36}} + \\sqrt{13 - 2\\sqrt{36}}$.",
+"options": [
+"$6$",
+"$5$",
+"$4$",
+"$2 \\sqrt{13}$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$13 \\pm 2\\sqrt{36} = (\\sqrt{9} \\pm \\sqrt{4})^2$, va $\\sqrt{9} > \\sqrt{4}$: yig'indi $6$."
+},
+{
+"code": "a2-5",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\sqrt{17 + 2\\sqrt{70}} + \\sqrt{17 - 2\\sqrt{70}}$.",
+"options": [
+"$2 \\sqrt{10}$",
+"$\\sqrt{7} + \\sqrt{10}$",
+"$2 \\sqrt{17}$",
+"$2 \\sqrt{7}$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$17 \\pm 2\\sqrt{70} = (\\sqrt{10} \\pm \\sqrt{7})^2$, va $\\sqrt{10} > \\sqrt{7}$: yig'indi $2 \\sqrt{10}$."
+},
+{
+"code": "a2-6",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\sqrt{16 + 2\\sqrt{55}} + \\sqrt{16 - 2\\sqrt{55}}$.",
+"options": [
+"$8$",
+"$\\sqrt{5} + \\sqrt{11}$",
+"$2 \\sqrt{5}$",
+"$2 \\sqrt{11}$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$16 \\pm 2\\sqrt{55} = (\\sqrt{11} \\pm \\sqrt{5})^2$, va $\\sqrt{11} > \\sqrt{5}$: yig'indi $2 \\sqrt{11}$."
+},
+{
+"code": "a3-0",
+"domain": "algebra",
+"difficulty": 2,
+"question": "$x + \\dfrac1x = 3$ bo'lsa, $x^{3} + \\dfrac{1}{x^{3}}$ ni toping.",
+"options": null,
+"answer": {
+"v": 18.0,
+"t": "$18$"
+},
+"explanation": "$s_n = x^n + x^{-n}$ uchun $s_n = 3 \\cdot s_{n-1} - s_{n-2}$, $s_0 = 2$, $s_1 = 3$. Hisoblasak $s_{3} = 18$."
+},
+{
+"code": "a3-1",
+"domain": "algebra",
+"difficulty": 2,
+"question": "$x + \\dfrac1x = 4$ bo'lsa, $x^{2} + \\dfrac{1}{x^{2}}$ ni toping.",
+"options": null,
+"answer": {
+"v": 14.0,
+"t": "$14$"
+},
+"explanation": "$s_n = x^n + x^{-n}$ uchun $s_n = 4 \\cdot s_{n-1} - s_{n-2}$, $s_0 = 2$, $s_1 = 4$. Hisoblasak $s_{2} = 14$."
+},
+{
+"code": "a3-2",
+"domain": "algebra",
+"difficulty": 2,
+"question": "$x + \\dfrac1x = 5$ bo'lsa, $x^{3} + \\dfrac{1}{x^{3}}$ ni toping.",
+"options": null,
+"answer": {
+"v": 110.0,
+"t": "$110$"
+},
+"explanation": "$s_n = x^n + x^{-n}$ uchun $s_n = 5 \\cdot s_{n-1} - s_{n-2}$, $s_0 = 2$, $s_1 = 5$. Hisoblasak $s_{3} = 110$."
+},
+{
+"code": "a3-3",
+"domain": "algebra",
+"difficulty": 2,
+"question": "$x + \\dfrac1x = 3$ bo'lsa, $x^{4} + \\dfrac{1}{x^{4}}$ ni toping.",
+"options": null,
+"answer": {
+"v": 47.0,
+"t": "$47$"
+},
+"explanation": "$s_n = x^n + x^{-n}$ uchun $s_n = 3 \\cdot s_{n-1} - s_{n-2}$, $s_0 = 2$, $s_1 = 3$. Hisoblasak $s_{4} = 47$."
+},
+{
+"code": "a3-4",
+"domain": "algebra",
+"difficulty": 2,
+"question": "$x + \\dfrac1x = 2 \\sqrt{2}$ bo'lsa, $x^{4} + \\dfrac{1}{x^{4}}$ ni toping.",
+"options": null,
+"answer": {
+"v": 34.0,
+"t": "$34$"
+},
+"explanation": "$s_n = x^n + x^{-n}$ uchun $s_n = 2 \\sqrt{2} \\cdot s_{n-1} - s_{n-2}$, $s_0 = 2$, $s_1 = 2 \\sqrt{2}$. Hisoblasak $s_{4} = 34$."
+},
+{
+"code": "a3-5",
+"domain": "algebra",
+"difficulty": 2,
+"question": "$x + \\dfrac1x = 6$ bo'lsa, $x^{2} + \\dfrac{1}{x^{2}}$ ni toping.",
+"options": null,
+"answer": {
+"v": 34.0,
+"t": "$34$"
+},
+"explanation": "$s_n = x^n + x^{-n}$ uchun $s_n = 6 \\cdot s_{n-1} - s_{n-2}$, $s_0 = 2$, $s_1 = 6$. Hisoblasak $s_{2} = 34$."
+},
+{
+"code": "a3-6",
+"domain": "algebra",
+"difficulty": 2,
+"question": "$x + \\dfrac1x = \\sqrt{7}$ bo'lsa, $x^{4} + \\dfrac{1}{x^{4}}$ ni toping.",
+"options": null,
+"answer": {
+"v": 23.0,
+"t": "$23$"
+},
+"explanation": "$s_n = x^n + x^{-n}$ uchun $s_n = \\sqrt{7} \\cdot s_{n-1} - s_{n-2}$, $s_0 = 2$, $s_1 = \\sqrt{7}$. Hisoblasak $s_{4} = 23$."
+},
+{
+"code": "a3-7",
+"domain": "algebra",
+"difficulty": 2,
+"question": "$x + \\dfrac1x = 4$ bo'lsa, $x^{3} + \\dfrac{1}{x^{3}}$ ni toping.",
+"options": null,
+"answer": {
+"v": 52.0,
+"t": "$52$"
+},
+"explanation": "$s_n = x^n + x^{-n}$ uchun $s_n = 4 \\cdot s_{n-1} - s_{n-2}$, $s_0 = 2$, $s_1 = 4$. Hisoblasak $s_{3} = 52$."
+},
+{
+"code": "a4-0",
+"domain": "algebra",
+"difficulty": 3,
+"question": "Hisoblang: $\\sqrt[3]{26 + 15\\sqrt{3}} + \\sqrt[3]{26 - 15\\sqrt{3}}$.",
+"options": [
+"$5$",
+"$2 \\sqrt{3}$",
+"$4$",
+"$2$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$26 \\pm 15\\sqrt{3} = (2 \\pm \\sqrt{3})^3$; yig'indi $(2 + \\sqrt{3}) + (2 - \\sqrt{3}) = 4$."
+},
+{
+"code": "a4-1",
+"domain": "algebra",
+"difficulty": 3,
+"question": "Hisoblang: $\\sqrt[3]{7 + 5\\sqrt{2}} + \\sqrt[3]{7 - 5\\sqrt{2}}$.",
+"options": [
+"$3$",
+"$1$",
+"$2$",
+"$2 \\sqrt{2}$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$7 \\pm 5\\sqrt{2} = (1 \\pm \\sqrt{2})^3$; yig'indi $(1 + \\sqrt{2}) + (1 - \\sqrt{2}) = 2$."
+},
+{
+"code": "a4-2",
+"domain": "algebra",
+"difficulty": 3,
+"question": "Hisoblang: $\\sqrt[3]{45 + 29\\sqrt{2}} + \\sqrt[3]{45 - 29\\sqrt{2}}$.",
+"options": [
+"$3$",
+"$7$",
+"$2 \\sqrt{2}$",
+"$6$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$45 \\pm 29\\sqrt{2} = (3 \\pm \\sqrt{2})^3$; yig'indi $(3 + \\sqrt{2}) + (3 - \\sqrt{2}) = 6$."
+},
+{
+"code": "a4-3",
+"domain": "algebra",
+"difficulty": 3,
+"question": "Hisoblang: $\\sqrt[3]{38 + 17\\sqrt{5}} + \\sqrt[3]{38 - 17\\sqrt{5}}$.",
+"options": [
+"$2$",
+"$2 \\sqrt{5}$",
+"$5$",
+"$4$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$38 \\pm 17\\sqrt{5} = (2 \\pm \\sqrt{5})^3$; yig'indi $(2 + \\sqrt{5}) + (2 - \\sqrt{5}) = 4$."
+},
+{
+"code": "a4-4",
+"domain": "algebra",
+"difficulty": 3,
+"question": "Hisoblang: $\\sqrt[3]{25 + 22\\sqrt{2}} + \\sqrt[3]{25 - 22\\sqrt{2}}$.",
+"options": [
+"$3$",
+"$2$",
+"$4 \\sqrt{2}$",
+"$1$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$25 \\pm 22\\sqrt{2} = (1 \\pm 2 \\sqrt{2})^3$; yig'indi $(1 + 2 \\sqrt{2}) + (1 - 2 \\sqrt{2}) = 2$."
+},
+{
+"code": "a4-5",
+"domain": "algebra",
+"difficulty": 3,
+"question": "Hisoblang: $\\sqrt[3]{72 + 32\\sqrt{5}} + \\sqrt[3]{72 - 32\\sqrt{5}}$.",
+"options": [
+"$3$",
+"$2 \\sqrt{5}$",
+"$6$",
+"$7$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$72 \\pm 32\\sqrt{5} = (3 \\pm \\sqrt{5})^3$; yig'indi $(3 + \\sqrt{5}) + (3 - \\sqrt{5}) = 6$."
+},
+{
+"code": "a5-0",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\dfrac{1}{1 \\cdot 3} + \\dfrac{1}{3 \\cdot 5} + \\dots + \\dfrac{1}{39 \\cdot 41}$.",
+"options": null,
+"answer": {
+"v": 0.4878048780487805,
+"t": "$\\dfrac{20}{41}$"
+},
+"explanation": "$\\dfrac{1}{(2k-1)(2k+1)} = \\dfrac12\\left(\\dfrac{1}{2k-1} - \\dfrac{1}{2k+1}\\right)$; yig'indi $\\dfrac12\\left(1 - \\dfrac{1}{41}\\right) = \\dfrac{20}{41}$."
+},
+{
+"code": "a5-1",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\dfrac{1}{1 \\cdot 3} + \\dfrac{1}{3 \\cdot 5} + \\dots + \\dfrac{1}{59 \\cdot 61}$.",
+"options": null,
+"answer": {
+"v": 0.4918032786885246,
+"t": "$\\dfrac{30}{61}$"
+},
+"explanation": "$\\dfrac{1}{(2k-1)(2k+1)} = \\dfrac12\\left(\\dfrac{1}{2k-1} - \\dfrac{1}{2k+1}\\right)$; yig'indi $\\dfrac12\\left(1 - \\dfrac{1}{61}\\right) = \\dfrac{30}{61}$."
+},
+{
+"code": "a5-2",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\dfrac{1}{1 \\cdot 3} + \\dfrac{1}{3 \\cdot 5} + \\dots + \\dfrac{1}{29 \\cdot 31}$.",
+"options": null,
+"answer": {
+"v": 0.4838709677419355,
+"t": "$\\dfrac{15}{31}$"
+},
+"explanation": "$\\dfrac{1}{(2k-1)(2k+1)} = \\dfrac12\\left(\\dfrac{1}{2k-1} - \\dfrac{1}{2k+1}\\right)$; yig'indi $\\dfrac12\\left(1 - \\dfrac{1}{31}\\right) = \\dfrac{15}{31}$."
+},
+{
+"code": "a5-3",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\dfrac{1}{1 \\cdot 3} + \\dfrac{1}{3 \\cdot 5} + \\dots + \\dfrac{1}{97 \\cdot 99}$.",
+"options": null,
+"answer": {
+"v": 0.494949494949495,
+"t": "$\\dfrac{49}{99}$"
+},
+"explanation": "$\\dfrac{1}{(2k-1)(2k+1)} = \\dfrac12\\left(\\dfrac{1}{2k-1} - \\dfrac{1}{2k+1}\\right)$; yig'indi $\\dfrac12\\left(1 - \\dfrac{1}{99}\\right) = \\dfrac{49}{99}$."
+},
+{
+"code": "a5-4",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\dfrac{1}{1 \\cdot 3} + \\dfrac{1}{3 \\cdot 5} + \\dots + \\dfrac{1}{47 \\cdot 49}$.",
+"options": null,
+"answer": {
+"v": 0.4897959183673469,
+"t": "$\\dfrac{24}{49}$"
+},
+"explanation": "$\\dfrac{1}{(2k-1)(2k+1)} = \\dfrac12\\left(\\dfrac{1}{2k-1} - \\dfrac{1}{2k+1}\\right)$; yig'indi $\\dfrac12\\left(1 - \\dfrac{1}{49}\\right) = \\dfrac{24}{49}$."
+},
+{
+"code": "a5-5",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hisoblang: $\\dfrac{1}{1 \\cdot 3} + \\dfrac{1}{3 \\cdot 5} + \\dots + \\dfrac{1}{79 \\cdot 81}$.",
+"options": null,
+"answer": {
+"v": 0.49382716049382713,
+"t": "$\\dfrac{40}{81}$"
+},
+"explanation": "$\\dfrac{1}{(2k-1)(2k+1)} = \\dfrac12\\left(\\dfrac{1}{2k-1} - \\dfrac{1}{2k+1}\\right)$; yig'indi $\\dfrac12\\left(1 - \\dfrac{1}{81}\\right) = \\dfrac{40}{81}$."
+},
+{
+"code": "a6-0",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Tovar narxi avval $20\\%$ ga oshirildi, so'ng yangi narx $20\\%$ ga kamaytirildi. Natijada narx qanday o'zgardi?",
+"options": [
+"o'zgarmadi",
+"$4\\%$ ga kamaydi",
+"$4\\%$ ga oshdi",
+"$3\\%$ ga kamaydi"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$\\dfrac{6}{5} \\cdot \\dfrac{4}{5} = \\dfrac{24}{25}$, ya'ni narx $4\\%$ ga kamaydi."
+},
+{
+"code": "a6-1",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Tovar narxi avval $25\\%$ ga oshirildi, so'ng yangi narx $20\\%$ ga kamaytirildi. Natijada narx qanday o'zgardi?",
+"options": [
+"o'zgarmadi",
+"$1\\%$ ga kamaydi",
+"$5\\%$ ga oshdi",
+"$1\\%$ ga oshdi"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$\\dfrac{5}{4} \\cdot \\dfrac{4}{5} = 1$, ya'ni narx o'zgarmadi."
+},
+{
+"code": "a6-2",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Tovar narxi avval $10\\%$ ga oshirildi, so'ng yangi narx $10\\%$ ga kamaytirildi. Natijada narx qanday o'zgardi?",
+"options": [
+"$1\\%$ ga kamaydi",
+"$2\\%$ ga kamaydi",
+"o'zgarmadi",
+"$1\\%$ ga oshdi"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$\\dfrac{11}{10} \\cdot \\dfrac{9}{10} = \\dfrac{99}{100}$, ya'ni narx $1\\%$ ga kamaydi."
+},
+{
+"code": "a6-3",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Tovar narxi avval $30\\%$ ga oshirildi, so'ng yangi narx $30\\%$ ga kamaytirildi. Natijada narx qanday o'zgardi?",
+"options": [
+"o'zgarmadi",
+"$9\\%$ ga kamaydi",
+"$9\\%$ ga oshdi",
+"$8\\%$ ga kamaydi"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$\\dfrac{13}{10} \\cdot \\dfrac{7}{10} = \\dfrac{91}{100}$, ya'ni narx $9\\%$ ga kamaydi."
+},
+{
+"code": "a6-4",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Tovar narxi avval $50\\%$ ga oshirildi, so'ng yangi narx $40\\%$ ga kamaytirildi. Natijada narx qanday o'zgardi?",
+"options": [
+"$11\\%$ ga kamaydi",
+"$10\\%$ ga oshdi",
+"$10\\%$ ga kamaydi",
+"$9\\%$ ga kamaydi"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$\\dfrac{3}{2} \\cdot \\dfrac{3}{5} = \\dfrac{9}{10}$, ya'ni narx $10\\%$ ga kamaydi."
+},
+{
+"code": "a6-5",
+"domain": "algebra",
+"difficulty": 1,
+"question": "Tovar narxi avval $40\\%$ ga oshirildi, so'ng yangi narx $25\\%$ ga kamaytirildi. Natijada narx qanday o'zgardi?",
+"options": [
+"$6\\%$ ga oshdi",
+"$5\\%$ ga oshdi",
+"$15\\%$ ga oshdi",
+"$5\\%$ ga kamaydi"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$\\dfrac{7}{5} \\cdot \\dfrac{3}{4} = \\dfrac{21}{20}$, ya'ni narx $5\\%$ ga oshdi."
+},
+{
+"code": "a7-0",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Arifmetik progressiyada $a_{2} = 7$ va $a_{7} = 27$. Dastlabki $15$ ta had yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 465.0,
+"t": "$465$"
+},
+"explanation": "$d = \\dfrac{27 - (7)}{5} = 4$, $a_1 = 3$. $S_{15} = \\dfrac{2 \\cdot (3) + 14 \\cdot (4)}{2} \\cdot 15 = 465$."
+},
+{
+"code": "a7-1",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Arifmetik progressiyada $a_{4} = 4$ va $a_{9} = 19$. Dastlabki $20$ ta had yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 470.0,
+"t": "$470$"
+},
+"explanation": "$d = \\dfrac{19 - (4)}{5} = 3$, $a_1 = -5$. $S_{20} = \\dfrac{2 \\cdot (-5) + 19 \\cdot (3)}{2} \\cdot 20 = 470$."
+},
+{
+"code": "a7-2",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Arifmetik progressiyada $a_{3} = 6$ va $a_{8} = -4$. Dastlabki $12$ ta had yig'indisini toping.",
+"options": null,
+"answer": {
+"v": -12.0,
+"t": "$-12$"
+},
+"explanation": "$d = \\dfrac{-4 - (6)}{5} = -2$, $a_1 = 10$. $S_{12} = \\dfrac{2 \\cdot (10) + 11 \\cdot (-2)}{2} \\cdot 12 = -12$."
+},
+{
+"code": "a7-3",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Arifmetik progressiyada $a_{5} = 22$ va $a_{10} = 47$. Dastlabki $16$ ta had yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 632.0,
+"t": "$632$"
+},
+"explanation": "$d = \\dfrac{47 - (22)}{5} = 5$, $a_1 = 2$. $S_{16} = \\dfrac{2 \\cdot (2) + 15 \\cdot (5)}{2} \\cdot 16 = 632$."
+},
+{
+"code": "a7-4",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Arifmetik progressiyada $a_{2} = 10$ va $a_{6} = 22$. Dastlabki $25$ ta had yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 1075.0,
+"t": "$1075$"
+},
+"explanation": "$d = \\dfrac{22 - (10)}{4} = 3$, $a_1 = 7$. $S_{25} = \\dfrac{2 \\cdot (7) + 24 \\cdot (3)}{2} \\cdot 25 = 1075$."
+},
+{
+"code": "a7-5",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Arifmetik progressiyada $a_{6} = 6$ va $a_{11} = 16$. Dastlabki $30$ ta had yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 750.0,
+"t": "$750$"
+},
+"explanation": "$d = \\dfrac{16 - (6)}{5} = 2$, $a_1 = -4$. $S_{30} = \\dfrac{2 \\cdot (-4) + 29 \\cdot (2)}{2} \\cdot 30 = 750$."
+},
+{
+"code": "a8-0",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hadlari musbat geometrik progressiyada $b_{2} = 6$, $b_{5} = 48$. $b_{7}$ ni toping.",
+"options": null,
+"answer": {
+"v": 192.0,
+"t": "$192$"
+},
+"explanation": "$q^{3} = \\dfrac{b_{5}}{b_{2}} = 8$, $q = 2$; $b_{7} = b_{5} \\cdot q^{2} = 192$."
+},
+{
+"code": "a8-1",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hadlari musbat geometrik progressiyada $b_{3} = 18$, $b_{5} = 162$. $b_{6}$ ni toping.",
+"options": null,
+"answer": {
+"v": 486.0,
+"t": "$486$"
+},
+"explanation": "$q^{2} = \\dfrac{b_{5}}{b_{3}} = 9$, $q = 3$; $b_{6} = b_{5} \\cdot q^{1} = 486$."
+},
+{
+"code": "a8-2",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hadlari musbat geometrik progressiyada $b_{1} = 5$, $b_{4} = 40$. $b_{6}$ ni toping.",
+"options": null,
+"answer": {
+"v": 160.0,
+"t": "$160$"
+},
+"explanation": "$q^{3} = \\dfrac{b_{4}}{b_{1}} = 8$, $q = 2$; $b_{6} = b_{4} \\cdot q^{2} = 160$."
+},
+{
+"code": "a8-3",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hadlari musbat geometrik progressiyada $b_{2} = 3$, $b_{4} = 27$. $b_{6}$ ni toping.",
+"options": null,
+"answer": {
+"v": 243.0,
+"t": "$243$"
+},
+"explanation": "$q^{2} = \\dfrac{b_{4}}{b_{2}} = 9$, $q = 3$; $b_{6} = b_{4} \\cdot q^{2} = 243$."
+},
+{
+"code": "a8-4",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hadlari musbat geometrik progressiyada $b_{1} = 4$, $b_{4} = \\dfrac{1}{2}$. $b_{5}$ ni toping.",
+"options": null,
+"answer": {
+"v": 0.25,
+"t": "$\\dfrac{1}{4}$"
+},
+"explanation": "$q^{3} = \\dfrac{b_{4}}{b_{1}} = \\dfrac{1}{8}$, $q = \\dfrac{1}{2}$; $b_{5} = b_{4} \\cdot q^{1} = \\dfrac{1}{4}$."
+},
+{
+"code": "a8-5",
+"domain": "algebra",
+"difficulty": 2,
+"question": "Hadlari musbat geometrik progressiyada $b_{2} = 27$, $b_{4} = 3$. $b_{5}$ ni toping.",
+"options": null,
+"answer": {
+"v": 1.0,
+"t": "$1$"
+},
+"explanation": "$q^{2} = \\dfrac{b_{4}}{b_{2}} = \\dfrac{1}{9}$, $q = \\dfrac{1}{3}$; $b_{5} = b_{4} \\cdot q^{1} = 1$."
+},
+{
+"code": "a9-0",
+"domain": "algebra",
+"difficulty": 3,
+"question": "$x + y = 3$ va $xy = 1$ bo'lsa, $x^{4} + y^{4}$ ni toping.",
+"options": null,
+"answer": {
+"v": 47.0,
+"t": "$47$"
+},
+"explanation": "$s_k = x^k + y^k$ uchun $s_k = 3 s_{k-1} - (1) s_{k-2}$, $s_0 = 2$, $s_1 = 3$. Ketma-ket: $s_{2} = 7$, $s_{3} = 18$, $s_{4} = 47$."
+},
+{
+"code": "a9-1",
+"domain": "algebra",
+"difficulty": 3,
+"question": "$x + y = 4$ va $xy = 2$ bo'lsa, $x^{4} + y^{4}$ ni toping.",
+"options": null,
+"answer": {
+"v": 136.0,
+"t": "$136$"
+},
+"explanation": "$s_k = x^k + y^k$ uchun $s_k = 4 s_{k-1} - (2) s_{k-2}$, $s_0 = 2$, $s_1 = 4$. Ketma-ket: $s_{2} = 12$, $s_{3} = 40$, $s_{4} = 136$."
+},
+{
+"code": "a9-2",
+"domain": "algebra",
+"difficulty": 3,
+"question": "$x + y = 2$ va $xy = -1$ bo'lsa, $x^{5} + y^{5}$ ni toping.",
+"options": null,
+"answer": {
+"v": 82.0,
+"t": "$82$"
+},
+"explanation": "$s_k = x^k + y^k$ uchun $s_k = 2 s_{k-1} - (-1) s_{k-2}$, $s_0 = 2$, $s_1 = 2$. Ketma-ket: $s_{2} = 6$, $s_{3} = 14$, $s_{4} = 34$, $s_{5} = 82$."
+},
+{
+"code": "a9-3",
+"domain": "algebra",
+"difficulty": 3,
+"question": "$x + y = 5$ va $xy = 3$ bo'lsa, $x^{3} + y^{3}$ ni toping.",
+"options": null,
+"answer": {
+"v": 80.0,
+"t": "$80$"
+},
+"explanation": "$s_k = x^k + y^k$ uchun $s_k = 5 s_{k-1} - (3) s_{k-2}$, $s_0 = 2$, $s_1 = 5$. Ketma-ket: $s_{2} = 19$, $s_{3} = 80$."
+},
+{
+"code": "a9-4",
+"domain": "algebra",
+"difficulty": 3,
+"question": "$x + y = 1$ va $xy = -2$ bo'lsa, $x^{5} + y^{5}$ ni toping.",
+"options": null,
+"answer": {
+"v": 31.0,
+"t": "$31$"
+},
+"explanation": "$s_k = x^k + y^k$ uchun $s_k = 1 s_{k-1} - (-2) s_{k-2}$, $s_0 = 2$, $s_1 = 1$. Ketma-ket: $s_{2} = 5$, $s_{3} = 7$, $s_{4} = 17$, $s_{5} = 31$."
+},
+{
+"code": "a9-5",
+"domain": "algebra",
+"difficulty": 3,
+"question": "$x + y = 3$ va $xy = -1$ bo'lsa, $x^{4} + y^{4}$ ni toping.",
+"options": null,
+"answer": {
+"v": 119.0,
+"t": "$119$"
+},
+"explanation": "$s_k = x^k + y^k$ uchun $s_k = 3 s_{k-1} - (-1) s_{k-2}$, $s_0 = 2$, $s_1 = 3$. Ketma-ket: $s_{2} = 11$, $s_{3} = 36$, $s_{4} = 119$."
+},
+{
+"code": "e1-0",
+"domain": "equations",
+"difficulty": 1,
+"question": "$(x^2 + x)^2 - 8(x^2 + x) + 12 = 0$ tenglamaning haqiqiy ildizlari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": -2.0,
+"t": "$-2$"
+},
+"explanation": "$t = x^2 + x$: $t^2 - 8t + 12 = 0$, $t = 2$ yoki $t = 6$. $x^2 + x = 2$ — ikki haqiqiy ildiz, yig'indisi $-1$. $x^2 + x = 6$ — ikki haqiqiy ildiz, yig'indisi $-1$. Jami $-2$."
+},
+{
+"code": "e1-1",
+"domain": "equations",
+"difficulty": 1,
+"question": "$(x^2 + 2x)^2 - 11(x^2 + 2x) + 24 = 0$ tenglamaning haqiqiy ildizlari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": -4.0,
+"t": "$-4$"
+},
+"explanation": "$t = x^2 + 2x$: $t^2 - 11t + 24 = 0$, $t = 3$ yoki $t = 8$. $x^2 + 2x = 3$ — ikki haqiqiy ildiz, yig'indisi $-2$. $x^2 + 2x = 8$ — ikki haqiqiy ildiz, yig'indisi $-2$. Jami $-4$."
+},
+{
+"code": "e1-2",
+"domain": "equations",
+"difficulty": 1,
+"question": "$(x^2 + 3x)^2 - 2(x^2 + 3x) - 8 = 0$ tenglamaning haqiqiy ildizlari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": -6.0,
+"t": "$-6$"
+},
+"explanation": "$t = x^2 + 3x$: $t^2 - 2t - 8 = 0$, $t = -2$ yoki $t = 4$. $x^2 + 3x = -2$ — ikki haqiqiy ildiz, yig'indisi $-3$. $x^2 + 3x = 4$ — ikki haqiqiy ildiz, yig'indisi $-3$. Jami $-6$."
+},
+{
+"code": "e1-3",
+"domain": "equations",
+"difficulty": 1,
+"question": "$(x^2 - x)^2 - 14(x^2 - x) + 24 = 0$ tenglamaning haqiqiy ildizlari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": 2.0,
+"t": "$2$"
+},
+"explanation": "$t = x^2 - x$: $t^2 - 14t + 24 = 0$, $t = 2$ yoki $t = 12$. $x^2 - x = 2$ — ikki haqiqiy ildiz, yig'indisi $1$. $x^2 - x = 12$ — ikki haqiqiy ildiz, yig'indisi $1$. Jami $2$."
+},
+{
+"code": "e1-4",
+"domain": "equations",
+"difficulty": 1,
+"question": "$(x^2 + 4x)^2 - 2(x^2 + 4x) - 15 = 0$ tenglamaning haqiqiy ildizlari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": -8.0,
+"t": "$-8$"
+},
+"explanation": "$t = x^2 + 4x$: $t^2 - 2t - 15 = 0$, $t = 5$ yoki $t = -3$. $x^2 + 4x = 5$ — ikki haqiqiy ildiz, yig'indisi $-4$. $x^2 + 4x = -3$ — ikki haqiqiy ildiz, yig'indisi $-4$. Jami $-8$."
+},
+{
+"code": "e1-5",
+"domain": "equations",
+"difficulty": 2,
+"question": "$(x^2 + x)^2 - 5(x^2 + x) - 6 = 0$ tenglamaning haqiqiy ildizlari yig'indisini toping.",
+"options": null,
+"answer": {
+"v": -1.0,
+"t": "$-1$"
+},
+"explanation": "$t = x^2 + x$: $t^2 - 5t - 6 = 0$, $t = 6$ yoki $t = -1$. $x^2 + x = 6$ — ikki haqiqiy ildiz, yig'indisi $-1$. $x^2 + x = -1$ — haqiqiy ildiz yo'q. Jami $-1$."
+},
+{
+"code": "e2-0",
+"domain": "equations",
+"difficulty": 2,
+"question": "$4^x - 10 \\cdot 2^x + 16 = 0$ tenglama ildizlari yig'indisini toping.",
+"options": [
+"$3$",
+"$16$",
+"$10$",
+"$4$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$t = 2^x > 0$: $t^2 - 10t + 16 = 0$, $t = 2$ yoki $8$; $x = 1$ yoki $3$. Yig'indi $4$."
+},
+{
+"code": "e2-1",
+"domain": "equations",
+"difficulty": 2,
+"question": "$9^x - 10 \\cdot 3^x + 9 = 0$ tenglama ildizlari yig'indisini toping.",
+"options": [
+"$0$",
+"$10$",
+"$2$",
+"$9$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$t = 3^x > 0$: $t^2 - 10t + 9 = 0$, $t = 1$ yoki $9$; $x = 0$ yoki $2$. Yig'indi $2$."
+},
+{
+"code": "e2-2",
+"domain": "equations",
+"difficulty": 2,
+"question": "$4^x - 20 \\cdot 2^x + 64 = 0$ tenglama ildizlari yig'indisini toping.",
+"options": [
+"$6$",
+"$64$",
+"$20$",
+"$8$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$t = 2^x > 0$: $t^2 - 20t + 64 = 0$, $t = 4$ yoki $16$; $x = 2$ yoki $4$. Yig'indi $6$."
+},
+{
+"code": "e2-3",
+"domain": "equations",
+"difficulty": 2,
+"question": "$25^x - 6 \\cdot 5^x + 5 = 0$ tenglama ildizlari yig'indisini toping.",
+"options": [
+"$0$",
+"$1$",
+"$5$",
+"$6$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$t = 5^x > 0$: $t^2 - 6t + 5 = 0$, $t = 1$ yoki $5$; $x = 0$ yoki $1$. Yig'indi $1$."
+},
+{
+"code": "e2-4",
+"domain": "equations",
+"difficulty": 2,
+"question": "$9^x - 30 \\cdot 3^x + 81 = 0$ tenglama ildizlari yig'indisini toping.",
+"options": [
+"$30$",
+"$81$",
+"$3$",
+"$4$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$t = 3^x > 0$: $t^2 - 30t + 81 = 0$, $t = 3$ yoki $27$; $x = 1$ yoki $3$. Yig'indi $4$."
+},
+{
+"code": "e2-5",
+"domain": "equations",
+"difficulty": 2,
+"question": "$4^x - \\dfrac{9}{2} \\cdot 2^x + 2 = 0$ tenglama ildizlari yig'indisini toping.",
+"options": [
+"$1$",
+"$-2$",
+"$2$",
+"$\\dfrac{9}{2}$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$t = 2^x > 0$: $t^2 - \\dfrac{9}{2}t + 2 = 0$, $t = \\dfrac{1}{2}$ yoki $4$; $x = -1$ yoki $2$. Yig'indi $1$."
+},
+{
+"code": "e3-0",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\log_{2}(x + 1) + \\log_{2}(x + 3) = 3$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 1.0,
+"t": "$1$"
+},
+"explanation": "$(x + 1)(x + 3) = 8$; aniqlanish sohasiga mos ildiz $x = 1$."
+},
+{
+"code": "e3-1",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\log_{3} x + \\log_{3}(x + 8) = 2$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 1.0,
+"t": "$1$"
+},
+"explanation": "$x(x + 8) = 9$; aniqlanish sohasiga mos ildiz $x = 1$."
+},
+{
+"code": "e3-2",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\log_{2}(x - 1) + \\log_{2}(x + 1) = 3$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 3.0,
+"t": "$3$"
+},
+"explanation": "$(x - 1)(x + 1) = 8$; aniqlanish sohasiga mos ildiz $x = 3$."
+},
+{
+"code": "e3-3",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\log_{5} x + \\log_{5}(x + 24) = 2$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 1.0,
+"t": "$1$"
+},
+"explanation": "$x(x + 24) = 25$; aniqlanish sohasiga mos ildiz $x = 1$."
+},
+{
+"code": "e3-4",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\log_{2}(x + 2) + \\log_{2}(x + 6) = 5$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 2.0,
+"t": "$2$"
+},
+"explanation": "$(x + 2)(x + 6) = 32$; aniqlanish sohasiga mos ildiz $x = 2$."
+},
+{
+"code": "e3-5",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\log_{3}(x - 2) + \\log_{3}(x + 4) = 3$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 5.0,
+"t": "$5$"
+},
+"explanation": "$(x - 2)(x + 4) = 27$; aniqlanish sohasiga mos ildiz $x = 5$."
+},
+{
+"code": "e4-0",
+"domain": "equations",
+"difficulty": 3,
+"question": "$\\sqrt{x + 6} > x$ tengsizlikning $[-6; 6]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$10$",
+"$9$",
+"$11$",
+"$8$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Soha $x \\ge -6$. $x < 0$ da o'ng tomon manfiy — tengsizlik bajariladi. $x \\ge 0$ da kvadratga ko'tarib $x + 6 > x^2$ ni yechamiz. Shartlarni birlashtirib, oraliqdagi butun yechimlar soni $9$ ekanini olamiz."
+},
+{
+"code": "e4-1",
+"domain": "equations",
+"difficulty": 3,
+"question": "$\\sqrt{x + 4} > x - 2$ tengsizlikning $[-4; 8]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$8$",
+"$11$",
+"$10$",
+"$9$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Soha $x \\ge -4$. $x < 2$ da o'ng tomon manfiy — tengsizlik bajariladi. $x \\ge 2$ da kvadratga ko'tarib $x + 4 > (x - 2)^2$ ni yechamiz. Shartlarni birlashtirib, oraliqdagi butun yechimlar soni $9$ ekanini olamiz."
+},
+{
+"code": "e4-2",
+"domain": "equations",
+"difficulty": 3,
+"question": "$\\sqrt{x + 9} > x - 3$ tengsizlikning $[-9; 9]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$15$",
+"$16$",
+"$18$",
+"$17$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Soha $x \\ge -9$. $x < 3$ da o'ng tomon manfiy — tengsizlik bajariladi. $x \\ge 3$ da kvadratga ko'tarib $x + 9 > (x - 3)^2$ ni yechamiz. Shartlarni birlashtirib, oraliqdagi butun yechimlar soni $16$ ekanini olamiz."
+},
+{
+"code": "e4-3",
+"domain": "equations",
+"difficulty": 3,
+"question": "$\\sqrt{x + 5} > x - 1$ tengsizlikning $[-5; 6]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$11$",
+"$8$",
+"$9$",
+"$10$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Soha $x \\ge -5$. $x < 1$ da o'ng tomon manfiy — tengsizlik bajariladi. $x \\ge 1$ da kvadratga ko'tarib $x + 5 > (x - 1)^2$ ni yechamiz. Shartlarni birlashtirib, oraliqdagi butun yechimlar soni $9$ ekanini olamiz."
+},
+{
+"code": "e4-4",
+"domain": "equations",
+"difficulty": 3,
+"question": "$\\sqrt{x + 12} > x$ tengsizlikning $[-12; 10]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$15$",
+"$16$",
+"$17$",
+"$18$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Soha $x \\ge -12$. $x < 0$ da o'ng tomon manfiy — tengsizlik bajariladi. $x \\ge 0$ da kvadratga ko'tarib $x + 12 > x^2$ ni yechamiz. Shartlarni birlashtirib, oraliqdagi butun yechimlar soni $16$ ekanini olamiz."
+},
+{
+"code": "e4-5",
+"domain": "equations",
+"difficulty": 3,
+"question": "$\\sqrt{x + 7} > x - 1$ tengsizlikning $[-7; 7]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$12$",
+"$13$",
+"$11$",
+"$14$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Soha $x \\ge -7$. $x < 1$ da o'ng tomon manfiy — tengsizlik bajariladi. $x \\ge 1$ da kvadratga ko'tarib $x + 7 > (x - 1)^2$ ni yechamiz. Shartlarni birlashtirib, oraliqdagi butun yechimlar soni $12$ ekanini olamiz."
+},
+{
+"code": "e5-0",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\sqrt{x + 11} = x - 1$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 5.0,
+"t": "$5$"
+},
+"explanation": "$x \\ge 1$ sharti bilan kvadratga ko'taramiz: $x + 11 = (x - 1)^2$. Ildizlardan faqat shartga mosi qoladi: $x = 5$."
+},
+{
+"code": "e5-1",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\sqrt{x + 10} = x - 2$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 6.0,
+"t": "$6$"
+},
+"explanation": "$x \\ge 2$ sharti bilan kvadratga ko'taramiz: $x + 10 = (x - 2)^2$. Ildizlardan faqat shartga mosi qoladi: $x = 6$."
+},
+{
+"code": "e5-2",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\sqrt{x + 9} = x - 3$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 7.0,
+"t": "$7$"
+},
+"explanation": "$x \\ge 3$ sharti bilan kvadratga ko'taramiz: $x + 9 = (x - 3)^2$. Ildizlardan faqat shartga mosi qoladi: $x = 7$."
+},
+{
+"code": "e5-3",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\sqrt{x + 19} = x - 1$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 6.0,
+"t": "$6$"
+},
+"explanation": "$x \\ge 1$ sharti bilan kvadratga ko'taramiz: $x + 19 = (x - 1)^2$. Ildizlardan faqat shartga mosi qoladi: $x = 6$."
+},
+{
+"code": "e5-4",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\sqrt{x + 20} = x$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 5.0,
+"t": "$5$"
+},
+"explanation": "$x \\ge 0$ sharti bilan kvadratga ko'taramiz: $x + 20 = x^2$. Ildizlardan faqat shartga mosi qoladi: $x = 5$."
+},
+{
+"code": "e5-5",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\sqrt{x + 16} = x - 4$ tenglamani yeching.",
+"options": null,
+"answer": {
+"v": 9.0,
+"t": "$9$"
+},
+"explanation": "$x \\ge 4$ sharti bilan kvadratga ko'taramiz: $x + 16 = (x - 4)^2$. Ildizlardan faqat shartga mosi qoladi: $x = 9$."
+},
+{
+"code": "e6-0",
+"domain": "equations",
+"difficulty": 3,
+"question": "$4 \\cos^2 x - 1 = 0$ tenglamaning $[0; 2 \\pi]$ oraliqdagi ildizlari nechta?",
+"options": [
+"$3$",
+"$6$",
+"$4$",
+"$5$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Tenglama $\\cos x = \\dfrac{1}{2}$, $\\cos x = - \\dfrac{1}{2}$ ga ajraladi. Har birining shu oraliqdagi yechimlarini sanab (birlik aylanada), jami $4$ ta turli ildiz olamiz."
+},
+{
+"code": "e6-1",
+"domain": "equations",
+"difficulty": 3,
+"question": "$2 \\sin x - 1 = 0$ tenglamaning $[0; 3 \\pi]$ oraliqdagi ildizlari nechta?",
+"options": [
+"$6$",
+"$4$",
+"$3$",
+"$5$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Tenglama $\\sin x = \\dfrac{1}{2}$ ga ajraladi. Har birining shu oraliqdagi yechimlarini sanab (birlik aylanada), jami $4$ ta turli ildiz olamiz."
+},
+{
+"code": "e6-2",
+"domain": "equations",
+"difficulty": 3,
+"question": "$4 \\cos^2 x - 2 \\sqrt{2} \\cos x = 0$ tenglamaning $[0; 2 \\pi]$ oraliqdagi ildizlari nechta?",
+"options": [
+"$5$",
+"$4$",
+"$6$",
+"$3$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Tenglama $\\cos x = \\dfrac{\\sqrt{2}}{2}$, $\\cos x = 0$ ga ajraladi. Har birining shu oraliqdagi yechimlarini sanab (birlik aylanada), jami $4$ ta turli ildiz olamiz."
+},
+{
+"code": "e6-3",
+"domain": "equations",
+"difficulty": 3,
+"question": "$4 \\sin^2 x - 2 \\sqrt{3} \\sin x + 2 \\sin x - \\sqrt{3} = 0$ tenglamaning $[0; 2 \\pi]$ oraliqdagi ildizlari nechta?",
+"options": [
+"$3$",
+"$6$",
+"$4$",
+"$5$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Tenglama $\\sin x = \\dfrac{\\sqrt{3}}{2}$, $\\sin x = - \\dfrac{1}{2}$ ga ajraladi. Har birining shu oraliqdagi yechimlarini sanab (birlik aylanada), jami $4$ ta turli ildiz olamiz."
+},
+{
+"code": "e6-4",
+"domain": "equations",
+"difficulty": 3,
+"question": "$4 \\sin^2 x - 2 \\sin x = 0$ tenglamaning $[- \\pi; 2 \\pi]$ oraliqdagi ildizlari nechta?",
+"options": [
+"$6$",
+"$7$",
+"$8$",
+"$5$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Tenglama $\\sin x = \\dfrac{1}{2}$, $\\sin x = 0$ ga ajraladi. Har birining shu oraliqdagi yechimlarini sanab (birlik aylanada), jami $6$ ta turli ildiz olamiz."
+},
+{
+"code": "e6-5",
+"domain": "equations",
+"difficulty": 3,
+"question": "$2 \\cos x + 1 = 0$ tenglamaning $[0; 4 \\pi]$ oraliqdagi ildizlari nechta?",
+"options": [
+"$4$",
+"$3$",
+"$6$",
+"$5$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Tenglama $\\cos x = - \\dfrac{1}{2}$ ga ajraladi. Har birining shu oraliqdagi yechimlarini sanab (birlik aylanada), jami $4$ ta turli ildiz olamiz."
+},
+{
+"code": "e7-0",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\dfrac{(x + 3)(x - 2)}{x - 5} \\le 0$ tengsizlikning $[-10; 10]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$11$",
+"$12$",
+"$13$",
+"$10$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Oraliqlar usuli: nollar $-3$, $2$, maxraj nol bo'ladigan nuqta $5$ (kirmaydi). Ishoralarni tekshirib, yechimlar to'plamidagi butun sonlarni sanaymiz: $11$ ta."
+},
+{
+"code": "e7-1",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\dfrac{(x - 1)(x - 4)}{x + 2} \\le 0$ tengsizlikning $[-10; 10]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$12$",
+"$11$",
+"$13$",
+"$14$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Oraliqlar usuli: nollar $1$, $4$, maxraj nol bo'ladigan nuqta $-2$ (kirmaydi). Ishoralarni tekshirib, yechimlar to'plamidagi butun sonlarni sanaymiz: $12$ ta."
+},
+{
+"code": "e7-2",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\dfrac{(x + 1)(x - 3)}{x - 6} \\le 0$ tengsizlikning $[-10; 10]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$14$",
+"$13$",
+"$15$",
+"$12$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Oraliqlar usuli: nollar $-1$, $3$, maxraj nol bo'ladigan nuqta $6$ (kirmaydi). Ishoralarni tekshirib, yechimlar to'plamidagi butun sonlarni sanaymiz: $13$ ta."
+},
+{
+"code": "e7-3",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\dfrac{(x + 4)(x)}{x - 3} \\le 0$ tengsizlikning $[-10; 10]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$11$",
+"$12$",
+"$9$",
+"$10$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Oraliqlar usuli: nollar $-4$, $0$, maxraj nol bo'ladigan nuqta $3$ (kirmaydi). Ishoralarni tekshirib, yechimlar to'plamidagi butun sonlarni sanaymiz: $10$ ta."
+},
+{
+"code": "e7-4",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\dfrac{(x - 2)(x - 7)}{x - 4} \\le 0$ tengsizlikning $[-10; 10]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$18$",
+"$17$",
+"$15$",
+"$16$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Oraliqlar usuli: nollar $2$, $7$, maxraj nol bo'ladigan nuqta $4$ (kirmaydi). Ishoralarni tekshirib, yechimlar to'plamidagi butun sonlarni sanaymiz: $16$ ta."
+},
+{
+"code": "e7-5",
+"domain": "equations",
+"difficulty": 2,
+"question": "$\\dfrac{(x + 5)(x + 1)}{x - 2} \\le 0$ tengsizlikning $[-10; 10]$ oraliqdagi butun yechimlari nechta?",
+"options": [
+"$10$",
+"$9$",
+"$11$",
+"$8$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Oraliqlar usuli: nollar $-5$, $-1$, maxraj nol bo'ladigan nuqta $2$ (kirmaydi). Ishoralarni tekshirib, yechimlar to'plamidagi butun sonlarni sanaymiz: $9$ ta."
+},
+{
+"code": "e8-0",
+"domain": "equations",
+"difficulty": 3,
+"question": "$x + y = 5$ va $x^2 + y^2 = 13$ bo'lsa, $|x - y|$ ni toping.",
+"options": null,
+"answer": {
+"v": 1.0,
+"t": "$1$"
+},
+"explanation": "$xy = \\dfrac{5^2 - 13}{2} = 6$; $(x - y)^2 = (x + y)^2 - 4xy = 25 - (24) = 1$, $|x - y| = 1$."
+},
+{
+"code": "e8-1",
+"domain": "equations",
+"difficulty": 3,
+"question": "$x + y = 7$ va $x^2 + y^2 = 25$ bo'lsa, $|x - y|$ ni toping.",
+"options": null,
+"answer": {
+"v": 1.0,
+"t": "$1$"
+},
+"explanation": "$xy = \\dfrac{7^2 - 25}{2} = 12$; $(x - y)^2 = (x + y)^2 - 4xy = 49 - (48) = 1$, $|x - y| = 1$."
+},
+{
+"code": "e8-2",
+"domain": "equations",
+"difficulty": 3,
+"question": "$x + y = 4$ va $x^2 + y^2 = 10$ bo'lsa, $|x - y|$ ni toping.",
+"options": null,
+"answer": {
+"v": 2.0,
+"t": "$2$"
+},
+"explanation": "$xy = \\dfrac{4^2 - 10}{2} = 3$; $(x - y)^2 = (x + y)^2 - 4xy = 16 - (12) = 4$, $|x - y| = 2$."
+},
+{
+"code": "e8-3",
+"domain": "equations",
+"difficulty": 3,
+"question": "$x + y = 6$ va $x^2 + y^2 = 20$ bo'lsa, $|x - y|$ ni toping.",
+"options": null,
+"answer": {
+"v": 2.0,
+"t": "$2$"
+},
+"explanation": "$xy = \\dfrac{6^2 - 20}{2} = 8$; $(x - y)^2 = (x + y)^2 - 4xy = 36 - (32) = 4$, $|x - y| = 2$."
+},
+{
+"code": "e8-4",
+"domain": "equations",
+"difficulty": 3,
+"question": "$x + y = 9$ va $x^2 + y^2 = 41$ bo'lsa, $|x - y|$ ni toping.",
+"options": null,
+"answer": {
+"v": 1.0,
+"t": "$1$"
+},
+"explanation": "$xy = \\dfrac{9^2 - 41}{2} = 20$; $(x - y)^2 = (x + y)^2 - 4xy = 81 - (80) = 1$, $|x - y| = 1$."
+},
+{
+"code": "e8-5",
+"domain": "equations",
+"difficulty": 3,
+"question": "$x + y = 3$ va $x^2 + y^2 = 17$ bo'lsa, $|x - y|$ ni toping.",
+"options": null,
+"answer": {
+"v": 5.0,
+"t": "$5$"
+},
+"explanation": "$xy = \\dfrac{3^2 - 17}{2} = -4$; $(x - y)^2 = (x + y)^2 - 4xy = 9 - (-16) = 25$, $|x - y| = 5$."
+},
+{
+"code": "f1-0",
+"domain": "functions",
+"difficulty": 1,
+"question": "$y = x^{2} - 6 x + 5$ funksiyaning eng kichik qiymatini toping.",
+"options": [
+"$3$",
+"$-4$",
+"$4$",
+"$5$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Parabola uchi $x_0 = -\\dfrac{b}{2a} = 3$, $y(x_0) = -4$."
+},
+{
+"code": "f1-1",
+"domain": "functions",
+"difficulty": 1,
+"question": "$y = - x^{2} + 4 x + 3$ funksiyaning eng katta qiymatini toping.",
+"options": [
+"$-7$",
+"$7$",
+"$2$",
+"$3$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Parabola uchi $x_0 = -\\dfrac{b}{2a} = 2$, $y(x_0) = 7$."
+},
+{
+"code": "f1-2",
+"domain": "functions",
+"difficulty": 1,
+"question": "$y = 2 x^{2} - 8 x + 1$ funksiyaning eng kichik qiymatini toping.",
+"options": [
+"$7$",
+"$1$",
+"$2$",
+"$-7$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Parabola uchi $x_0 = -\\dfrac{b}{2a} = 2$, $y(x_0) = -7$."
+},
+{
+"code": "f1-3",
+"domain": "functions",
+"difficulty": 1,
+"question": "$y = - 2 x^{2} + 12 x - 7$ funksiyaning eng katta qiymatini toping.",
+"options": [
+"$-7$",
+"$11$",
+"$-11$",
+"$3$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Parabola uchi $x_0 = -\\dfrac{b}{2a} = 3$, $y(x_0) = 11$."
+},
+{
+"code": "f1-4",
+"domain": "functions",
+"difficulty": 1,
+"question": "$y = x^{2} + 10 x + 30$ funksiyaning eng kichik qiymatini toping.",
+"options": [
+"$5$",
+"$6$",
+"$-5$",
+"$30$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Parabola uchi $x_0 = -\\dfrac{b}{2a} = -5$, $y(x_0) = 5$."
+},
+{
+"code": "f1-5",
+"domain": "functions",
+"difficulty": 1,
+"question": "$y = - 3 x^{2} + 6 x + 2$ funksiyaning eng katta qiymatini toping.",
+"options": [
+"$1$",
+"$-5$",
+"$5$",
+"$2$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Parabola uchi $x_0 = -\\dfrac{b}{2a} = 1$, $y(x_0) = 5$."
+},
+{
+"code": "f2-0",
+"domain": "functions",
+"difficulty": 2,
+"question": "$f(x) = \\dfrac{2 x + 1}{x + 3}$ funksiyaga teskari funksiya uchun $f^{-1}(1)$ ni toping.",
+"options": null,
+"answer": {
+"v": 2.0,
+"t": "$2$"
+},
+"explanation": "$f^{-1}(1) = t$ bo'lsa, $f(t) = 1$: $2 t + 1 = 1(t + 3)$, bundan $t = 2$."
+},
+{
+"code": "f2-1",
+"domain": "functions",
+"difficulty": 2,
+"question": "$f(x) = \\dfrac{3 x - 1}{x + 2}$ funksiyaga teskari funksiya uchun $f^{-1}(2)$ ni toping.",
+"options": null,
+"answer": {
+"v": 5.0,
+"t": "$5$"
+},
+"explanation": "$f^{-1}(2) = t$ bo'lsa, $f(t) = 2$: $3 t - 1 = 2(t + 2)$, bundan $t = 5$."
+},
+{
+"code": "f2-2",
+"domain": "functions",
+"difficulty": 2,
+"question": "$f(x) = \\dfrac{x + 4}{2 x - 1}$ funksiyaga teskari funksiya uchun $f^{-1}(3)$ ni toping.",
+"options": null,
+"answer": {
+"v": 1.4,
+"t": "$\\dfrac{7}{5}$"
+},
+"explanation": "$f^{-1}(3) = t$ bo'lsa, $f(t) = 3$: $t + 4 = 3(2 t - 1)$, bundan $t = \\dfrac{7}{5}$."
+},
+{
+"code": "f2-3",
+"domain": "functions",
+"difficulty": 2,
+"question": "$f(x) = \\dfrac{4 x + 1}{x + 1}$ funksiyaga teskari funksiya uchun $f^{-1}(3)$ ni toping.",
+"options": null,
+"answer": {
+"v": 2.0,
+"t": "$2$"
+},
+"explanation": "$f^{-1}(3) = t$ bo'lsa, $f(t) = 3$: $4 t + 1 = 3(t + 1)$, bundan $t = 2$."
+},
+{
+"code": "f2-4",
+"domain": "functions",
+"difficulty": 2,
+"question": "$f(x) = \\dfrac{2 x - 3}{x + 1}$ funksiyaga teskari funksiya uchun $f^{-1}(-1)$ ni toping.",
+"options": null,
+"answer": {
+"v": 0.6666666666666666,
+"t": "$\\dfrac{2}{3}$"
+},
+"explanation": "$f^{-1}(-1) = t$ bo'lsa, $f(t) = -1$: $2 t - 3 = -1(t + 1)$, bundan $t = \\dfrac{2}{3}$."
+},
+{
+"code": "f2-5",
+"domain": "functions",
+"difficulty": 2,
+"question": "$f(x) = \\dfrac{5 x + 2}{x + 3}$ funksiyaga teskari funksiya uchun $f^{-1}(2)$ ni toping.",
+"options": null,
+"answer": {
+"v": 1.3333333333333333,
+"t": "$\\dfrac{4}{3}$"
+},
+"explanation": "$f^{-1}(2) = t$ bo'lsa, $f(t) = 2$: $5 t + 2 = 2(t + 3)$, bundan $t = \\dfrac{4}{3}$."
+},
+{
+"code": "f3-0",
+"domain": "functions",
+"difficulty": 2,
+"question": "$y = \\dfrac{\\sqrt{x(7 - x)}}{x - 1}$ funksiyaning aniqlanish sohasiga nechta butun son tegishli?",
+"options": [
+"$8$",
+"$6$",
+"$9$",
+"$7$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Ildiz ostidagi ifoda $\\ge 0$: $0 \\le x \\le 7$; maxraj $x \\ne 1$. Butun sonlar soni $7$."
+},
+{
+"code": "f3-1",
+"domain": "functions",
+"difficulty": 2,
+"question": "$y = \\dfrac{\\sqrt{(x - 1)(8 - x)}}{x + 2}$ funksiyaning aniqlanish sohasiga nechta butun son tegishli?",
+"options": [
+"$7$",
+"$10$",
+"$8$",
+"$9$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Ildiz ostidagi ifoda $\\ge 0$: $1 \\le x \\le 8$; maxraj $x \\ne -2$. Butun sonlar soni $8$."
+},
+{
+"code": "f3-2",
+"domain": "functions",
+"difficulty": 2,
+"question": "$y = \\dfrac{\\sqrt{(x + 3)(5 - x)}}{x - 4}$ funksiyaning aniqlanish sohasiga nechta butun son tegishli?",
+"options": [
+"$9$",
+"$10$",
+"$8$",
+"$7$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Ildiz ostidagi ifoda $\\ge 0$: $-3 \\le x \\le 5$; maxraj $x \\ne 4$. Butun sonlar soni $8$."
+},
+{
+"code": "f3-3",
+"domain": "functions",
+"difficulty": 2,
+"question": "$y = \\dfrac{\\sqrt{(x + 4)(3 - x)}}{x - 3}$ funksiyaning aniqlanish sohasiga nechta butun son tegishli?",
+"options": [
+"$8$",
+"$9$",
+"$7$",
+"$6$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Ildiz ostidagi ifoda $\\ge 0$: $-4 \\le x \\le 3$; maxraj $x \\ne 3$. Butun sonlar soni $7$."
+},
+{
+"code": "f3-4",
+"domain": "functions",
+"difficulty": 2,
+"question": "$y = \\dfrac{\\sqrt{(x + 2)(7 - x)}}{x - 6}$ funksiyaning aniqlanish sohasiga nechta butun son tegishli?",
+"options": [
+"$10$",
+"$9$",
+"$8$",
+"$11$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Ildiz ostidagi ifoda $\\ge 0$: $-2 \\le x \\le 7$; maxraj $x \\ne 6$. Butun sonlar soni $9$."
+},
+{
+"code": "f3-5",
+"domain": "functions",
+"difficulty": 2,
+"question": "$y = \\dfrac{\\sqrt{(x + 1)(9 - x)}}{x - 2}$ funksiyaning aniqlanish sohasiga nechta butun son tegishli?",
+"options": [
+"$11$",
+"$12$",
+"$10$",
+"$9$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Ildiz ostidagi ifoda $\\ge 0$: $-1 \\le x \\le 9$; maxraj $x \\ne 2$. Butun sonlar soni $10$."
+},
+{
+"code": "f4-0",
+"domain": "functions",
+"difficulty": 3,
+"question": "$|x^{2} - 4 x + 3| = \\dfrac{1}{2}$ tenglama nechta yechimga ega?",
+"options": null,
+"answer": {
+"v": 4.0,
+"t": "$4$"
+},
+"explanation": "$x^{2} - 4 x + 3 = \\dfrac{1}{2}$ va $x^{2} - 4 x + 3 = -\\dfrac{1}{2}$ tenglamalarini alohida yechamiz (grafikning pastga tushgan qismi $Ox$ dan yuqoriga aks ettiriladi, aks etgan cho'qqi balandligi $1$). Turli yechimlar soni $4$."
+},
+{
+"code": "f4-1",
+"domain": "functions",
+"difficulty": 3,
+"question": "$|x^{2} - 6 x + 5| = 2$ tenglama nechta yechimga ega?",
+"options": null,
+"answer": {
+"v": 4.0,
+"t": "$4$"
+},
+"explanation": "$x^{2} - 6 x + 5 = 2$ va $x^{2} - 6 x + 5 = -2$ tenglamalarini alohida yechamiz (grafikning pastga tushgan qismi $Ox$ dan yuqoriga aks ettiriladi, aks etgan cho'qqi balandligi $4$). Turli yechimlar soni $4$."
+},
+{
+"code": "f4-2",
+"domain": "functions",
+"difficulty": 3,
+"question": "$|x^{2} - 2 x - 3| = 4$ tenglama nechta yechimga ega?",
+"options": null,
+"answer": {
+"v": 3.0,
+"t": "$3$"
+},
+"explanation": "$x^{2} - 2 x - 3 = 4$ va $x^{2} - 2 x - 3 = -4$ tenglamalarini alohida yechamiz (grafikning pastga tushgan qismi $Ox$ dan yuqoriga aks ettiriladi, aks etgan cho'qqi balandligi $4$). Turli yechimlar soni $3$."
+},
+{
+"code": "f4-3",
+"domain": "functions",
+"difficulty": 3,
+"question": "$|x^{2} - 4 x| = 3$ tenglama nechta yechimga ega?",
+"options": null,
+"answer": {
+"v": 4.0,
+"t": "$4$"
+},
+"explanation": "$x^{2} - 4 x = 3$ va $x^{2} - 4 x = -3$ tenglamalarini alohida yechamiz (grafikning pastga tushgan qismi $Ox$ dan yuqoriga aks ettiriladi, aks etgan cho'qqi balandligi $4$). Turli yechimlar soni $4$."
+},
+{
+"code": "f4-4",
+"domain": "functions",
+"difficulty": 3,
+"question": "$|x^{2} - 6 x + 8| = 1$ tenglama nechta yechimga ega?",
+"options": null,
+"answer": {
+"v": 3.0,
+"t": "$3$"
+},
+"explanation": "$x^{2} - 6 x + 8 = 1$ va $x^{2} - 6 x + 8 = -1$ tenglamalarini alohida yechamiz (grafikning pastga tushgan qismi $Ox$ dan yuqoriga aks ettiriladi, aks etgan cho'qqi balandligi $1$). Turli yechimlar soni $3$."
+},
+{
+"code": "f4-5",
+"domain": "functions",
+"difficulty": 3,
+"question": "$|x^{2} - 2 x - 8| = 5$ tenglama nechta yechimga ega?",
+"options": null,
+"answer": {
+"v": 4.0,
+"t": "$4$"
+},
+"explanation": "$x^{2} - 2 x - 8 = 5$ va $x^{2} - 2 x - 8 = -5$ tenglamalarini alohida yechamiz (grafikning pastga tushgan qismi $Ox$ dan yuqoriga aks ettiriladi, aks etgan cho'qqi balandligi $9$). Turli yechimlar soni $4$."
+},
+{
+"code": "f5-0",
+"domain": "functions",
+"difficulty": 2,
+"question": "Barcha haqiqiy $x$ uchun $f(x) + 2f(1 - x) = x$ bo'lsa, $f(2)$ ni toping.",
+"options": null,
+"answer": {
+"v": -1.3333333333333333,
+"t": "$- \\dfrac{4}{3}$"
+},
+"explanation": "$x$ ni $1 - x$ ga almashtiramiz va ikki tenglamadan iborat sistemani yechamiz: $f(x) = \\dfrac{2}{3} - x$. Demak $f(2) = - \\dfrac{4}{3}$."
+},
+{
+"code": "f5-1",
+"domain": "functions",
+"difficulty": 2,
+"question": "Barcha haqiqiy $x$ uchun $f(x) + 2f(1 - x) = x^{2}$ bo'lsa, $f(3)$ ni toping.",
+"options": null,
+"answer": {
+"v": -0.3333333333333333,
+"t": "$- \\dfrac{1}{3}$"
+},
+"explanation": "$x$ ni $1 - x$ ga almashtiramiz va ikki tenglamadan iborat sistemani yechamiz: $f(x) = \\dfrac{x^{2}}{3} - \\dfrac{4 x}{3} + \\dfrac{2}{3}$. Demak $f(3) = - \\dfrac{1}{3}$."
+},
+{
+"code": "f5-2",
+"domain": "functions",
+"difficulty": 2,
+"question": "Barcha haqiqiy $x$ uchun $f(x) + 3f(1 - x) = 2 x + 1$ bo'lsa, $f(0)$ ni toping.",
+"options": null,
+"answer": {
+"v": 1.0,
+"t": "$1$"
+},
+"explanation": "$x$ ni $1 - x$ ga almashtiramiz va ikki tenglamadan iborat sistemani yechamiz: $f(x) = 1 - x$. Demak $f(0) = 1$."
+},
+{
+"code": "f5-3",
+"domain": "functions",
+"difficulty": 2,
+"question": "Barcha haqiqiy $x$ uchun $f(x) + 2f(1 - x) = 3 x$ bo'lsa, $f(-1)$ ni toping.",
+"options": null,
+"answer": {
+"v": 5.0,
+"t": "$5$"
+},
+"explanation": "$x$ ni $1 - x$ ga almashtiramiz va ikki tenglamadan iborat sistemani yechamiz: $f(x) = 2 - 3 x$. Demak $f(-1) = 5$."
+},
+{
+"code": "f5-4",
+"domain": "functions",
+"difficulty": 2,
+"question": "Barcha haqiqiy $x$ uchun $f(x) - 2f(1 - x) = x$ bo'lsa, $f(4)$ ni toping.",
+"options": null,
+"answer": {
+"v": 0.6666666666666666,
+"t": "$\\dfrac{2}{3}$"
+},
+"explanation": "$x$ ni $1 - x$ ga almashtiramiz va ikki tenglamadan iborat sistemani yechamiz: $f(x) = \\dfrac{x}{3} - \\dfrac{2}{3}$. Demak $f(4) = \\dfrac{2}{3}$."
+},
+{
+"code": "f5-5",
+"domain": "functions",
+"difficulty": 2,
+"question": "Barcha haqiqiy $x$ uchun $f(x) + 3f(1 - x) = x^{2}$ bo'lsa, $f(2)$ ni toping.",
+"options": null,
+"answer": {
+"v": -0.125,
+"t": "$- \\dfrac{1}{8}$"
+},
+"explanation": "$x$ ni $1 - x$ ga almashtiramiz va ikki tenglamadan iborat sistemani yechamiz: $f(x) = \\dfrac{x^{2}}{4} - \\dfrac{3 x}{4} + \\dfrac{3}{8}$. Demak $f(2) = - \\dfrac{1}{8}$."
+},
+{
+"code": "f6-0",
+"domain": "functions",
+"difficulty": 1,
+"question": "$f(x) = 2 x + 3$ va $g(x) = x^{2} + 1$ bo'lsa, $f(g(2))$ ni toping.",
+"options": [
+"$35$",
+"$50$",
+"$12$",
+"$13$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$g(2) = 5$, $f(5) = 13$."
+},
+{
+"code": "f6-1",
+"domain": "functions",
+"difficulty": 1,
+"question": "$f(x) = 3 x - 1$ va $g(x) = x^{2} - 2$ bo'lsa, $f(g(3))$ ni toping.",
+"options": [
+"$20$",
+"$62$",
+"$15$",
+"$56$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$g(3) = 7$, $f(7) = 20$."
+},
+{
+"code": "f6-2",
+"domain": "functions",
+"difficulty": 1,
+"question": "$f(x) = 4 - x$ va $g(x) = x^{2} + 3$ bo'lsa, $f(g(-2))$ ni toping.",
+"options": [
+"$13$",
+"$39$",
+"$42$",
+"$-3$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$g(-2) = 7$, $f(7) = -3$."
+},
+{
+"code": "f6-3",
+"domain": "functions",
+"difficulty": 1,
+"question": "$f(x) = 4 x + 1$ va $g(x) = x^{2}$ bo'lsa, $f(g(2))$ ni toping.",
+"options": [
+"$13$",
+"$81$",
+"$17$",
+"$36$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$g(2) = 4$, $f(4) = 17$."
+},
+{
+"code": "f6-4",
+"domain": "functions",
+"difficulty": 1,
+"question": "$f(x) = 2 x - 5$ va $g(x) = x^{2} + 1$ bo'lsa, $f(g(-3))$ ni toping.",
+"options": [
+"$-110$",
+"$15$",
+"$122$",
+"$-1$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$g(-3) = 10$, $f(10) = 15$."
+},
+{
+"code": "f6-5",
+"domain": "functions",
+"difficulty": 1,
+"question": "$f(x) = 5 x + 2$ va $g(x) = x^{2} - 1$ bo'lsa, $f(g(1))$ ni toping.",
+"options": [
+"$7$",
+"$48$",
+"$2$",
+"$0$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$g(1) = 0$, $f(0) = 2$."
+},
+{
+"code": "c1-0",
+"domain": "calculus",
+"difficulty": 1,
+"question": "$f(x) = (x - 1)(x - 2)(x - 3)(x - 4)$ bo'lsa, $f'(2)$ ni toping.",
+"options": [
+"$-2$",
+"$4$",
+"$0$",
+"$2$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$f(x) = (x - 2)g(x)$ ko'rinishida yozsak, $f'(2) = g(2) = (1) \\cdot (-1) \\cdot (-2) = 2$."
+},
+{
+"code": "c1-1",
+"domain": "calculus",
+"difficulty": 1,
+"question": "$f(x) = (x - 1)(x - 2)(x - 3)(x - 4)(x - 5)$ bo'lsa, $f'(4)$ ni toping.",
+"options": [
+"$-6$",
+"$6$",
+"$-12$",
+"$0$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$f(x) = (x - 4)g(x)$ ko'rinishida yozsak, $f'(4) = g(4) = (3) \\cdot (2) \\cdot (1) \\cdot (-1) = -6$."
+},
+{
+"code": "c1-2",
+"domain": "calculus",
+"difficulty": 1,
+"question": "$f(x) = x(x - 1)(x - 2)$ bo'lsa, $f'(1)$ ni toping.",
+"options": [
+"$0$",
+"$-2$",
+"$-1$",
+"$1$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$f(x) = (x - 1)g(x)$ ko'rinishida yozsak, $f'(1) = g(1) = (1) \\cdot (-1) = -1$."
+},
+{
+"code": "c1-3",
+"domain": "calculus",
+"difficulty": 1,
+"question": "$f(x) = (x - 2)(x - 3)(x - 5)$ bo'lsa, $f'(3)$ ni toping.",
+"options": [
+"$0$",
+"$-4$",
+"$2$",
+"$-2$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$f(x) = (x - 3)g(x)$ ko'rinishida yozsak, $f'(3) = g(3) = (1) \\cdot (-2) = -2$."
+},
+{
+"code": "c1-4",
+"domain": "calculus",
+"difficulty": 1,
+"question": "$f(x) = (x - 1)(x - 3)(x - 4)(x - 6)$ bo'lsa, $f'(4)$ ni toping.",
+"options": [
+"$0$",
+"$-6$",
+"$-12$",
+"$6$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$f(x) = (x - 4)g(x)$ ko'rinishida yozsak, $f'(4) = g(4) = (3) \\cdot (1) \\cdot (-2) = -6$."
+},
+{
+"code": "c1-5",
+"domain": "calculus",
+"difficulty": 1,
+"question": "$f(x) = (x + 1)(x - 1)(x - 2)(x - 3)$ bo'lsa, $f'(1)$ ni toping.",
+"options": [
+"$4$",
+"$0$",
+"$8$",
+"$-4$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$f(x) = (x - 1)g(x)$ ko'rinishida yozsak, $f'(1) = g(1) = (2) \\cdot (-1) \\cdot (-2) = 4$."
+},
+{
+"code": "c2-0",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$y = x^{3} - 3 x + 2$ funksiya grafigiga abssissasi $x_0 = 2$ bo'lgan nuqtada urinma o'tkazilgan. Urinma $Oy$ o'qini qaysi ordinatada kesadi?",
+"options": null,
+"answer": {
+"v": -14.0,
+"t": "$-14$"
+},
+"explanation": "$y(2) = 4$, $y'(2) = 9$; urinma $y = 9(x - (2)) + (4)$, $x = 0$ da $y = -14$."
+},
+{
+"code": "c2-1",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$y = x^{3} - 2 x^{2} + 1$ funksiya grafigiga abssissasi $x_0 = 1$ bo'lgan nuqtada urinma o'tkazilgan. Urinma $Oy$ o'qini qaysi ordinatada kesadi?",
+"options": null,
+"answer": {
+"v": 1.0,
+"t": "$1$"
+},
+"explanation": "$y(1) = 0$, $y'(1) = -1$; urinma $y = -1(x - (1)) + (0)$, $x = 0$ da $y = 1$."
+},
+{
+"code": "c2-2",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$y = 2 x^{3} + x$ funksiya grafigiga abssissasi $x_0 = -1$ bo'lgan nuqtada urinma o'tkazilgan. Urinma $Oy$ o'qini qaysi ordinatada kesadi?",
+"options": null,
+"answer": {
+"v": 4.0,
+"t": "$4$"
+},
+"explanation": "$y(-1) = -3$, $y'(-1) = 7$; urinma $y = 7(x - (-1)) + (-3)$, $x = 0$ da $y = 4$."
+},
+{
+"code": "c2-3",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$y = x^{3} + 3 x^{2} - 4$ funksiya grafigiga abssissasi $x_0 = 1$ bo'lgan nuqtada urinma o'tkazilgan. Urinma $Oy$ o'qini qaysi ordinatada kesadi?",
+"options": null,
+"answer": {
+"v": -9.0,
+"t": "$-9$"
+},
+"explanation": "$y(1) = 0$, $y'(1) = 9$; urinma $y = 9(x - (1)) + (0)$, $x = 0$ da $y = -9$."
+},
+{
+"code": "c2-4",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$y = - x^{3} + 3 x + 1$ funksiya grafigiga abssissasi $x_0 = 2$ bo'lgan nuqtada urinma o'tkazilgan. Urinma $Oy$ o'qini qaysi ordinatada kesadi?",
+"options": null,
+"answer": {
+"v": 17.0,
+"t": "$17$"
+},
+"explanation": "$y(2) = -1$, $y'(2) = -9$; urinma $y = -9(x - (2)) + (-1)$, $x = 0$ da $y = 17$."
+},
+{
+"code": "c2-5",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$y = x^{3} - x^{2} - x + 2$ funksiya grafigiga abssissasi $x_0 = 3$ bo'lgan nuqtada urinma o'tkazilgan. Urinma $Oy$ o'qini qaysi ordinatada kesadi?",
+"options": null,
+"answer": {
+"v": -43.0,
+"t": "$-43$"
+},
+"explanation": "$y(3) = 17$, $y'(3) = 20$; urinma $y = 20(x - (3)) + (17)$, $x = 0$ da $y = -43$."
+},
+{
+"code": "c3-0",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Hisoblang: $\\displaystyle\\int_{0}^{2} \\left(3 x^{2} - 2 x\\right)\\,dx$.",
+"options": [
+"$3$",
+"$4$",
+"$5$",
+"$8$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Boshlang'ich funksiya $F(x) = x^{3} - x^{2}$; $F(2) - F(0) = 4$."
+},
+{
+"code": "c3-1",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Hisoblang: $\\displaystyle\\int_{-1}^{2} \\left(x^{3} + 1\\right)\\,dx$.",
+"options": [
+"$\\dfrac{31}{4}$",
+"$\\dfrac{27}{2}$",
+"$\\dfrac{27}{4}$",
+"$\\dfrac{23}{4}$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Boshlang'ich funksiya $F(x) = \\dfrac{x^{4}}{4} + x$; $F(2) - F(-1) = \\dfrac{27}{4}$."
+},
+{
+"code": "c3-2",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Hisoblang: $\\displaystyle\\int_{0}^{1} \\left(2 x + 1\\right)^{2}\\,dx$.",
+"options": [
+"$\\dfrac{16}{3}$",
+"$\\dfrac{13}{3}$",
+"$\\dfrac{26}{3}$",
+"$\\dfrac{10}{3}$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Boshlang'ich funksiya $F(x) = \\dfrac{4 x^{3}}{3} + 2 x^{2} + x$; $F(1) - F(0) = \\dfrac{13}{3}$."
+},
+{
+"code": "c3-3",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Hisoblang: $\\displaystyle\\int_{0}^{\\dfrac{\\pi}{2}} \\sin x\\,dx$.",
+"options": [
+"$1$",
+"$2$",
+"$\\dfrac{1}{2}$",
+"$0$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Boshlang'ich funksiya $F(x) = - \\cos x$; $F(\\dfrac{\\pi}{2}) - F(0) = 1$."
+},
+{
+"code": "c3-4",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Hisoblang: $\\displaystyle\\int_{1}^{e^{2}} \\dfrac{1}{x}\\,dx$.",
+"options": [
+"$4$",
+"$1$",
+"$2$",
+"$3$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Boshlang'ich funksiya $F(x) = \\ln x$; $F(e^{2}) - F(1) = 2$."
+},
+{
+"code": "c3-5",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Hisoblang: $\\displaystyle\\int_{0}^{\\ln 2} e^{2 x}\\,dx$.",
+"options": [
+"$\\dfrac{3}{2}$",
+"$\\dfrac{5}{2}$",
+"$\\dfrac{1}{2}$",
+"$3$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Boshlang'ich funksiya $F(x) = \\dfrac{e^{2 x}}{2}$; $F(\\ln 2) - F(0) = \\dfrac{3}{2}$."
+},
+{
+"code": "c4-0",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$y = x^{2}$ parabola va $y = 3 x$ to'g'ri chiziq bilan chegaralangan soha yuzini toping.",
+"options": null,
+"answer": {
+"v": 4.5,
+"t": "$\\dfrac{9}{2}$"
+},
+"explanation": "Kesishish: $x^{2} = 3 x$, $x = 0$ va $x = 3$. $S = \\displaystyle\\int_{0}^{3} \\left((3 x) - (x^{2})\\right)dx = \\dfrac{9}{2}$."
+},
+{
+"code": "c4-1",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$y = x^{2} + 1$ parabola va $y = x + 3$ to'g'ri chiziq bilan chegaralangan soha yuzini toping.",
+"options": null,
+"answer": {
+"v": 4.5,
+"t": "$\\dfrac{9}{2}$"
+},
+"explanation": "Kesishish: $x^{2} + 1 = x + 3$, $x = -1$ va $x = 2$. $S = \\displaystyle\\int_{-1}^{2} \\left((x + 3) - (x^{2} + 1)\\right)dx = \\dfrac{9}{2}$."
+},
+{
+"code": "c4-2",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$y = x^{2} - 2$ parabola va $y = 4 x - 2$ to'g'ri chiziq bilan chegaralangan soha yuzini toping.",
+"options": null,
+"answer": {
+"v": 10.666666666666666,
+"t": "$\\dfrac{32}{3}$"
+},
+"explanation": "Kesishish: $x^{2} - 2 = 4 x - 2$, $x = 0$ va $x = 4$. $S = \\displaystyle\\int_{0}^{4} \\left((4 x - 2) - (x^{2} - 2)\\right)dx = \\dfrac{32}{3}$."
+},
+{
+"code": "c4-3",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$y = x^{2}$ parabola va $y = 2 - x$ to'g'ri chiziq bilan chegaralangan soha yuzini toping.",
+"options": null,
+"answer": {
+"v": 4.5,
+"t": "$\\dfrac{9}{2}$"
+},
+"explanation": "Kesishish: $x^{2} = 2 - x$, $x = -2$ va $x = 1$. $S = \\displaystyle\\int_{-2}^{1} \\left((2 - x) - (x^{2})\\right)dx = \\dfrac{9}{2}$."
+},
+{
+"code": "c4-4",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$y = x^{2} + 3$ parabola va $y = 6 x - 2$ to'g'ri chiziq bilan chegaralangan soha yuzini toping.",
+"options": null,
+"answer": {
+"v": 10.666666666666666,
+"t": "$\\dfrac{32}{3}$"
+},
+"explanation": "Kesishish: $x^{2} + 3 = 6 x - 2$, $x = 1$ va $x = 5$. $S = \\displaystyle\\int_{1}^{5} \\left((6 x - 2) - (x^{2} + 3)\\right)dx = \\dfrac{32}{3}$."
+},
+{
+"code": "c4-5",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$y = x^{2} + 2$ parabola va $y = 11$ to'g'ri chiziq bilan chegaralangan soha yuzini toping.",
+"options": null,
+"answer": {
+"v": 36.0,
+"t": "$36$"
+},
+"explanation": "Kesishish: $x^{2} + 2 = 11$, $x = -3$ va $x = 3$. $S = \\displaystyle\\int_{-3}^{3} \\left((11) - (x^{2} + 2)\\right)dx = 36$."
+},
+{
+"code": "c5-0",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Limitni hisoblang: $\\displaystyle\\lim_{x \\to 2} \\dfrac{x^{3} - 8}{x - 2}$.",
+"options": [
+"$0$",
+"$12$",
+"$13$",
+"$24$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Bevosita qo'yilsa $\\dfrac00$ chiqadi; ko'paytuvchilarga ajratib (yoki ajoyib limitlardan foydalanib) qisqartirsak, limit $12$ ga teng."
+},
+{
+"code": "c5-1",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Limitni hisoblang: $\\displaystyle\\lim_{x \\to 3} \\dfrac{x^{2} - 9}{x^{3} - 27}$.",
+"options": [
+"$\\dfrac{4}{9}$",
+"$0$",
+"$\\dfrac{2}{9}$",
+"$\\dfrac{11}{9}$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Bevosita qo'yilsa $\\dfrac00$ chiqadi; ko'paytuvchilarga ajratib (yoki ajoyib limitlardan foydalanib) qisqartirsak, limit $\\dfrac{2}{9}$ ga teng."
+},
+{
+"code": "c5-2",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Limitni hisoblang: $\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin 5x}{x}$.",
+"options": [
+"$6$",
+"$5$",
+"$10$",
+"$0$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Bevosita qo'yilsa $\\dfrac00$ chiqadi; ko'paytuvchilarga ajratib (yoki ajoyib limitlardan foydalanib) qisqartirsak, limit $5$ ga teng."
+},
+{
+"code": "c5-3",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Limitni hisoblang: $\\displaystyle\\lim_{x \\to 0} \\dfrac{1 - \\cos 2x}{x^{2}}$.",
+"options": [
+"$4$",
+"$2$",
+"$3$",
+"$0$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Bevosita qo'yilsa $\\dfrac00$ chiqadi; ko'paytuvchilarga ajratib (yoki ajoyib limitlardan foydalanib) qisqartirsak, limit $2$ ga teng."
+},
+{
+"code": "c5-4",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Limitni hisoblang: $\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sqrt{x + 4} - 2}{x}$.",
+"options": [
+"$\\dfrac{1}{4}$",
+"$\\dfrac{1}{2}$",
+"$0$",
+"$\\dfrac{5}{4}$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Bevosita qo'yilsa $\\dfrac00$ chiqadi; ko'paytuvchilarga ajratib (yoki ajoyib limitlardan foydalanib) qisqartirsak, limit $\\dfrac{1}{4}$ ga teng."
+},
+{
+"code": "c5-5",
+"domain": "calculus",
+"difficulty": 2,
+"question": "Limitni hisoblang: $\\displaystyle\\lim_{x \\to 1} \\dfrac{x^{4} - 1}{x - 1}$.",
+"options": [
+"$4$",
+"$0$",
+"$5$",
+"$8$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Bevosita qo'yilsa $\\dfrac00$ chiqadi; ko'paytuvchilarga ajratib (yoki ajoyib limitlardan foydalanib) qisqartirsak, limit $4$ ga teng."
+},
+{
+"code": "c6-0",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$f(x) = x^{3} - 3 x$ funksiyaning $[-2; 3]$ kesmadagi eng katta qiymatini toping.",
+"options": null,
+"answer": {
+"v": 18.0,
+"t": "$18$"
+},
+"explanation": "Kritik nuqtalar: $-1, 1$. Qiymatlarni solishtiramiz: $f(-2) = -2$, $f(-1) = 2$, $f(1) = -2$, $f(3) = 18$. Demak eng katta qiymat $18$."
+},
+{
+"code": "c6-1",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$f(x) = x^{3} - 12 x + 5$ funksiyaning $[-3; 3]$ kesmadagi eng kichik qiymatini toping.",
+"options": null,
+"answer": {
+"v": -11.0,
+"t": "$-11$"
+},
+"explanation": "Kritik nuqtalar: $-2, 2$. Qiymatlarni solishtiramiz: $f(-3) = 14$, $f(-2) = 21$, $f(2) = -11$, $f(3) = -4$. Demak eng kichik qiymat $-11$."
+},
+{
+"code": "c6-2",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$f(x) = 2 x^{3} - 9 x^{2} + 12 x$ funksiyaning $[0; 3]$ kesmadagi eng katta qiymatini toping.",
+"options": null,
+"answer": {
+"v": 9.0,
+"t": "$9$"
+},
+"explanation": "Kritik nuqtalar: $1, 2$. Qiymatlarni solishtiramiz: $f(0) = 0$, $f(1) = 5$, $f(2) = 4$, $f(3) = 9$. Demak eng katta qiymat $9$."
+},
+{
+"code": "c6-3",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$f(x) = x^{4} - 2 x^{2}$ funksiyaning $[-2; 1]$ kesmadagi eng kichik qiymatini toping.",
+"options": null,
+"answer": {
+"v": -1.0,
+"t": "$-1$"
+},
+"explanation": "Kritik nuqtalar: $-1, 0, 1$. Qiymatlarni solishtiramiz: $f(-2) = 8$, $f(-1) = -1$, $f(0) = 0$, $f(1) = -1$. Demak eng kichik qiymat $-1$."
+},
+{
+"code": "c6-4",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$f(x) = x^{3} - 6 x^{2} + 9 x$ funksiyaning $[0; 4]$ kesmadagi eng katta qiymatini toping.",
+"options": null,
+"answer": {
+"v": 4.0,
+"t": "$4$"
+},
+"explanation": "Kritik nuqtalar: $1, 3$. Qiymatlarni solishtiramiz: $f(0) = 0$, $f(1) = 4$, $f(3) = 0$, $f(4) = 4$. Demak eng katta qiymat $4$."
+},
+{
+"code": "c6-5",
+"domain": "calculus",
+"difficulty": 3,
+"question": "$f(x) = x + \\dfrac{4}{x}$ funksiyaning $[1; 4]$ kesmadagi eng kichik qiymatini toping.",
+"options": null,
+"answer": {
+"v": 4.0,
+"t": "$4$"
+},
+"explanation": "Kritik nuqtalar: $2$. Qiymatlarni solishtiramiz: $f(1) = 5$, $f(2) = 4$, $f(4) = 5$. Demak eng kichik qiymat $4$."
+},
+{
+"code": "c7-0",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$f(x) = x e^{- 2 x}$ funksiyaning maksimum nuqtasini toping.",
+"options": null,
+"answer": {
+"v": 0.5,
+"t": "$\\dfrac{1}{2}$"
+},
+"explanation": "$f'(x) = \\left(1 - 2 x\\right) e^{- 2 x}$; $f'(x) = 0$ va ishora almashishidan maksimum nuqtasi $x = \\dfrac{1}{2}$."
+},
+{
+"code": "c7-1",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$f(x) = x - 3 \\ln x$ funksiyaning minimum nuqtasini toping ($x > 0$).",
+"options": null,
+"answer": {
+"v": 3.0,
+"t": "$3$"
+},
+"explanation": "$f'(x) = \\dfrac{x - 3}{x}$; $f'(x) = 0$ va ishora almashishidan minimum nuqtasi $x = 3$."
+},
+{
+"code": "c7-2",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$f(x) = x^{2} e^{- x}$ funksiyaning maksimum nuqtasini toping.",
+"options": null,
+"answer": {
+"v": 2.0,
+"t": "$2$"
+},
+"explanation": "$f'(x) = x \\left(2 - x\\right) e^{- x}$; $f'(x) = 0$ va ishora almashishidan maksimum nuqtasi $x = 2$."
+},
+{
+"code": "c7-3",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$f(x) = x^{2} - 8 \\ln x$ funksiyaning minimum nuqtasini toping ($x > 0$).",
+"options": null,
+"answer": {
+"v": 2.0,
+"t": "$2$"
+},
+"explanation": "$f'(x) = 2 x - \\dfrac{8}{x}$; $f'(x) = 0$ va ishora almashishidan minimum nuqtasi $x = 2$."
+},
+{
+"code": "c7-4",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$f(x) = \\dfrac{\\ln x}{x}$ funksiyaning maksimum nuqtasini toping ($x > 0$).",
+"options": null,
+"answer": {
+"v": 2.718281828459045,
+"t": "$e$"
+},
+"explanation": "$f'(x) = \\dfrac{1 - \\ln x}{x^{2}}$; $f'(x) = 0$ va ishora almashishidan maksimum nuqtasi $x = e$."
+},
+{
+"code": "c7-5",
+"domain": "calculus",
+"difficulty": 2,
+"question": "$f(x) = x \\ln x$ funksiyaning minimum nuqtasini toping ($x > 0$).",
+"options": null,
+"answer": {
+"v": 0.36787944117144233,
+"t": "$e^{-1}$"
+},
+"explanation": "$f'(x) = \\ln x + 1$; $f'(x) = 0$ va ishora almashishidan minimum nuqtasi $x = e^{-1}$."
+},
+{
+"code": "g1-0",
+"domain": "geometry",
+"difficulty": 1,
+"question": "To'g'ri burchakli uchburchakda to'g'ri burchak uchidan tushirilgan balandlik gipotenuzani $4$ va $9$ ga teng kesmalarga ajratadi. Uchburchak yuzini toping.",
+"options": [
+"$45$",
+"$36$",
+"$78$",
+"$39$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$h = \\sqrt{4 \\cdot 9} = 6$; $S = \\dfrac{13 \\cdot 6}{2} = 39$."
+},
+{
+"code": "g1-1",
+"domain": "geometry",
+"difficulty": 1,
+"question": "To'g'ri burchakli uchburchakda to'g'ri burchak uchidan tushirilgan balandlik gipotenuzani $1$ va $16$ ga teng kesmalarga ajratadi. Uchburchak yuzini toping.",
+"options": [
+"$38$",
+"$16$",
+"$68$",
+"$34$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$h = \\sqrt{1 \\cdot 16} = 4$; $S = \\dfrac{17 \\cdot 4}{2} = 34$."
+},
+{
+"code": "g1-2",
+"domain": "geometry",
+"difficulty": 1,
+"question": "To'g'ri burchakli uchburchakda to'g'ri burchak uchidan tushirilgan balandlik gipotenuzani $9$ va $16$ ga teng kesmalarga ajratadi. Uchburchak yuzini toping.",
+"options": [
+"$300$",
+"$150$",
+"$144$",
+"$162$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$h = \\sqrt{9 \\cdot 16} = 12$; $S = \\dfrac{25 \\cdot 12}{2} = 150$."
+},
+{
+"code": "g1-3",
+"domain": "geometry",
+"difficulty": 1,
+"question": "To'g'ri burchakli uchburchakda to'g'ri burchak uchidan tushirilgan balandlik gipotenuzani $2$ va $8$ ga teng kesmalarga ajratadi. Uchburchak yuzini toping.",
+"options": [
+"$40$",
+"$24$",
+"$16$",
+"$20$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$h = \\sqrt{2 \\cdot 8} = 4$; $S = \\dfrac{10 \\cdot 4}{2} = 20$."
+},
+{
+"code": "g1-4",
+"domain": "geometry",
+"difficulty": 1,
+"question": "To'g'ri burchakli uchburchakda to'g'ri burchak uchidan tushirilgan balandlik gipotenuzani $3$ va $12$ ga teng kesmalarga ajratadi. Uchburchak yuzini toping.",
+"options": [
+"$36$",
+"$45$",
+"$51$",
+"$90$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$h = \\sqrt{3 \\cdot 12} = 6$; $S = \\dfrac{15 \\cdot 6}{2} = 45$."
+},
+{
+"code": "g1-5",
+"domain": "geometry",
+"difficulty": 1,
+"question": "To'g'ri burchakli uchburchakda to'g'ri burchak uchidan tushirilgan balandlik gipotenuzani $16$ va $25$ ga teng kesmalarga ajratadi. Uchburchak yuzini toping.",
+"options": [
+"$410$",
+"$430$",
+"$820$",
+"$400$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$h = \\sqrt{16 \\cdot 25} = 20$; $S = \\dfrac{41 \\cdot 20}{2} = 410$."
+},
+{
+"code": "g2-0",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchburchakning ikki tomoni $3$ va $5$, ular orasidagi burchak $120^\\circ$. Uchinchi tomonni toping.",
+"options": null,
+"answer": {
+"v": 7.0,
+"t": "$7$"
+},
+"explanation": "$c^2 = 3^2 + 5^2 - 2 \\cdot 3 \\cdot 5 \\cos 120^\\circ = 49$, $c = 7$."
+},
+{
+"code": "g2-1",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchburchakning ikki tomoni $5$ va $8$, ular orasidagi burchak $60^\\circ$. Uchinchi tomonni toping.",
+"options": null,
+"answer": {
+"v": 7.0,
+"t": "$7$"
+},
+"explanation": "$c^2 = 5^2 + 8^2 - 2 \\cdot 5 \\cdot 8 \\cos 60^\\circ = 49$, $c = 7$."
+},
+{
+"code": "g2-2",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchburchakning ikki tomoni $5$ va $16$, ular orasidagi burchak $120^\\circ$. Uchinchi tomonni toping.",
+"options": null,
+"answer": {
+"v": 19.0,
+"t": "$19$"
+},
+"explanation": "$c^2 = 5^2 + 16^2 - 2 \\cdot 5 \\cdot 16 \\cos 120^\\circ = 361$, $c = 19$."
+},
+{
+"code": "g2-3",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchburchakning ikki tomoni $7$ va $8$, ular orasidagi burchak $120^\\circ$. Uchinchi tomonni toping.",
+"options": null,
+"answer": {
+"v": 13.0,
+"t": "$13$"
+},
+"explanation": "$c^2 = 7^2 + 8^2 - 2 \\cdot 7 \\cdot 8 \\cos 120^\\circ = 169$, $c = 13$."
+},
+{
+"code": "g2-4",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchburchakning ikki tomoni $8$ va $15$, ular orasidagi burchak $60^\\circ$. Uchinchi tomonni toping.",
+"options": null,
+"answer": {
+"v": 13.0,
+"t": "$13$"
+},
+"explanation": "$c^2 = 8^2 + 15^2 - 2 \\cdot 8 \\cdot 15 \\cos 60^\\circ = 169$, $c = 13$."
+},
+{
+"code": "g2-5",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchburchakning ikki tomoni $5$ va $21$, ular orasidagi burchak $60^\\circ$. Uchinchi tomonni toping.",
+"options": null,
+"answer": {
+"v": 19.0,
+"t": "$19$"
+},
+"explanation": "$c^2 = 5^2 + 21^2 - 2 \\cdot 5 \\cdot 21 \\cos 60^\\circ = 361$, $c = 19$."
+},
+{
+"code": "g3-0",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Tomonlari $5$, $5$ va $6$ bo'lgan uchburchakka ichki chizilgan aylana radiusini toping.",
+"options": [
+"$\\dfrac{5}{2}$",
+"$\\dfrac{25}{4}$",
+"$\\dfrac{3}{2}$",
+"$\\dfrac{3}{4}$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$p = 8$, Geron formulasi: $S = 12$. $r = \\dfrac{S}{p} = \\dfrac{12}{8} = \\dfrac{3}{2}$."
+},
+{
+"code": "g3-1",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Tomonlari $13$, $14$ va $15$ bo'lgan uchburchakka tashqi chizilgan aylana radiusini toping.",
+"options": [
+"$\\dfrac{65}{4}$",
+"$2$",
+"$\\dfrac{65}{8}$",
+"$5$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$p = 21$, Geron formulasi: $S = 84$. $R = \\dfrac{abc}{4S} = \\dfrac{2730}{336} = \\dfrac{65}{8}$."
+},
+{
+"code": "g3-2",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Tomonlari $5$, $12$ va $13$ bo'lgan uchburchakka ichki chizilgan aylana radiusini toping.",
+"options": [
+"$1$",
+"$13$",
+"$3$",
+"$2$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$p = 15$, Geron formulasi: $S = 30$. $r = \\dfrac{S}{p} = \\dfrac{30}{15} = 2$."
+},
+{
+"code": "g3-3",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Tomonlari $6$, $8$ va $10$ bo'lgan uchburchakka tashqi chizilgan aylana radiusini toping.",
+"options": [
+"$1$",
+"$5$",
+"$10$",
+"$3$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$p = 12$, Geron formulasi: $S = 24$. $R = \\dfrac{abc}{4S} = \\dfrac{480}{96} = 5$."
+},
+{
+"code": "g3-4",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Tomonlari $10$, $10$ va $12$ bo'lgan uchburchakka ichki chizilgan aylana radiusini toping.",
+"options": [
+"$\\dfrac{25}{2}$",
+"$4$",
+"$3$",
+"$\\dfrac{3}{2}$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$p = 16$, Geron formulasi: $S = 48$. $r = \\dfrac{S}{p} = \\dfrac{48}{16} = 3$."
+},
+{
+"code": "g3-5",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Tomonlari $9$, $10$ va $17$ bo'lgan uchburchakka tashqi chizilgan aylana radiusini toping.",
+"options": [
+"$3$",
+"$1$",
+"$\\dfrac{85}{8}$",
+"$\\dfrac{85}{4}$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$p = 18$, Geron formulasi: $S = 36$. $R = \\dfrac{abc}{4S} = \\dfrac{1530}{144} = \\dfrac{85}{8}$."
+},
+{
+"code": "g3-6",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Tomonlari $7$, $15$ va $20$ bo'lgan uchburchakka ichki chizilgan aylana radiusini toping.",
+"options": [
+"$1$",
+"$2$",
+"$3$",
+"$25$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "$p = 21$, Geron formulasi: $S = 42$. $r = \\dfrac{S}{p} = \\dfrac{42}{21} = 2$."
+},
+{
+"code": "g3-7",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Tomonlari $8$, $15$ va $17$ bo'lgan uchburchakka tashqi chizilgan aylana radiusini toping.",
+"options": [
+"$\\dfrac{17}{2}$",
+"$4$",
+"$17$",
+"$\\dfrac{3}{2}$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "$p = 20$, Geron formulasi: $S = 60$. $R = \\dfrac{abc}{4S} = \\dfrac{2040}{240} = \\dfrac{17}{2}$."
+},
+{
+"code": "g4-0",
+"domain": "geometry",
+"difficulty": 3,
+"question": "$ABCD$ trapetsiyaning asoslari $AD = 8$ va $BC = 4$, diagonallari $O$ nuqtada kesishadi, $BOC$ uchburchak yuzi $3$. Trapetsiya yuzini toping.",
+"options": null,
+"answer": {
+"v": 27.0,
+"t": "$27$"
+},
+"explanation": "$\\triangle AOD \\sim \\triangle COB$, $k = 2$: $S_{AOD} = 12$, $S_{AOB} = S_{COD} = 6$. Jami $27$."
+},
+{
+"code": "g4-1",
+"domain": "geometry",
+"difficulty": 3,
+"question": "$ABCD$ trapetsiyaning asoslari $AD = 12$ va $BC = 6$, diagonallari $O$ nuqtada kesishadi, $BOC$ uchburchak yuzi $5$. Trapetsiya yuzini toping.",
+"options": null,
+"answer": {
+"v": 45.0,
+"t": "$45$"
+},
+"explanation": "$\\triangle AOD \\sim \\triangle COB$, $k = 2$: $S_{AOD} = 20$, $S_{AOB} = S_{COD} = 10$. Jami $45$."
+},
+{
+"code": "g4-2",
+"domain": "geometry",
+"difficulty": 3,
+"question": "$ABCD$ trapetsiyaning asoslari $AD = 9$ va $BC = 3$, diagonallari $O$ nuqtada kesishadi, $BOC$ uchburchak yuzi $2$. Trapetsiya yuzini toping.",
+"options": null,
+"answer": {
+"v": 32.0,
+"t": "$32$"
+},
+"explanation": "$\\triangle AOD \\sim \\triangle COB$, $k = 3$: $S_{AOD} = 18$, $S_{AOB} = S_{COD} = 6$. Jami $32$."
+},
+{
+"code": "g4-3",
+"domain": "geometry",
+"difficulty": 3,
+"question": "$ABCD$ trapetsiyaning asoslari $AD = 10$ va $BC = 5$, diagonallari $O$ nuqtada kesishadi, $BOC$ uchburchak yuzi $4$. Trapetsiya yuzini toping.",
+"options": null,
+"answer": {
+"v": 36.0,
+"t": "$36$"
+},
+"explanation": "$\\triangle AOD \\sim \\triangle COB$, $k = 2$: $S_{AOD} = 16$, $S_{AOB} = S_{COD} = 8$. Jami $36$."
+},
+{
+"code": "g4-4",
+"domain": "geometry",
+"difficulty": 3,
+"question": "$ABCD$ trapetsiyaning asoslari $AD = 15$ va $BC = 5$, diagonallari $O$ nuqtada kesishadi, $BOC$ uchburchak yuzi $3$. Trapetsiya yuzini toping.",
+"options": null,
+"answer": {
+"v": 48.0,
+"t": "$48$"
+},
+"explanation": "$\\triangle AOD \\sim \\triangle COB$, $k = 3$: $S_{AOD} = 27$, $S_{AOB} = S_{COD} = 9$. Jami $48$."
+},
+{
+"code": "g4-5",
+"domain": "geometry",
+"difficulty": 3,
+"question": "$ABCD$ trapetsiyaning asoslari $AD = 14$ va $BC = 7$, diagonallari $O$ nuqtada kesishadi, $BOC$ uchburchak yuzi $6$. Trapetsiya yuzini toping.",
+"options": null,
+"answer": {
+"v": 54.0,
+"t": "$54$"
+},
+"explanation": "$\\triangle AOD \\sim \\triangle COB$, $k = 2$: $S_{AOD} = 24$, $S_{AOB} = S_{COD} = 12$. Jami $54$."
+},
+{
+"code": "g5-0",
+"domain": "geometry",
+"difficulty": 1,
+"question": "Muntazam ko'pburchakning ichki burchagi $135^\\circ$. Uning nechta diagonali bor?",
+"options": [
+"$28$",
+"$40$",
+"$12$",
+"$20$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Tashqi burchak $45^\\circ$, $n = \\dfrac{360}{45} = 8$; diagonallar $\\dfrac{8 \\cdot 5}{2} = 20$."
+},
+{
+"code": "g5-1",
+"domain": "geometry",
+"difficulty": 1,
+"question": "Muntazam ko'pburchakning ichki burchagi $140^\\circ$. Uning nechta diagonali bor?",
+"options": [
+"$54$",
+"$18$",
+"$27$",
+"$36$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Tashqi burchak $40^\\circ$, $n = \\dfrac{360}{40} = 9$; diagonallar $\\dfrac{9 \\cdot 6}{2} = 27$."
+},
+{
+"code": "g5-2",
+"domain": "geometry",
+"difficulty": 1,
+"question": "Muntazam ko'pburchakning ichki burchagi $144^\\circ$. Uning nechta diagonali bor?",
+"options": [
+"$25$",
+"$35$",
+"$45$",
+"$70$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Tashqi burchak $36^\\circ$, $n = \\dfrac{360}{36} = 10$; diagonallar $\\dfrac{10 \\cdot 7}{2} = 35$."
+},
+{
+"code": "g5-3",
+"domain": "geometry",
+"difficulty": 1,
+"question": "Muntazam ko'pburchakning ichki burchagi $150^\\circ$. Uning nechta diagonali bor?",
+"options": [
+"$54$",
+"$108$",
+"$42$",
+"$66$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Tashqi burchak $30^\\circ$, $n = \\dfrac{360}{30} = 12$; diagonallar $\\dfrac{12 \\cdot 9}{2} = 54$."
+},
+{
+"code": "g5-4",
+"domain": "geometry",
+"difficulty": 1,
+"question": "Muntazam ko'pburchakning ichki burchagi $156^\\circ$. Uning nechta diagonali bor?",
+"options": [
+"$75$",
+"$90$",
+"$105$",
+"$180$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Tashqi burchak $24^\\circ$, $n = \\dfrac{360}{24} = 15$; diagonallar $\\dfrac{15 \\cdot 12}{2} = 90$."
+},
+{
+"code": "g5-5",
+"domain": "geometry",
+"difficulty": 1,
+"question": "Muntazam ko'pburchakning ichki burchagi $160^\\circ$. Uning nechta diagonali bor?",
+"options": [
+"$153$",
+"$117$",
+"$270$",
+"$135$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Tashqi burchak $20^\\circ$, $n = \\dfrac{360}{20} = 18$; diagonallar $\\dfrac{18 \\cdot 15}{2} = 135$."
+},
+{
+"code": "g6-0",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Radiusi $13$ bo'lgan aylanada uzunligi $24$ ga teng vatar o'tkazilgan. Markazdan vatargacha bo'lgan masofani toping.",
+"options": null,
+"answer": {
+"v": 5.0,
+"t": "$5$"
+},
+"explanation": "Markazdan vatarga tushirilgan perpendikulyar uni teng ikkiga bo'ladi: $d = \\sqrt{13^2 - 12^2} = 5$."
+},
+{
+"code": "g6-1",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Radiusi $10$ bo'lgan aylanada uzunligi $16$ ga teng vatar o'tkazilgan. Markazdan vatargacha bo'lgan masofani toping.",
+"options": null,
+"answer": {
+"v": 6.0,
+"t": "$6$"
+},
+"explanation": "Markazdan vatarga tushirilgan perpendikulyar uni teng ikkiga bo'ladi: $d = \\sqrt{10^2 - 8^2} = 6$."
+},
+{
+"code": "g6-2",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Radiusi $25$ bo'lgan aylanada uzunligi $48$ ga teng vatar o'tkazilgan. Markazdan vatargacha bo'lgan masofani toping.",
+"options": null,
+"answer": {
+"v": 7.0,
+"t": "$7$"
+},
+"explanation": "Markazdan vatarga tushirilgan perpendikulyar uni teng ikkiga bo'ladi: $d = \\sqrt{25^2 - 24^2} = 7$."
+},
+{
+"code": "g6-3",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Radiusi $17$ bo'lgan aylanada uzunligi $30$ ga teng vatar o'tkazilgan. Markazdan vatargacha bo'lgan masofani toping.",
+"options": null,
+"answer": {
+"v": 8.0,
+"t": "$8$"
+},
+"explanation": "Markazdan vatarga tushirilgan perpendikulyar uni teng ikkiga bo'ladi: $d = \\sqrt{17^2 - 15^2} = 8$."
+},
+{
+"code": "g6-4",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Radiusi $5$ bo'lgan aylanada uzunligi $6$ ga teng vatar o'tkazilgan. Markazdan vatargacha bo'lgan masofani toping.",
+"options": null,
+"answer": {
+"v": 4.0,
+"t": "$4$"
+},
+"explanation": "Markazdan vatarga tushirilgan perpendikulyar uni teng ikkiga bo'ladi: $d = \\sqrt{5^2 - 3^2} = 4$."
+},
+{
+"code": "g6-5",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Radiusi $15$ bo'lgan aylanada uzunligi $24$ ga teng vatar o'tkazilgan. Markazdan vatargacha bo'lgan masofani toping.",
+"options": null,
+"answer": {
+"v": 9.0,
+"t": "$9$"
+},
+"explanation": "Markazdan vatarga tushirilgan perpendikulyar uni teng ikkiga bo'ladi: $d = \\sqrt{15^2 - 12^2} = 9$."
+},
+{
+"code": "g7-0",
+"domain": "geometry",
+"difficulty": 3,
+"question": "Muntazam to'rtburchakli piramidaning asos tomoni $6$, balandligi $4$. Piramida apofemasini toping.",
+"options": [
+"$\\sqrt{34}$",
+"$48$",
+"$2 \\sqrt{13}$",
+"$5$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Apofema $\\sqrt{h^2 + \\left(\\dfrac a2\\right)^2} = \\sqrt{16 + 9} = 5$."
+},
+{
+"code": "g7-1",
+"domain": "geometry",
+"difficulty": 3,
+"question": "Muntazam to'rtburchakli piramidaning asos tomoni $8$, balandligi $3$. Piramida apofemasini toping.",
+"options": [
+"$5$",
+"$\\sqrt{73}$",
+"$64$",
+"$\\sqrt{41}$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Apofema $\\sqrt{h^2 + \\left(\\dfrac a2\\right)^2} = \\sqrt{9 + 16} = 5$."
+},
+{
+"code": "g7-2",
+"domain": "geometry",
+"difficulty": 3,
+"question": "Muntazam to'rtburchakli piramidaning asos tomoni $6$, balandligi $4$. Piramida hajmini toping.",
+"options": [
+"$\\sqrt{34}$",
+"$2 \\sqrt{13}$",
+"$48$",
+"$5$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "$V = \\dfrac13 a^2 h = \\dfrac13 \\cdot 36 \\cdot 4 = 48$."
+},
+{
+"code": "g7-3",
+"domain": "geometry",
+"difficulty": 3,
+"question": "Muntazam to'rtburchakli piramidaning asos tomoni $10$, balandligi $12$. Piramida apofemasini toping.",
+"options": [
+"$13$",
+"$400$",
+"$2 \\sqrt{61}$",
+"$\\sqrt{194}$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Apofema $\\sqrt{h^2 + \\left(\\dfrac a2\\right)^2} = \\sqrt{144 + 25} = 13$."
+},
+{
+"code": "g7-4",
+"domain": "geometry",
+"difficulty": 3,
+"question": "Muntazam to'rtburchakli piramidaning asos tomoni $4$, balandligi $6$. Piramida hajmini toping.",
+"options": [
+"$2 \\sqrt{11}$",
+"$2 \\sqrt{10}$",
+"$2 \\sqrt{13}$",
+"$32$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "$V = \\dfrac13 a^2 h = \\dfrac13 \\cdot 16 \\cdot 6 = 32$."
+},
+{
+"code": "g7-5",
+"domain": "geometry",
+"difficulty": 3,
+"question": "Muntazam to'rtburchakli piramidaning asos tomoni $12$, balandligi $8$. Piramida yon qirrasini toping.",
+"options": [
+"$4 \\sqrt{13}$",
+"$10$",
+"$2 \\sqrt{34}$",
+"$384$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Asos diagonalining yarmi $6 \\sqrt{2}$; yon qirra $\\sqrt{64 + 72} = 2 \\sqrt{34}$."
+},
+{
+"code": "g8-0",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Konusning asos radiusi $3$, balandligi $4$. Konusning yon sirti yuzini toping.",
+"options": null,
+"answer": {
+"v": 47.1238898038469,
+"t": "$15 \\pi$"
+},
+"explanation": "Yasovchi (konusda) $l = \\sqrt{3^2 + 4^2} = 5$; formulaga qo'yamiz: $15 \\pi$."
+},
+{
+"code": "g8-1",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Konusning asos radiusi $5$, balandligi $12$. Konus hajmini toping.",
+"options": null,
+"answer": {
+"v": 314.1592653589793,
+"t": "$100 \\pi$"
+},
+"explanation": "Yasovchi (konusda) $l = \\sqrt{5^2 + 12^2} = 13$; formulaga qo'yamiz: $100 \\pi$."
+},
+{
+"code": "g8-2",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Konusning asos radiusi $6$, balandligi $8$. Konusning to'la sirti yuzini toping.",
+"options": null,
+"answer": {
+"v": 301.59289474462014,
+"t": "$96 \\pi$"
+},
+"explanation": "Yasovchi (konusda) $l = \\sqrt{6^2 + 8^2} = 10$; formulaga qo'yamiz: $96 \\pi$."
+},
+{
+"code": "g8-3",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Silindrning asos radiusi $2$, balandligi $5$. Silindrning to'la sirti yuzini toping.",
+"options": null,
+"answer": {
+"v": 87.96459430051421,
+"t": "$28 \\pi$"
+},
+"explanation": "Yasovchi (konusda) $l = \\sqrt{2^2 + 5^2} = \\sqrt{29}$; formulaga qo'yamiz: $28 \\pi$."
+},
+{
+"code": "g8-4",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Konusning asos radiusi $4$, balandligi $3$. Konusning yon sirti yuzini toping.",
+"options": null,
+"answer": {
+"v": 62.83185307179586,
+"t": "$20 \\pi$"
+},
+"explanation": "Yasovchi (konusda) $l = \\sqrt{4^2 + 3^2} = 5$; formulaga qo'yamiz: $20 \\pi$."
+},
+{
+"code": "g8-5",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Silindrning asos radiusi $3$, balandligi $10$. Silindr hajmini toping.",
+"options": null,
+"answer": {
+"v": 282.7433388230814,
+"t": "$90 \\pi$"
+},
+"explanation": "Yasovchi (konusda) $l = \\sqrt{3^2 + 10^2} = \\sqrt{109}$; formulaga qo'yamiz: $90 \\pi$."
+},
+{
+"code": "g9-0",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchlari $A(1; 1)$, $B(7; 3)$, $C(3; 7)$ bo'lgan uchburchak yuzini toping.",
+"options": null,
+"answer": {
+"v": 16.0,
+"t": "$16$"
+},
+"explanation": "$S = \\dfrac12\\left|(x_B - x_A)(y_C - y_A) - (x_C - x_A)(y_B - y_A)\\right| = \\dfrac12|36 - (4)| = 16$."
+},
+{
+"code": "g9-1",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchlari $A(0; 0)$, $B(8; 2)$, $C(2; 6)$ bo'lgan uchburchak yuzini toping.",
+"options": null,
+"answer": {
+"v": 22.0,
+"t": "$22$"
+},
+"explanation": "$S = \\dfrac12\\left|(x_B - x_A)(y_C - y_A) - (x_C - x_A)(y_B - y_A)\\right| = \\dfrac12|48 - (4)| = 22$."
+},
+{
+"code": "g9-2",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchlari $A(-2; 1)$, $B(4; -1)$, $C(1; 5)$ bo'lgan uchburchak yuzini toping.",
+"options": null,
+"answer": {
+"v": 15.0,
+"t": "$15$"
+},
+"explanation": "$S = \\dfrac12\\left|(x_B - x_A)(y_C - y_A) - (x_C - x_A)(y_B - y_A)\\right| = \\dfrac12|24 - (-6)| = 15$."
+},
+{
+"code": "g9-3",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchlari $A(2; -3)$, $B(6; 1)$, $C(-1; 3)$ bo'lgan uchburchak yuzini toping.",
+"options": null,
+"answer": {
+"v": 18.0,
+"t": "$18$"
+},
+"explanation": "$S = \\dfrac12\\left|(x_B - x_A)(y_C - y_A) - (x_C - x_A)(y_B - y_A)\\right| = \\dfrac12|24 - (-12)| = 18$."
+},
+{
+"code": "g9-4",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchlari $A(0; 4)$, $B(5; 0)$, $C(6; 6)$ bo'lgan uchburchak yuzini toping.",
+"options": null,
+"answer": {
+"v": 17.0,
+"t": "$17$"
+},
+"explanation": "$S = \\dfrac12\\left|(x_B - x_A)(y_C - y_A) - (x_C - x_A)(y_B - y_A)\\right| = \\dfrac12|10 - (-24)| = 17$."
+},
+{
+"code": "g9-5",
+"domain": "geometry",
+"difficulty": 2,
+"question": "Uchlari $A(-3; -2)$, $B(3; 0)$, $C(1; 4)$ bo'lgan uchburchak yuzini toping.",
+"options": null,
+"answer": {
+"v": 14.0,
+"t": "$14$"
+},
+"explanation": "$S = \\dfrac12\\left|(x_B - x_A)(y_C - y_A) - (x_C - x_A)(y_B - y_A)\\right| = \\dfrac12|36 - (8)| = 14$."
+},
+{
+"code": "k1-0",
+"domain": "combinatorics",
+"difficulty": 1,
+"question": "$5$ kishini bir qatorga necha xil usulda o'tqazish mumkin, agar ulardan ikkitasi yonma-yon o'tirmasligi kerak bo'lsa?",
+"options": [
+"$72$",
+"$96$",
+"$48$",
+"$120$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Jami $5! = 120$; ikkalasi yonma-yon: $2 \\cdot 4! = 48$. Javob $72$."
+},
+{
+"code": "k1-1",
+"domain": "combinatorics",
+"difficulty": 1,
+"question": "$6$ kishini bir qatorga necha xil usulda o'tqazish mumkin, agar ulardan ikkitasi yonma-yon o'tirmasligi kerak bo'lsa?",
+"options": [
+"$600$",
+"$720$",
+"$480$",
+"$240$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Jami $6! = 720$; ikkalasi yonma-yon: $2 \\cdot 5! = 240$. Javob $480$."
+},
+{
+"code": "k1-2",
+"domain": "combinatorics",
+"difficulty": 1,
+"question": "$7$ kishini bir qatorga necha xil usulda o'tqazish mumkin, agar ulardan ikkitasi yonma-yon o'tirmasligi kerak bo'lsa?",
+"options": [
+"$5040$",
+"$1440$",
+"$3600$",
+"$4320$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Jami $7! = 5040$; ikkalasi yonma-yon: $2 \\cdot 6! = 1440$. Javob $3600$."
+},
+{
+"code": "k1-3",
+"domain": "combinatorics",
+"difficulty": 1,
+"question": "$4$ kishini bir qatorga necha xil usulda o'tqazish mumkin, agar ulardan ikkitasi yonma-yon o'tirmasligi kerak bo'lsa?",
+"options": [
+"$12$",
+"$6$",
+"$24$",
+"$18$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Jami $4! = 24$; ikkalasi yonma-yon: $2 \\cdot 3! = 12$. Javob $12$."
+},
+{
+"code": "k1-4",
+"domain": "combinatorics",
+"difficulty": 1,
+"question": "$8$ kishini bir qatorga necha xil usulda o'tqazish mumkin, agar ulardan ikkitasi yonma-yon o'tirmasligi kerak bo'lsa?",
+"options": [
+"$10\\,080$",
+"$35\\,280$",
+"$30\\,240$",
+"$40\\,320$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Jami $8! = 40\\,320$; ikkalasi yonma-yon: $2 \\cdot 7! = 10\\,080$. Javob $30\\,240$."
+},
+{
+"code": "k1-5",
+"domain": "combinatorics",
+"difficulty": 1,
+"question": "$9$ kishini bir qatorga necha xil usulda o'tqazish mumkin, agar ulardan ikkitasi yonma-yon o'tirmasligi kerak bo'lsa?",
+"options": [
+"$282\\,240$",
+"$322\\,560$",
+"$80\\,640$",
+"$362\\,880$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Jami $9! = 362\\,880$; ikkalasi yonma-yon: $2 \\cdot 8! = 80\\,640$. Javob $282\\,240$."
+},
+{
+"code": "k2-0",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$6$ erkak va $5$ ayoldan $4$ kishilik guruh tuziladi, guruhda kamida $2$ ayol bo'lishi kerak. Buni necha xil usulda qilish mumkin?",
+"options": null,
+"answer": {
+"v": 215.0,
+"t": "$215$"
+},
+"explanation": "$C_{5}^{2} C_{6}^{2} + C_{5}^{3} C_{6}^{1} + C_{5}^{4} C_{6}^{0} = 215$."
+},
+{
+"code": "k2-1",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$5$ erkak va $4$ ayoldan $3$ kishilik guruh tuziladi, guruhda kamida $1$ ayol bo'lishi kerak. Buni necha xil usulda qilish mumkin?",
+"options": null,
+"answer": {
+"v": 74.0,
+"t": "$74$"
+},
+"explanation": "$C_{4}^{1} C_{5}^{2} + C_{4}^{2} C_{5}^{1} + C_{4}^{3} C_{5}^{0} = 74$."
+},
+{
+"code": "k2-2",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$7$ erkak va $3$ ayoldan $4$ kishilik guruh tuziladi, guruhda kamida $2$ ayol bo'lishi kerak. Buni necha xil usulda qilish mumkin?",
+"options": null,
+"answer": {
+"v": 70.0,
+"t": "$70$"
+},
+"explanation": "$C_{3}^{2} C_{7}^{2} + C_{3}^{3} C_{7}^{1} = 70$."
+},
+{
+"code": "k2-3",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$4$ erkak va $6$ ayoldan $3$ kishilik guruh tuziladi, guruhda kamida $2$ ayol bo'lishi kerak. Buni necha xil usulda qilish mumkin?",
+"options": null,
+"answer": {
+"v": 80.0,
+"t": "$80$"
+},
+"explanation": "$C_{6}^{2} C_{4}^{1} + C_{6}^{3} C_{4}^{0} = 80$."
+},
+{
+"code": "k2-4",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$8$ erkak va $4$ ayoldan $5$ kishilik guruh tuziladi, guruhda kamida $2$ ayol bo'lishi kerak. Buni necha xil usulda qilish mumkin?",
+"options": null,
+"answer": {
+"v": 456.0,
+"t": "$456$"
+},
+"explanation": "$C_{4}^{2} C_{8}^{3} + C_{4}^{3} C_{8}^{2} + C_{4}^{4} C_{8}^{1} = 456$."
+},
+{
+"code": "k2-5",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$5$ erkak va $5$ ayoldan $4$ kishilik guruh tuziladi, guruhda kamida $3$ ayol bo'lishi kerak. Buni necha xil usulda qilish mumkin?",
+"options": null,
+"answer": {
+"v": 55.0,
+"t": "$55$"
+},
+"explanation": "$C_{5}^{3} C_{5}^{1} + C_{5}^{4} C_{5}^{0} = 55$."
+},
+{
+"code": "k3-0",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "Ikkita o'yin kubigi tashlandi. Tushgan ochkolar yig'indisi $5$ ga teng bo'lish ehtimolini toping.",
+"options": [
+"$\\dfrac{1}{6}$",
+"$\\dfrac{1}{9}$",
+"$\\dfrac{1}{3}$",
+"$\\dfrac{5}{36}$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Yig'indisi $5$ bo'lgan natijalar $4$ ta, jami $36$: $\\dfrac{4}{36} = \\dfrac{1}{9}$."
+},
+{
+"code": "k3-1",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "Ikkita o'yin kubigi tashlandi. Tushgan ochkolar yig'indisi $6$ ga teng bo'lish ehtimolini toping.",
+"options": [
+"$\\dfrac{1}{6}$",
+"$\\dfrac{5}{6}$",
+"$\\dfrac{5}{36}$",
+"$\\dfrac{5}{12}$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Yig'indisi $6$ bo'lgan natijalar $5$ ta, jami $36$: $\\dfrac{5}{36} = \\dfrac{5}{36}$."
+},
+{
+"code": "k3-2",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "Ikkita o'yin kubigi tashlandi. Tushgan ochkolar yig'indisi $8$ ga teng bo'lish ehtimolini toping.",
+"options": [
+"$\\dfrac{5}{36}$",
+"$\\dfrac{1}{6}$",
+"$\\dfrac{5}{6}$",
+"$\\dfrac{5}{12}$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Yig'indisi $8$ bo'lgan natijalar $5$ ta, jami $36$: $\\dfrac{5}{36} = \\dfrac{5}{36}$."
+},
+{
+"code": "k3-3",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "Ikkita o'yin kubigi tashlandi. Tushgan ochkolar yig'indisi $9$ ga teng bo'lish ehtimolini toping.",
+"options": [
+"$\\dfrac{1}{3}$",
+"$\\dfrac{1}{6}$",
+"$\\dfrac{5}{36}$",
+"$\\dfrac{1}{9}$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Yig'indisi $9$ bo'lgan natijalar $4$ ta, jami $36$: $\\dfrac{4}{36} = \\dfrac{1}{9}$."
+},
+{
+"code": "k3-4",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "Ikkita o'yin kubigi tashlandi. Tushgan ochkolar yig'indisi $10$ ga teng bo'lish ehtimolini toping.",
+"options": [
+"$\\dfrac{1}{6}$",
+"$\\dfrac{1}{9}$",
+"$\\dfrac{1}{4}$",
+"$\\dfrac{1}{12}$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Yig'indisi $10$ bo'lgan natijalar $3$ ta, jami $36$: $\\dfrac{3}{36} = \\dfrac{1}{12}$."
+},
+{
+"code": "k3-5",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "Ikkita o'yin kubigi tashlandi. Tushgan ochkolar yig'indisi $4$ ga teng bo'lish ehtimolini toping.",
+"options": [
+"$\\dfrac{1}{12}$",
+"$\\dfrac{1}{6}$",
+"$\\dfrac{1}{4}$",
+"$\\dfrac{1}{9}$"
+],
+"answer": {
+"value": "A"
+},
+"explanation": "Yig'indisi $4$ bo'lgan natijalar $3$ ta, jami $36$: $\\dfrac{3}{36} = \\dfrac{1}{12}$."
+},
+{
+"code": "k4-0",
+"domain": "combinatorics",
+"difficulty": 3,
+"question": "$1$ dan $60$ gacha bo'lgan natural sonlardan nechtasi $2$ ga ham, $3$ ga ham, $5$ ga ham bo'linmaydi?",
+"options": null,
+"answer": {
+"v": 16.0,
+"t": "$16$"
+},
+"explanation": "Kiritish-chiqarish formulasi bilan kamida bittasiga bo'linadiganlar sonini topamiz va $60$ dan ayiramiz: $16$."
+},
+{
+"code": "k4-1",
+"domain": "combinatorics",
+"difficulty": 3,
+"question": "$1$ dan $100$ gacha bo'lgan natural sonlardan nechtasi $2$ ga ham, $3$ ga ham, $7$ ga ham bo'linmaydi?",
+"options": null,
+"answer": {
+"v": 28.0,
+"t": "$28$"
+},
+"explanation": "Kiritish-chiqarish formulasi bilan kamida bittasiga bo'linadiganlar sonini topamiz va $100$ dan ayiramiz: $28$."
+},
+{
+"code": "k4-2",
+"domain": "combinatorics",
+"difficulty": 3,
+"question": "$1$ dan $90$ gacha bo'lgan natural sonlardan nechtasi $3$ ga ham, $5$ ga ham, $7$ ga ham bo'linmaydi?",
+"options": null,
+"answer": {
+"v": 42.0,
+"t": "$42$"
+},
+"explanation": "Kiritish-chiqarish formulasi bilan kamida bittasiga bo'linadiganlar sonini topamiz va $90$ dan ayiramiz: $42$."
+},
+{
+"code": "k4-3",
+"domain": "combinatorics",
+"difficulty": 3,
+"question": "$1$ dan $120$ gacha bo'lgan natural sonlardan nechtasi $2$ ga ham, $5$ ga ham, $7$ ga ham bo'linmaydi?",
+"options": null,
+"answer": {
+"v": 41.0,
+"t": "$41$"
+},
+"explanation": "Kiritish-chiqarish formulasi bilan kamida bittasiga bo'linadiganlar sonini topamiz va $120$ dan ayiramiz: $41$."
+},
+{
+"code": "k4-4",
+"domain": "combinatorics",
+"difficulty": 3,
+"question": "$1$ dan $70$ gacha bo'lgan natural sonlardan nechtasi $2$ ga ham, $3$ ga ham, $5$ ga ham bo'linmaydi?",
+"options": null,
+"answer": {
+"v": 18.0,
+"t": "$18$"
+},
+"explanation": "Kiritish-chiqarish formulasi bilan kamida bittasiga bo'linadiganlar sonini topamiz va $70$ dan ayiramiz: $18$."
+},
+{
+"code": "k4-5",
+"domain": "combinatorics",
+"difficulty": 3,
+"question": "$1$ dan $84$ gacha bo'lgan natural sonlardan nechtasi $3$ ga ham, $4$ ga ham, $7$ ga ham bo'linmaydi?",
+"options": null,
+"answer": {
+"v": 36.0,
+"t": "$36$"
+},
+"explanation": "Kiritish-chiqarish formulasi bilan kamida bittasiga bo'linadiganlar sonini topamiz va $84$ dan ayiramiz: $36$."
+},
+{
+"code": "k5-0",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$30$ o'quvchidan $18$ tasi ingliz tilini, $15$ tasi nemis tilini o'rganadi, $5$ tasi hech birini o'rganmaydi. Ikkala tilni o'rganadiganlar nechta?",
+"options": [
+"$3$",
+"$8$",
+"$5$",
+"$13$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Kamida bitta tilni $25$ kishi o'rganadi: $18 + 15 - x = 25$, $x = 8$."
+},
+{
+"code": "k5-1",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$40$ o'quvchidan $25$ tasi ingliz tilini, $20$ tasi nemis tilini o'rganadi, $3$ tasi hech birini o'rganmaydi. Ikkala tilni o'rganadiganlar nechta?",
+"options": [
+"$3$",
+"$5$",
+"$11$",
+"$8$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Kamida bitta tilni $37$ kishi o'rganadi: $25 + 20 - x = 37$, $x = 8$."
+},
+{
+"code": "k5-2",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$50$ o'quvchidan $30$ tasi ingliz tilini, $28$ tasi nemis tilini o'rganadi, $2$ tasi hech birini o'rganmaydi. Ikkala tilni o'rganadiganlar nechta?",
+"options": [
+"$8$",
+"$10$",
+"$12$",
+"$2$"
+],
+"answer": {
+"value": "B"
+},
+"explanation": "Kamida bitta tilni $48$ kishi o'rganadi: $30 + 28 - x = 48$, $x = 10$."
+},
+{
+"code": "k5-3",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$35$ o'quvchidan $20$ tasi ingliz tilini, $17$ tasi nemis tilini o'rganadi, $6$ tasi hech birini o'rganmaydi. Ikkala tilni o'rganadiganlar nechta?",
+"options": [
+"$6$",
+"$2$",
+"$8$",
+"$14$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Kamida bitta tilni $29$ kishi o'rganadi: $20 + 17 - x = 29$, $x = 8$."
+},
+{
+"code": "k5-4",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$45$ o'quvchidan $26$ tasi ingliz tilini, $24$ tasi nemis tilini o'rganadi, $4$ tasi hech birini o'rganmaydi. Ikkala tilni o'rganadiganlar nechta?",
+"options": [
+"$4$",
+"$5$",
+"$9$",
+"$13$"
+],
+"answer": {
+"value": "C"
+},
+"explanation": "Kamida bitta tilni $41$ kishi o'rganadi: $26 + 24 - x = 41$, $x = 9$."
+},
+{
+"code": "k5-5",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "$25$ o'quvchidan $14$ tasi ingliz tilini, $13$ tasi nemis tilini o'rganadi, $3$ tasi hech birini o'rganmaydi. Ikkala tilni o'rganadiganlar nechta?",
+"options": [
+"$3$",
+"$2$",
+"$8$",
+"$5$"
+],
+"answer": {
+"value": "D"
+},
+"explanation": "Kamida bitta tilni $22$ kishi o'rganadi: $14 + 13 - x = 22$, $x = 5$."
+},
+{
+"code": "k6-0",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "Raqamlari turlicha bo'lgan nechta uch xonali son $5$ ga bo'linadi?",
+"options": null,
+"answer": {
+"v": 136.0,
+"t": "$136$"
+},
+"explanation": "Oxirgi raqam bo'yicha holatlarga ajratib sanaymiz (birinchi raqam $0$ bo'la olmaydi): $136$."
+},
+{
+"code": "k6-1",
+"domain": "combinatorics",
+"difficulty": 3,
+"question": "Raqamlari turlicha bo'lgan nechta to'rt xonali son $5$ ga bo'linadi?",
+"options": null,
+"answer": {
+"v": 952.0,
+"t": "$952$"
+},
+"explanation": "Oxirgi raqam bo'yicha holatlarga ajratib sanaymiz (birinchi raqam $0$ bo'la olmaydi): $952$."
+},
+{
+"code": "k6-2",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "Raqamlari turlicha bo'lgan nechta uch xonali son $2$ ga bo'linadi?",
+"options": null,
+"answer": {
+"v": 328.0,
+"t": "$328$"
+},
+"explanation": "Oxirgi raqam bo'yicha holatlarga ajratib sanaymiz (birinchi raqam $0$ bo'la olmaydi): $328$."
+},
+{
+"code": "k6-3",
+"domain": "combinatorics",
+"difficulty": 3,
+"question": "Raqamlari turlicha bo'lgan nechta to'rt xonali son $2$ ga bo'linadi?",
+"options": null,
+"answer": {
+"v": 2296.0,
+"t": "$2296$"
+},
+"explanation": "Oxirgi raqam bo'yicha holatlarga ajratib sanaymiz (birinchi raqam $0$ bo'la olmaydi): $2296$."
+},
+{
+"code": "k6-4",
+"domain": "combinatorics",
+"difficulty": 2,
+"question": "Raqamlari turlicha bo'lgan nechta uch xonali son $4$ ga bo'linadi?",
+"options": null,
+"answer": {
+"v": 160.0,
+"t": "$160$"
+},
+"explanation": "Oxirgi raqam bo'yicha holatlarga ajratib sanaymiz (birinchi raqam $0$ bo'la olmaydi): $160$."
+},
+{
+"code": "k6-5",
+"domain": "combinatorics",
+"difficulty": 3,
+"question": "Raqamlari turlicha bo'lgan nechta to'rt xonali son $10$ ga bo'linadi?",
+"options": null,
+"answer": {
+"v": 504.0,
+"t": "$504$"
+},
+"explanation": "Oxirgi raqam bo'yicha holatlarga ajratib sanaymiz (birinchi raqam $0$ bo'la olmaydi): $504$."
+}
+]

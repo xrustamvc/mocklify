@@ -50,6 +50,7 @@ export default function Layout() {
             {msm ? (
               <>
                 <NavLink to="/topics" className="hdr-link">{t("msm.nav.topics")}</NavLink>
+                <NavLink to="/daily" className="hdr-link">{t("mdl.nav")}</NavLink>
                 <NavLink to="/mock" className="hdr-link">{t("msm.nav.mock")}</NavLink>
                 <NavLink to="/dashboard" className="hdr-link">{t("nav.dashboard")}</NavLink>
                 <NavLink to="/explore/leaderboard" className="hdr-link">{t("nav.leaderboard")}</NavLink>
@@ -87,7 +88,8 @@ export default function Layout() {
         {msm ? (
           <>
             <NavLink to="/topics" className="bnav-link"><Icons.practice /><span>{t("msm.nav.topics")}</span></NavLink>
-            <NavLink to="/mock" className="bnav-link"><Icons.daily /><span>{t("msm.nav.mock")}</span></NavLink>
+            <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("mdl.nav")}</span></NavLink>
+            <NavLink to="/mock" className="bnav-link"><Icons.mock /><span>{t("msm.nav.mock")}</span></NavLink>
           </>
         ) : (
           <>
@@ -97,7 +99,8 @@ export default function Layout() {
             <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("nav.dailyShort")}</span></NavLink>
           </>
         )}
-        <NavLink to="/explore/shop" className="bnav-link"><Icons.shop /><span>{t("nav.shop")}</span></NavLink>
+        {/* Matematikada pastki menyuda joy Daily'ga berildi; Do'kon "Ko'proq" ichida */}
+        {!msm && <NavLink to="/explore/shop" className="bnav-link"><Icons.shop /><span>{t("nav.shop")}</span></NavLink>}
         <button className="bnav-link" onClick={() => setSheet("more")}><Icons.explore /><span>{t("nav.more")}</span></button>
       </nav>
 
@@ -131,7 +134,7 @@ function SideLinks({ withProfile }) {
   const { t } = useI18n();
   const ws = useWorkspace();
   const sat = ws === "sat";
-  const side = ws === "msmath" ? SIDE.filter(([to]) => !SAT_HIDDEN.has(to) && to !== "/vocab")
+  const side = ws === "msmath" ? [...SIDE.filter(([to]) => !SAT_HIDDEN.has(to) && to !== "/vocab"), ...(withProfile ? [["/explore/shop", "nav.shop", "shop"]] : [])]
     : sat ? SIDE.filter(([to]) => !SAT_HIDDEN.has(to)).map((x) => (x[0] === "/vocab" ? ["/vocab#translate", "sat.nav.tr", "vocab"] : x)) : SIDE;
   const items = withProfile ? [...side, ["/profile", "nav.profile", "profile"]] : side;
   return (

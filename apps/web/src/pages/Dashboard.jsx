@@ -387,6 +387,11 @@ function MsDashboard() {
               <span>{t("msm.done", { a: done, b: all.length })}</span>
             </div>
           </section>
+          <Link to="/daily" className={`card msm-mockcard mdl-card ${sum.msm_daily_done_today ? "done" : ""}`}>
+            <span className="msm-mockic" aria-hidden="true">{sum.msm_daily_done_today ? "✓" : "10"}</span>
+            <span><b>{t("db.mdl")}</b><small>{sum.msm_daily_done_today ? t("db.mdlDone") : t("db.mdlSub")}</small></span>
+            <span className="msm-next-go" aria-hidden="true">›</span>
+          </Link>
           <Link to="/mock" className="card msm-mockcard">
             <span className="msm-mockic" aria-hidden="true">45</span>
             <span><b>{t("db.msmMock")}</b><small>{t("db.msmMockSub")}</small></span>
