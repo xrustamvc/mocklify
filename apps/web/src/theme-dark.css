@@ -423,11 +423,28 @@ html[data-theme="dark"] .sheet-grip { background: #304053; }
 html[data-theme="dark"] .db { color: var(--ink); }
 html[data-theme="dark"] .db-date { color: var(--slate); }
 html[data-theme="dark"] .db-sub { color: #B0B3B9; }
-html[data-theme="dark"] .qk-card { border: 1px solid var(--rule); background: #17191F; color: var(--ink); }
-html[data-theme="dark"] .qk-card:hover { border-color: #384B61; }
-html[data-theme="dark"] .qk-ico { background: var(--tb); color: var(--t); }
-html[data-theme="dark"] .qk-meta { color: var(--t); background: var(--tb); }
-html[data-theme="dark"] .qk-card small { color: var(--slate); }
+html[data-theme="dark"] .hl { color: var(--ink); background: #17191F; border: 1px solid var(--rule); }
+html[data-theme="dark"] .hl::before { background: var(--tb); }
+html[data-theme="dark"] .hl:hover { border-color: #384B61; }
+html[data-theme="dark"] .hl:focus-visible { outline: 2px solid var(--accent); }
+html[data-theme="dark"] .hl-ico { background: var(--tb); color: var(--t); }
+html[data-theme="dark"] .hl-txt small { color: var(--slate); }
+html[data-theme="dark"] .hl-go { color: var(--t); background: #17191F; border: 1px solid var(--rule); }
+html[data-theme="dark"] .hl.t-blue { border-color: transparent; color: #FFFFFF; background: linear-gradient(135deg, #4D7CFF 0%, #2F5BEA 45%, #2143C2 100%); }
+html[data-theme="dark"] .hl.t-ink { border-color: transparent; color: #FFFFFF; background: linear-gradient(135deg, #1E293B, #0F172A); }
+html[data-theme="dark"] .hl.t-blue .hl-ico, html[data-theme="dark"] .hl.t-ink .hl-ico { color: #FFFFFF; }
+html[data-theme="dark"] .hl.t-ink .hl-num { color: #8EA9FF; }
+html[data-theme="dark"] .hl-dot { background: #304053; }
+html[data-theme="dark"] .hl-dot:hover { background: #94A3B8; }
+html[data-theme="dark"] .hl-dot.on { background: #172551; }
+html[data-theme="dark"] .hl-dot i { background: var(--accent); }
+html[data-theme="dark"] .hl-btn { border: 1px solid var(--rule); background: #17191F; color: #B0B3B9; }
+html[data-theme="dark"] .hl-btn:hover { border-color: #384B61; color: var(--ink); }
+html[data-theme="dark"] .hl-btn:focus-visible, html[data-theme="dark"] .hl-dot:focus-visible { outline: 2px solid var(--accent); }
+html[data-theme="dark"] :root[data-theme="dark"] .hl-ico { background: color-mix(in srgb, var(--t) 18%, transparent); }
+html[data-theme="dark"] :root[data-theme="dark"] .hl::before { background: color-mix(in srgb, var(--t) 10%, transparent); }
+html[data-theme="dark"] :root[data-theme="dark"] .hl.t-ink { background: linear-gradient(135deg, #273449, #172033); }
+html[data-theme="dark"] :root[data-theme="dark"] .hl-dot.on { background: #26304A; }
 html[data-theme="dark"] .card { background: #17191F; border: 1px solid var(--rule); }
 html[data-theme="dark"] .card-head p { color: var(--slate); }
 html[data-theme="dark"] .card-note { color: var(--slate); }
@@ -1584,7 +1601,7 @@ html[data-theme="dark"] :root[data-theme="dark"] .side, html[data-theme="dark"] 
 html[data-theme="dark"] :root[data-theme="dark"] .side-link.active, html[data-theme="dark"] :root[data-theme="dark"] .sk-target, html[data-theme="dark"] :root[data-theme="dark"] .lb li.me { color: #8EA9FF; }
 html[data-theme="dark"] :root[data-theme="dark"] .side-link.active svg { color: #8EA9FF; }
 html[data-theme="dark"] :root[data-theme="dark"] .shell.folded [data-tip]:hover::after { background: #22252D; color: #E3E5EA; }
-html[data-theme="dark"] :root[data-theme="dark"] .qk-ico, html[data-theme="dark"] :root[data-theme="dark"] .qk-meta, html[data-theme="dark"] :root[data-theme="dark"] .plan-ico, html[data-theme="dark"] :root[data-theme="dark"] .streak-flame, html[data-theme="dark"] :root[data-theme="dark"] .plan-tag.warn { background: color-mix(in srgb, currentColor 16%, transparent); }
+html[data-theme="dark"] :root[data-theme="dark"] :root[data-theme="dark"] .plan-ico, html[data-theme="dark"] :root[data-theme="dark"] .streak-flame, html[data-theme="dark"] :root[data-theme="dark"] .plan-tag.warn { background: color-mix(in srgb, currentColor 16%, transparent); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
