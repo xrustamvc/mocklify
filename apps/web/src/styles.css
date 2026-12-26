@@ -3609,3 +3609,12 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 .hl-txt small { font-size: 13px; }
 .hl-art { width: 140px; right: 16px; }
 @media (max-width: 640px) { .hl { flex-basis: 272px; height: 142px; padding: 18px 20px; border-radius: 20px; } .hl-txt b { font-size: 20px; } .hl-art { width: 112px; right: 12px; } }
+/* tepadagi havolalar: pill ko'rinish, brend ko'kida */
+.hdr-nav { gap: 4px; }
+.hdr-link { height: 38px; padding: 0 16px; border-radius: 999px; font-weight: 600; color: #475569; }
+.hdr-link:hover { background: #F1F5F9; color: var(--ink); }
+.hdr-link.active, .pm .hdr-link[aria-expanded="true"] { background: #E8EEFE; color: var(--accent); }
+.hdr-link.active:hover { background: #DCE5FD; }
+:root[data-theme="dark"] .hdr-link { color: #A3ADC2; }
+:root[data-theme="dark"] .hdr-link:hover { background: rgba(255,255,255,.06); color: #E2E8F0; }
+:root[data-theme="dark"] .hdr-link.active, :root[data-theme="dark"] .pm .hdr-link[aria-expanded="true"] { background: rgba(76,125,255,.18); color: #A9BEFF; }
