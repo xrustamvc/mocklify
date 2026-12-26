@@ -3618,3 +3618,18 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 :root[data-theme="dark"] .hdr-link { color: #A3ADC2; }
 :root[data-theme="dark"] .hdr-link:hover { background: rgba(255,255,255,.06); color: #E2E8F0; }
 :root[data-theme="dark"] .hdr-link.active, :root[data-theme="dark"] .pm .hdr-link[aria-expanded="true"] { background: rgba(76,125,255,.18); color: #A9BEFF; }
+/* joylashuv: kontent chap panelga yopishgan, katta ekranda kengroq; bloklar orasi ixcham */
+.shell .content { max-width: 1360px; margin: 0; padding: 24px 40px 72px; }
+.shell.wide .content { max-width: 1480px; }
+.hdr-in, .shell.wide .hdr-in { max-width: 1360px; margin: 0; padding: 0 40px; }
+.shell.wide .hdr-in { max-width: 1480px; }
+.db-hero { margin: 0 0 18px; }
+.hls { margin-bottom: 20px; }
+.hl-ctrl { margin-top: 10px; }
+.db-grid, .db-main, .db-rail { gap: 16px; }
+.db-grid { grid-template-columns: minmax(0, 1fr) 360px; }
+@media (max-width: 1100px) { .shell .content { padding: 20px 24px 64px; } .hdr-in { padding: 0 24px; } }
+@media (max-width: 860px) { .shell .content { padding: 16px 16px calc(96px + env(safe-area-inset-bottom)); } .hdr-in { padding: 0 14px; } }
+.shell .content, .hdr-in { max-width: 1680px; }
+.shell.wide .content, .shell.wide .hdr-in { max-width: 1760px; }
+@media (min-width: 1600px) { .db-grid { grid-template-columns: minmax(0, 1fr) 400px; } }
