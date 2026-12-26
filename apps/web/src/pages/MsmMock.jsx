@@ -86,9 +86,10 @@ export function MsmMockList() {
       {!list && !err && <div className="loader" />}
       {list && (
         <div className="mmk-grid">
-          {list.map((m) => (
+          {list.map((m, i) => (
             <article key={m.number} className="msm-card mmk-card">
-              <div className="mmk-num">{m.number}</div>
+              {/* Ichki raqam (m.number) emas, ro'yxatdagi o'rni: nom bilan mos ("1-variant" -> 1) */}
+              <div className="mmk-num">{i + 1}</div>
               <div className="mmk-body">
                 <h2>{m.title}</h2>
                 <p className="muted">{t("mmk.meta", { q: 45, m: m.minutes })}</p>
