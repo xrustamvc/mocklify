@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useI18n } from "../lib/i18n";
 import { useWorkspace } from "../lib/workspace";
@@ -93,10 +93,12 @@ export default function Highlights({ day }) {
         : x.to === "/vocab" ? { ...x, to: "/vocab#translate", title: t("sat.nav.tr"), text: t("sat.hl.tr") } : x))
     : all;
 
+  // Uzluksiz aylanish: ro'yxat uch marta ketma-ket chiziladi, foydalanuvchi doim o'rtadagi nusxada turadi.
+  // Chetga yetganda sezdirmasdan bir nusxa orqaga/oldinga sakraydi, shuning uchun orqaga qaytish ko'rinmaydi.
+  const n = items.length;
   const track = useRef(null);
   const [paused, setPaused] = useState(false);
   const [page, setPage] = useState(0);
-  const [pages, setPages] = useState(1);
   const [tick, setTick] = useState(0);
   const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -104,50 +106,57 @@ export default function Highlights({ day }) {
     const c = track.current?.querySelector(".hl");
     return c ? c.offsetWidth + 14 : 260;
   };
-  const goTo = (p) => {
+  const jump = (left) => { const el = track.current; if (!el) return; el.style.scrollSnapType = "none"; el.scrollTo({ left, behavior: "auto" }); requestAnimationFrame(() => { el.style.scrollSnapType = ""; }); };
+  const idx = () => Math.round((track.current?.scrollLeft || 0) / cardW());
+  const normalize = () => {
     const el = track.current;
     if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    el.scrollTo({ left: Math.min(max, p * cardW()), behavior: reduce ? "auto" : "smooth" });
-    setTick((x) => x + 1);
+    const w = cardW(), i = idx();
+    if (i < n) jump(el.scrollLeft + n * w);
+    else if (i >= 2 * n) jump(el.scrollLeft - n * w);
+    setPage(((i % n) + n) % n);
   };
   const go = (dir) => {
     const el = track.current;
     if (!el) return;
-    const end = el.scrollWidth - el.clientWidth - 4;
-    if (dir > 0 && el.scrollLeft >= end) goTo(0);
-    else if (dir < 0 && el.scrollLeft <= 4) goTo(pages - 1);
-    else goTo(Math.round(el.scrollLeft / cardW()) + dir);
+    let i = idx();
+    // chetda turgan bo'lsa avval o'rtadagi nusxaga sakraymiz
+    if (i + dir < n || i + dir >= 2 * n) { i = i < n || i + dir < n ? i + n : i - n; jump(i * cardW()); }
+    el.scrollTo({ left: (i + dir) * cardW(), behavior: reduce ? "auto" : "smooth" });
+    setTick((x) => x + 1);
+  };
+  const goTo = (p) => {
+    const el = track.current;
+    if (!el) return;
+    el.scrollTo({ left: (n + p) * cardW(), behavior: reduce ? "auto" : "smooth" });
+    setTick((x) => x + 1);
   };
 
-  // Sahifalar soni va joriy sahifa: o'lcham o'zgarsa yoki aylantirilsa yangilanadi
+  useLayoutEffect(() => { jump(n * cardW()); }, [n]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    const measure = () => {
-      const w = cardW();
-      setPages(Math.max(1, Math.round((el.scrollWidth - el.clientWidth) / w) + 1));
-      setPage(Math.round(el.scrollLeft / w));
-    };
-    measure();
-    el.addEventListener("scroll", measure, { passive: true });
-    const ro = new ResizeObserver(measure); ro.observe(el);
-    return () => { el.removeEventListener("scroll", measure); ro.disconnect(); };
-  }, [items.length]); // eslint-disable-line react-hooks/exhaustive-deps
+    let t;
+    const onScroll = () => { clearTimeout(t); t = setTimeout(normalize, 140); };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => { el.removeEventListener("scroll", onScroll); clearTimeout(t); };
+  }, [n]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (paused || reduce || pages < 2) return;
+    if (paused || reduce || n < 2) return;
     const id = setTimeout(() => go(1), STEP_MS);
     return () => clearTimeout(id);
-  }, [paused, page, pages, tick]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [paused, page, tick, n]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <section className="hls" aria-label={t("hl.label")} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
              onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} onTouchStart={() => setPaused(true)}>
       <div className="hl-track" ref={track}>
-        {items.map((x, i) => {
+        {[0, 1, 2].flatMap((copy) => items.map((x, i) => {
+          const ghost = copy !== 1;
           return (
-            <Link key={x.to} to={x.to} className={`hl t-${x.tone}${x.big != null ? " big" : ""}`} style={{ "--i": i }}>
+            <Link key={`${copy}-${x.to}`} to={x.to} className={`hl t-${x.tone}${x.big != null ? " big" : ""}`} style={{ "--i": copy === 1 ? i : 0 }}
+                  aria-hidden={ghost || undefined} tabIndex={ghost ? -1 : undefined}>
               <span className="hl-txt"><b>{x.title}</b><small>{x.text}</small></span>
               <Art k={x.art} big={x.art === "mock" ? { n: x.big, small: x.small } : x.art === "daily" ? (x.big ?? "") : null} />
               <span className="hl-go" aria-hidden="true">
@@ -155,12 +164,12 @@ export default function Highlights({ day }) {
               </span>
             </Link>
           );
-        })}
+        }))}
       </div>
-      {pages > 1 && (
+      {n > 1 && (
         <div className="hl-ctrl">
           <div className="hl-dots">
-            {Array.from({ length: pages }, (_, i) => (
+            {Array.from({ length: n }, (_, i) => (
               <button key={i} type="button" className={`hl-dot${i === page ? " on" : ""}${paused ? " hold" : ""}`} onClick={() => goTo(i)} aria-label={`${i + 1}`}>
                 {i === page && <i key={`${page}-${tick}`} style={{ animationDuration: `${STEP_MS}ms` }} />}
               </button>
