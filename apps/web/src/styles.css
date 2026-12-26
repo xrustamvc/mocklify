@@ -3633,3 +3633,20 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 .shell .content, .hdr-in { max-width: 1680px; }
 .shell.wide .content, .shell.wide .hdr-in { max-width: 1760px; }
 @media (min-width: 1600px) { .db-grid { grid-template-columns: minmax(0, 1fr) 400px; } }
+/* chap panel bo'limlari: tepadagi menyu bilan bir xil pill ko'rinish */
+.side-group { gap: 2px; }
+.side-link { height: 40px; padding: 0 14px; border-radius: 999px; font-weight: 600; color: #475569; }
+.side-link svg { color: #64748B; }
+.side-link:hover { background: #F1F5F9; color: var(--ink); }
+.side-link.active { background: #E8EEFE; color: var(--accent); }
+.side-link.active:hover { background: #DCE5FD; }
+.side-profile, .side-profile:hover, .side-profile.active { background: none; border-radius: 0; }
+.shell.folded .side-link, .side-link { min-width: 0; }
+.shell.folded .side-group .side-link { width: 44px; height: 44px; margin: 0 auto; padding: 0; }
+@media (max-width: 1100px) { .side-group .side-link { width: 44px; height: 44px; margin: 0 auto; padding: 0; } }
+:root[data-theme="dark"] .side-link { color: #A3ADC2; }
+:root[data-theme="dark"] .side-link svg { color: #8892A6; }
+:root[data-theme="dark"] .side-link:hover { background: rgba(255,255,255,.06); color: #E2E8F0; }
+:root[data-theme="dark"] .side-link.active { background: rgba(76,125,255,.18); color: #A9BEFF; }
+:root[data-theme="dark"] .side-link.active svg { color: #A9BEFF; }
+:root[data-theme="dark"] .side-profile, :root[data-theme="dark"] .side-profile:hover { background: none; }

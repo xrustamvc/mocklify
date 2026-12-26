@@ -1625,6 +1625,18 @@ html[data-theme="dark"] .hdr-link.active:hover { background: #172750; }
 html[data-theme="dark"] :root[data-theme="dark"] .hdr-link { color: #A3ADC2; }
 html[data-theme="dark"] :root[data-theme="dark"] .hdr-link:hover { color: #E2E8F0; }
 html[data-theme="dark"] :root[data-theme="dark"] .hdr-link.active, html[data-theme="dark"] :root[data-theme="dark"] .pm .hdr-link[aria-expanded="true"] { color: #A9BEFF; }
+html[data-theme="dark"] .side-link { color: #B0B3B9; }
+html[data-theme="dark"] .side-link svg { color: #94999E; }
+html[data-theme="dark"] .side-link:hover { background: #22252D; color: var(--ink); }
+html[data-theme="dark"] .side-link.active { background: #16244A; color: var(--accent); }
+html[data-theme="dark"] .side-link.active:hover { background: #172750; }
+html[data-theme="dark"] .side-profile, html[data-theme="dark"] .side-profile:hover, html[data-theme="dark"] .side-profile.active { background: none; }
+html[data-theme="dark"] :root[data-theme="dark"] .side-link { color: #A3ADC2; }
+html[data-theme="dark"] :root[data-theme="dark"] .side-link svg { color: #8892A6; }
+html[data-theme="dark"] :root[data-theme="dark"] .side-link:hover { color: #E2E8F0; }
+html[data-theme="dark"] :root[data-theme="dark"] .side-link.active { color: #A9BEFF; }
+html[data-theme="dark"] :root[data-theme="dark"] .side-link.active svg { color: #A9BEFF; }
+html[data-theme="dark"] :root[data-theme="dark"] .side-profile, html[data-theme="dark"] :root[data-theme="dark"] .side-profile:hover { background: none; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
