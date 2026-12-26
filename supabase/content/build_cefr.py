@@ -3,7 +3,7 @@
   python3 build_cefr.py audio                        (audio uchun matnlar ro'yxati; make_cefr_audio.py ishlatadi)
 Audio: /audio/cefr/l{n}-p{part}.mp3 (listening), /audio/cefr/s{n}-{kalit}.mp3 (speaking savollari)."""
 import json, sys
-from cefr_listening import LISTENING
+from cefr_listening_v2 import LISTENING
 from cefr_reading_v2 import READING as READING_V2
 from cefr_writing import WRITING
 from cefr_speaking import SPEAKING
@@ -19,23 +19,61 @@ def mc(prompt, options, correct, part, kind="mcq", letters=True, expl=None):
 def gap(prompt, accepted, part):
     return {"type": "fill_blank", "prompt": prompt, "content": {"part": part, "kind": "gap"}, "answer": {"value": accepted[0], "accepted": accepted}, "expl": None}
 
+LWORDS = {"p2": (300, 460), "p3": (60, 130), "p4": (240, 400), "p5": (120, 230), "p6": (370, 560)}
+def _lrng(n, key, w):
+    lo, hi = LWORDS[key]
+    assert lo <= w <= hi, f"listening {n} {key}: {w} so'z ({lo}-{hi} kerak)"
+def _inside(acc, text, where):
+    low = text.lower()
+    assert any(_re.search(rf"(?<![a-z0-9]){_re.escape(a.lower())}(?![a-z0-9])", low) for a in acc), f"{where}: '{acc[0]}' matnda yo'q"
+def listening_check(n, t):
+    assert len(t["p1"]) == 8 and all(len(o) == 3 for _, o, _ in t["p1"]), f"l{n} p1"
+    p = t["p2"]; _lrng(n, "p2", _wc(p["talk"])); assert len(p["qs"]) == 6
+    for i, (q, acc) in enumerate(p["qs"]): _inside(acc, p["talk"], f"l{n} p2 q{i + 1}")
+    p = t["p3"]; assert len(p["options"]) == 6 and len(p["speakers"]) == 4
+    assert len({k for _, k in p["speakers"]}) == 4, f"l{n} p3 takroriy javob"
+    for s, _ in p["speakers"]: _lrng(n, "p3", _wc(s))
+    p = t["p4"]; _lrng(n, "p4", _wc(p["talk"])); assert len(p["qs"]) == 5
+    assert len({k for _, k in p["qs"]}) == 5 and all(k in p["map"]["letters"] for _, k in p["qs"]), f"l{n} p4 harflar"
+    for name, _ in p["qs"]: assert name.lower() in p["talk"].lower(), f"l{n} p4: '{name}' nutqda yo'q"
+    assert len(t["p5"]) == 3
+    for e in t["p5"]:
+        _lrng(n, "p5", sum(_wc(x) for _, x in e["lines"])); assert len(e["qs"]) == 2
+        assert all(w in e["voices"] for w, _ in e["lines"])
+    p = t["p6"]; _lrng(n, "p6", _wc(p["talk"])); assert len(p["qs"]) == 6
+    for i, (q, acc) in enumerate(p["qs"]):
+        assert all(" " not in a for a in acc), f"l{n} p6 q{i + 1}: bitta so'z bo'lishi kerak"
+        _inside(acc, p["talk"], f"l{n} p6 q{i + 1}")
+
 def listening(n, t):
+    if t.get("v") == 2:
+        listening_check(n, t)
+        import copy, random
+        t = copy.deepcopy(t); rng = random.Random(f"cefr-listening-{n}")
+        def shuf(opts, k):
+            order = list(range(len(opts))); rng.shuffle(order)
+            return [opts[i] for i in order], order.index(k)
+        t["p1"] = [(s_, *shuf(o, k)) for s_, o, k in t["p1"]]
+        for e in t["p5"]: e["qs"] = [(q, *shuf(o, k)) for q, o, k in e["qs"]]
+        p = t["p3"]; order = list(range(6)); rng.shuffle(order)
+        p["options"] = [p["options"][i] for i in order]
+        p["speakers"] = [(s_, order.index(k)) for s_, k in p["speakers"]]
     items, parts, scripts = [], [], []
     # Part 1
-    parts.append({"part": 1, "title": "Questions 1–8", "audio": f"{A}l{n}-p1.mp3",
+    parts.append({"part": 1, "title": "Questions 1–8", "audio": f"{A}v2-l{n}-p1.mp3",
                   "instructions": "You will hear some sentences. You will hear each sentence twice. Choose the correct reply to each sentence (A, B or C)."})
     for i, (s, opts, k) in enumerate(t["p1"]):
         items.append(mc("", opts, opts[k], 1))
     scripts.append({"part": 1, "script": [{"who": "Speaker", "text": f"{i + 1}. {s}"} for i, (s, _, _) in enumerate(t["p1"])]})
     # Part 2
     p = t["p2"]
-    parts.append({"part": 2, "title": "Questions 9–14", "audio": f"{A}l{n}-p2.mp3", "context": p["context"], "form": p["title"],
+    parts.append({"part": 2, "title": "Questions 9–14", "audio": f"{A}v2-l{n}-p2.mp3", "context": p["context"], "form": p["title"],
                   "instructions": "You will hear someone giving a talk. For each question, fill in the missing information. Write ONE WORD and/or A NUMBER for each answer."})
     for q, acc in p["qs"]: items.append(gap(q, acc, 2))
     scripts.append({"part": 2, "script": [{"who": "Speaker", "text": p["talk"]}]})
     # Part 3
     p = t["p3"]
-    parts.append({"part": 3, "title": "Questions 15–18", "audio": f"{A}l{n}-p3.mp3", "context": p["intro"],
+    parts.append({"part": 3, "title": "Questions 15–18", "audio": f"{A}v2-l{n}-p3.mp3", "context": p["intro"],
                   "options": [{"l": L[i], "t": o} for i, o in enumerate(p["options"])],
                   "instructions": "Match each speaker (15–18) to the correct option (A–F). There are TWO extra options which you do not need to use."})
     for i, (_, k) in enumerate(p["speakers"]): items.append(mc(f"Speaker {i + 1}", list(L[:6]), L[k], 3, "match"))
@@ -43,12 +81,12 @@ def listening(n, t):
     # Part 4
     p = t["p4"]
     letters = sorted(p["map"]["letters"])
-    parts.append({"part": 4, "title": "Questions 19–23", "audio": f"{A}l{n}-p4.mp3", "context": p["context"], "map": p["map"],
+    parts.append({"part": 4, "title": "Questions 19–23", "audio": f"{A}v2-l{n}-p4.mp3", "context": p["context"], "map": p["map"],
                   "instructions": f"Label the map. Write the correct letter, A–{letters[-1]}, next to each place."})
     for name, k in p["qs"]: items.append(mc(name, letters, k, 4, "match"))
     scripts.append({"part": 4, "script": [{"who": "Guide", "text": p["talk"]}]})
     # Part 5
-    parts.append({"part": 5, "title": "Questions 24–29", "audio": f"{A}l{n}-p5.mp3",
+    parts.append({"part": 5, "title": "Questions 24–29", "audio": f"{A}v2-l{n}-p5.mp3",
                   "extracts": [e["context"] for e in t["p5"]],
                   "instructions": "You will hear three extracts. Choose the correct answer (A, B or C). There are TWO questions for each extract."})
     for ei, e in enumerate(t["p5"]):
@@ -57,7 +95,7 @@ def listening(n, t):
     scripts.append({"part": 5, "script": [{"who": f"Extract {ei + 1} — {w}", "text": x} for ei, e in enumerate(t["p5"]) for w, x in e["lines"]]})
     # Part 6
     p = t["p6"]
-    parts.append({"part": 6, "title": "Questions 30–35", "audio": f"{A}l{n}-p6.mp3", "context": p["context"],
+    parts.append({"part": 6, "title": "Questions 30–35", "audio": f"{A}v2-l{n}-p6.mp3", "context": p["context"],
                   "instructions": "You will hear part of a lecture. Complete each sentence with ONE word you hear."})
     for q, acc in p["qs"]: items.append(gap(q, acc, 6))
     scripts.append({"part": 6, "script": [{"who": "Lecturer", "text": p["talk"]}]})

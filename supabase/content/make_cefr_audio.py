@@ -3,7 +3,7 @@ python3 make_cefr_audio.py MODEL.onnx VOICES.bin OUT_DIR [listening|speaking] [n
 import os, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
-from cefr_listening import LISTENING
+from cefr_listening_v2 import LISTENING
 from cefr_speaking import SPEAKING
 import build_cefr
 
@@ -32,35 +32,35 @@ NAR = "bf_isabella"
 if what == "listening":
     for n, t in enumerate(LISTENING, 1):
         if want and n not in want: continue
+        twice = lambda a, gap=3: [a, sil(gap), say("Now listen again.", NAR), sil(1.5), a, sil(2)]
         # Part 1: har gap ikki marta
         c = [say("Part one. You will hear some sentences. You will hear each sentence twice. Choose the correct reply to each sentence.", NAR), sil(2)]
         for i, (s, _, _) in enumerate(t["p1"]):
             v = ["am_michael", "bf_emma", "bm_george", "af_heart"][i % 4]
-            c += [say(f"Number {NUM[i]}.", NAR), sil(0.6), say(s, v), sil(1.5), say(s, v), sil(4)]
-        save(c, f"{out}/l{n}-p1.mp3")
-        for part, key in ((2, "p2"), (4, "p4"), (6, "p6")):
+            a = say(s, v)
+            c += [say(f"Number {NUM[i]}.", NAR), sil(0.6), a, sil(1.5), a, sil(5)]
+        save(c, f"{out}/v2-l{n}-p1.mp3")
+        for part, key, look in ((2, "p2", 20), (4, "p4", 20), (6, "p6", 25)):
             p = t[key]
-            c = [say(f"Part {['', '', 'two', '', 'four', '', 'six'][part]}. {p['context']} You now have some time to look at the questions.", NAR), sil(4),
-                 say(p["talk"], p["voice"]), sil(3), say("Now listen again.", NAR), sil(1.5), say(p["talk"], p["voice"]), sil(2)]
-            save(c, f"{out}/l{n}-p{part}.mp3")
+            c = [say(f"Part {['', '', 'two', '', 'four', '', 'six'][part]}. {p['context']} You now have some time to look at the questions.", NAR), sil(look)]
+            c += twice(say(p["talk"], p["voice"]))
+            save(c, f"{out}/v2-l{n}-p{part}.mp3")
         p = t["p3"]
-        c = [say(f"Part three. {p['intro']} You now have some time to look at the options.", NAR), sil(4)]
+        c = [say(f"Part three. {p['intro']} You now have some time to look at the options.", NAR), sil(20)]
         vs = ["bf_emma", "am_michael", "af_heart", "bm_lewis"]
-        for rep in range(2):
-            for i, (s, _) in enumerate(p["speakers"]):
-                c += [say(f"Speaker {NUM[i]}.", NAR), sil(0.6), say(s, vs[i]), sil(2)]
-            if rep == 0: c += [say("Now listen again.", NAR), sil(1.5)]
-        save(c, f"{out}/l{n}-p3.mp3")
+        block = []
+        for i, (s, _) in enumerate(p["speakers"]):
+            block += [say(f"Speaker {NUM[i]}.", NAR), sil(0.6), say(s, vs[i]), sil(3)]
+        c += block + [say("Now listen again.", NAR), sil(1.5)] + block
+        save(c, f"{out}/v2-l{n}-p3.mp3")
         c = [say("Part five. You will hear three extracts. There are two questions for each extract.", NAR), sil(2)]
         for e in t["p5"]:
-            c += [say(e["context"], NAR), sil(3)]
-            for rep in range(2):
-                prev = None
-                for who, line in e["lines"]:
-                    c += [sil(0.35 if who == prev else 0.6), say(line, e["voices"][who])]; prev = who
-                c += [sil(2)]
-                if rep == 0: c += [say("Now listen again.", NAR), sil(1.2)]
-        save(c, f"{out}/l{n}-p5.mp3")
+            c += [say(e["context"], NAR), sil(10)]
+            block, prev = [], None
+            for who, line in e["lines"]:
+                block += [sil(0.35 if who == prev else 0.6), say(line, e["voices"][who])]; prev = who
+            c += block + [sil(2), say("Now listen again.", NAR), sil(1.2)] + block + [sil(4)]
+        save(c, f"{out}/v2-l{n}-p5.mp3")
 else:
     EX = "bf_emma"
     if not want and not os.path.exists(f"{out}/s-intro.mp3"):
