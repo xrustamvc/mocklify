@@ -3603,3 +3603,9 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 }
 @media (prefers-reduced-motion: reduce) { .hl:hover .art-bar { animation: none; } .hl-art { transition: none; } }
 .hl::after { display: none; }
+/* tezkor kartalar: biroz ixchamroq */
+.hl { flex-basis: 320px; height: 160px; padding: 22px 24px; border-radius: 22px; }
+.hl-txt b { font-size: 23px; }
+.hl-txt small { font-size: 13px; }
+.hl-art { width: 140px; right: 16px; }
+@media (max-width: 640px) { .hl { flex-basis: 272px; height: 142px; padding: 18px 20px; border-radius: 20px; } .hl-txt b { font-size: 20px; } .hl-art { width: 112px; right: 12px; } }
