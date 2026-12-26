@@ -3,7 +3,7 @@ import { Navigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
-import AuthShell, { TrackStrip } from "../components/AuthShell";
+import Landing from "../components/Landing";
 
 const ERRORS = {
   "Invalid login credentials": "err.credentials",
@@ -70,11 +70,10 @@ export default function Auth() {
   }
 
   return (
-    <AuthShell>
+    <Landing onCta={() => go("signup")}>
       <div className="auth-anim" key={mode}>
       <h2 className="auth-title">{t(`auth.${mode}.title`)}</h2>
       <p className="auth-sub">{t(`auth.${mode}.sub`)}</p>
-      {mode !== "reset" && <TrackStrip />}
 
       {mode !== "reset" && (
         <>
@@ -121,7 +120,7 @@ export default function Auth() {
         {mode === "reset" && <button className="text-link" onClick={() => go("signin")}>{t("auth.back")}</button>}
       </p>
       </div>
-    </AuthShell>
+    </Landing>
   );
 }
 
