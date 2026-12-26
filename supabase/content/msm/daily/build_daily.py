@@ -429,7 +429,7 @@ def gen_calculus():
     for i, (f, a, b) in enumerate(cases):
         val = sp.simplify(sp.integrate(f, (x, a, b)))
         w = uniq_wrongs(val, [val + 1, 2 * val, val - 1, val / 2 if val != 0 else 1, -val])
-        add_mc(f"c3-{i}", dom, 2, f"Hisoblang: $\\displaystyle\\int_{{{tex(a)}}}^{{{tex(b)}}} " + (f"\\left({tex(f)}\\right)" if isinstance(f, sp.Add) else tex(f)) + "\\,dx$.", val, w,
+        add_mc(f"c3-{i}", dom, 2, f"Hisoblang: $\\displaystyle\\int_{{{tex(a).replace(chr(92) + 'dfrac', chr(92) + 'frac')}}}^{{{tex(b).replace(chr(92) + 'dfrac', chr(92) + 'frac')}}} " + (f"\\left({tex(f)}\\right)" if isinstance(f, sp.Add) else tex(f)) + "\\,dx$.", val, w,
                f"Boshlang'ich funksiya $F(x) = {tex(sp.integrate(f, x))}$; $F({tex(b)}) - F({tex(a)}) = {tex(val)}$.")
     # C4: parabola va to'g'ri chiziq orasidagi yuza (ochiq)
     cases = [(0, 3, 0), (-1, 2, 1), (0, 4, -2), (-2, 1, 0), (1, 5, 3), (-3, 3, 2)]

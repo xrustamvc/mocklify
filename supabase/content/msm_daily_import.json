@@ -2827,7 +2827,7 @@
 "code": "c3-3",
 "domain": "calculus",
 "difficulty": 2,
-"question": "Hisoblang: $\\displaystyle\\int_{0}^{\\dfrac{\\pi}{2}} \\sin x\\,dx$.",
+"question": "Hisoblang: $\\displaystyle\\int_{0}^{\\frac{\\pi}{2}} \\sin x\\,dx$.",
 "options": [
 "$1$",
 "$2$",
