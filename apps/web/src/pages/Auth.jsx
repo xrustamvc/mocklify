@@ -70,7 +70,7 @@ export default function Auth() {
   }
 
   return (
-    <Landing onCta={() => go("signup")}>
+    <Landing onOpen={(m) => go(m)}>
       <div className="auth-anim" key={mode}>
       <h2 className="auth-title">{t(`auth.${mode}.title`)}</h2>
       <p className="auth-sub">{t(`auth.${mode}.sub`)}</p>
