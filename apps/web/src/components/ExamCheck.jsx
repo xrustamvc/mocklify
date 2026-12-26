@@ -256,7 +256,7 @@ export function FsGuard() {
   return (
     <div className="rt-modal ec-guard" role="dialog" aria-modal="true">
       <div className="rt-modal-box">
-        <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#2F5BEA" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#059669" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         <h3>{t("ec.lostTitle")}</h3>
         <p>{t("ec.lostText")}</p>
         <div className="rt-modal-actions"><button className="submit-btn" onClick={resume} autoFocus>{t("ec.lostBack")}</button></div>

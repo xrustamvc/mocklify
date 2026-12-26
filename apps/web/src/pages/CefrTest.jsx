@@ -197,7 +197,7 @@ function MapView({ map }) {
       ))}
       {map.you && <g><circle cx={map.you[0]} cy={map.you[1]} r="9" fill="#E5484D" /><text x={map.you[0] + 14} y={map.you[1] - 10} fontSize="12" fontWeight="700" fill="#E5484D">You are here</text></g>}
       {Object.entries(map.letters).map(([l, [x, y]]) => (
-        <g key={l}><circle cx={x} cy={y} r="15" fill="#2F5BEA" /><text x={x} y={y + 5} textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff">{l}</text></g>
+        <g key={l}><circle cx={x} cy={y} r="15" fill="#059669" /><text x={x} y={y + 5} textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff">{l}</text></g>
       ))}
     </svg>
   );
@@ -299,7 +299,7 @@ function ScoreBadge({ score, label }) {
     <div className="cf-score">
       <svg viewBox="0 0 120 120" width="140" height="140" aria-hidden="true">
         <circle cx="60" cy="60" r="52" fill="none" stroke="#E4E7EC" strokeWidth="10" />
-        <circle cx="60" cy="60" r="52" fill="none" stroke="#2F5BEA" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${pct * 326.7} 400`} transform="rotate(-90 60 60)" />
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#059669" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${pct * 326.7} 400`} transform="rotate(-90 60 60)" />
       </svg>
       <div><b>{score}</b><small>/75</small></div>
       <span className={`cf-level l-${cefrLevel(score)}`}>{label || cefrLevel(score)}</span>
