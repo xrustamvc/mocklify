@@ -1,6 +1,7 @@
 // Kirish sahifasi: toza, professional landing. Kirish formasi oynada (modal) ochiladi.
 // Harakat faqat sezilar-sezilmas: ekranga kirganda yumshoq paydo bo'lish. Sakrash, konfetti yo'q.
 import { useEffect, useRef, useState } from "react";
+import HeroSlides from "./HeroSlides";
 import { LangSwitch, LanguagePicker, hasChosenLang, useI18n } from "../lib/i18n";
 import { Logo } from "./AuthShell";
 
@@ -120,19 +121,9 @@ export default function Landing({ children, onOpen }) {
         </div>
       </header>
 
-      <section className="mk-hero">
-        <div className="mk-wrap">
-          <p className="mk-kicker mk-in" style={{ "--d": "0ms" }}><span className="mk-dot" />{t("lp.kicker")}</p>
-          <h1 className="mk-h1 mk-in" style={{ "--d": "60ms" }}>{t("lp.h1")}</h1>
-          <p className="mk-lead mk-in" style={{ "--d": "120ms" }}>{t("lp.lead")}</p>
-          <div className="mk-cta mk-in" style={{ "--d": "180ms" }}>
-            <button type="button" className="mk-btn mk-lg" onClick={() => start("signup")}>{t("lp.start")}<Ico d={I.arrow} s={18} /></button>
-            <button type="button" className="mk-btn ghost mk-lg" onClick={() => start("signin")}>{t("lp.signin.long")}</button>
-          </div>
-          <p className="mk-note mk-in" style={{ "--d": "220ms" }}>{t("lp.free")}</p>
-          <div className="mk-shot-wrap mk-in" style={{ "--d": "300ms" }}><Preview t={t} /></div>
-        </div>
-      </section>
+      <div className="hs-frame mk-in" style={{ "--d": "0ms" }}>
+        <HeroSlides t={t} onStart={() => start("signup")} onSignin={() => start("signin")} />
+      </div>
 
       <section className="mk-sec" id="mk-exams">
         <div className="mk-wrap">
@@ -148,6 +139,7 @@ export default function Landing({ children, onOpen }) {
       <section className="mk-sec soft" id="mk-why">
         <div className="mk-wrap">
           <div className="mk-head" data-rv><h2>{t("lp.why.title")}</h2><p>{t("lp.why.sub")}</p></div>
+          <div className="mk-shot-wrap mk-shot-sec" data-rv><Preview t={t} /></div>
           <div className="mk-feats">
             {feats.map(([ic, k], i) => (
               <article key={k} className="mk-feat" data-rv style={{ "--d": `${i * 60}ms` }}>

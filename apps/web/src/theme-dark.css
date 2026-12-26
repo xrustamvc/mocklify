@@ -1665,6 +1665,22 @@ html[data-theme="dark"] :root[data-theme="dark"] .sk-flame path { fill: #4B5060;
 html[data-theme="dark"] :root[data-theme="dark"] .sk-flame .in { fill: #5C6273; }
 html[data-theme="dark"] :root[data-theme="dark"] .sk-flame.lit path { fill: #F97316; }
 html[data-theme="dark"] :root[data-theme="dark"] .sk-flame.lit .in { fill: #FDBA74; }
+html[data-theme="dark"] .hs { color: var(--fg); background: #0F172A; }
+html[data-theme="dark"] .hs-layer.t-blue { background: radial-gradient(70% 90% at 70% 40%, #4C7DFF 0%, #2F5BEA 45%, #1C3BB0 100%); }
+html[data-theme="dark"] .hs-layer.t-teal { background: radial-gradient(70% 90% at 70% 40%, #1BB39A 0%, #0E8C7A 45%, #0A5F55 100%); }
+html[data-theme="dark"] .hs-layer.t-dark { background: radial-gradient(70% 90% at 70% 40%, #334155 0%, #1E293B 40%, #0B1120 100%); }
+html[data-theme="dark"] .hs-layer.t-light { background: radial-gradient(70% 90% at 70% 40%, #17191F 0%, #22252D 50%, #28374A 100%); color: #E3E5EA; }
+html[data-theme="dark"] .hs-btn { background: #17191F; color: #E3E5EA; }
+html[data-theme="dark"] .hs-layer.t-light .hs-btn { background: #0F172A; color: #FFFFFF; }
+html[data-theme="dark"] .hs-link { background: none; }
+html[data-theme="dark"] .hs-shadow { background: radial-gradient(closest-side, rgba(0,0,0,.35), transparent); }
+html[data-theme="dark"] .hs-layer.t-light .hs-shadow { background: radial-gradient(closest-side, rgba(15,23,42,.22), transparent); }
+html[data-theme="dark"] .hs-arrow { border: 1px solid var(--glass-b); background: var(--glass); color: var(--fg); }
+html[data-theme="dark"] .hs-pick { border: 1px solid var(--glass-b); background: var(--glass); color: var(--fg); }
+html[data-theme="dark"] .hs.t-light .hs-pick.on { background: #17191F; }
+html[data-theme="dark"] .hs.t-light .hs-pick-img { background: #22252D; }
+html[data-theme="dark"] :root[data-theme="dark"] .hs-layer.t-light { background: radial-gradient(70% 90% at 70% 40%, #17191F 0%, #22252D 50%, #28374A 100%); }
+html[data-theme="dark"] :root[data-theme="dark"] .hs.t-light, html[data-theme="dark"] :root[data-theme="dark"] .hs-layer.t-light { color: #E3E5EA; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
