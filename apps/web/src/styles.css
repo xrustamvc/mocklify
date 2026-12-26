@@ -3562,3 +3562,23 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 :root[data-theme="dark"] .hl.t-ink { background: linear-gradient(135deg, #3B4A63, #1E293B); }
 :root[data-theme="dark"] .hl, :root[data-theme="dark"] .hl .hl-txt b, :root[data-theme="dark"] .hl .hl-num { color: #FFFFFF; }
 :root[data-theme="dark"] .hl .hl-txt small { color: rgba(255,255,255,.85); }
+/* tepadagi asosiy havolalar va "Mashq" ochiluvchi menyusi */
+.hdr-nav { display: flex; align-items: center; gap: 2px; }
+.hdr-link { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 8px; border: 0; background: none;
+  font: inherit; font-size: 14.5px; font-weight: 500; color: #334155; white-space: nowrap; text-transform: none; letter-spacing: 0; transition: background .15s, color .15s; }
+.hdr-link:hover { background: var(--wash); color: var(--ink); }
+.hdr-link.active { color: var(--accent); font-weight: 600; }
+.hdr-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pm { position: relative; }
+.pm-chev { transition: transform .2s var(--ease); }
+.pm .hdr-link[aria-expanded="true"] .pm-chev { transform: rotate(180deg); }
+.pm-pop { position: absolute; top: calc(100% + 8px); left: -6px; width: 340px; padding: 6px; background: #FFFFFF; border: 1px solid var(--rule); border-radius: 14px;
+  box-shadow: 0 18px 40px -18px rgba(15,23,42,.3); animation: pop-in .16s var(--ease); z-index: 50; }
+.pm-pop::before { content: ""; position: absolute; inset: -12px 0 auto; height: 12px; }
+.pm-pop .pm-opt { transition: background .15s; }
+.shell .hdr-nav + .us { margin-left: 8px; width: min(300px, 24vw); }
+@media (max-width: 1100px) { .shell .hdr-nav + .us { width: 200px; } }
+@media (max-width: 960px) and (min-width: 861px) { .shell .us { display: none; } .shell .us-mobile-btn { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: #475569; } }
+@media (max-width: 860px) { .hdr-nav { display: none; } }
+:root[data-theme="dark"] .hdr-link.active { color: #8EA9FF; }
+.shell .side-link, .shell .side-link.active { border: 0 !important; box-shadow: none; }

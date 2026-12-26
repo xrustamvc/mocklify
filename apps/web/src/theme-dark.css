@@ -1609,6 +1609,14 @@ html[data-theme="dark"] .hl .hl-num, html[data-theme="dark"] .hl.t-ink .hl-num {
 html[data-theme="dark"] .hl:hover { border-color: transparent; box-shadow: 0 18px 34px -20px color-mix(in srgb, var(--g2) 70%, transparent); }
 html[data-theme="dark"] :root[data-theme="dark"] .hl.t-ink { background: linear-gradient(135deg, #3B4A63, #1E293B); }
 html[data-theme="dark"] :root[data-theme="dark"] .hl, html[data-theme="dark"] :root[data-theme="dark"] .hl .hl-txt b, html[data-theme="dark"] :root[data-theme="dark"] .hl .hl-num { color: #FFFFFF; }
+html[data-theme="dark"] .hdr-link { background: none; color: #C1C4CA; }
+html[data-theme="dark"] .hdr-link:hover { background: var(--wash); color: var(--ink); }
+html[data-theme="dark"] .hdr-link.active { color: var(--accent); }
+html[data-theme="dark"] .hdr-link:focus-visible { outline: 2px solid var(--accent); }
+html[data-theme="dark"] .pm-pop { background: #17191F; border: 1px solid var(--rule); }
+@media (max-width: 960px) and (min-width: 861px) { html[data-theme="dark"] .shell .us-mobile-btn { background: none; color: #B0B3B9; } }
+html[data-theme="dark"] :root[data-theme="dark"] .hdr-link.active { color: #8EA9FF; }
+html[data-theme="dark"] .shell .side-link, html[data-theme="dark"] .shell .side-link.active { box-shadow: none; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
