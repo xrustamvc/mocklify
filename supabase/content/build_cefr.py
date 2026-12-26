@@ -4,12 +4,14 @@
 Audio: /audio/cefr/l{n}-p{part}.mp3 (listening), /audio/cefr/s{n}-{kalit}.mp3 (speaking savollari)."""
 import json, sys
 from cefr_listening import LISTENING
-from cefr_reading import READING
+from cefr_reading import READING as READING_OLD
+from cefr_reading_v2 import READING as READING_V2
 from cefr_writing import WRITING
 from cefr_speaking import SPEAKING
 
 L = "ABCDEFGHIJ"
 TFNG = ["TRUE", "FALSE", "NOT GIVEN"]
+TFNI = ["TRUE", "FALSE", "NO INFORMATION"]   # real Multilevel yorlig'i
 A = "/audio/cefr/"
 
 def mc(prompt, options, correct, part, kind="mcq", letters=True, expl=None):
@@ -93,6 +95,83 @@ def reading(n, t):
     return {"section": "reading", "n": n, "title": t["title"], "level": "upper", "duration": 60,
             "content": {"format": "cefr", "parts": parts}, "items": items}
 
+import re as _re
+def _wc(s): return len(_re.findall(r"[A-Za-z][A-Za-z'-]*", s))
+WORDS = {1: (130, 220), 2: (260, 400), 3: (520, 720), 4: (620, 820), 5: (480, 700)}
+def _chk_len(n, part, txt):
+    lo, hi = WORDS[part]; w = _wc(txt)
+    assert lo <= w <= hi, f"reading {n} part {part}: {w} so'z ({lo}-{hi} kerak)"
+
+def reading_v2(n, t):
+    """Real Multilevel formati: P1 so'z matnning boshqa joyida; P2 8 matn (7-14) + 10 fikr (A-J); P4 True/False/No Information."""
+    items, parts = [], []
+    p = t["p1"]
+    txt = p["text"]
+    assert len(_re.findall(r"\(\d\) ____", txt)) == 6, f"r{n} p1 bo'shliqlar"
+    rest = _re.sub(r"\(\d\) ____", " ", txt).lower()
+    for i, acc in enumerate(p["answers"]):
+        assert any(_re.search(rf"\b{_re.escape(a.lower())}\b", rest) for a in acc), f"r{n} p1 gap {i + 1}: '{acc[0]}' matnda boshqa joyda yo'q"
+    _chk_len(n, 1, txt)
+    parts.append({"part": 1, "title": "Questions 1–6", "heading": p["title"], "text": txt,
+                  "instructions": "Read the text. Fill in each gap with ONE word. You must use a word which is somewhere in the rest of the text."})
+    for i, acc in enumerate(p["answers"]): items.append(gap(f"Gap {i + 1}", acc, 1))
+    import random as _rnd
+    rng = _rnd.Random(f"cefr-reading-{n}")  # barqaror aralashtirish: javob harflari oldindan bilinmasin
+    p = dict(t["p2"])
+    assert len(p["texts"]) == 8 and len(p["statements"]) == 10 and len(p["answers"]) == 8, f"r{n} p2 tuzilma"
+    perm = list(range(10)); rng.shuffle(perm)
+    p["statements"] = [t["p2"]["statements"][i] for i in perm]
+    p["answers"] = [L[perm.index(L.index(a))] for a in t["p2"]["answers"]]
+    assert len(set(p["answers"])) == 8 and all(a in L[:10] for a in p["answers"]), f"r{n} p2 javoblar"
+    _chk_len(n, 2, " ".join(p["texts"]))
+    parts.append({"part": 2, "title": "Questions 7–14",
+                  "instructions": "Read the texts 7–14 and the statements A–J. Decide which statement matches each text. Each statement can be used ONCE only. There are TWO extra statements which you do not need to use.",
+                  "options": [{"l": L[i], "t": x} for i, x in enumerate(p["statements"])],
+                  "texts": [{"l": str(7 + i), "t": x} for i, x in enumerate(p["texts"])]})
+    for i, k in enumerate(p["answers"]): items.append(mc(f"Text {7 + i}", list(L[:10]), k, 2, "match"))
+    p = dict(t["p3"])
+    assert len(p["paragraphs"]) == 6 and len(p["headings"]) == 8, f"r{n} p3 tuzilma"
+    hperm = list(range(8)); rng.shuffle(hperm)
+    p["headings"] = [t["p3"]["headings"][i] for i in hperm]
+    p["paragraphs"] = [(x, hperm.index(k)) for x, k in t["p3"]["paragraphs"]]
+    ks = [k for _, k in p["paragraphs"]]; assert len(set(ks)) == 6, f"r{n} p3 sarlavha takrori"
+    _chk_len(n, 3, " ".join(x for x, _ in p["paragraphs"]))
+    parts.append({"part": 3, "title": "Questions 15–20", "heading": p["title"],
+                  "instructions": "Read the text and choose the correct heading for each paragraph (15–20) from the list of headings below. There are TWO extra headings which you do not need to use.",
+                  "options": [{"l": L[i], "t": h} for i, h in enumerate(p["headings"])],
+                  "paragraphs": [x for x, _ in p["paragraphs"]]})
+    for i, (_, k) in enumerate(p["paragraphs"]): items.append(mc(f"Paragraph {i + 1}", list(L[:8]), L[k], 3, "match"))
+    slots = [0, 1, 2, 3, rng.randrange(4), rng.randrange(4)]; rng.shuffle(slots)
+    def place(opts, k):
+        others = [o for i, o in enumerate(opts) if i != k]; rng.shuffle(others)
+        pos = slots.pop(); others.insert(pos, opts[k]); return others
+    p = t["p4"]
+    assert len(p["mcq"]) == 4 and len(p["tfng"]) == 5, f"r{n} p4 tuzilma"
+    _chk_len(n, 4, p["text"])
+    parts.append({"part": 4, "title": "Questions 21–29", "heading": p["title"], "text": p["text"],
+                  "instructions": "Read the text. For questions 21–24, choose the correct answer (A, B, C or D). For questions 25–29, decide if the statements are TRUE, FALSE or NO INFORMATION."})
+    for q, opts, k in p["mcq"]:
+        assert len(opts) == 4 and len(set(opts)) == 4
+        items.append(mc(q, place(opts, k), opts[k], 4))
+    tf = [a for _, a in p["tfng"]]
+    assert all(a in TFNI for a in tf) and len(set(tf)) == 3, f"r{n} p4 T/F/NI: uchala javob turi ham bo'lsin"
+    for q, a in p["tfng"]: items.append(mc(q, TFNI, a, 4, "tfng", letters=False))
+    p = t["p5"]
+    _chk_len(n, 5, p["text"])
+    assert all(f"({30 + i}) ____" in p["summary"] for i in range(4)), f"r{n} p5 xulosa bo'shliqlari"
+    low = p["text"].lower()
+    for i, acc in enumerate(p["answers"]):
+        assert _re.search(rf"\b{_re.escape(acc[0].lower())}\b", low), f"r{n} p5 gap {30 + i}: '{acc[0]}' matnda yo'q"
+    parts.append({"part": 5, "title": "Questions 30–35", "heading": p["title"], "text": p["text"], "summary": p["summary"],
+                  "instructions": "Read the text. For questions 30–33, complete the summary with ONE word from the text. For questions 34–35, choose the correct answer (A, B, C or D)."})
+    for i, acc in enumerate(p["answers"]): items.append(gap(f"Gap {30 + i}", acc, 5))
+    for q, opts, k in p["mcq"]:
+        assert len(opts) == 4 and len(set(opts)) == 4
+        items.append(mc(q, place(opts, k), opts[k], 5))
+    assert len(items) == 35, len(items)
+    return {"section": "reading", "n": n, "title": t["title"], "level": "upper", "duration": 60,
+            "content": {"format": "cefr", "parts": parts, "v": 2}, "items": items}
+
 def writing(n, t):
     title, situation, t11, t12, p2 = t
     items = [
@@ -129,7 +208,7 @@ def speaking(n, t):
 def all_tests():
     out = []
     out += [listening(i + 1, t) for i, t in enumerate(LISTENING)]
-    out += [reading(i + 1, t) for i, t in enumerate(READING)]
+    out += [reading_v2(i + 1, t) if i < len(READING_V2) else reading(i + 1, t) for i, t in enumerate(READING_V2 + READING_OLD[len(READING_V2):])]
     out += [writing(i + 1, t) for i, t in enumerate(WRITING)]
     out += [speaking(i + 1, t) for i, t in enumerate(SPEAKING)]
     return out
