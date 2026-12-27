@@ -4472,23 +4472,51 @@ html[data-theme="dark"] .vt-li-ico { color: var(--c1); }
 @keyframes vt-bar { from { transform: scaleX(0); } }
 .vt-warn { color: var(--vmut) !important; text-align: center; }
 
-/* Suhbat: oddiy shar, ovozga qarab ustunchalar */
-.vt-topic { display: inline-flex; align-items: center; gap: 7px; margin-top: 4px; padding: 6px 12px 6px 8px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--vfg); background: var(--vsoft); border: 1px solid var(--vline); }
-.vt-topic svg { color: var(--c2); }
-.vt-orb { width: 320px !important; height: 320px !important; animation: vt-orb-in .9s cubic-bezier(.22,1,.36,1) both; }
-@keyframes vt-orb-in { from { opacity: 0; transform: translate(40%, 40%) scale(.3); } }
-.vt-ring { border: 1.5px solid color-mix(in srgb, var(--tone) 40%, transparent) !important; box-shadow: none !important; }
-.vt-ring.r1 { inset: 58px !important; } .vt-ring.r2 { inset: 34px !important; } .vt-ring.r3 { inset: 10px !important; opacity: .45; }
-.vt.thinking .vt-ring.r2 { animation: vt-spin 1.6s linear infinite !important; border-style: dashed !important; }
-.vt-face { width: 196px !important; height: 196px !important; background: var(--vsoft) !important; border: 1px solid var(--vline); }
-.vt-wave { position: absolute; inset: 0; pointer-events: none; }
-.vt-wave i { position: absolute; left: 50%; top: 50%; width: 4px; height: 24px; margin: -12px 0 0 -2px; border-radius: 4px; background: var(--tone); opacity: .85;
-  transform: rotate(calc(var(--i) * 7.5deg)) translateY(-148px) scaleY(calc(.25 + var(--l) * var(--k) * 1.6)); transform-origin: 50% 50%; transition: transform .08s linear, background .3s; }
-.vt.idle .vt-wave i { opacity: .25; }
-.vt-status { color: var(--vfg) !important; padding: 9px 16px; border-radius: 999px; background: var(--vsoft); border: 1px solid var(--vline); font-size: 16px !important; }
-.vt-mic { width: 80px !important; height: 80px !important; color: #FFFFFF !important; background: var(--tone) !important; box-shadow: 0 14px 30px -14px var(--tone) !important; }
+/* Suhbat: kayfiyatga qarab rangi o'zgaradigan suyuq shar */
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #2F5BEA; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #6E8EF7; }
+@property --c3 { syntax: "<color>"; inherits: true; initial-value: #22D3EE; }
+.vt-title em { font-style: normal; color: var(--vfg); }
+.vt-orb2 { position: relative; width: 280px; height: 280px; flex-shrink: 0; transition: --c1 1.4s ease, --c2 1.4s ease, --c3 1.4s ease; animation: vt-o2-in .9s cubic-bezier(.22,1,.36,1) both; }
+@keyframes vt-o2-in { from { opacity: 0; transform: scale(.6); } }
+.vt-core { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; isolation: isolate;
+  background: radial-gradient(circle at 50% 65%, var(--c2), var(--c1) 70%);
+  box-shadow: 0 40px 90px -30px var(--c1), inset 0 -20px 50px -10px rgba(0,0,0,.25);
+  transform: scale(calc(.95 + var(--l) * .1)); transition: transform .12s linear; }
+.vt-core i { position: absolute; border-radius: 50%; filter: blur(26px); animation: vt-swirl 14s linear infinite; }
+.vt-core i:nth-child(1) { width: 75%; height: 75%; left: -12%; top: -8%; background: var(--c3); opacity: .85; transform-origin: 75% 70%; }
+.vt-core i:nth-child(2) { width: 65%; height: 65%; right: -14%; bottom: -10%; background: var(--c2); transform-origin: 20% 25%; animation-duration: 18s; animation-direction: reverse; }
+.vt-core i:nth-child(3) { width: 40%; height: 40%; left: 30%; top: 28%; background: rgb(255 255 255); opacity: .3; transform-origin: 40% 120%; animation-duration: 11s; }
+.vt-core b { position: absolute; left: 18%; right: 18%; top: 5%; height: 32%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.28), transparent); z-index: 1; }
+@keyframes vt-swirl { to { transform: rotate(360deg); } }
+/* Buddy gapirganda: shar tirik, shakli o'zgaradi */
+.vt.speaking .vt-core { animation: vt-morph 3.2s ease-in-out infinite; }
+.vt.speaking .vt-core i { animation-duration: 4s; }
+.vt.speaking .vt-core i:nth-child(2) { animation-duration: 5s; }
+@keyframes vt-morph { 0%, 100% { border-radius: 50%; } 25% { border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%; } 50% { border-radius: 53% 47% 46% 54% / 47% 54% 46% 53%; } 75% { border-radius: 48% 52% 55% 45% / 54% 48% 52% 46%; } }
+/* Siz gapirganda: atrofida ovozga mos halqalar */
+.vt-halo { position: absolute; inset: -14px; border-radius: 50%; border: 2px solid var(--c3); opacity: 0; transform: scale(1); transition: opacity .3s, transform .12s linear; }
+.vt.listening .vt-halo { opacity: .55; transform: scale(calc(1 + var(--l) * .22)); }
+.vt.listening .vt-halo.h2 { inset: -34px; opacity: .25; transform: scale(calc(1 + var(--l) * .35)); border-width: 1px; }
+/* O'ylayotganda: kichrayib, sekin nafas oladi */
+.vt.thinking .vt-orb2 { animation: vt-think 1.8s ease-in-out infinite; }
+@keyframes vt-think { 50% { transform: scale(.92); filter: saturate(.75); } }
+.vt.thinking .vt-core i { animation-duration: 2.6s; }
+.vt.idle .vt-orb2, .vt.feedback .vt-orb2 { filter: saturate(.85); }
+
+.vt-cap { margin: 0; max-width: 620px; min-height: 84px; font-size: 20px; line-height: 1.45; font-weight: 600; color: var(--vfg); text-align: center;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; animation: vt-cap .5s cubic-bezier(.22,1,.36,1) both; }
+.vt-cap small { display: block; font-size: 13px; font-weight: 700; color: var(--vmut); margin-bottom: 6px; }
+.vt-cap.me { color: var(--vmut); font-weight: 500; }
+@keyframes vt-cap { from { opacity: 0; transform: translateY(8px); } }
+.vt-mood { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c1); margin-right: 8px; vertical-align: middle; transition: background .8s; }
+.vt-status .vt-dots { margin-right: 6px; }
+.vt-status { color: var(--vmut) !important; padding: 7px 14px; border-radius: 999px; background: var(--vsoft); border: 1px solid var(--vline); font-size: 14px !important; font-weight: 600; display: inline-flex; align-items: center; }
+.vt-mic { width: 76px !important; height: 76px !important; color: var(--vbg) !important; background: var(--vfg) !important; box-shadow: none !important; transition: transform .2s; }
+.vt-mic:disabled { opacity: .35; }
+.vt-mic.listening { background: rgb(239 68 68) !important; color: rgb(255 255 255) !important; }
 .vt-mic.listening { animation: vt-mic-pulse 1.4s ease-out infinite; }
-@keyframes vt-mic-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 45%, transparent); } 100% { box-shadow: 0 0 0 20px transparent; } }
+@keyframes vt-mic-pulse { 0% { box-shadow: 0 0 0 0 rgb(239 68 68 / .45); } 100% { box-shadow: 0 0 0 20px transparent; } }
 .vt-ghost, .vt-end { color: var(--vfg) !important; border: 1px solid var(--vline) !important; background: var(--vsoft) !important; }
 .vt-end:hover:not(:disabled) { background: var(--vline) !important; }
 .vt-start { background: var(--vfg) !important; color: var(--vbg) !important; box-shadow: none !important; }
@@ -4507,9 +4535,7 @@ html[data-theme="dark"] .vt-li-ico { color: var(--c1); }
   .vt-left { order: 3; text-align: center; } .vt-left h1 { font-size: 28px; margin-top: 4px; } .vt-left p { margin: 0 auto 18px; }
   .vt-kicker, .vt-steps { display: none; }
   .vt-card { padding: 16px; gap: 8px; } .vt-voice, .vt-fix { display: none; } .vt-card-ico { width: 40px; height: 40px; border-radius: 13px; } .vt-card-foot b { font-size: 21px; } .vt-bub { font-size: 12.5px; }
-  .vt-orb { width: 270px !important; height: 270px !important; }
-  .vt-wave i { transform: rotate(calc(var(--i) * 7.5deg)) translateY(-124px) scaleY(calc(.25 + var(--l) * var(--k) * 1.6)); }
-  .vt-face { width: 164px !important; height: 164px !important; }
+  .vt-orb2 { width: 220px; height: 220px; } .vt-cap { font-size: 17px; min-height: 74px; }
 }
 @media (prefers-reduced-motion: reduce) { .vt-voice i, .vt-bub, .vt-fix, .vt-back, .vt-li-bar, .vt-live-dot, .vt-card, .vt-glow, .vt-shadow, .vt-next, .vt-right > b, .vt-orb, .vt-mic.listening { animation: none !important; } .vt-card.out { display: none; } }
 .vt { z-index: 120 !important; }

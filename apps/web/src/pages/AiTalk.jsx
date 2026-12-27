@@ -2,8 +2,24 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useI18n } from "../lib/i18n";
-import Examiner from "../components/Examiner";
 import { ObIcon } from "../components/ObIcons";
+
+// Kayfiyat: gap matniga qarab shar rangi o'zgaradi
+const MOODS = {
+  calm: ["#2F5BEA", "#6E8EF7", "#22D3EE"],
+  happy: ["#F59E0B", "#FB7185", "#FDE047"],
+  curious: ["#7C3AED", "#6366F1", "#22D3EE"],
+  caring: ["#0D9488", "#34D399", "#93C5FD"],
+  correcting: ["#EA580C", "#F59E0B", "#F43F5E"],
+};
+function moodOf(text = "", who = "ai") {
+  const x = ` ${text.toLowerCase()} `;
+  if (/\b(sorry|sad|tired|hard|difficult|upset|stress|worried|bad day|miss)\b/.test(x)) return "caring";
+  if (who === "ai" && /\b(actually|instead|correct|should say|better to say|small mistake|we say|try saying)\b/.test(x)) return "correcting";
+  if (/\b(great|awesome|amazing|love|wonderful|fantastic|nice|cool|happy|haha|excellent|well done|fun)\b/.test(x) || /!\s*$/.test(text.trim())) return "happy";
+  if ((text.match(/\?/g) || []).length) return "curious";
+  return "calm";
+}
 
 // Suhbat mavzulari: en — Buddy'ga yuboriladigan mavzu (bo'sh = erkin suhbat)
 const TOPICS = [
@@ -59,6 +75,8 @@ export default function AiTalk() {
   const history = useRef([]);
   const [ti, setTi] = useState(0);
   const topicRef = useRef("");
+  const [mood, setMood] = useState("calm");
+  const [cap, setCap] = useState(null); // { who: "ai"|"me", text }
 
   // Yuz va halqalar animatsiyasi
   useEffect(() => {
@@ -161,6 +179,7 @@ export default function AiTalk() {
       return;
     }
     history.current = [...history.current, { role: "ai", text: res.reply }];
+    setMood(moodOf(res.reply, "ai")); setCap({ who: "ai", text: res.reply });
     await play(res.audio, res.reply);
     if (ctl.current.cancel) return;
     if (finish) { setMode("idle"); setPhase("done"); return; }
@@ -173,6 +192,7 @@ export default function AiTalk() {
     if (!e?.mic || !SR || ctl.current.ended) { if (!ctl.current.ended) setMode("idle"); return; }
     ctl.current.stop = false;
     setMode("listening");
+    setCap(null);
     let finalText = "", interim = "", alive = true;
     const rec = new SR();
     rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true;
@@ -182,6 +202,8 @@ export default function AiTalk() {
         if (ev.results[i].isFinal) finalText += `${ev.results[i][0].transcript.trim()} `;
         else interim += ev.results[i][0].transcript;
       }
+      const live = (finalText + interim).trim();
+      if (live) setCap({ who: "me", text: live });
     };
     rec.onend = () => { if (alive) try { rec.start(); } catch { /* */ } };
     rec.onerror = () => {};
@@ -207,6 +229,7 @@ export default function AiTalk() {
     const said = (finalText + interim).trim();
     if (said) {
       history.current = [...history.current, { role: "user", text: said }];
+      setMood(moodOf(said, "me")); setCap({ who: "me", text: said });
       turn();
     } else {
       setMode("idle"); // jim qoldi: mikrofonni bosib davom etadi
@@ -237,7 +260,7 @@ export default function AiTalk() {
 
   function again() {
     shutdown();
-    setPhase("intro"); setMode("idle"); setErr(null);
+    setPhase("intro"); setMode("idle"); setErr(null); setMood("calm"); setCap(null);
   }
 
   const mm = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
@@ -246,7 +269,6 @@ export default function AiTalk() {
     : mode === "listening" ? t("at2.yourTurn")
     : mode === "thinking" ? t("at2.thinking")
     : t("at2.tapMic");
-  const scale = 1 + level * 0.35;
 
   return (
     <div className={`vt ${phase} ${mode}`} role="dialog" aria-modal="true" aria-label="AI Talk">
@@ -255,26 +277,28 @@ export default function AiTalk() {
         <button className="vt-icon" onClick={close} aria-label={t("at2.close")}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
-        <span className="vt-title">AI Talk</span>
+        <span className="vt-title">AI Talk{phase !== "intro" && <em> · {t(`at4.${TOPICS[ti].k}`)}</em>}</span>
         <span className="vt-time" aria-label={t("at2.time")}>{phase === "live" || phase === "feedback" ? mm : ""}</span>
       </header>
 
       <main className="vt-stage">
         {phase === "intro" ? <TopicStage t={t} ti={ti} setTi={setTi} onStart={start} canStart={!!SR} /> : (
-        <div className="vt-orb" style={{ "--s": scale, "--l": level.toFixed(3) }}>
-          <span className="vt-ring r1" /><span className="vt-ring r2" /><span className="vt-ring r3" />
-          <span className="vt-wave" aria-hidden="true">
-            {Array.from({ length: 48 }, (_, i) => <i key={i} style={{ "--i": i, "--k": (0.45 + 0.55 * Math.abs(Math.sin(i * 1.7))).toFixed(2) }} />)}
-          </span>
-          <div className="vt-face"><Examiner state={mode === "idle" ? "idle" : mode} level={level} size={190} /></div>
+        <div className={`vt-orb2 m-${mood}`} style={{ "--l": level.toFixed(3), "--c1": MOODS[mood][0], "--c2": MOODS[mood][1], "--c3": MOODS[mood][2] }}>
+          <span className="vt-halo" /><span className="vt-halo h2" />
+          <span className="vt-core"><i /><i /><i /><b /></span>
         </div>
         )}
-        {phase !== "intro" && <span className="vt-topic" style={{ "--c1": TOPICS[ti].c1, "--c2": TOPICS[ti].c2 }}><ObIcon name={TOPICS[ti].icon} size={15} />{t(`at4.${TOPICS[ti].k}`)}</span>}
+        {phase !== "intro" && phase !== "done" && (
+          <p className={`vt-cap ${cap?.who || ""}`} key={cap ? cap.who + (cap.who === "ai" ? cap.text.slice(0, 24) : "") : "none"}>
+            {cap ? <><small>{cap.who === "ai" ? "Buddy" : t("at4.you")}</small>{cap.text}</> : <small>{t(`at5.${mood}`)}</small>}
+          </p>
+        )}
 
         {phase === "intro" && !SR && <p className="vt-warn">{t("at.noSr")}</p>}
 
         {(phase === "live" || phase === "feedback") && (
-          <p className="vt-status" aria-live="polite">
+          <p className="vt-status" aria-live="polite" style={{ "--c1": MOODS[mood][0] }}>
+            <span className="vt-mood" title={t(`at5.${mood}`)} />
             {mode === "thinking" || (phase === "feedback" && mode !== "speaking") ? <span className="vt-dots"><i /><i /><i /></span> : null}
             {status}
           </p>
