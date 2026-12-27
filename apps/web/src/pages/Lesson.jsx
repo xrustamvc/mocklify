@@ -264,7 +264,7 @@ function Speaker({ url, big }) {
       <button className="ls-spk-main" onClick={() => play(url)} aria-label={t("ls.listen")}>
         <svg viewBox="0 0 24 24" width={big ? 40 : 22} height={big ? 40 : 22} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
       </button>
-      {big && <button className="ls-spk-slow" onClick={() => play(url, true)} aria-label={t("ls.slow")}>🐢</button>}
+      {big && <button className="ls-spk-slow" onClick={() => play(url, true)} aria-label={t("ls.slow")}><b>0.5×</b></button>}
     </div>
   );
 }
@@ -328,7 +328,7 @@ function Exercise({ ex, gl, vocab, value, onChange, locked, onCantSpeak }) {
         {c.mode === "sense" && (
           <div className="ls-source">
             <Examiner state="idle" size={64} />
-            <div className="ls-bubble"><button className="ls-mini-spk" onClick={() => play(ex.audio_url)} aria-label={t("ls.listen")}>🔊</button>
+            <div className="ls-bubble"><button className="ls-mini-spk" onClick={() => play(ex.audio_url)} aria-label={t("ls.listen")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
               <HintText text={c.text} vocab={vocab} gl={gl} /></div>
           </div>
         )}
@@ -365,7 +365,7 @@ function Exercise({ ex, gl, vocab, value, onChange, locked, onCantSpeak }) {
         <div className="ls-source">
           <Examiner state="idle" size={64} />
           <div className="ls-bubble">
-            <button className="ls-mini-spk" onClick={() => play(c.source_audio)} aria-label={t("ls.listen")}>🔊</button>
+            <button className="ls-mini-spk" onClick={() => play(c.source_audio)} aria-label={t("ls.listen")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
             <HintText text={c.source} vocab={vocab} gl={gl} />
           </div>
         </div>
@@ -378,7 +378,7 @@ function Exercise({ ex, gl, vocab, value, onChange, locked, onCantSpeak }) {
       <div className="ls-source">
         <Examiner state="idle" size={64} />
         <div className="ls-bubble" dir="auto">
-          {c.source_audio && <button className="ls-mini-spk" onClick={() => play(c.source_audio)} aria-label={t("ls.listen")}>🔊</button>}
+          {c.source_audio && <button className="ls-mini-spk" onClick={() => play(c.source_audio)} aria-label={t("ls.listen")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>}
           {T(c.source)}
         </div>
       </div>
@@ -429,7 +429,7 @@ function Intro({ vocab, gl, title, onStart, onQuit }) {
               <span className="ls-card-e" aria-hidden="true">{v.e}</span>
               <b lang="en">{v.en}</b>
               <small dir="auto">{gl[v.k] || ""}</small>
-              <span className="ls-card-spk" aria-hidden="true">🔊</span>
+              <span className="ls-card-spk" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
             </button>
           ))}
         </div>
@@ -533,7 +533,7 @@ function Speak({ ex, gl, vocab, onChange, locked, onCantSpeak }) {
       <div className="ls-source">
         <Examiner state={state === "listening" ? "listening" : "idle"} size={64} />
         <div className="ls-bubble">
-          <button className="ls-mini-spk" onClick={() => play(ex.audio_url)} aria-label={t("ls.listen")}>🔊</button>
+          <button className="ls-mini-spk" onClick={() => play(ex.audio_url)} aria-label={t("ls.listen")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
           <HintText className="ls-say" text={c.say} vocab={vocab} gl={gl} />
           <small dir="auto">{tr(gl, c.hint)}</small>
         </div>
@@ -566,7 +566,7 @@ function Summary({ s, title, onDone }) {
         <div className="acc"><small>{t("ls.accuracy")}</small><b>{acc}%</b></div>
         <div className="time"><small>{t("ls.time")}</small><b>{mm}</b></div>
       </div>
-      {s.streak != null && <p className="ls-streak">🔥 {t("ls.streak", { n: s.streak })}</p>}
+      {s.streak != null && <p className="ls-streak">{t("ls.streak", { n: s.streak })}</p>}
       <button className="ls-btn wide" onClick={onDone} autoFocus>{t("ls.continue")}</button>
     </div>
   );
