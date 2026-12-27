@@ -1,9 +1,11 @@
-// Vocabulary: so'zlar tarjimasi (keshga yoziladi) va erkin tarjimon. Gemini bilan ishlaydi.
+// Vocabulary: so'zlar tarjimasi (keshga yoziladi) va erkin tarjimon.
+// Tarjimon: tr_cache -> Google Cloud Translation (GOOGLE_TRANSLATE_API_KEY) + lug'at (vocab_words, dictionaryapi.dev); kalit bo'lmasa Gemini.
 //  action "gloss":     { ids: number[], lang, lang_name }  → vocab_tr ga yo'q tarjimalarni yozadi, { [id]: {tr, ex_tr} } qaytaradi
 //  action "translate": { text, from, from_name, to, to_name } → { translation, detected, kind, pos, ipa, alternatives, definition, examples }
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
+const GKEY = Deno.env.get("GOOGLE_TRANSLATE_API_KEY") ?? "";
 const MODELS = ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"];
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
 const CORS = {
@@ -65,7 +67,7 @@ ${JSON.stringify(items)}`, 8000);
   return out;
 }
 
-async function translate(p: any) {
+async function translateAI(p: any) {
   const text = String(p.text ?? "").trim().slice(0, 1000);
   if (!text) throw new Error("empty");
   const fromName = p.from === "auto" ? null : p.from_name;
@@ -98,10 +100,70 @@ Use the normal script of each language. Do not add comments.`, 3000);
   };
 }
 
+// ---- Google Cloud Translation (Basic v2) ----
+async function gtranslate(q: string[], to: string, from?: string) {
+  const body: Record<string, unknown> = { q, target: to, format: "text" };
+  if (from) body.source = from;
+  const r = await fetch(`https://translation.googleapis.com/language/translate/v2?key=${encodeURIComponent(GKEY)}`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(10000),
+  });
+  if (!r.ok) throw new Error(`google ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const d = await r.json();
+  return (d?.data?.translations ?? []) as { translatedText: string; detectedSourceLanguage?: string }[];
+}
+
+// Inglizcha so'z: o'z lug'atimiz + dictionaryapi.dev (talaffuz, izoh, misollar)
+async function dictEn(admin: any, word: string, to: string) {
+  const w = word.toLowerCase();
+  const [own, ext] = await Promise.all([
+    admin.from("vocab_words").select("id, pos, def, example").ilike("word", w).limit(1).maybeSingle().then((r: any) => r.data).catch(() => null),
+    fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(w)}`, { signal: AbortSignal.timeout(4000) })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]);
+  let alts: string[] = [];
+  if (own?.id) {
+    const { data: t } = await admin.from("vocab_tr").select("tr").eq("word_id", own.id).eq("lang", to).maybeSingle();
+    if (t?.tr) alts = String(t.tr).split(/,\s*/).filter(Boolean);
+  }
+  const e = Array.isArray(ext) ? ext[0] : null;
+  const ipa = e?.phonetic || e?.phonetics?.find((p: any) => p?.text)?.text || "";
+  const meanings = e?.meanings ?? [];
+  const firstDef = meanings.flatMap((m: any) => m.definitions ?? []).find((d: any) => d?.definition)?.definition || "";
+  const examples: string[] = [];
+  if (own?.example) examples.push(own.example);
+  for (const m of meanings) for (const d of m.definitions ?? []) if (d?.example && examples.length < 2 && !examples.includes(d.example)) examples.push(d.example);
+  return { pos: own?.pos || meanings[0]?.partOfSpeech || "", ipa: ipa ? (ipa.startsWith("/") ? ipa : `/${ipa}/`) : "", definition: own?.def || firstDef, examples: examples.slice(0, 2), alts };
+}
+
+async function translateGoogle(admin: any, p: any) {
+  const text = String(p.text ?? "").trim().slice(0, 1000);
+  const from = p.from === "auto" ? undefined : String(p.from).split("-")[0];
+  const to = String(p.to).split("-")[0];
+  const isWord = text.split(/\s+/).length <= 3 && !/[.!?;:\n]/.test(text) && text.length <= 40;
+  const enWord = isWord && (from === "en" || (!from && /^[a-zA-Z' -]+$/.test(text)));
+  const dict = enWord && to !== "en" ? await dictEn(admin, text, to) : null;
+  const q = [text, ...(dict?.examples ?? [])];
+  const tr = await gtranslate(q, to, from);
+  const main = tr[0]?.translatedText ?? "";
+  const detected = (from || tr[0]?.detectedSourceLanguage || "").slice(0, 10);
+  const alternatives = (dict?.alts ?? []).filter((a) => a.toLowerCase() !== main.toLowerCase()).slice(0, 4);
+  return {
+    detected, kind: isWord ? "word" : "text", translation: main.slice(0, 4000), alternatives,
+    pos: (dict?.pos ?? "").slice(0, 30), ipa: (dict?.ipa ?? "").slice(0, 60), definition: (dict?.definition ?? "").slice(0, 300),
+    examples: (dict?.examples ?? []).map((src, i) => ({ src: src.slice(0, 300), dst: (tr[i + 1]?.translatedText ?? "").slice(0, 300) })),
+    provider: "google",
+  };
+}
+
+async function hashKey(s: string) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "method" }, 405);
-  if (!KEY) return json({ error: "ai_not_configured" }, 503);
+  if (!KEY && !GKEY) return json({ error: "ai_not_configured" }, 503);
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const p = await req.json().catch(() => ({}));
   // Administrator: tarjimalarni oldindan to'ldirish (x-admin = app_secrets.selftest_token)
@@ -120,6 +182,7 @@ Deno.serve(async (req) => {
 
   try {
     if (p.action === "gloss") {
+      if (!KEY) return json({ error: "ai_not_configured" }, 503);
       const ids = (Array.isArray(p.ids) ? p.ids : []).map(Number).filter((n: number) => Number.isInteger(n) && n > 0).slice(0, 60);
       if (!ids.length || !LANG_RE.test(p.lang ?? "") || p.lang === "en" || !NAME_RE.test(p.lang_name ?? "")) return json({ error: "bad_request" }, 400);
       const { data: ok } = await admin.rpc("ai_take", { p_user: user.id, p_kind: "vocab_gloss", p_limit: 60 });
@@ -129,9 +192,24 @@ Deno.serve(async (req) => {
     if (p.action === "translate") {
       if (!(p.from === "auto" || LANG_RE.test(p.from ?? "")) || !LANG_RE.test(p.to ?? "") || !NAME_RE.test(p.to_name ?? "")
           || (p.from !== "auto" && !NAME_RE.test(p.from_name ?? ""))) return json({ error: "bad_request" }, 400);
-      const { data: ok } = await admin.rpc("ai_take", { p_user: user.id, p_kind: "translate", p_limit: 150 });
+      const text = String(p.text ?? "").trim().slice(0, 1000);
+      if (!text) return json({ error: "bad_request" }, 400);
+      // 1) kesh: bir xil so'rov qayta tarjima qilinmaydi va limitdan yechilmaydi
+      const k = await hashKey(`${p.from}|${p.to}|${text.toLowerCase()}`);
+      const { data: hit } = await admin.from("tr_cache").select("result, hits").eq("k", k).maybeSingle();
+      if (hit?.result) {
+        admin.from("tr_cache").update({ hits: (hit.hits ?? 0) + 1 }).eq("k", k).then(() => {});
+        return json({ ...hit.result, cached: true });
+      }
+      const { data: ok } = await admin.rpc("ai_take", { p_user: user.id, p_kind: "translate", p_limit: 300 });
       if (!ok) return json({ error: "daily_limit" }, 429);
-      return json(await translate(p));
+      // 2) Google Cloud Translation, ishlamasa Gemini
+      let out: any = null;
+      if (GKEY) { try { out = await translateGoogle(admin, { ...p, text }); } catch (e) { console.error(e); } }
+      if (!out && KEY) out = { ...(await translateAI({ ...p, text })), provider: "gemini" };
+      if (!out) return json({ error: "ai_failed" }, 502);
+      await admin.from("tr_cache").upsert({ k, src_lang: p.from, dst_lang: p.to, src: text, result: out });
+      return json(out);
     }
     return json({ error: "bad_action" }, 400);
   } catch (e) {

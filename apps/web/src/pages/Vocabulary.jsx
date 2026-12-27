@@ -42,14 +42,21 @@ function beep(ok) {
   } catch { /* */ }
 }
 
-// Tarjimasi yo'q so'zlar uchun edge function'dan tarjima olib, ro'yxatga qo'shadi
+// Tarjima: avval bazadagi tayyor tarjimalar (bitta tez so'rov), faqat yo'qlari uchun edge function
 async function fillTranslations(words, lang) {
   if (!lang) return { words, failed: false };
-  const ids = [...new Set(words.filter((w) => !w.tr).map((w) => w.id))].slice(0, 60);
+  let ids = [...new Set(words.filter((w) => !w.tr).map((w) => w.id))];
   if (!ids.length) return { words, failed: false };
-  const { data, error } = await supabase.functions.invoke("vocab", { body: { action: "gloss", ids, lang, lang_name: langName(lang) } });
-  if (error || !data?.tr) return { words, failed: true };
-  return { words: words.map((w) => (data.tr[w.id] ? { ...w, tr: data.tr[w.id].tr, ex_tr: data.tr[w.id].ex_tr } : w)), failed: false };
+  const tr = {};
+  const { data: rows } = await supabase.rpc("vocab_tr_get", { p_ids: ids.slice(0, 200), p_lang: lang });
+  for (const r of rows || []) tr[r.word_id] = { tr: r.tr, ex_tr: r.ex_tr };
+  ids = ids.filter((id) => !tr[id]).slice(0, 60);
+  let failed = false;
+  if (ids.length) {
+    const { data, error } = await supabase.functions.invoke("vocab", { body: { action: "gloss", ids, lang, lang_name: langName(lang) } });
+    if (error || !data?.tr) failed = true; else Object.assign(tr, data.tr);
+  }
+  return { words: words.map((w) => (tr[w.id] ? { ...w, tr: tr[w.id].tr, ex_tr: tr[w.id].ex_tr } : w)), failed };
 }
 
 export default function Vocabulary() {
