@@ -1,5 +1,6 @@
 // Do'kon matnlari
 const EN = {
+  "vx.sub": "10 words for your level. Tap a card to see its meaning, then practise.", "vx.learned": "learned", "vx.words": "Today's words", "vx.flipHint": "Tap a card to see the meaning and an example.", "vx.tap": "Tap", "vx.d": "d", "vx.levelProg": "Level {level}",
   "pf2.ws.mock": "Mock", "pf2.ws.topics": "Topics", "pf2.ws.mastered": "Mastered", "pf2.ws.daily": "Daily",
   "sh.f4.h": "Nobody knows what is inside", "sh.f5.h": "Diamond frame, the rarest look", "sh.st.items": "items", "sh.st.cats": "categories", "sh.st.deal": "today's deal",
   "sh.i.premium_month": "Premium · 1 month",
@@ -178,6 +179,7 @@ const EN = {
   "sh.preview": "Preview", "sh.premium": "Premium",
 };
 const UZ = {
+  "vx.sub": "Darajangizga mos 10 ta so'z. Kartochkani bosib tarjimasini ko'ring, keyin mashq qiling.", "vx.learned": "o'rganildi", "vx.words": "Bugungi so'zlar", "vx.flipHint": "Kartochkani bosing — orqasida tarjima va misol.", "vx.tap": "Bosing", "vx.d": " kun", "vx.levelProg": "{level} darajasi",
   "pf2.ws.mock": "Mock", "pf2.ws.topics": "Mavzular", "pf2.ws.mastered": "O'zlashtirildi", "pf2.ws.daily": "Kunlik",
   "sh.f4.h": "Ichida nima borligini hech kim bilmaydi", "sh.f5.h": "Olmos ramka: eng nodir bezak", "sh.st.items": "mahsulot", "sh.st.cats": "toifa", "sh.st.deal": "bugungi chegirma",
   "sh.i.premium_month": "Premium · 1 oy",

@@ -137,57 +137,80 @@ function WordsHome({ onStart }) {
   if (!home) return <div className="vc-card vc-skel" aria-busy="true" />;
 
   const lvl = home.level;
+  const done = home.today.filter((w) => w.stage > 0).length;
+  const total = home.today.length || 10;
+  const seen = home.learning + home.mastered;
+  const lvlPct = seen + home.level_left > 0 ? seen / (seen + home.level_left) : 0;
   return (
-    <div className="vc-home">
-      <section className="vc-card vc-today">
-        <div className="vc-today-top">
-          <div>
-            <h2>{home.learn_done ? t("vc.todayDone") : t("vc.today")}</h2>
-            <button className="vc-level" onClick={() => setLvlOpen(true)} aria-label={`${t("vc.level")}: ${lvl}. ${t("vc.changeLevel")}`}>
-              <b>{lvl}</b><span>{home.own_level ? t("vc.level") : t("vc.levelAuto")}</span><u>{t("vc.changeLevel")}</u>
-            </button>
+    <div className="vx">
+      <header className="vx-hero">
+        <span className="vx-mark" aria-hidden="true">{lvl}</span>
+        <span className="vx-deck" aria-hidden="true">
+          {home.today.slice(0, 3).map((w, i) => <i key={w.id} style={{ "--k": i }}>{i === 2 ? <><b>{w.word}</b><small>{w.tr || w.pos || ""}</small></> : <><u /><u /></>}</i>)}
+        </span>
+        <div className="vx-hero-txt">
+          <div className="vx-chips">
+            <button type="button" className="vx-chip" onClick={() => setLvlOpen(true)}><b>{lvl}</b>{home.own_level ? t("vc.level") : t("vc.levelAuto")}</button>
+            <button type="button" className="vx-chip" onClick={() => setPicker(true)}>{t("vc.trLang")}: <b>{native ? langInfo(native)?.name : "English"}</b></button>
           </div>
-          <button className="vc-lang" onClick={() => setPicker(true)}>
-            <span>{t("vc.trLang")}</span><b>{native ? langInfo(native)?.name : "English"}</b>
-          </button>
+          <h2>{home.learn_done ? t("vc.todayDone") : t("vc.today")}</h2>
+          <p>{home.learn_done ? t("vc.todayDoneNote") : t("vx.sub")}</p>
+          {home.today.length > 0 && (
+            home.learn_done
+              ? <button type="button" className="vx-cta" disabled={busy} onClick={() => start("again")}>{t("vc.again")}</button>
+              : <button type="button" className="vx-cta" disabled={busy} onClick={() => start("learn")}>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>{busy ? "…" : t("vc.start")}
+                </button>
+          )}
         </div>
-        {trState === "loading" && <p className="vc-note">{t("vc.preparing")}</p>}
-        {trState === "failed" && <p className="vc-note warn">{t("vc.trFailed")}</p>}
-        <ul className="vc-words">
-          {home.today.map((w) => (
-            <li key={w.id} className={w.stage > 0 ? "done" : ""}>
-              <button className="vc-say" onClick={() => speak(w.word)} aria-label={`${t("vc.listen")}: ${w.word}`}>
-                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </button>
-              <span className="vc-w">{w.word}</span>
-              <span className="vc-t">{w.tr || w.def}</span>
-              {w.stage > 0 && <span className="vc-tick" aria-hidden="true">✓</span>}
-            </li>
-          ))}
-        </ul>
-        {home.today.length === 0 && <p className="vc-note">{t("vc.levelEnd")}</p>}
-        {home.today.length > 0 && (
-          home.learn_done
-            ? <><p className="vc-note">{t("vc.todayDoneNote")}</p><button className="btn big outline" disabled={busy} onClick={() => start("again")}>{t("vc.again")}</button></>
-            : <button className="btn big primary" disabled={busy} onClick={() => start("learn")}>{busy ? "…" : t("vc.start")}</button>
-        )}
-        {home.level_left === 0 && home.today.length > 0 && <p className="vc-note">{t("vc.levelEnd")}</p>}
-      </section>
-
-      <section className="vc-card vc-review">
-        <div className="vc-review-num" aria-hidden="true">{home.due}</div>
-        <div className="vc-review-txt">
-          <h2>{home.due ? t("vc.reviewN", { n: home.due }) : t("vc.reviewNone")}</h2>
-          <p>{t("vc.reviewNote")}</p>
+        <div className="vx-ring" aria-label={`${done}/${total}`}>
+          <svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
+            <circle cx="56" cy="56" r="46" fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="9" />
+            <circle cx="56" cy="56" r="46" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" transform="rotate(-90 56 56)"
+              strokeDasharray={`${(done / total) * 289} 289`} className="vx-ring-fg" />
+          </svg>
+          <span><b>{done}</b><small>/{total}</small><em>{t("vx.learned")}</em></span>
         </div>
-        <button className="btn primary" disabled={!home.due || busy} onClick={() => start("review")}>{t("vc.review")}</button>
-      </section>
+      </header>
 
-      <section className="vc-stats" aria-label="Stats">
-        <div><b>{home.learning}</b><span>{t("vc.learning")}</span></div>
-        <div><b>{home.mastered}</b><span>{t("vc.mastered")}</span></div>
-        <div><b>{home.level_left}</b><span>{t("vc.left", { level: lvl })}</span></div>
-      </section>
+      <div className="vx-body">
+        <section className="vx-words">
+          <div className="vx-sec-h">
+            <h3>{t("vx.words")}</h3>
+            <p>{t("vx.flipHint")}</p>
+          </div>
+          {trState === "loading" && <p className="vc-note">{t("vc.preparing")}</p>}
+          {trState === "failed" && <p className="vc-note warn">{t("vc.trFailed")}</p>}
+          <ul className="vx-grid">
+            {home.today.map((w, i) => <FlipWord key={w.id} w={w} i={i} />)}
+          </ul>
+          {home.today.length === 0 && <p className="vc-note">{t("vc.levelEnd")}</p>}
+          {home.level_left === 0 && home.today.length > 0 && <p className="vc-note">{t("vc.levelEnd")}</p>}
+        </section>
+
+        <aside className="vx-side">
+          <section className="vx-card vx-rev">
+            <div className="vx-rev-top">
+              <b className="vx-rev-n">{home.due}</b>
+              <div><h3>{home.due ? t("vc.reviewN", { n: home.due }) : t("vc.reviewNone")}</h3><p>{t("vc.reviewNote")}</p></div>
+            </div>
+            <ol className="vx-srs" aria-hidden="true">
+              {[1, 3, 7, 14, 30].map((d, k) => <li key={d} style={{ "--k": k }}><i /><span>{d}{t("vx.d")}</span></li>)}
+            </ol>
+            <button type="button" className="vx-btn" disabled={!home.due || busy} onClick={() => start("review")}>{t("vc.review")}</button>
+          </section>
+
+          <section className="vx-card vx-prog">
+            <div className="vx-prog-h"><h3>{t("vx.levelProg", { level: lvl })}</h3><b>{Math.round(lvlPct * 100)}%</b></div>
+            <span className="vx-bar"><i style={{ "--w": `${Math.max(2, lvlPct * 100)}%` }} /></span>
+            <dl className="vx-stats">
+              <div><dt>{t("vc.learning")}</dt><dd>{home.learning}</dd></div>
+              <div><dt>{t("vc.mastered")}</dt><dd>{home.mastered}</dd></div>
+              <div><dt>{t("vc.left", { level: lvl })}</dt><dd>{home.level_left}</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
 
       {picker && <NativePicker current={native} onClose={() => setPicker(false)}
         onPick={async (code) => { setPicker(false); await saveNativeLang(code); await refreshProfile?.(); }} />}
@@ -204,6 +227,30 @@ function WordsHome({ onStart }) {
         </div>
       )}
     </div>
+  );
+}
+
+// Aylanuvchi so'z kartochkasi: old tomonda so'z, orqada tarjima va misol
+function FlipWord({ w, i }) {
+  const { t } = useI18n();
+  const [flip, setFlip] = useState(false);
+  return (
+    <li className={`vx-fw${flip ? " flip" : ""}${w.stage > 0 ? " done" : ""}`} style={{ "--i": i }}>
+      <button type="button" className="vx-fw-in" onClick={() => setFlip((f) => !f)} aria-pressed={flip} aria-label={`${w.word}: ${w.tr || w.def || ""}`}>
+        <span className="vx-face front">
+          <span className="vx-fw-top">{w.pos ? <PosLabel pos={w.pos} /> : <span />}{w.stage > 0 && <span className="vx-ok" title={t("vx.learned")}>✓</span>}</span>
+          <b className="vx-fw-word" style={{ "--fs": w.word.length > 12 ? .72 : w.word.length > 9 ? .84 : 1 }}>{w.word}</b>
+          <span className="vx-fw-hint">{t("vx.tap")}</span>
+        </span>
+        <span className="vx-face back">
+          <b className="vx-fw-tr">{w.tr || w.def}</b>
+          {w.example && <span className="vx-fw-ex"><Example text={w.example} form={w.form || w.word} /></span>}
+        </span>
+      </button>
+      <button type="button" className="vx-say" onClick={() => speak(w.word)} aria-label={`${t("vc.listen")}: ${w.word}`}>
+        <svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+    </li>
   );
 }
 
