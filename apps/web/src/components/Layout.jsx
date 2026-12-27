@@ -51,7 +51,8 @@ export default function Layout() {
   const msm = ws === "msmath";
   const wide = sat || msm;
   const inPractice = loc.pathname.startsWith("/practice") || loc.pathname.startsWith("/mock");
-  const noHdr = loc.pathname.startsWith("/explore/games"); // o'yinlarda tepadagi panel ko'rinmaydi
+  // Tepadagi panel faqat bosh sahifada (Dashboard) ko'rinadi
+  const noHdr = !(loc.pathname === "/" || loc.pathname.startsWith("/dashboard"));
   const [folded, setFolded] = useState(() => { try { return localStorage.getItem(SIDE_KEY) === "1"; } catch { return false; } });
   const fold = () => setFolded((f) => { try { localStorage.setItem(SIDE_KEY, f ? "0" : "1"); } catch { /* yo'q */ } return !f; });
 

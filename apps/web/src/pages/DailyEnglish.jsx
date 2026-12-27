@@ -27,65 +27,109 @@ function roadPath(pts) {
 }
 
 // Chap panel: suhbat animatsiyasi, bo'limlar bo'yicha progress, bugungi dars
-const CHAT = [
-  ["ai", "Hi! How are you today?"], ["me", "I'm great, thanks! And you?"],
-  ["ai", "Ready for today's lesson?"], ["me", "Yes, let's go! 🚀"],
-  ["ai", "Today: ordering food at a café ☕"], ["me", "Sounds fun! I'm ready."],
+// Chap panel: "orbita" — markazda bugungi dars, atrofida bo'lim progress halqasi va 4 ko'nikma aylanadi
+const SKILLS = [
+  { k: "listen", d: "M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zm16 0a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z" },
+  { k: "read", d: "M3 5.5A1.5 1.5 0 0 1 4.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H3zM21 5.5A1.5 1.5 0 0 0 19.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z" },
+  { k: "write", d: "M4 20h4L19 9l-4-4L4 16zM14 6l4 4" },
+  { k: "speak", d: "M9 3h6v10a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3" },
 ];
-function DeChat() {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setN(CHAT.length * 2); return; }
-    const id = setInterval(() => setN((x) => (x >= CHAT.length * 2 + 3 ? 0 : x + 1)), 900);
-    return () => clearInterval(id);
-  }, []);
-  // n juft: keyingi pufakcha "yozmoqda", toq: chiqqan
-  const shown = Math.min(CHAT.length, Math.floor((n + 1) / 2));
-  const typing = n < CHAT.length * 2 && n % 2 === 0 ? CHAT[n / 2] : null;
-  return (
-    <div className="de-chat" aria-hidden="true">
-      {CHAT.slice(0, shown).map(([who, txt], i) => <p key={`${i}-${n < 1 ? 0 : 1}`} className={`de-bub ${who}`}>{txt}</p>)}
-      {typing && <p key={`t${n}`} className={`de-bub ${typing[0]} typing`}><i /><i /><i /></p>}
-    </div>
-  );
-}
-
 function DeSide({ t, native, onLang, units, done, firstOpen, doneCount, total, onGo, unitTitle, lessonTitle }) {
   const shown = Math.round(useCountUp(doneCount));
   let next = null;
   units.forEach((u, ui) => u.lessons.forEach((l, li) => { if (l.id === firstOpen) next = { u, ui, l, li }; }));
+  const cu = next ? next.u : units[units.length - 1];
+  const cuDone = cu ? cu.lessons.filter((l) => done.has(l.id)).length : 0;
+  const cuN = cu ? cu.lessons.length : 1;
+  const pct = cuDone / cuN;
+  const C = 2 * Math.PI * 118;
+  const xp = units.reduce((s, u) => s + u.lessons.filter((l) => done.has(l.id)).reduce((a, l) => a + (l.xp_reward || 0), 0), 0);
   return (
     <aside className="de-side">
-      <div className="de-card">
-        <span className="de-card-glow" aria-hidden="true" />
-        <button type="button" className="de-lang" onClick={onLang} title={t("de.nativeTitle")}>
-          {t("de.nativeShort")}: <b dir="auto">{native ? langInfo(native).name : "—"}</b>
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-        </button>
-        <h1>Daily English</h1>
-        <p className="de-card-sub">{t("de.sub")}</p>
-        <DeChat />
-        <div className="de-prog">
-          <div className="de-prog-top"><b>{shown}</b><span>/ {total} {t("de.lessons")}</span></div>
-          <div className="de-segs" aria-hidden="true">
-            {units.map((u, ui) => {
-              const d = u.lessons.filter((l) => done.has(l.id)).length;
-              return <span key={u.id} style={{ "--k": ui, flex: u.lessons.length }}><i style={{ width: `${(d / u.lessons.length) * 100}%` }} /></span>;
-            })}
+      <div className="dx">
+        <div className="dx-top">
+          <div>
+            <small>Daily English</small>
+            <h1>{t("de.today")}</h1>
           </div>
-        </div>
-      </div>
-      {next && (
-        <div className="de-next" style={{ "--uc": COLORS[next.ui % COLORS.length] }}>
-          <small>{t("de.today")}</small>
-          <b dir="auto">{lessonTitle(next.l, next.li)}</b>
-          <span dir="auto">{next.u.level} · {unitTitle(next.u)}</span>
-          <button type="button" className="de-go" onClick={onGo}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>{t("de.continue")}
+          <button type="button" className="dx-lang" onClick={onLang} title={t("de.nativeTitle")}>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+            <span dir="auto">{native ? langInfo(native).name : "—"}</span>
           </button>
         </div>
-      )}
+
+        <div className="dx-orbit" style={{ "--uc": COLORS[(next ? next.ui : 0) % COLORS.length] }}>
+          <span className="dx-stars" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ "--i": i }} />)}</span>
+          <svg className="dx-ring" viewBox="0 0 280 280" aria-hidden="true">
+            <circle cx="140" cy="140" r="132" className="dx-dash" />
+            <circle cx="140" cy="140" r="118" className="dx-track" />
+            <circle cx="140" cy="140" r="118" className="dx-arc" style={{ strokeDasharray: C, "--off": C * (1 - pct), "--c": C }} />
+          </svg>
+          <div className="dx-sats" aria-hidden="true">
+            {SKILLS.map((s, i) => (
+              <span key={s.k} className="dx-sat" style={{ "--a": `${i * 90}deg`, "--i": i }}>
+                <span className="dx-sat-in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={s.d} /></svg></span>
+              </span>
+            ))}
+          </div>
+          <div className="dx-core">
+            <small>{next ? `${next.u.level} · ${t("de.unit", { n: next.ui + 1 })}` : "✓"}</small>
+            <b>{cuDone}<em>/{cuN}</em></b>
+            <span>{t("de.inUnit")}</span>
+          </div>
+        </div>
+
+        <ul className="dx-skills">
+          {SKILLS.map((s, i) => <li key={s.k} style={{ "--i": i }}>{t(`de.sk.${s.k}`)}</li>)}
+        </ul>
+
+        {next && (
+          <div className="dx-lesson">
+            <small dir="auto">{next.u.level} · {unitTitle(next.u)}</small>
+            <b dir="auto">{lessonTitle(next.l, next.li)}</b>
+            <button type="button" className="dx-go" onClick={onGo}>
+              <span>{t("de.continue")}</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+            </button>
+          </div>
+        )}
+
+        <div className="dx-stats">
+          <span><b>{shown}</b><small>/ {total} {t("de.lessons")}</small></span>
+          <span><b>{Math.round((doneCount / Math.max(1, total)) * 100)}%</b><small>{t("de.course")}</small></span>
+          <span><b>{xp}</b><small>XP</small></span>
+        </div>
+      </div>
     </aside>
+  );
+}
+
+// O'ng ustun: bo'limlar mundarijasi
+function DeToc({ t, units, done, firstOpen, unitTitle }) {
+  return (
+    <nav className="dx-toc" aria-label={t("de.units")}>
+      <h3>{t("de.units")}</h3>
+      <ol>
+        {units.map((u, ui) => {
+          const d = u.lessons.filter((l) => done.has(l.id)).length;
+          const cur = u.lessons.some((l) => l.id === firstOpen);
+          const locked = d === 0 && !cur;
+          const r = 15, C = 2 * Math.PI * r;
+          return (
+            <li key={u.id} className={`${cur ? "cur" : ""}${locked ? " locked" : ""}${d === u.lessons.length ? " full" : ""}`} style={{ "--uc": COLORS[ui % COLORS.length] }}>
+              <a href={`#unit-${u.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`unit-${u.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+                <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+                  <circle cx="18" cy="18" r={r} className="bg" />
+                  <circle cx="18" cy="18" r={r} className="fg" style={{ strokeDasharray: C, strokeDashoffset: C * (1 - d / u.lessons.length) }} />
+                  <text x="18" y="22" textAnchor="middle">{ui + 1}</text>
+                </svg>
+                <span><small>{u.level} · {d}/{u.lessons.length}</small><b dir="auto">{unitTitle(u)}</b></span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
 
@@ -172,7 +216,7 @@ export default function DailyEnglish() {
           const road = [[ROAD_W / 2, H], ...pts, [ROAD_W / 2, 0]];
           const reached = u.lessons.reduce((k, l, i) => (done.has(l.id) || l.id === firstOpen ? i + 2 : k), 0);
           return (
-            <section key={u.id} className={`de-unit${fog ? " fog" : ""}`} style={{ "--uc": color }}>
+            <section key={u.id} id={`unit-${u.id}`} className={`de-unit${fog ? " fog" : ""}`} style={{ "--uc": color }}>
               <header className="de-banner">
                 <div className="de-banner-text">
                   <small>{u.level} · {t("de.unit", { n: ui + 1 })}</small>
@@ -232,6 +276,7 @@ export default function DailyEnglish() {
         })}
       </div>
       </div>
+      <DeToc t={t} units={units} done={done} firstOpen={firstOpen} unitTitle={unitTitle} />
       </div>
     </div>
   );
