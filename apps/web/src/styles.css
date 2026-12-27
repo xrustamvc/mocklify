@@ -4989,7 +4989,7 @@ html[data-theme="dark"] .dk-wipe { background: rgb(11 12 15); }
 @keyframes dk-wipe { 0% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
 .dk-word { position: absolute; z-index: -1; left: -6%; bottom: 23%; font-size: 112px; font-weight: 900; letter-spacing: -.05em; line-height: 1; white-space: nowrap; color: rgb(255 255 255 / .09);
   animation: dk-drift 14s ease-in-out infinite alternate; }
-@keyframes dk-drift { to { transform: translateX(-18%); } }
+@keyframes dk-drift { from { translate: 0 0; } to { translate: -18% 0; } }
 .dk-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .dk-top small { font-size: 13px; font-weight: 800; opacity: .85; }
 .dk-lang { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .3); background: rgb(255 255 255 / .14); color: rgb(255 255 255);
@@ -5069,3 +5069,15 @@ html[data-theme="dark"] .dk-wipe { background: rgb(11 12 15); }
 @media (max-width: 1279px) { .dx-toc { display: none; } }
 @media (max-width: 860px) { .dk { min-height: 0; } .dk-word { font-size: 90px; } .de-ch-n { font-size: 40px; } .de-ch-txt h2 { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { .dk *, .dk-wipe { animation: none !important; } .dk-wipe { display: none; } }
+/* Daily English kartasi ekran balandligini to'ldiradi: kartalar o'rtada, pastda bo'sh joy qolmaydi */
+@media (min-width: 861px) {
+  .dk { height: calc(100vh - 32px); height: calc(100dvh - 32px); max-height: 860px; min-height: 520px; }
+  .dk-stack { min-height: 0; }
+  .dk-word { bottom: auto; top: 50%; transform: translateY(-10%); }
+}
+@media (min-width: 861px) and (min-height: 700px) {
+  .dk-sheet { height: 196px; margin-top: -98px; padding: 20px 22px; gap: 12px; }
+  .dk-sheet b { font-size: 23px; }
+  .dk-sheet.s1 { transform: translate(5%, -26px) rotate(3.5deg) scale(.94); }
+  .dk-sheet.s2 { transform: translate(10%, -48px) rotate(7deg) scale(.88); }
+}
