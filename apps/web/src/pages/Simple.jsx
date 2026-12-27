@@ -2,6 +2,7 @@ import AiTalk from "./AiTalk";
 import { ShadowLibrary } from "./Shadowing";
 import League from "./League";
 import Games from "./Games";
+import Shop from "./Shop";
 import CefrMockList from "./CefrMock";
 import SatMockList from "./SatMock";
 import { useWorkspace } from "../lib/workspace";
@@ -53,6 +54,7 @@ export function ExploreFeature() {
   if (slug === "ai-talk") return <AiTalk />;
   if (slug === "shadowing") return <ShadowLibrary />;
   if (slug === "games") return <Games />;
+  if (slug === "shop") return <Shop />;
   const f = EXPLORE.find((e) => e.slug === slug);
   return <ComingSoon title={f ? t(f.title) : t("ex.notFound")} icon={f?.icon} tone={slug === "shop" ? "rw" : "speaking"} text={f && `${t(`ex.${f.slug}`)}. ${t("ex.soonShort")}`} />;
 }

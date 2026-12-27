@@ -56,13 +56,15 @@ export default function ProfilePage() {
 
   return (
     <div className="pp">
-      <header className="pp-head">
+      {p.banner && <div className={`pp-banner pb ${p.banner}`} aria-hidden="true"><span className="pb-fx" /></div>}
+      <header className={`pp-head${p.banner ? " has-banner" : ""}`}>
         <div className="pp-avatar">
           <Avatar user={p} size={150} />
         </div>
         <div className="pp-info">
           <div className="pp-row1">
             <h1>{p.username}</h1>
+            {p.premium && <span className="pp-premium" title="Premium"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z" /></svg>Premium</span>}
             {p.is_me ? (
               <>
                 <button className="pp-btn" onClick={() => setEdit(true)}>{t("pf2.edit")}</button>
