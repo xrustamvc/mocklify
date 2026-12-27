@@ -6,3 +6,6 @@
 --   _streak_guard trigger: o'tkazib yuborilgan kunlar muzlatish bilan qoplanadi
 --   _xp_bonus trigger: 2x XP kuchaytirgich yoki Premium +50% XP
 --   _card: ramka, fon va premium holati qaytariladi
+-- shop_v2: streakni tiklash (streak_lost), dam olish tumori (amulet_until), ikki barobar tikish (wager_*),
+--   2x XP 15 daqiqa, sirli sandiq (tasodifiy mukofot), ism ranglari (name_color), unvonlar (title),
+--   kunlik 30% chegirma (_shop_deal), shop_wager_claim; _streak_guard tumor va tiklashni hisobga oladi.
