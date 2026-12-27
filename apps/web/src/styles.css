@@ -5935,3 +5935,7 @@ html[data-theme="dark"] .st-cells i { background: rgb(40 42 48); }
 .st-thumbs button .pa-frame { padding: 0; } .st-thumbs button .pa-frame .avf { --ts: 1; }
 .st-thumbs button:has(.pa-frame) > span { --ts: .62; } .st-thumbs button:has(.pa-chest) > span { --ts: .48; } .st-thumbs button:has(.pa-bundle) > span { --ts: .3; }
 @media (max-width: 760px) { .st-thumbs button > span { --ts: .32; } .st-thumbs button:has(.pa-frame) > span { --ts: .48; } .st-thumbs button:has(.pa-bundle) > span { --ts: .23; } }
+/* profil: imtihonga mos doirachalar */
+.pp-hl-ring.band.k-rw { color: rgb(15 118 110); } .pp-hl-ring.band.k-math { color: rgb(194 65 12); }
+.pp-hl-ring { position: relative; }
+.pp-hl-sub { font-style: normal; font-size: 10.5px; font-weight: 600; opacity: .55; line-height: 1; margin-top: 2px; }

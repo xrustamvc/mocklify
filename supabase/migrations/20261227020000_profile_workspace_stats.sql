@@ -1,0 +1,3 @@
+-- public_profile: profil egasining workspace'i (ielts/cefr/sat/msmath) qaytariladi;
+-- bands, tests va results faqat shu imtihon trekidan; mock_best (mock_results), msm (mavzular, o'zlashtirilgan, kunlik).
+-- To'liq matn Supabase'da qo'llangan (profile_workspace_stats migratsiyasi).

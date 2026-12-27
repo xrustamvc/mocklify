@@ -17,6 +17,28 @@ export function MyProfile() {
 const SECTIONS = ["listening", "reading", "writing", "speaking"];
 const fmtNum = (n, locale) => new Intl.NumberFormat(locale, { notation: n >= 10000 ? "compact" : "standard" }).format(n || 0);
 
+// Profil egasining imtihoniga (workspace) mos ko'rsatkichlar: [kalit, rang, qiymat, nom, kichik yozuv]
+function wsStats(p, t) {
+  const ws = p.workspace || "ielts", b = p.bands || {};
+  const num = (v, f) => (v == null ? "–" : f(Number(v)));
+  if (ws === "sat") return [
+    ["rw", "rw", num(b.rw, Math.round), "R&W", "/800"],
+    ["math", "math", num(b.math, Math.round), "Math", "/800"],
+    ["mock", "listening", num(p.mock_best, Math.round), t("pf2.ws.mock"), "/1600"],
+  ];
+  if (ws === "msmath") return [
+    ["topics", "listening", p.msm?.topics ?? 0, t("pf2.ws.topics")],
+    ["mastered", "reading", p.msm?.mastered ?? 0, t("pf2.ws.mastered")],
+    ["daily", "speaking", p.msm?.daily ?? 0, t("pf2.ws.daily")],
+    ["mock", "writing", num(p.mock_best, Math.round), t("pf2.ws.mock")],
+  ];
+  const cefr = ws === "cefr";
+  return [
+    ...SECTIONS.map((s) => [s, s, num(b[s], (x) => (cefr ? Math.round(x) : x.toFixed(1))), t(`sp.${s}`), cefr ? "/75" : null]),
+    ...(p.mock_best != null ? [["mock", "rw", cefr ? Math.round(p.mock_best) : Number(p.mock_best).toFixed(1), t("pf2.ws.mock"), cefr ? "/75" : null]] : []),
+  ];
+}
+
 export default function ProfilePage() {
   const { username } = useParams();
   const { t, locale } = useI18n();
@@ -98,8 +120,8 @@ export default function ProfilePage() {
         <div className="pp-hl"><span className="pp-hl-ring fire">🔥<b>{p.streak_days}</b></span><small>{t("pf2.streak")}</small></div>
         <div className="pp-hl"><span className="pp-hl-ring xp">⚡<b>{fmtNum(p.xp, locale)}</b></span><small>{t("stat.xp")}</small></div>
         <div className="pp-hl"><span className="pp-hl-ring book">📘<b>{p.lessons}</b></span><small>{t("pf2.lessons")}</small></div>
-        {SECTIONS.map((s) => (
-          <div key={s} className="pp-hl"><span className={`pp-hl-ring band k-${s}`}><b>{p.bands?.[s] != null ? Number(p.bands[s]).toFixed(1) : "–"}</b></span><small>{t(`sp.${s}`)}</small></div>
+        {wsStats(p, t).map(([k, cls, val, label, sub]) => (
+          <div key={k} className="pp-hl"><span className={`pp-hl-ring band k-${cls}`}><b>{val}</b>{sub && <i className="pp-hl-sub">{sub}</i>}</span><small>{label}</small></div>
         ))}
       </div>
 
@@ -131,7 +153,7 @@ function Badges({ p }) {
     { k: "streak30", ok: p.streak_days >= 30, ico: "🌋" },
     { k: "xp1000", ok: p.xp >= 1000, ico: "⚡" },
     { k: "lessons10", ok: p.lessons >= 10, ico: "📚" },
-    { k: "band7", ok: Object.values(p.bands || {}).some((b) => Number(b) >= 7), ico: "⭐" },
+    { k: "band7", ok: (p.workspace || "ielts") === "ielts" && Object.values(p.bands || {}).some((b) => Number(b) >= 7), ico: "⭐" },
     { k: "gold", ok: p.division >= 3, ico: "🥇" },
     { k: "social", ok: p.followers >= 5, ico: "🤝" },
   ];

@@ -2517,6 +2517,8 @@ html[data-theme="dark"] .st-stat i::before { background: var(--ink); }
 html[data-theme="dark"] .st-ticker span { color: transparent; }
 html[data-theme="dark"] .st-cells i { background: var(--ink); }
 html[data-theme="dark"] html[data-theme="dark"] .st-cells i { background: rgb(40 42 48); }
+html[data-theme="dark"] .pp-hl-ring.band.k-rw { color: rgb(15 118 110); }
+html[data-theme="dark"] .pp-hl-ring.band.k-math { color: rgb(194 65 12); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
