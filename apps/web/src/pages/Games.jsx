@@ -176,9 +176,6 @@ function Stage({ t, lobby, canPlay, onPlay }) {
         })}
       </div>
 
-      <button type="button" className="gx-nav prev" onClick={() => go(idx - 1)} aria-label={t("hl.prev")}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg></button>
-      <button type="button" className="gx-nav next" onClick={() => go(idx + 1)} aria-label={t("hl.next")}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg></button>
-
       <div className="gx-foot">
         <div className="gx-name" key={`n${idx}`} data-dir={dir}>
           <h2><span>{t(`gm.${g.id}`)}</span></h2>
@@ -188,7 +185,11 @@ function Stage({ t, lobby, canPlay, onPlay }) {
           <button type="button" className="gx-more" onClick={() => setOpen(true)}>{t("gm.details")}</button>
           <button type="button" className="gx-play" disabled={!ok} onClick={() => onPlay(g.id)}>{ok ? t("gm.play") : t("gm.locked")}</button>
         </div>
-        <span className="gx-dots" aria-hidden="true">{GAMES.map((x, i) => <i key={x.id} className={i === idx ? "on" : ""} />)}</span>
+        <div className="gx-pager">
+          <button type="button" className="gx-nav prev" onClick={() => go(idx - 1)} aria-label={t("hl.prev")}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg></button>
+          <span className="gx-dots" aria-hidden="true">{GAMES.map((x, i) => <i key={x.id} className={i === idx ? "on" : ""} />)}</span>
+          <button type="button" className="gx-nav next" onClick={() => go(idx + 1)} aria-label={t("hl.next")}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg></button>
+        </div>
       </div>
 
       <aside className="gx-panel" aria-hidden={!open}>

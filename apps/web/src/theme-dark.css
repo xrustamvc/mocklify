@@ -1886,6 +1886,7 @@ html[data-theme="dark"] .gx-item { background: none; }
 html[data-theme="dark"] .gx-shadow { background: radial-gradient(closest-side, rgb(15 23 42 / .22), transparent); }
 html[data-theme="dark"] html[data-theme="dark"] .gx-shadow { background: radial-gradient(closest-side, rgb(0 0 0 / .65), transparent); }
 html[data-theme="dark"] .gx-nav { border: 1px solid var(--gxl); background: var(--gxb); color: var(--gxi); }
+html[data-theme="dark"] .gx-nav:hover { background: var(--gxs); }
 html[data-theme="dark"] .gx-name h2 { color: var(--gxi); }
 html[data-theme="dark"] .gx-name p { color: var(--gxm); }
 html[data-theme="dark"] .gx-more { border: 1px solid var(--gxl); background: var(--gxb); color: var(--gxi); }
