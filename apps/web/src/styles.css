@@ -4948,3 +4948,27 @@ html[data-theme="dark"] .go-card { box-shadow: 0 24px 44px -18px rgb(0 0 0 / .8)
 /* O'yinlar: tepadagi panelsiz, sahifa yuqoridan boshlanadi */
 .shell.no-hdr .content { padding-top: 24px; }
 @media (min-width: 901px) { .shell.no-hdr .gx { height: clamp(520px, calc(100vh - 140px), 780px); } }
+
+/* Joylashuv: hamma bo'limlar sidebar yonidan boshlanadi va mavjud kenglikni to'ldiradi (sidebar yig'ilganda ham) */
+.shell .content, .shell .hdr-in { max-width: 1840px; }
+.gm { max-width: none !important; margin: 0 !important; }
+@media (min-width: 861px) { .de-layout { max-width: 1680px; margin: 0; padding-left: 40px; padding-right: 40px; } }
+@media (min-width: 861px) and (max-width: 1100px) { .de-layout { padding-left: 24px; padding-right: 24px; } }
+@media (min-width: 861px) {
+  .vc { max-width: 1200px; margin: 0; }
+  .lg { max-width: 1000px; margin: 0; }
+  .pp { max-width: 1100px; margin: 0; }
+  .msm, .sd-wrap { max-width: 1100px; margin: 0; }
+  .de-prep { margin-left: 0; }
+}
+/* Vitrina tor bo'lsa (sidebar ochiq, kichik ekran): ro'yxat tepada gorizontal, o'yinlar to'liq kenglikda */
+.gx { container-type: inline-size; container-name: gx; }
+@container gx (max-width: 1080px) {
+  .gx-list { left: 0; right: 0; top: 20px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 18px; padding: 0 20px; }
+  .gx-list button { font-size: 13.5px; }
+  .gx-li-n { display: none; }
+  .gx-list button::after { left: 0; }
+  .gx-track { left: 0 !important; top: 50px; }
+  .gx-foot { left: 0 !important; }
+  .gx.open .gx-track { left: 0 !important; right: 46%; }
+}
