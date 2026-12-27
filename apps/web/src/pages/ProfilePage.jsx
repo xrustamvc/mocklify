@@ -5,6 +5,7 @@ import { WorkspaceSwitch } from "../components/WorkspaceSwitch";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import Avatar from "../components/Avatar";
+import { BadgeMini } from "../components/ShopArt";
 import LeagueBadge, { division } from "../components/LeagueBadge";
 
 // Instagram uslubidagi profil: rasm, statistika, obuna, bio, natijalar to'ri va yutuqlar
@@ -63,8 +64,8 @@ export default function ProfilePage() {
         </div>
         <div className="pp-info">
           <div className="pp-row1">
-            <h1 className={p.name_color ? `nc ${p.name_color}` : undefined}>{p.username}</h1>
-            {p.title && <span className={`ut ${p.title} pp-title`}>{t(`sh.t.${p.title}`)}</span>}
+            <h1 className={p.name_color ? `nc ${p.name_color}` : undefined}>{p.username}</h1><BadgeMini id={p.badge} size={22} />
+            {p.title && <span className={`ut ${p.title} pp-title`}>{t(`sh.i.${p.title}`)}</span>}
             {p.premium && <span className="pp-premium" title="Premium"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z" /></svg>Premium</span>}
             {p.is_me ? (
               <>
