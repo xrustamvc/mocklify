@@ -65,6 +65,14 @@ function Product({ id, profile, big }) {
   return <span className={`ut ${id} pa-title`}>{t(`sh.i.${id}`)}</span>;
 }
 
+// Kunlik taklif yangilanishigacha qolgan vaqt (Toshkent yarim tuni). Faqat o'zi har soniya yangilanadi.
+function Countdown() {
+  const [n, setN] = useState(Date.now());
+  useEffect(() => { const id = setInterval(() => setN(Date.now()), 1000); return () => clearInterval(id); }, []);
+  const tz = n + 5 * 3600e3, next = Math.ceil(tz / 864e5) * 864e5, sec = Math.max(0, Math.floor((next - tz) / 1000));
+  return <span className="st-timer">{[Math.floor(sec / 3600), Math.floor((sec % 3600) / 60), sec % 60].map((x) => String(x).padStart(2, "0")).join(":")}</span>;
+}
+
 export default function Shop() {
   const { t, locale } = useI18n();
   const { profile, refreshProfile } = useAuth();
@@ -80,7 +88,7 @@ export default function Shop() {
   const [slide, setSlide] = useState(0);
 
   useEffect(() => { supabase.rpc("shop_state").then(({ data }) => data && setSt(data)); }, []);
-  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 30000); return () => clearInterval(id); }, []);
   useEffect(() => { const id = setInterval(() => setSlide((s) => (s + 1) % 5), 7000); return () => clearInterval(id); }, [slide]);
   useEffect(() => {
     if (!view) return;
@@ -103,13 +111,6 @@ export default function Shop() {
     const c = BY_ID[id].cat;
     return ["frame", "banner", "name", "title", "badge"].includes(c) ? t(`sh.d.${c}`) : t(`sh.d.${id}`);
   };
-
-  // Tashkent yarim tunigacha qolgan vaqt (kunlik taklif yangilanadi)
-  const left = (() => {
-    const tz = now + 5 * 3600e3, next = Math.ceil(tz / 864e5) * 864e5;
-    const s = Math.max(0, Math.floor((next - tz) / 1000));
-    return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map((n) => String(n).padStart(2, "0")).join(":");
-  })();
 
   const buy = async (id) => {
     setBusy(true); setErr(null);
@@ -174,9 +175,9 @@ export default function Shop() {
   const Tile = ({ x, i }) => {
     const s = stateOf(x.id);
     return (
-      <button type="button" className={`pt c-${x.cat}${s === "on" ? " is-on" : ""}`} style={{ "--i": i }} onClick={() => open(x.id)}>
+      <button key={x.id} type="button" className={`pt c-${x.cat}${s === "on" ? " is-on" : ""}`} style={{ "--i": i }} onClick={() => open(x.id)}>
         <span className="pt-stage">
-          <Tag id={x.id} />
+          {Tag({ id: x.id })}
           {(s === "on" || s === "own") && <span className="pt-own" title={t(s === "on" ? "sh.equipped" : "sh.owned")}><Icon k="check" size={13} w={3} /></span>}
           <span className="pt-obj"><Product id={x.id} profile={profile} /></span>
           <span className="pt-floor" aria-hidden="true" />
@@ -190,7 +191,7 @@ export default function Shop() {
               : s === "prem" ? <span className="pt-st gold">{t("sh.withPremium")}</span>
               : s === "active" ? <span className="pt-st ok">{t("sh.active")}</span>
               : s === "claim" ? <span className="pt-st ok">{t("sh.wager.claim")}</span>
-              : <Price id={x.id} />}
+              : Price({ id: x.id })}
             <span className="pt-go" aria-hidden="true">{s === "own" || s === "on" ? <Icon k="check" size={15} w={2.4} /> : <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>}</span>
           </span>
         </span>
@@ -200,7 +201,7 @@ export default function Shop() {
 
   const slides = [
     { id: "premium_month", th: "gold", part: "gem", k: t("sh.f1.k"), h: t("sh.f1.h"), p: t("sh.f1.p") },
-    { id: st.deal, th: "violet", part: "star", k: `${t("sh.f2.k")} · ${left}`, h: t("sh.f2.h", { name: nameOf(st.deal) }), p: t("sh.f2.p") },
+    { id: st.deal, th: "violet", part: "star", k: <>{t("sh.f2.k")} · <Countdown /></>, h: t("sh.f2.h", { name: nameOf(st.deal) }), p: t("sh.f2.p") },
     { id: "bundle_exam", th: "green", part: "bolt", k: t("sh.f3.k"), h: t("sh.f3.h"), p: t("sh.f3.p") },
     { id: "chest", th: "amber", part: "gem", k: t("sh.mystery"), h: t("sh.f4.h"), p: t("sh.d.chest") },
     { id: "frame_diamond", th: "ice", part: "diamond", k: t("sh.tag.new"), h: t("sh.f5.h"), p: t("sh.d.frame") },
@@ -267,7 +268,7 @@ export default function Shop() {
       {!q && cat === "all" && (
         <section className="st-stats">
           {[
-            [CATALOG.length, t("sh.st.items"), 78], [CATS.length, t("sh.st.cats"), 46], ["-30%", <>{t("sh.st.deal")} · <span className="st-timer">{left}</span></>, 92],
+            [CATALOG.length, t("sh.st.items"), 78], [CATS.length, t("sh.st.cats"), 46], ["-30%", <>{t("sh.st.deal")} · <Countdown /></>, 92],
             [Math.round(gems).toLocaleString("en-US"), t("sh.balance"), 62],
           ].map(([v, l, h], k) => (
             <div key={k} className="st-stat" style={{ "--h": `${h}%`, "--k": k }}>
@@ -308,11 +309,11 @@ export default function Shop() {
             <p>{t(`sh.catd.${c}`)}</p>
             <button type="button" onClick={() => setCat(c)}>{t("sh.seeAll", { n: counts[c] })}</button>
           </div>
-          <div className={`st-grid g-${c}`}>{CATALOG.filter((x) => x.cat === c).slice(0, c === "premium" ? 2 : c === "bundle" || c === "banner" ? 3 : c === "streak" ? 5 : 5).map((x, i) => <Tile key={x.id} x={x} i={i} />)}</div>
+          <div className={`st-grid g-${c}`}>{CATALOG.filter((x) => x.cat === c).slice(0, c === "premium" ? 2 : c === "bundle" || c === "banner" ? 3 : c === "streak" ? 5 : 5).map((x, i) => Tile({ x, i }))}</div>
         </section>
       )) : (
         <section className="st-shelf">
-          {list.length ? <div className={`st-grid g-${cat}`}>{list.map((x, i) => <Tile key={x.id} x={x} i={i} />)}</div>
+          {list.length ? <div className={`st-grid g-${cat}`}>{list.map((x, i) => Tile({ x, i }))}</div>
             : <p className="st-empty">{t("sh.empty")}</p>}
         </section>
       )}
@@ -328,7 +329,7 @@ export default function Shop() {
             <div className="st-pd" role="dialog" aria-modal="true" aria-label={nameOf(view)} onClick={(e) => e.stopPropagation()}>
               <button type="button" className="st-x" onClick={() => setView(null)} aria-label={t("sh.cancel")}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
               <div className="st-pd-stage">
-                <Tag id={view} />
+                {Tag({ id: view })}
                 <span className="pt-obj"><Product id={view} profile={profile} big /></span>
                 <span className="pt-floor" aria-hidden="true" />
               </div>
