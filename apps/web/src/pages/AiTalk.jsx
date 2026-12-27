@@ -280,7 +280,7 @@ export default function AiTalk() {
         {phase === "intro" ? <TopicStage t={t} ti={ti} setTi={setTi} onStart={start} canStart={!!SR} /> : (
         <div className={`vt-buddy m-${mood}`} style={{ "--l": level.toFixed(3) }}>
           <MoodFx mood={mood} />
-          <span className="vt-bd-pop" key={`pop${mood}`}><Examiner state={mode === "idle" ? "idle" : mode} level={level} size={280} mood={mood} /></span>
+          <span className="vt-bd-pop" key={`pop${mood}`}>{mood === "angry" && <FireCanvas level={level} />}<Examiner state={mode === "idle" ? "idle" : mode} level={level} size={280} mood={mood} /></span>
         </div>
         )}
         {phase !== "intro" && phase !== "done" && (
@@ -410,24 +410,6 @@ function MoodFx({ mood }) {
     <span className={`vt-fx fx-${mood}`} key={mood} aria-hidden="true" style={{ "--fx": FX_COL[mood] || FX_COL.calm }}>
       <span className="fx-burst">{burst}</span>
       <span className="fx-ring" />
-      {mood === "angry" && (
-        <>
-          <span className="fx-fire">
-            {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-              <svg key={i} viewBox="0 0 40 70" style={{ "--i": i }}>
-                <defs>
-                  <linearGradient id={`fl${i}`} x1="0" y1="1" x2="0" y2="0">
-                    <stop offset="0" stopColor="#DC2626" /><stop offset=".55" stopColor="#F97316" /><stop offset="1" stopColor="#FDE047" />
-                  </linearGradient>
-                </defs>
-                <path d="M20 70C6 70 0 58 3 46c3-11 11-15 10-30 8 6 9 14 8 20 4-6 5-12 3-20 10 8 15 20 13 34-2 12-8 20-17 20z" fill={`url(#fl${i})`} />
-                <path d="M20 68c-6 0-9-5-8-11 1-5 5-7 5-14 4 4 5 8 4 12 2-2 3-5 2-8 4 4 6 9 5 14-1 5-4 7-8 7z" fill="#FEF08A" opacity=".85" />
-              </svg>
-            ))}
-          </span>
-          <span className="fx-steam"><i /><i /><i /><i /></span>
-        </>
-      )}
       {mood === "happy" && <span className="fx-spark">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} style={{ "--i": i }}>✦</i>)}</span>}
       {mood === "sad" && <span className="fx-rain">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} style={{ "--i": i }} />)}</span>}
       {mood === "surprised" && <span className="fx-bang"><b>!</b>{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ "--i": i }} />)}</span>}
@@ -435,4 +417,93 @@ function MoodFx({ mood }) {
       {mood === "correcting" && <span className="fx-pen"><i /><i /><i /></span>}
     </span>
   );
+}
+
+// Haqiqiyga o'xshash olov: zarrachalar Buddy'ning sahifa qirralaridan ko'tariladi,
+// oq-sariqdan to'q sariq, qizil va kulrang tutungacha o'zgaradi (additiv aralashtirish).
+function FireCanvas({ level = 0 }) {
+  const ref = useRef(null);
+  const lv = useRef(0);
+  lv.current = level;
+  useEffect(() => {
+    const cv = ref.current;
+    if (!cv || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = cv.getContext("2d");
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let W = 0, H = 0, k = 1, ox = 0, oy = 0;
+    const fit = () => {
+      const r = cv.getBoundingClientRect();
+      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      k = (W / 1.4) / 200; ox = W * (0.2 / 1.4); oy = H * (0.45 / 1.45); // SVG 200x200 koordinatalari
+    };
+    fit();
+    // Olov chiqadigan nuqtalar (SVG koordinatalarida): sahifalar tepasi va tashqi qirralari
+    const edge = [];
+    for (let t = 0; t <= 1; t += 0.04) {
+      edge.push([24 + 74 * t, 62 - 9 * Math.sin(Math.PI * t) + 4 * t, 1]);
+      edge.push([102 + 74 * t, 66 - 4 * t - 9 * Math.sin(Math.PI * t), 1]);
+    }
+    for (let y = 66; y <= 150; y += 6) { edge.push([25, y, 0.55]); edge.push([175, y, 0.55]); }
+    const P = [];
+    const spawn = (n) => {
+      for (let i = 0; i < n; i++) {
+        const e = edge[(Math.random() * edge.length) | 0];
+        // Olov tillari: qirra bo'ylab "issiq nuqtalar" vaqt bilan suriladi
+        const hot = 0.25 + 0.75 * Math.max(0, Math.sin(e[0] * 0.11 + tm * 2.2) * Math.sin(e[0] * 0.047 - tm * 1.3 + 1));
+        if (Math.random() > e[2] * hot) continue;
+        const ember = Math.random() < 0.03;
+        P.push({
+          x: ox + (e[0] + (Math.random() - 0.5) * 5) * k, y: oy + (e[1] + 3 + Math.random() * 5) * k,
+          vx: (Math.random() - 0.5) * 0.25 * k, vy: -(0.9 + Math.random() * 1.2) * k,
+          s: (ember ? 1.6 : 8 + Math.random() * 8) * k, life: 0, max: ember ? 70 : 28 + Math.random() * 24,
+          seed: Math.random() * 6.28, ember,
+        });
+      }
+    };
+    // Rang: tagida oq-sariq yadro, keyin to'q sariq, qizil, oxirida xira tutun
+    const col = (t) => {
+      if (t < 0.15) return [255, 230, 160, 0.26];
+      if (t < 0.45) return [255, 150 - (t - 0.15) * 180, 30, 0.26];
+      if (t < 0.8) return [215, 55 - (t - 0.45) * 70, 15, 0.2 * (1 - (t - 0.45) * 2.4)];
+      return [140, 130, 130, 0.03];
+    };
+    let raf, tm = 0;
+    const tick = () => {
+      tm += 0.016;
+      ctx.clearRect(0, 0, W, H);
+      spawn(40 + Math.round(lv.current * 24));
+      for (let i = P.length - 1; i >= 0; i--) {
+        const p = P[i];
+        p.life++;
+        const t = p.life / p.max;
+        if (t >= 1) { P.splice(i, 1); continue; }
+        // Olov tillari: yonma-yon zarrachalar birga chayqaladi, yuqoriga tezlashadi
+        p.x += p.vx + Math.sin(tm * 7 + (p.x / k) * 0.09 + p.seed * 0.3) * 0.55 * k * t;
+        p.y += p.vy; p.vy -= 0.04 * k; p.vx += (W / 2 - p.x) * 0.0011; // tepaga torayadi
+        if (p.ember) {
+          ctx.globalCompositeOperation = "lighter";
+          ctx.fillStyle = `rgba(255,${200 - t * 120 | 0},80,${1 - t})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 6.283); ctx.fill();
+          continue;
+        }
+        const [r, g, b, a] = col(t);
+        const rad = p.s * (t < 0.8 ? 1 - t * 0.75 : 0.5 + (t - 0.8) * 3);
+        ctx.globalCompositeOperation = t < 0.8 ? "lighter" : "source-over";
+        ctx.save(); ctx.translate(p.x, p.y); ctx.scale(0.62, 1.6);
+        const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
+        gr.addColorStop(0, `rgba(${r | 0},${g | 0},${b | 0},${a})`);
+        gr.addColorStop(0.55, `rgba(${r | 0},${g | 0},${b | 0},${a * 0.45})`);
+        gr.addColorStop(1, `rgba(${r | 0},${g | 0},${b | 0},0)`);
+        ctx.fillStyle = gr;
+        ctx.beginPath(); ctx.arc(0, 0, rad, 0, 6.283); ctx.fill();
+        ctx.restore();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+    window.addEventListener("resize", fit);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", fit); };
+  }, []);
+  return <canvas ref={ref} className="vt-firecv" aria-hidden="true" />;
 }

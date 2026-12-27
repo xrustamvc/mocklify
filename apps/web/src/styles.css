@@ -4498,22 +4498,13 @@ html[data-theme="dark"] .vt-li-ico { color: var(--c1); }
 .fx-ring { position: absolute; left: 50%; top: 45%; width: 200px; height: 200px; margin: -100px; border-radius: 50%; border: 3px solid var(--fx); opacity: 0; animation: fx-ring .8s ease-out both; }
 @keyframes fx-ring { 0% { opacity: .7; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.7); } }
 
-/* Jahl: orqasidan olov ko'tariladi, boshidan bug' chiqadi */
-.fx-fire { position: absolute; left: 50%; bottom: 24%; width: 320px; height: 280px; margin-left: -160px; z-index: 0; filter: drop-shadow(0 0 18px rgb(249 115 22 / .7)); }
-.fx-fire svg { position: absolute; bottom: 0; width: 72px; height: 170px; left: calc(var(--i) * 41px - 6px); transform-origin: 50% 100%;
-  animation: fx-fire-in .5s cubic-bezier(.34,1.5,.64,1) both calc(var(--i) * 50ms), fx-flicker .45s ease-in-out infinite alternate calc(var(--i) * -90ms); }
-.fx-fire svg:nth-child(odd) { height: 215px; bottom: 6px; }
-.fx-fire svg:nth-child(3), .fx-fire svg:nth-child(5) { height: 245px; width: 84px; }
-.fx-fire svg:nth-child(4) { height: 270px; width: 92px; }
-@keyframes fx-fire-in { from { transform: scaleY(0); opacity: 0; } }
-@keyframes fx-flicker { 0% { transform: scaleY(.88) scaleX(1.06) skewX(-4deg); } 100% { transform: scaleY(1.08) scaleX(.94) skewX(5deg); } }
-.vt-buddy.m-angry::before { content: ""; position: absolute; left: 50%; top: 50%; width: 360px; height: 360px; margin: -180px; border-radius: 50%; z-index: 0;
-  background: radial-gradient(closest-side, rgb(239 68 68 / .35), transparent); animation: fx-heat 1.2s ease-in-out infinite alternate; }
-@keyframes fx-heat { to { transform: scale(1.12); opacity: .7; } }
-.fx-steam i { position: absolute; top: 22%; width: 26px; height: 26px; border-radius: 50%; background: rgb(203 213 225 / .75); filter: blur(2px); opacity: 0; animation: fx-steam 1.6s ease-out infinite; z-index: 3; }
-.fx-steam i:nth-child(1) { left: 26%; } .fx-steam i:nth-child(2) { left: 26%; animation-delay: .8s; }
-.fx-steam i:nth-child(3) { right: 26%; animation-delay: .4s; } .fx-steam i:nth-child(4) { right: 26%; animation-delay: 1.2s; }
-@keyframes fx-steam { 0% { opacity: .9; transform: translateY(0) scale(.4); } 100% { opacity: 0; transform: translateY(-70px) scale(1.6); } }
+/* Jahl: Buddy'ning o'zi yonadi */
+.vt-firecv { position: absolute; left: -20%; top: -45%; width: 140%; height: 145%; z-index: 3; pointer-events: none; filter: blur(1.2px) saturate(1.15); }
+.vt-bd-pop .ex-m-angry .ex-body { filter: drop-shadow(0 0 10px rgb(249 115 22 / .75)) drop-shadow(0 0 28px rgb(220 38 38 / .45)); animation: fx-glow .18s ease-in-out infinite alternate; }
+@keyframes fx-glow { to { filter: drop-shadow(0 0 14px rgb(251 146 60 / .9)) drop-shadow(0 0 34px rgb(220 38 38 / .5)); } }
+.vt-buddy.m-angry::before { content: ""; position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; margin: -170px; border-radius: 50%; z-index: 0;
+  background: radial-gradient(closest-side, rgb(249 115 22 / .22), transparent); animation: fx-heat .9s ease-in-out infinite alternate; }
+@keyframes fx-heat { to { transform: scale(1.08); opacity: .75; } }
 /* Xursand: yulduzchalar */
 .fx-spark i { position: absolute; font-style: normal; color: #FBBF24; font-size: 22px; left: calc(14% + var(--i) * 14%); top: 18%; opacity: 0;
   animation: fx-spark 1.8s ease-in-out infinite calc(var(--i) * .3s); text-shadow: 0 0 10px rgb(251 191 36 / .8); }

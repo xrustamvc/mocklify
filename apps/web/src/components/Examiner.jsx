@@ -30,6 +30,7 @@ export default function Examiner({ state = "idle", level = 0, size = 200, mood =
   const h = 3 + lv * 16;
   const brows = BROWS[m];
   const fill = (c) => ({ fill: c, transition: "fill .8s ease" });
+  const fire = m === "angry";
 
   // Ko'zlar: kayfiyatga qarab shakli
   let eyes;
@@ -73,9 +74,19 @@ export default function Examiner({ state = "idle", level = 0, size = 200, mood =
       <ellipse className="ex-shadow" cx="100" cy="166" ry="7"
                rx={state === "thinking" ? 48 : 50 + lv * (listening ? 18 : 8)}
                style={fill(listening ? "#1D9E75" : c1)} opacity={listening ? 0.25 + lv * 0.35 : 0.18} />
+      {fire && (
+        <defs>
+          <linearGradient id="exFireL" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stopColor="#7F1D1D" /><stop offset=".55" stopColor="#DC2626" /><stop offset="1" stopColor="#F97316" />
+          </linearGradient>
+          <linearGradient id="exFireR" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stopColor="#991B1B" /><stop offset=".5" stopColor="#EF4444" /><stop offset="1" stopColor="#FB923C" />
+          </linearGradient>
+        </defs>
+      )}
       <g className="ex-body" transform={`translate(0 ${lift})`} style={speaking || listening ? undefined : { transition: "transform .5s cubic-bezier(.34,1.4,.64,1)" }}>
-        <path d="M24 62c26-12 52-12 74 4v92c-22-14-48-14-74-4z" style={fill(c1)} transform={`rotate(${-flap} 98 158)`} />
-        <path d="M176 62c-26-12-52-12-74 4v92c22-14 48-14 74-4z" style={fill(c2)} transform={`rotate(${flap} 102 158)`} />
+        <path d="M24 62c26-12 52-12 74 4v92c-22-14-48-14-74-4z" style={fire ? { fill: "url(#exFireL)" } : fill(c1)} transform={`rotate(${-flap} 98 158)`} />
+        <path d="M176 62c-26-12-52-12-74 4v92c22-14 48-14 74-4z" style={fire ? { fill: "url(#exFireR)" } : fill(c2)} transform={`rotate(${flap} 102 158)`} />
         <path d="M30 70c22-8 44-8 62 3" stroke="#fff" strokeOpacity=".25" strokeWidth="4" strokeLinecap="round" fill="none" />
         <g transform={listening || state === "thinking" ? "translate(0 -3)" : undefined}>
           {brows && (
