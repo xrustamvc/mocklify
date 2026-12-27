@@ -20,6 +20,13 @@ export default function League() {
   const [s, setS] = useState(null);
   const [err, setErr] = useState(null);
   const [result, setResult] = useState(null);
+  const [how, setHow] = useState(false);
+  useEffect(() => {
+    if (!how) return;
+    const k = (e) => e.key === "Escape" && setHow(false);
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [how]);
 
   useEffect(() => {
     supabase.rpc("league_status").then(({ data, error }) => {
@@ -49,7 +56,12 @@ export default function League() {
         <div className="lgx-badge"><LeagueBadge n={s.division} size={112} /></div>
         <div className="lgx-title">
           <small>{t("lg.weekly")}</small>
-          <h1>{t("lg.title", { name: d.name })}</h1>
+          <h1>
+            {t("lg.title", { name: d.name })}
+            <button type="button" className="lgx-info" onClick={() => setHow(true)} aria-label={t("lg.how")} title={t("lg.how")}>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6M12 7.5v.01" /></svg>
+            </button>
+          </h1>
           <p>{s.division < 7 ? t("lg.sub", { up: UP }) : t("lg.subTop")}</p>
         </div>
         <div className="lgx-time">
@@ -122,16 +134,30 @@ export default function League() {
                 </div>
               </section>
             )}
-            <section className="lgx-card lgx-rules">
-              <h2>{t("lg.how")}</h2>
-              <ul>
-                <li><i className="r" />{t("lg.r1")}</li>
-                <li><i className="u" />{t("lg.r2", { up: UP })}</li>
-                <li><i className="d" />{t("lg.r3", { down: DOWN })}</li>
-                <li><i className="r" />{t("lg.r4")}</li>
-              </ul>
-            </section>
           </aside>
+        </div>
+      )}
+
+      {how && (
+        <div className="lgx-modal-bg" onClick={() => setHow(false)}>
+          <div className="lgx-modal" role="dialog" aria-modal="true" aria-label={t("lg.how")} onClick={(e) => e.stopPropagation()}>
+            <div className="lgx-modal-h">
+              <h2>{t("lg.how")}</h2>
+              <button type="button" className="lgx-x" onClick={() => setHow(false)} aria-label={t("de.close")}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+            <ul className="lgx-how">
+              <li><span className="n">1</span><p>{t("lg.r1")}</p></li>
+              <li><span className="n u">▲</span><p>{t("lg.r2", { up: UP })}</p></li>
+              <li><span className="n d">▼</span><p>{t("lg.r3", { down: DOWN })}</p></li>
+              <li><span className="n">7</span><p>{t("lg.r4")}</p></li>
+            </ul>
+            <div className="lgx-how-tiers">
+              {DIVISIONS.map((x) => <span key={x.n} title={x.name}><LeagueBadge n={x.n} size={34} /><small>{x.name}</small></span>)}
+            </div>
+            <button type="button" className="pd-btn lgx-ok" onClick={() => setHow(false)}>{t("lg.gotIt")}</button>
+          </div>
         </div>
       )}
 

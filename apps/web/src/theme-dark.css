@@ -2334,6 +2334,17 @@ html[data-theme="dark"] .lgx-rules li { color: var(--pm); }
 html[data-theme="dark"] .lgx-rules li i { background: var(--pm); }
 html[data-theme="dark"] .lgx-rules li i.u { background: rgb(22 163 74); }
 html[data-theme="dark"] .lgx-rules li i.d { background: rgb(220 38 38); }
+html[data-theme="dark"] .lgx-info { border: 1px solid var(--pl); background: var(--ps); color: var(--pm); }
+html[data-theme="dark"] .lgx-info:hover { color: var(--pi); }
+html[data-theme="dark"] .lgx-modal-bg { background: rgb(0 0 0 / .5); }
+html[data-theme="dark"] .lgx-modal { background: var(--pc); color: var(--pi); border: 1px solid var(--pl); box-shadow: 0 30px 70px -20px rgb(0 0 0 / .5); }
+html[data-theme="dark"] .lgx-x { background: var(--ps); color: var(--pi); }
+html[data-theme="dark"] .lgx-how .n { background: var(--ps); color: var(--pm); }
+html[data-theme="dark"] .lgx-how .n.u { color: rgb(22 163 74); background: rgb(22 163 74 / .12); }
+html[data-theme="dark"] .lgx-how .n.d { color: rgb(220 38 38); background: rgb(220 38 38 / .12); }
+html[data-theme="dark"] .lgx-how p { color: var(--pi); }
+html[data-theme="dark"] .lgx-how-tiers { background: var(--ps); }
+html[data-theme="dark"] .lgx-how-tiers small { color: var(--pm); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
