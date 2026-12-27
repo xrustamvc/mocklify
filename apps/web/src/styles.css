@@ -4945,3 +4945,6 @@ html[data-theme="dark"] .go-card { box-shadow: 0 24px 44px -18px rgb(0 0 0 / .8)
   .gx-item { transform: translateX(calc(var(--d) * 300px)) scale(.45); }
   .gx-name h2 { font-size: 32px; }
 }
+/* O'yinlar: tepadagi panelsiz, sahifa yuqoridan boshlanadi */
+.shell.no-hdr .content { padding-top: 24px; }
+@media (min-width: 901px) { .shell.no-hdr .gx { height: clamp(520px, calc(100vh - 140px), 780px); } }

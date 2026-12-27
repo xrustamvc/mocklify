@@ -51,6 +51,7 @@ export default function Layout() {
   const msm = ws === "msmath";
   const wide = sat || msm;
   const inPractice = loc.pathname.startsWith("/practice") || loc.pathname.startsWith("/mock");
+  const noHdr = loc.pathname.startsWith("/explore/games"); // o'yinlarda tepadagi panel ko'rinmaydi
   const [folded, setFolded] = useState(() => { try { return localStorage.getItem(SIDE_KEY) === "1"; } catch { return false; } });
   const fold = () => setFolded((f) => { try { localStorage.setItem(SIDE_KEY, f ? "0" : "1"); } catch { /* yo'q */ } return !f; });
 
@@ -96,7 +97,7 @@ export default function Layout() {
   }, [profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className={`shell${wide ? " wide" : ""}${folded ? " folded" : ""}${hideHdr && !sheet ? " hdr-off" : ""}`}>
+    <div className={`shell${wide ? " wide" : ""}${folded ? " folded" : ""}${hideHdr && !sheet ? " hdr-off" : ""}${noHdr ? " no-hdr" : ""}`}>
       <aside className="side" aria-label="Main">
         <div className="side-top">
           <Link to="/dashboard" className="side-brand" aria-label="Mocklify">
@@ -127,7 +128,7 @@ export default function Layout() {
       </aside>
 
       <div className="body">
-        <header className={`hdr${hideHdr && !sheet ? " hide" : ""}`} ref={hdr}>
+        {!noHdr && <header className={`hdr${hideHdr && !sheet ? " hide" : ""}`} ref={hdr}>
           <div className="hdr-in" onPointerMove={sheen}>
             <span className="glass-fx" aria-hidden="true" />
             <Link to="/dashboard" className="hdr-logo" aria-label="Mocklify">
@@ -155,7 +156,7 @@ export default function Layout() {
               <MoreMenu profile={profile} />
             </div>
           </div>
-        </header>
+        </header>}
         <main className="content">
           <Outlet />
         </main>
