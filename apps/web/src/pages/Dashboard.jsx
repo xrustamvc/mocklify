@@ -114,265 +114,219 @@ function MainDashboard() {
     })),
   ];
 
+  const target = num(profile.target_band);
+  const firstOpen = items.find((x) => !x.done);
   return (
-    <div className="db bxd">
-      <div className="bx-grid">
-        <PlanHero t={t} locale={locale} items={items} done={planDone} total={planTotal} next={nextUp}
-          sub={sat ? t("sat.plan") : rec.level ? t("db.planLevel", { band: rec.level.toFixed(1) }) : t("db.planNew")} />
-        <FireTile sum={sum} />
-        {!sat && <BandTile bands={rec.bands} overall={overall} target={num(profile.target_band)} />}
-        <WeekTile n={sum.tests_week} />
-        <MockTile sat={sat} />
-        <div className="bx-shelf"><Highlights day={Math.max(1, sum.current_streak)} /></div>
-        <Heatmap activity={sum.activity} best={sum.best_streak} current={sum.current_streak} />
-        <PodiumTile board={board} me={session.user.id} />
+    <div className="db pd">
+      <header className="pd-head">
+        <div>
+          <p className="pd-date"><DateLine locale={locale} /></p>
+          <h1>{t("db.title")}</h1>
+        </div>
+        <div className="pd-actions">
+          <Link to="/mock" className="pd-btn ghost">{t("db.mock")}</Link>
+          {firstOpen && <Link to={firstOpen.to} className="pd-btn">{t("db.continue")}<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>}
+        </div>
+      </header>
+
+      <Highlights day={Math.max(1, sum.current_streak)} />
+
+      <section className="pd-kpis">
+        {!sat && <Kpi i={0} label={t("db.kpi.band")} value={overall != null ? overall.toFixed(1) : "—"} num={overall} dec={1}
+          foot={overall != null && target ? (overall >= target ? t("db.kpi.reached") : t("db.kpi.toTarget", { n: (target - overall).toFixed(1) })) : t("db.kpi.noBand")}
+          good={overall != null && target ? overall >= target : null} />}
+        <Kpi i={1} label={t("db.week")} value={`${sum.tests_week}`} num={sum.tests_week} suffix={`/${WEEK_GOAL}`}
+          foot={sum.tests_week >= WEEK_GOAL ? t("db.week.done") : t("db.week.left", { n: WEEK_GOAL - sum.tests_week })}
+          bar={Math.min(1, sum.tests_week / WEEK_GOAL)} />
+        <Kpi i={2} label={t("stat.streak")} num={sum.current_streak} suffix={` ${t("db.kpi.days")}`} foot={t("db.best", { n: sum.best_streak })}
+          dots={lastDays(sum.activity, 7).map((x) => x.xp > 0)} />
+        <Kpi i={3} label={t("db.kpi.xp30")} num={xp30(sum.activity)} foot={t("db.kpi.active", { n: active30(sum.activity) })} spark={sum.activity} />
+      </section>
+
+      <div className="pd-grid">
+        <div className="pd-col">
+          <section className="pd-card">
+            <div className="pd-card-h">
+              <div>
+                <h2>{t("db.plan")}</h2>
+                <p>{sat ? t("sat.plan") : rec.level ? t("db.planLevel", { band: rec.level.toFixed(1) }) : t("db.planNew")}</p>
+              </div>
+              <div className="pd-prog"><span><b>{planDone}</b> / {planTotal}</span><i><em style={{ width: `${(planDone / planTotal) * 100}%` }} /></i></div>
+            </div>
+            <ol className="pd-plan">
+              {items.map((x, i) => {
+                const Icon = Icons[KIND_ICON[x.kind]] || Icons.practice;
+                return (
+                  <li key={x.key} style={{ "--i": i }}>
+                    <Link to={x.to} className={`pd-task${x.done ? " done" : ""}`}>
+                      <span className="pd-check" aria-hidden="true">{x.done && <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}</span>
+                      <span className={`pd-ico k-${x.kind}`}><Icon /></span>
+                      <span className="pd-task-t"><b>{x.title}</b><small>{x.meta}</small></span>
+                      {x.tag && <span className={`pd-tag${x.warn ? " warn" : ""}`}>{x.tag}</span>}
+                      <span className="pd-go">{x.done ? t("db.done") : t("db.start")}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+
+          <XpChart activity={sum.activity} t={t} locale={locale} />
+        </div>
+
+        <aside className="pd-col">
+          {!sat && <SkillsPanel bands={rec.bands} target={target} t={t} />}
+          <BoardPanel board={board} me={session.user.id} t={t} />
+          <WeekDays activity={sum.activity} locale={locale} t={t} />
+        </aside>
       </div>
     </div>
   );
 }
 
-// ===== Yangi bosh sahifa bloklari =====
-function PlanHero({ t, locale, items, done, total, next, sub }) {
-  const shown = Math.round(useCountUp(done));
-  const R = 54, C = 2 * Math.PI * R;
+// ===== Bosh sahifa: toza, ma'lumotga boy bloklar =====
+const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function lastDays(activity, n) {
+  const map = Object.fromEntries((activity || []).map((a) => [a.d, a.xp]));
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  return Array.from({ length: n }, (_, i) => { const d = new Date(now); d.setDate(now.getDate() - (n - 1 - i)); return { d, xp: map[dayKey(d)] || 0 }; });
+}
+const xp30 = (a) => lastDays(a, 30).reduce((s, x) => s + x.xp, 0);
+const active30 = (a) => lastDays(a, 30).filter((x) => x.xp > 0).length;
+
+function DateLine({ locale }) {
   const now = new Date();
   const UZ_D = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
   const UZ_M = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
-  const uz = String(locale || "").startsWith("uz");
-  const wd = uz ? UZ_D[now.getDay()] : new Intl.DateTimeFormat(locale, { weekday: "long" }).format(now);
-  const date = uz ? `${now.getDate()}-${UZ_M[now.getMonth()]}` : new Intl.DateTimeFormat(locale, { day: "numeric", month: "long" }).format(now);
-  return (
-    <section className="bx bx-hero">
-      <span className="bx-wipe" aria-hidden="true" />
-      <span className="bx-word" aria-hidden="true">{wd}</span>
-      <div className="bx-hero-l">
-        <small className="bx-date">{wd} · {date}</small>
-        <h1>{t("db.plan")}</h1>
-        <p>{sub}</p>
-        <ol className="bx-plan">
-          {items.map((x, i) => {
-            const Icon = Icons[KIND_ICON[x.kind]] || Icons.practice;
-            return (
-              <li key={x.key} style={{ "--i": i }}>
-                <Link to={x.to} className={`bx-row${x.done ? " done" : ""}`}>
-                  <span className={`bx-row-ico k-${x.kind}`}><Icon /></span>
-                  <span className="bx-row-txt"><b>{x.title}</b><small>{x.meta}</small></span>
-                  {x.tag && <span className={`bx-tag${x.warn ? " warn" : ""}`}>{x.tag}</span>}
-                  <span className="bx-row-st">
-                    {x.done
-                      ? <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="currentColor" /><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                      : <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-      <div className="bx-hero-r">
-        <div className="bx-ring">
-          <svg viewBox="0 0 128 128" aria-hidden="true">
-            <circle cx="64" cy="64" r={R} className="bg" />
-            <circle cx="64" cy="64" r={R} className="fg" style={{ strokeDasharray: C, strokeDashoffset: C * (1 - shown / total) }} />
-          </svg>
-          <span><b>{shown}</b><em>/{total}</em></span>
-        </div>
-        <small className="bx-ring-cap">{done >= total ? t("db.planDone") : t("db.planLeft", { n: total - done })}</small>
-        {next && <Link to={next.to} className="bx-cta">{t("db.start")}<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg></Link>}
-      </div>
-    </section>
-  );
+  if (isUz(locale)) return <>{UZ_D[now.getDay()]}, {now.getDate()}-{UZ_M[now.getMonth()]}</>;
+  return <>{new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(now)}</>;
 }
 
-// Streak: kartaning tagidan haqiqiyga o'xshash olov ko'tariladi, streak qancha uzun bo'lsa shuncha kuchli
-function FireTile({ sum }) {
-  const { t, lang, locale } = useI18n();
-  const n = sum.current_streak || 0;
-  const shown = Math.round(useCountUp(n));
-  const days = useMemo(() => {
-    const set = new Set((sum.activity || []).filter((a) => a.xp > 0).map((a) => a.d));
-    const now = new Date(); now.setHours(0, 0, 0, 0);
-    const monday = new Date(now); monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
-    const wd = isUz(locale) ? { format: (d) => UZ_WD[d.getDay()] } : new Intl.DateTimeFormat(locale, { weekday: "narrow" });
-    return Array.from({ length: 7 }, (_, i) => {
-      const d = new Date(monday); d.setDate(monday.getDate() + i);
-      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      return { label: wd.format(d), on: set.has(key), today: +d === +now };
-    });
-  }, [sum.activity, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+function Kpi({ i, label, value, num: n, dec = 0, suffix = "", foot, good, bar, spark, dots }) {
+  const v = useCountUp(n || 0);
+  const pts = spark ? lastDays(spark, 14).map((x) => x.xp) : null;
+  const max = pts ? Math.max(1, ...pts) : 1;
+  const path = pts ? pts.map((y, k) => `${k ? "L" : "M"}${(k / (pts.length - 1)) * 100},${28 - (y / max) * 24}`).join(" ") : "";
   return (
-    <section className={`bx bx-fire${n > 0 ? " lit" : ""}`}>
-      {n > 0 && <TileFire power={Math.min(1, 0.35 + n / 30)} />}
-      <div className="bx-fire-top">
-        <small>{t("stat.streak")}</small>
-        <span className="bx-fire-best">{t("db.best", { n: sum.best_streak })}</span>
-      </div>
-      <div className="bx-fire-num"><b>{shown}</b><small>{t("db.streakDays")}</small></div>
-      <div className="bx-week">
-        {days.map((d, i) => <span key={i} className={`${d.on ? "on" : ""}${d.today ? " today" : ""}`}><i /><small>{d.label}</small></span>)}
-      </div>
-    </section>
-  );
-}
-
-function TileFire({ power = 0.6 }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const cv = ref.current;
-    if (!cv || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = cv.getContext("2d");
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    let W = 0, H = 0;
-    const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    fit();
-    const P = [];
-    let raf, tm = 0, vis = true;
-    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; });
-    io.observe(cv);
-    const col = (t) => {
-      if (t < 0.15) return [255, 232, 165, 0.3];
-      if (t < 0.45) return [255, 150 - (t - 0.15) * 180, 30, 0.28];
-      if (t < 0.8) return [215, 55 - (t - 0.45) * 70, 15, 0.2 * (1 - (t - 0.45) * 2.4)];
-      return [120, 110, 110, 0.03];
-    };
-    const tick = () => {
-      raf = requestAnimationFrame(tick);
-      if (!vis) return;
-      tm += 0.016;
-      ctx.clearRect(0, 0, W, H);
-      const n = Math.round(10 + 34 * power);
-      for (let i = 0; i < n; i++) {
-        const x = Math.random() * W;
-        const hot = 0.3 + 0.7 * Math.max(0, Math.sin(x * 0.035 + tm * 2.1) * Math.sin(x * 0.013 - tm * 1.2 + 1));
-        if (Math.random() > hot) continue;
-        const ember = Math.random() < 0.025;
-        P.push({ x, y: H + 8, vx: (Math.random() - 0.5) * 0.3, vy: -(1 + Math.random() * 1.4) * (0.7 + power * 0.6), s: ember ? 1.6 : 14 + Math.random() * 14, life: 0, max: ember ? 90 : 34 + Math.random() * 30 * power, seed: Math.random() * 6.3, ember });
-      }
-      for (let i = P.length - 1; i >= 0; i--) {
-        const p = P[i]; p.life++;
-        const t = p.life / p.max;
-        if (t >= 1) { P.splice(i, 1); continue; }
-        p.x += p.vx + Math.sin(tm * 6 + p.x * 0.05 + p.seed * 0.3) * 0.7 * t;
-        p.y += p.vy; p.vy -= 0.045;
-        if (p.ember) {
-          ctx.globalCompositeOperation = "lighter";
-          ctx.fillStyle = `rgba(255,${200 - t * 120 | 0},80,${1 - t})`;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 6.283); ctx.fill();
-          continue;
-        }
-        const [r, g, b, a] = col(t);
-        const rad = p.s * (t < 0.8 ? 1 - t * 0.75 : 0.5 + (t - 0.8) * 3);
-        ctx.globalCompositeOperation = t < 0.8 ? "lighter" : "source-over";
-        ctx.save(); ctx.translate(p.x, p.y); ctx.scale(0.62, 1.6);
-        const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
-        gr.addColorStop(0, `rgba(${r | 0},${g | 0},${b | 0},${a})`);
-        gr.addColorStop(0.55, `rgba(${r | 0},${g | 0},${b | 0},${a * 0.45})`);
-        gr.addColorStop(1, `rgba(${r | 0},${g | 0},${b | 0},0)`);
-        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, rad, 0, 6.283); ctx.fill(); ctx.restore();
-      }
-    };
-    tick();
-    window.addEventListener("resize", fit);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", fit); };
-  }, [power]);
-  return <canvas ref={ref} className="bx-firecv" aria-hidden="true" />;
-}
-
-function BandTile({ bands, overall, target }) {
-  const { t } = useI18n();
-  const shown = useCountUp(overall || 0);
-  return (
-    <section className="bx bx-band">
-      <div className="bx-head">
-        <h2>{t("db.skills")}</h2>
-        <Link to="/placement" className="bx-link">{target ? t("db.target", { band: target.toFixed(1) }) : t("pl.setGoal")}</Link>
-      </div>
-      <div className="bx-band-body">
-        <div className="bx-band-big">
-          <b>{overall != null ? shown.toFixed(1) : "—"}</b>
-          <small>{t("db.overall")}</small>
-        </div>
-        <div className="bx-bars">
-          {target && <span className="bx-goal" style={{ bottom: `${(target / 9) * 100}%` }}><em>{target.toFixed(1)}</em></span>}
-          {SECTIONS.map((s, i) => (
-            <div key={s} className="bx-bar" style={{ "--i": i }}>
-              <span className="bx-bar-v">{bands[s] != null ? (Math.round(bands[s] * 2) / 2).toFixed(1) : "—"}</span>
-              <span className="bx-bar-col"><i className={`k-${s}`} style={{ height: `${bands[s] != null ? (bands[s] / 9) * 100 : 3}%` }} /></span>
-              <small>{t(`sp.${s}`)}</small>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function WeekTile({ n }) {
-  const { t } = useI18n();
-  const shown = Math.round(useCountUp(Math.min(n, 99)));
-  const f = Math.min(1, n / WEEK_GOAL);
-  return (
-    <section className="bx bx-week-t">
-      <h2>{t("db.week")}</h2>
-      <div className="bx-dots" aria-hidden="true">
-        {Array.from({ length: WEEK_GOAL }, (_, i) => <i key={i} className={i < n ? "on" : ""} style={{ "--i": i }} />)}
-      </div>
-      <div className="bx-week-num"><b>{shown}</b><em>/{WEEK_GOAL}</em></div>
-      <p>{n >= WEEK_GOAL ? t("db.week.done") : t("db.week.left", { n: WEEK_GOAL - n })}</p>
-      <span className="bx-week-fill" style={{ height: `${f * 100}%` }} aria-hidden="true" />
-    </section>
-  );
-}
-
-function MockTile({ sat }) {
-  const { t } = useI18n();
-  return (
-    <Link to="/mock" className="bx bx-mock">
-      <div className="bx-mock-obj" aria-hidden="true">
-        <span className="p p3" /><span className="p p2" />
-        <span className="p p1">
-          <small>{sat ? "SAT" : "IELTS"} · Academic</small>
-          <b>{sat ? "1600" : "9.0"}</b>
-          <i /><i /><i className="s" />
-        </span>
-      </div>
-      <div className="bx-mock-txt">
-        {!sat && <span className="bx-soon">{t("db.soon")}</span>}
-        <h2>{t("db.mock")}</h2>
-        <p>{t(sat ? "db.mock.sat" : "db.mock.text")}</p>
-      </div>
-    </Link>
-  );
-}
-
-function PodiumTile({ board, me }) {
-  const { t } = useI18n();
-  const top = [board[1], board[0], board[2]];
-  return (
-    <section className="bx bx-pod">
-      <div className="bx-head">
-        <h2>{t("db.board")}</h2>
-        <Link to="/explore/leaderboard" className="bx-link">{t("db.all")}</Link>
-      </div>
-      {board.length === 0 ? <p className="bx-note">{t("db.board.empty")}</p> : (
-        <>
-          <div className="bx-podium">
-            {top.map((u, i) => u && (
-              <div key={u.user_id} className={`bx-step p${[2, 1, 3][i]}${u.user_id === me ? " me" : ""}`} style={{ "--i": i }}>
-                <span className="bx-av">{(u.full_name || "?")[0]}</span>
-                <b>{(u.full_name || "—").split(" ")[0]}</b>
-                <small>{u.xp} XP</small>
-                <span className="bx-block">{[2, 1, 3][i]}</span>
-              </div>
-            ))}
-          </div>
-          <ol className="bx-rest" start={4}>
-            {board.slice(3).map((u, i) => (
-              <li key={u.user_id} className={u.user_id === me ? "me" : ""}><span>{i + 4}</span><b>{u.full_name || "—"}</b><small>{u.xp} XP</small></li>
-            ))}
-          </ol>
-        </>
+    <div className="pd-kpi" style={{ "--i": i }}>
+      <span className="pd-kpi-l">{label}</span>
+      <b className="pd-kpi-v">{value != null && n == null ? value : n == null ? "—" : v.toFixed(dec)}<em>{suffix}</em></b>
+      {pts && (
+        <svg className="pd-spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+          <path d={`${path} L100,30 L0,30 Z`} className="a" />
+          <path d={path} className="l" />
+        </svg>
       )}
+      {dots && <span className="pd-kpi-dots" aria-hidden="true">{dots.map((on, k) => <i key={k} className={on ? "on" : ""} style={{ "--k": k }} />)}</span>}
+      {bar != null && <span className="pd-kpi-bar"><i style={{ width: `${bar * 100}%` }} /></span>}
+      <small className={good === true ? "up" : good === false ? "down" : ""}>{foot}</small>
+    </div>
+  );
+}
+
+function XpChart({ activity, t, locale }) {
+  const [hov, setHov] = useState(null);
+  const days = lastDays(activity, 30);
+  const max = Math.max(10, ...days.map((x) => x.xp));
+  const top = Math.ceil(max / 10) * 10;
+  const W = 600, H = 180;
+  const px = (k) => (k / (days.length - 1)) * W;
+  const py = (y) => H - (y / top) * (H - 10);
+  // silliq egri chiziq (Catmull-Rom -> Bezier)
+  const P = days.map((x, k) => [px(k), py(x.xp)]);
+  let line = `M${P[0][0]},${P[0][1]}`;
+  for (let k = 0; k < P.length - 1; k++) {
+    const p0 = P[k - 1] || P[k], p1 = P[k], p2 = P[k + 1], p3 = P[k + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, Math.min(H, p1[1] + (p2[1] - p0[1]) / 6)];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, Math.min(H, p2[1] - (p3[1] - p1[1]) / 6)];
+    line += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  const total = days.reduce((s, x) => s + x.xp, 0);
+  const fmt = (d) => (isUz(locale) ? `${d.getDate()}-${UZ_MS[d.getMonth()].toLowerCase()}` : new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" }).format(d));
+  const h = hov != null ? days[hov] : null;
+  return (
+    <section className="pd-card">
+      <div className="pd-card-h">
+        <div><h2>{t("db.activity")}</h2><p>{t("db.chart.sub")}</p></div>
+        <div className="pd-chart-sum"><b>{h ? h.xp : total}</b><small>{h ? fmt(h.d) : t("db.chart.total")}</small></div>
+      </div>
+      <div className="pd-chart" onMouseLeave={() => setHov(null)}>
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="pdA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="rgb(47 91 234)" stopOpacity=".28" /><stop offset="1" stopColor="rgb(47 91 234)" stopOpacity="0" /></linearGradient></defs>
+          {[0.25, 0.5, 0.75, 1].map((g) => <line key={g} x1="0" x2={W} y1={py(top * g)} y2={py(top * g)} className="grid" />)}
+          <path d={`${line} L${W},${H} L0,${H} Z`} fill="url(#pdA)" className="area" />
+          <path d={line} className="ln" pathLength="1" />
+          {h && <><line x1={px(hov)} x2={px(hov)} y1="0" y2={H} className="cur" /><circle cx={px(hov)} cy={py(h.xp)} r="4.5" className="dot" /></>}
+        </svg>
+        <div className="pd-hit">{days.map((_, k) => <span key={k} onMouseEnter={() => setHov(k)} />)}</div>
+        <div className="pd-axis"><span>{fmt(days[0].d)}</span><span>{fmt(days[14].d)}</span><span>{t("db.today")}</span></div>
+        <span className="pd-ymax">{top} XP</span>
+      </div>
+    </section>
+  );
+}
+
+function SkillsPanel({ bands, target, t }) {
+  const vals = SECTIONS.filter((s) => bands[s] != null);
+  const weakest = vals.length > 1 ? vals.reduce((a, b) => (bands[a] <= bands[b] ? a : b)) : null;
+  return (
+    <section className="pd-card">
+      <div className="pd-card-h">
+        <h2>{t("db.skills")}</h2>
+        <Link to="/placement" className="pd-link">{target ? t("db.target", { band: target.toFixed(1) }) : t("pl.setGoal")}</Link>
+      </div>
+      <ul className="pd-skills">
+        {SECTIONS.map((s, i) => {
+          const v = bands[s];
+          return (
+            <li key={s} style={{ "--i": i }}>
+              <span className="pd-sk-n"><i className={`dot k-${s}`} />{t(`sp.${s}`)}{s === weakest && <em>{t("db.tag.weak")}</em>}</span>
+              <b>{v != null ? (Math.round(v * 2) / 2).toFixed(1) : "—"}</b>
+              <span className="pd-sk-bar"><i style={{ width: `${v != null ? (v / 9) * 100 : 0}%` }} />{target && <u style={{ left: `${(target / 9) * 100}%` }} />}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function BoardPanel({ board, me, t }) {
+  const max = Math.max(1, ...board.map((u) => u.xp));
+  return (
+    <section className="pd-card">
+      <div className="pd-card-h"><h2>{t("db.board")}</h2><Link to="/explore/leaderboard" className="pd-link">{t("db.all")}</Link></div>
+      {board.length === 0 ? <p className="pd-note">{t("db.board.empty")}</p> : (
+        <ol className="pd-board">
+          {board.map((u, i) => (
+            <li key={u.user_id} className={u.user_id === me ? "me" : ""} style={{ "--i": i }}>
+              <span className="pd-rank">{i + 1}</span>
+              <span className="pd-av">{(u.full_name || "?")[0]}</span>
+              <span className="pd-bn"><b>{u.full_name || "—"}</b><i><em style={{ width: `${(u.xp / max) * 100}%` }} /></i></span>
+              <span className="pd-xp">{u.xp}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}
+
+function WeekDays({ activity, locale, t }) {
+  const days = lastDays(activity, 7);
+  const max = Math.max(1, ...days.map((x) => x.xp));
+  const wd = (d) => (isUz(locale) ? UZ_WD[d.getDay()] : new Intl.DateTimeFormat(locale, { weekday: "narrow" }).format(d));
+  return (
+    <section className="pd-card">
+      <div className="pd-card-h"><h2>{t("db.last7")}</h2><span className="pd-link">{days.reduce((s, x) => s + x.xp, 0)} XP</span></div>
+      <div className="pd-bars7">
+        {days.map((x, i) => (
+          <span key={i} style={{ "--i": i }} className={i === 6 ? "today" : ""} title={`${x.xp} XP`}>
+            <i><em style={{ height: `${Math.max(x.xp ? 8 : 0, (x.xp / max) * 100)}%` }} /></i>
+            <small>{wd(x.d)}</small>
+          </span>
+        ))}
+      </div>
     </section>
   );
 }
