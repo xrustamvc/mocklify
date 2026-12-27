@@ -3,6 +3,17 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useI18n } from "../lib/i18n";
 import Examiner from "../components/Examiner";
+import { ObIcon } from "../components/ObIcons";
+
+// Suhbat mavzulari: en — Buddy'ga yuboriladigan mavzu (bo'sh = erkin suhbat)
+const TOPICS = [
+  { k: "free", en: "", icon: "spark", c1: "#A78BFA", c2: "#6D28D9" },
+  { k: "travel", en: "travel and holidays", icon: "plane", c1: "#38BDF8", c2: "#0369A1" },
+  { k: "work", en: "work and jobs", icon: "briefcase", c1: "#2DD4BF", c2: "#0F766E" },
+  { k: "daily", en: "daily life and hobbies", icon: "home", c1: "#FB923C", c2: "#C2410C" },
+  { k: "ielts", en: "IELTS Speaking practice questions", icon: "doc", c1: "#60A5FA", c2: "#1D4ED8" },
+  { k: "study", en: "studying and education", icon: "cap", c1: "#F472B6", c2: "#BE185D" },
+];
 
 // AI Talk: Buddy bilan faqat ovozli suhbat. Yozishma yo'q: Buddy gapiradi, siz gapirasiz,
 // xatolarni ham ovoz bilan tuzatadi, oxirida esa ovozli umumiy fikr (feedback) beradi.
@@ -40,6 +51,8 @@ export default function AiTalk() {
   const eng = useRef(null);
   const ctl = useRef({ stop: false, cancel: false, fake: false });
   const history = useRef([]);
+  const [ti, setTi] = useState(0);
+  const topicRef = useRef("");
 
   // Yuz va halqalar animatsiyasi
   useEffect(() => {
@@ -81,6 +94,7 @@ export default function AiTalk() {
   // Boshlash: audio va mikrofon foydalanuvchi bosgan paytda ochilishi shart (iPhone)
   async function start() {
     setErr(null);
+    topicRef.current = TOPICS[ti].en;
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
     const el = new Audio();
     const src = ctx.createMediaElementSource(el);
@@ -133,7 +147,7 @@ export default function AiTalk() {
   // Buddy javob beradi, keyin o'zi tinglashga o'tadi
   async function turn(finish = false) {
     setMode("thinking");
-    const res = await callAi({ action: "chat", messages: history.current, lang, female: true, voice_only: true, finish }, finish ? 45000 : 25000);
+    const res = await callAi({ action: "chat", messages: history.current, lang, female: true, voice_only: true, finish, topic: topicRef.current }, finish ? 45000 : 25000);
     if (ctl.current.cancel) return;
     if (res?.error || !res?.reply) {
       setMode("idle");
@@ -230,7 +244,6 @@ export default function AiTalk() {
 
   return (
     <div className={`vt ${phase} ${mode}`} role="dialog" aria-modal="true" aria-label="AI Talk">
-      <div className="vt-bg" aria-hidden="true"><i /><i /><i /></div>
 
       <header className="vt-top">
         <button className="vt-icon" onClick={close} aria-label={t("at2.close")}>
@@ -241,6 +254,7 @@ export default function AiTalk() {
       </header>
 
       <main className="vt-stage">
+        {phase === "intro" ? <TopicStage t={t} ti={ti} setTi={setTi} onStart={start} canStart={!!SR} /> : (
         <div className="vt-orb" style={{ "--s": scale, "--l": level.toFixed(3) }}>
           <span className="vt-ring r1" /><span className="vt-ring r2" /><span className="vt-ring r3" />
           <span className="vt-wave" aria-hidden="true">
@@ -248,23 +262,10 @@ export default function AiTalk() {
           </span>
           <div className="vt-face"><Examiner state={mode === "idle" ? "idle" : mode} level={level} size={190} /></div>
         </div>
-
-        {phase === "intro" && (
-          <div className="vt-intro">
-            <h1>{t("at2.title")}</h1>
-            <p>{t("at2.sub")}</p>
-            <ul className="vt-feats">
-              <li style={{ "--d": "0.55s" }}><b>🎙️</b>{t("at3.f1")}</li>
-              <li style={{ "--d": "0.65s" }}><b>✍️</b>{t("at3.f2")}</li>
-              <li style={{ "--d": "0.75s" }}><b>📊</b>{t("at3.f3")}</li>
-            </ul>
-            {!SR && <p className="vt-warn">{t("at.noSr")}</p>}
-            <button className="vt-start" onClick={start} disabled={!SR}>
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
-              {t("at2.start")}
-            </button>
-          </div>
         )}
+        {phase !== "intro" && <span className="vt-topic" style={{ "--c1": TOPICS[ti].c1, "--c2": TOPICS[ti].c2 }}><ObIcon name={TOPICS[ti].icon} size={15} />{t(`at4.${TOPICS[ti].k}`)}</span>}
+
+        {phase === "intro" && !SR && <p className="vt-warn">{t("at.noSr")}</p>}
 
         {(phase === "live" || phase === "feedback") && (
           <p className="vt-status" aria-live="polite">
@@ -300,6 +301,59 @@ export default function AiTalk() {
         </footer>
       )}
       {phase === "live" && <p className="vt-hint">{mode === "listening" ? t("at2.hintListen") : mode === "speaking" ? t("at2.hintSpeak") : ""}</p>}
+    </div>
+  );
+}
+
+// Kirish ekrani: mavzu kartalari. Joriy karta yuqori-chapga uchib ketadi, keyingisi pastki-o'ngdan markazga uchib keladi.
+function TopicStage({ t, ti, setTi, onStart, canStart }) {
+  const n = TOPICS.length;
+  const [prev, setPrev] = useState(null);
+  const [run, setRun] = useState(0);
+  const [hold, setHold] = useState(false);
+  const go = (d) => { setPrev(ti); setTi((ti + d + n) % n); setRun((r) => r + 1); };
+  useEffect(() => {
+    if (hold || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setTimeout(() => go(1), 4200);
+    return () => clearTimeout(id);
+  }, [ti, hold]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cur = TOPICS[ti], next = TOPICS[(ti + 1) % n];
+  const Card = ({ x, cls }) => (
+    <span className={`vt-card ${cls}`} style={{ "--c1": x.c1, "--c2": x.c2 }}>
+      <span className="vt-card-ico"><ObIcon name={x.icon} size={44} /></span>
+      <b>{t(`at4.${x.k}`)}</b>
+      <span className="vt-card-lines"><i /><i /><i /></span>
+    </span>
+  );
+  return (
+    <div className="vt-hero" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} style={{ "--c1": cur.c1, "--c2": cur.c2 }}>
+      <div className="vt-left">
+        <span className="vt-kicker">AI Talk</span>
+        <h1>{t("at2.title")}</h1>
+        <p>{t("at2.sub")}</p>
+        <button className="vt-start" onClick={onStart} disabled={!canStart}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+          {t("at2.start")}
+        </button>
+      </div>
+      <div className="vt-center" aria-live="polite">
+        <span key={`glow${run}`} className="vt-glow" aria-hidden="true" />
+        {prev !== null && <Card key={`out${run}`} x={TOPICS[prev]} cls="out" />}
+        <Card key={`in${run}`} x={cur} cls={run ? "in" : "first"} />
+        <span key={`sh${run}`} className="vt-shadow" aria-hidden="true" />
+        <button type="button" key={`nx${run}`} className="vt-next" onClick={() => go(1)} style={{ "--c1": next.c1, "--c2": next.c2 }} aria-label={t("hl.next")}>
+          <ObIcon name={next.icon} size={22} />
+        </button>
+      </div>
+      <div className="vt-right">
+        <small>{t("at4.topic")}</small>
+        <b key={`name${run}`}>{t(`at4.${cur.k}`)}</b>
+        <span className="vt-count"><em>{String(ti + 1).padStart(2, "0")}</em> / {String(n).padStart(2, "0")}</span>
+        <span className="vt-arrows">
+          <button type="button" onClick={() => go(-1)} aria-label={t("hl.prev")}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg></button>
+          <button type="button" onClick={() => go(1)} aria-label={t("hl.next")}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg></button>
+        </span>
+      </div>
     </div>
   );
 }

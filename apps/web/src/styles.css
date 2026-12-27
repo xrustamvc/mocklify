@@ -4375,70 +4375,101 @@ a.de-node-wrap:hover { transform: translateY(-3px) scale(1.04); }
 @media (min-width: 1081px) and (max-height: 560px) { .de-chat { display: none; } .de-card { justify-content: space-between; } }
 @media (min-width: 1081px) { .de-chat { max-height: none; } }
 .de-card > :not(.de-chat):not(.de-card-glow) { flex-shrink: 0; }
-/* ============ AI Talk: aurora fon, shisha shar, tovush ustunchalari ============ */
-.vt { --tone: #A78BFA; --tone2: #7C3AED; color: #FFFFFF !important; background: radial-gradient(120% 90% at 50% 0%, #4C1D95 0%, #2E1065 45%, #0F0A24 100%) !important; }
-.vt.listening { --tone: #4ADE80; --tone2: #16A34A; }
-.vt.thinking { --tone: #FCD34D; --tone2: #D97706; }
-.vt-bg { display: block !important; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.vt-bg i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(80px); opacity: .45; mix-blend-mode: screen; animation: vt-aurora 18s ease-in-out infinite alternate; }
-.vt-bg i:nth-child(1) { left: -20vmax; top: -25vmax; background: #7C3AED; }
-.vt-bg i:nth-child(2) { right: -25vmax; top: 10vh; background: #2563EB; animation-duration: 22s; animation-delay: -6s; }
-.vt-bg i:nth-child(3) { left: 20vw; bottom: -35vmax; background: #DB2777; opacity: .3; animation-duration: 26s; animation-delay: -12s; }
-@keyframes vt-aurora { 50% { transform: translate(8vmax, 6vmax) scale(1.1); } 100% { transform: translate(-6vmax, 10vmax) scale(.92); } }
-.vt-top .vt-icon { background: rgba(255,255,255,.1) !important; border: 1px solid rgba(255,255,255,.18) !important; color: #FFFFFF !important; backdrop-filter: blur(10px); }
-.vt-top .vt-icon:hover { background: rgba(255,255,255,.18) !important; }
-.vt-title { color: rgba(255,255,255,.85) !important; font-weight: 700 !important; letter-spacing: .02em; }
-.vt-time { color: #FFFFFF !important; background: rgba(255,255,255,.1); border-radius: 999px; padding: 6px 12px; min-width: 0 !important; }
+/* ============ AI Talk: oddiy fon (oq/qora), mavzu kartalari uchib almashadi ============ */
+.vt { --tone: #2F5BEA; --tone2: #1E40AF; --vbg: #FFFFFF; --vfg: #17181C; --vmut: #6B7080; --vline: rgba(23,24,28,.1); --vsoft: rgba(23,24,28,.05);
+  --ink: var(--vfg) !important; --slate: var(--vmut) !important; --rule: var(--vline) !important; --wash: var(--vsoft) !important;
+  color: var(--vfg) !important; background: var(--vbg) !important; }
+html[data-theme="dark"] .vt { --vbg: rgb(11 12 15); --vfg: rgb(240 241 243); --vmut: rgb(150 154 168); --vline: rgb(255 255 255 / .12); --vsoft: rgb(255 255 255 / .06); --tone: #6E8EF7; }
+.vt.listening { --tone: #16A34A; --tone2: #15803D; }
+.vt.thinking { --tone: #D97706; --tone2: #B45309; }
+.vt-bg { display: none !important; }
+.vt-top .vt-icon { background: var(--vsoft) !important; border: 1px solid var(--vline) !important; color: var(--vfg) !important; }
+.vt-top .vt-icon:hover { background: var(--vline) !important; }
+.vt-title { color: var(--vmut) !important; font-weight: 700 !important; }
+.vt-time { color: var(--vfg) !important; background: var(--vsoft); border-radius: 999px; padding: 6px 12px; min-width: 0 !important; font-variant-numeric: tabular-nums; }
 .vt-time:empty { background: none; }
 
-/* shar */
-.vt-orb { width: 330px !important; height: 330px !important; animation: vt-orb-in 1s cubic-bezier(.34,1.4,.64,1) both; }
-@keyframes vt-orb-in { from { opacity: 0; transform: scale(.6); filter: blur(12px); } }
-.vt-ring { border: 1.5px solid color-mix(in srgb, var(--tone) 55%, transparent) !important; box-shadow: 0 0 30px -8px var(--tone); }
-.vt-ring.r1 { inset: 58px !important; } .vt-ring.r2 { inset: 34px !important; } .vt-ring.r3 { inset: 10px !important; opacity: .5; }
-.vt-ring { animation: vt-burst 1.2s cubic-bezier(.22,1,.36,1) both; }
-.vt-ring.r2 { animation-delay: .1s; } .vt-ring.r3 { animation-delay: .2s; }
-@keyframes vt-burst { from { opacity: 0; transform: scale(.4); } }
-.vt.thinking .vt-ring.r2 { animation: vt-spin 1.6s linear infinite !important; border-style: dashed !important; }
-.vt-face { width: 200px !important; height: 200px !important; isolation: isolate;
-  background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.95), rgba(237,233,254,.9) 45%, rgba(196,181,253,.85) 100%) !important;
-  box-shadow: inset 0 -12px 30px rgba(124,58,237,.25), inset 0 2px 0 rgba(255,255,255,.9), 0 24px 60px -16px color-mix(in srgb, var(--tone2) 80%, transparent); transition: box-shadow .4s; }
-.vt-face::after { content: ""; position: absolute; left: 18%; right: 18%; top: 6%; height: 30%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.7), transparent); pointer-events: none; z-index: 1; }
-/* tovush ustunchalari */
-.vt-wave { position: absolute; inset: 0; pointer-events: none; }
-.vt-wave i { position: absolute; left: 50%; top: 50%; width: 4px; height: 26px; margin: -13px 0 0 -2px; border-radius: 4px; background: linear-gradient(180deg, var(--tone), color-mix(in srgb, var(--tone) 20%, transparent));
-  transform: rotate(calc(var(--i) * 7.5deg)) translateY(-152px) scaleY(calc(.25 + var(--l, 0) * var(--k) * 1.6)); transform-origin: 50% 50%;
-  transition: transform .09s linear, background .4s; opacity: .9; animation: vt-bar-in .5s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(.35s + var(--i) * 12ms); }
-@keyframes vt-bar-in { from { opacity: 0; } }
-.vt.idle .vt-wave i, .vt.intro .vt-wave i { animation: vt-bar-in .5s both calc(.35s + var(--i) * 12ms), vt-breathe 2.4s ease-in-out infinite calc(var(--i) * 50ms); }
-@keyframes vt-breathe { 50% { opacity: .35; } }
+/* Kirish: chap matn, markazda karta, o'ngda mavzu nomi */
+.vt-hero { position: relative; width: min(1180px, 100%); flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr minmax(300px, 420px) 1fr; align-items: center; gap: 32px; padding: 0 32px; }
+.vt-left { text-align: left; }
+.vt-left h1 { margin: 6px 0 12px; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; color: var(--vfg); }
+.vt-left p { margin: 0 0 26px; max-width: 34ch; color: var(--vmut); font-size: 15px; line-height: 1.55; }
+.vt-kicker { font-size: 13px; font-weight: 700; color: var(--vmut); }
+.vt-hero .vt-start { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--vfg) !important; color: var(--vbg) !important; font-weight: 800 !important; font-size: 15px; box-shadow: none !important; transition: transform .2s; }
+.vt-hero .vt-start:hover:not(:disabled) { transform: translateY(-2px); }
+.vt-hero .vt-start:disabled { opacity: .4; cursor: not-allowed; }
 
-/* matnlar va tugmalar */
-.vt-intro h1 { color: #FFFFFF !important; font-size: 32px !important; font-weight: 800 !important; animation: spx-txt .7s cubic-bezier(.77,0,.18,1) .3s both; }
-.vt-intro p { color: rgba(255,255,255,.8) !important; animation: spx-txt .7s cubic-bezier(.77,0,.18,1) .4s both; }
-.vt-feats { list-style: none; margin: 0 0 26px; padding: 0; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-.vt-feats li { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16);
-  font-size: 13.5px; font-weight: 600; backdrop-filter: blur(8px); animation: vt-chip .6s cubic-bezier(.34,1.56,.64,1) var(--d) both; }
-.vt-feats b { font-size: 15px; }
-@keyframes vt-chip { from { opacity: 0; transform: translateY(14px) scale(.9); } }
-.vt-start { background: linear-gradient(135deg, #FFFFFF, #EDE9FE) !important; color: #4C1D95 !important; font-weight: 800 !important; box-shadow: 0 16px 34px -14px rgba(167,139,250,.9) !important;
-  animation: vt-chip .6s cubic-bezier(.34,1.56,.64,1) .85s both; transition: transform .2s var(--ease); }
-.vt-start:hover:not(:disabled) { transform: translateY(-2px); filter: none !important; }
-.vt-ghost, .vt-end { color: #FFFFFF !important; border-color: rgba(255,255,255,.25) !important; background: rgba(255,255,255,.08) !important; }
-.vt-end:hover:not(:disabled) { background: rgba(255,255,255,.16) !important; }
-.vt-status { color: #FFFFFF; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); font-size: 17px !important; }
-.vt-mic { width: 84px !important; height: 84px !important; color: #FFFFFF !important; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tone) 70%, white), var(--tone2)) !important;
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--tone) 18%, transparent), 0 18px 36px -12px var(--tone2) !important; }
+.vt-center { position: relative; aspect-ratio: 1; width: 100%; }
+.vt-glow { position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c1) 30%, transparent), transparent); filter: blur(30px); animation: vt-glow .9s ease both; }
+@keyframes vt-glow { from { opacity: 0; transform: scale(.6); } }
+.vt-card { position: absolute; left: 17%; top: 12%; width: 66%; aspect-ratio: 4 / 5; border-radius: 30px; padding: 26px; display: flex; flex-direction: column; color: #FFFFFF; text-align: left;
+  background: linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--c2) 80%, transparent), inset 0 1px 0 rgba(255,255,255,.35); }
+.vt-card-ico { width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center; background: rgba(255,255,255,.18); }
+.vt-card b { margin-top: auto; font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+.vt-card-lines { display: grid; gap: 7px; margin-top: 14px; }
+.vt-card-lines i { height: 6px; border-radius: 6px; background: rgba(255,255,255,.3); }
+.vt-card-lines i:nth-child(2) { width: 78%; } .vt-card-lines i:nth-child(3) { width: 52%; }
+/* videodagidek: eski karta yuqori-chapga kichrayib, xiralashib ketadi */
+.vt-card.out { animation: vt-out .8s cubic-bezier(.6,0,.4,1) both; z-index: 1; }
+@keyframes vt-out { to { opacity: 0; transform: translate(-48%, -52%) scale(.42) rotate(-8deg); filter: blur(6px); } }
+/* yangisi pastki-o'ngdagi kichik joydan markazga uchib keladi */
+.vt-card.in { animation: vt-in 1s cubic-bezier(.22,1,.36,1) .12s both; z-index: 2; }
+@keyframes vt-in { from { opacity: .2; transform: translate(62%, 66%) scale(.22) rotate(10deg); filter: blur(4px); } 70% { filter: blur(0); } }
+.vt-card.first { animation: vt-first .8s cubic-bezier(.22,1,.36,1) both; z-index: 2; }
+@keyframes vt-first { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+.vt-shadow { position: absolute; left: 26%; right: 26%; bottom: 2%; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.28), transparent); animation: vt-sh 1s cubic-bezier(.22,1,.36,1) .12s both; }
+html[data-theme="dark"] .vt-shadow { background: radial-gradient(closest-side, rgb(0 0 0 / .7), transparent); }
+@keyframes vt-sh { from { opacity: 0; transform: scaleX(.3); } }
+.vt-next { position: absolute; right: -4%; bottom: 4%; width: 58px; height: 58px; border-radius: 18px; border: 0; cursor: pointer; display: grid; place-items: center; color: #FFFFFF;
+  background: linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 12px 24px -12px var(--c2); animation: vt-nx .7s cubic-bezier(.22,1,.36,1) .55s both; transition: transform .2s; z-index: 3; }
+.vt-next:hover { transform: scale(1.08); }
+@keyframes vt-nx { from { opacity: 0; transform: scale(.4); } }
+
+.vt-right { justify-self: end; text-align: right; display: grid; justify-items: end; gap: 6px; }
+.vt-right small { font-size: 13px; font-weight: 700; color: var(--vmut); }
+.vt-right > b { font-size: 26px; font-weight: 800; color: var(--vfg); animation: vt-name .6s cubic-bezier(.22,1,.36,1) .3s both; }
+@keyframes vt-name { from { opacity: 0; transform: translateY(10px); } }
+.vt-count { font-size: 14px; color: var(--vmut); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.vt-count em { font-style: normal; color: var(--vfg); font-weight: 800; }
+.vt-arrows { display: flex; gap: 8px; margin-top: 10px; }
+.vt-arrows button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--vline); background: var(--vbg); color: var(--vfg); cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.vt-arrows button:hover { background: var(--vsoft); }
+.vt-warn { color: var(--vmut) !important; text-align: center; }
+
+/* Suhbat: oddiy shar, ovozga qarab ustunchalar */
+.vt-topic { display: inline-flex; align-items: center; gap: 7px; margin-top: 4px; padding: 6px 12px 6px 8px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--vfg); background: var(--vsoft); border: 1px solid var(--vline); }
+.vt-topic svg { color: var(--c2); }
+.vt-orb { width: 320px !important; height: 320px !important; animation: vt-orb-in .9s cubic-bezier(.22,1,.36,1) both; }
+@keyframes vt-orb-in { from { opacity: 0; transform: translate(40%, 40%) scale(.3); } }
+.vt-ring { border: 1.5px solid color-mix(in srgb, var(--tone) 40%, transparent) !important; box-shadow: none !important; }
+.vt-ring.r1 { inset: 58px !important; } .vt-ring.r2 { inset: 34px !important; } .vt-ring.r3 { inset: 10px !important; opacity: .45; }
+.vt.thinking .vt-ring.r2 { animation: vt-spin 1.6s linear infinite !important; border-style: dashed !important; }
+.vt-face { width: 196px !important; height: 196px !important; background: var(--vsoft) !important; border: 1px solid var(--vline); }
+.vt-wave { position: absolute; inset: 0; pointer-events: none; }
+.vt-wave i { position: absolute; left: 50%; top: 50%; width: 4px; height: 24px; margin: -12px 0 0 -2px; border-radius: 4px; background: var(--tone); opacity: .85;
+  transform: rotate(calc(var(--i) * 7.5deg)) translateY(-148px) scaleY(calc(.25 + var(--l) * var(--k) * 1.6)); transform-origin: 50% 50%; transition: transform .08s linear, background .3s; }
+.vt.idle .vt-wave i { opacity: .25; }
+.vt-status { color: var(--vfg) !important; padding: 9px 16px; border-radius: 999px; background: var(--vsoft); border: 1px solid var(--vline); font-size: 16px !important; }
+.vt-mic { width: 80px !important; height: 80px !important; color: #FFFFFF !important; background: var(--tone) !important; box-shadow: 0 14px 30px -14px var(--tone) !important; }
 .vt-mic.listening { animation: vt-mic-pulse 1.4s ease-out infinite; }
-@keyframes vt-mic-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 55%, transparent), 0 18px 36px -12px var(--tone2); } 100% { box-shadow: 0 0 0 22px transparent, 0 18px 36px -12px var(--tone2); } }
-.vt-hint { color: rgba(255,255,255,.7) !important; }
-.vt-err { background: rgba(254,226,226,.95) !important; }
-@media (max-width: 640px) {
+@keyframes vt-mic-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 45%, transparent); } 100% { box-shadow: 0 0 0 20px transparent; } }
+.vt-ghost, .vt-end { color: var(--vfg) !important; border: 1px solid var(--vline) !important; background: var(--vsoft) !important; }
+.vt-end:hover:not(:disabled) { background: var(--vline) !important; }
+.vt-start { background: var(--vfg) !important; color: var(--vbg) !important; box-shadow: none !important; }
+.vt-hint { color: var(--vmut) !important; }
+
+@media (max-width: 900px) {
+  .vt-hero { grid-template-columns: 1fr; gap: 14px; padding: 0 18px; text-align: center; align-content: center; }
+  .vt-left { order: 3; text-align: center; } .vt-card b { font-size: 22px; } .vt-card { padding: 20px; } .vt-left p { margin: 0 auto 18px; } .vt-left h1 { font-size: 28px; }
+  .vt-center { order: 1; width: min(300px, 74vw); justify-self: center; }
+  .vt-right { order: 2; justify-self: center; justify-items: center; text-align: center; grid-template-columns: auto auto; align-items: center; column-gap: 14px; }
+  .vt-right small, .vt-right .vt-count { display: none; }
+  .vt-right > b { font-size: 20px; } .vt-arrows { margin: 0; }
   .vt-orb { width: 270px !important; height: 270px !important; }
-  .vt-face { width: 168px !important; height: 168px !important; }
-  .vt-wave i { transform: rotate(calc(var(--i) * 7.5deg)) translateY(-124px) scaleY(calc(.25 + var(--l, 0) * var(--k) * 1.6)); height: 20px; margin-top: -10px; }
-  .vt-intro h1 { font-size: 26px !important; }
+  .vt-wave i { transform: rotate(calc(var(--i) * 7.5deg)) translateY(-124px) scaleY(calc(.25 + var(--l) * var(--k) * 1.6)); }
+  .vt-face { width: 164px !important; height: 164px !important; }
 }
-@media (prefers-reduced-motion: reduce) { .vt-bg i, .vt-orb, .vt-ring, .vt-wave i, .vt-feats li, .vt-start, .vt-mic.listening, .vt-intro h1, .vt-intro p { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .vt-card, .vt-glow, .vt-shadow, .vt-next, .vt-right > b, .vt-orb, .vt-mic.listening { animation: none !important; } .vt-card.out { display: none; } }
 .vt { z-index: 120 !important; }
 .shell .body { z-index: auto !important; }
