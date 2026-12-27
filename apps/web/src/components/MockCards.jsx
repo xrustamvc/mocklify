@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Icons } from "./Icons";
 
@@ -8,10 +9,51 @@ export const toneAt = (i) => TONES[i % TONES.length];
 const Check = () => (<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg>);
 const Clock = () => (<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>);
 
+// Banner bezagi: rang almashganda supuriladigan qatlam, katta xira yozuv va suzuvchi shisha varaqlar
+export function HeroDecor({ tone, mark }) {
+  return (
+    <>
+      <span key={`w-${tone}`} className="spx-wipe" aria-hidden="true" />
+      <span key={`m-${mark}`} className="spx-mark" aria-hidden="true">{mark}</span>
+      <span className="spx-art" aria-hidden="true">
+        <svg viewBox="0 0 170 150">
+          <g className="a3"><rect x="70" y="8" width="88" height="112" rx="14" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.35)" transform="rotate(12 114 64)" /></g>
+          <g className="a2"><rect x="44" y="16" width="88" height="112" rx="14" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.45)" transform="rotate(4 88 72)" /></g>
+          <g className="a1">
+            <rect x="16" y="26" width="92" height="116" rx="14" fill="rgba(255,255,255,.28)" stroke="rgba(255,255,255,.6)" transform="rotate(-6 62 84)" />
+            <g transform="rotate(-6 62 84)">
+              {[52, 76, 100].map((y, i) => (
+                <g key={y}>
+                  <circle cx="36" cy={y + 4} r="7" fill={i < 2 ? "#fff" : "none"} stroke="#fff" strokeWidth="1.6" />
+                  <rect x="50" y={y} width={i === 1 ? 32 : 44} height="7" rx="3.5" fill={i < 2 ? "rgba(255,255,255,.95)" : "rgba(255,255,255,.55)"} />
+                </g>
+              ))}
+            </g>
+          </g>
+        </svg>
+      </span>
+    </>
+  );
+}
+
+// Son 0 dan sanab chiqadi (bannerdagi natijalar uchun)
+export function useCountUp(to, ms = 900) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setV(to); return; }
+    let raf, t0;
+    const step = (ts) => { t0 ??= ts; const k = Math.min(1, (ts - t0) / ms); setV(to * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to, ms]);
+  return v;
+}
+
 // Sahifa tepasidagi banner; steps — mock bosqichlari (masalan Listening 45 daq → Reading 60 daq)
-export function MockHero({ tone = "all", ws, wsTo = "/profile#ws", title, sub, steps, right }) {
+export function MockHero({ tone = "all", ws, wsTo = "/profile#ws", title, sub, steps, right, mark = "MOCK" }) {
   return (
     <header className={`spx-hero mkh t-${tone}`}>
+      <HeroDecor tone={tone} mark={mark} />
       <div className="spx-hero-txt">
         {ws && <Link to={wsTo} className="spx-ws">{ws}</Link>}
         <h1>{title}</h1>

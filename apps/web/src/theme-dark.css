@@ -1769,6 +1769,7 @@ html[data-theme="dark"] .soon-btn { background: #17191F; color: #E3E5EA; }
 html[data-theme="dark"] .mkc-review { color: #FFFFFF; }
 html[data-theme="dark"] .mkc-review:hover { color: #FFFFFF; }
 html[data-theme="dark"] :root[data-theme="dark"] .mkc-review { color: #FFFFFF; }
+html[data-theme="dark"] .spx-wipe { background: linear-gradient(135deg, var(--s1), var(--s2)); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

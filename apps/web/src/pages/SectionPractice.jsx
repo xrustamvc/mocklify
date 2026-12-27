@@ -11,6 +11,7 @@ import { CefrPaper, CefrSpeaking, CefrWriting } from "./CefrTest";
 import { useWorkspace } from "../lib/workspace";
 import SatTest from "./SatTest";
 import { Icons } from "../components/Icons";
+import { HeroDecor, useCountUp } from "../components/MockCards";
 
 const SEC_ICON = { all: "practice", listening: "headphones", reading: "reading", writing: "pen", speaking: "speaking", rw: "reading", math: "calc" };
 
@@ -89,21 +90,25 @@ export default function SectionPractice() {
   }
 
   const pct = tests?.length ? solved / tests.length : 0;
+  const shownSolved = Math.round(useCountUp(solved));
+  const [ringPct, setRingPct] = useState(0);
+  useEffect(() => { const id = requestAnimationFrame(() => setRingPct(pct)); return () => cancelAnimationFrame(id); }, [pct]);
   const tone = tab === "all" ? "all" : tab;
   const scoreOf = (x) => (sat ? `${Math.round(x.best_score)}` : cefr ? `${Math.round(x.best_score)}` : Number(x.best_score).toFixed(1));
 
   return (
     <div className="practice spx">
       <header className={`spx-hero t-${tone}`}>
-        <div className="spx-hero-txt">
+        <HeroDecor tone={tone} mark={tab === "all" ? (sat ? "SAT" : cefr ? "CEFR" : "IELTS") : t(`sp.${tab}`)} />
+        <div className="spx-hero-txt" key={`txt-${tone}`}>
           <Link to="/profile#ws" className="spx-ws">{sat ? "Digital SAT" : cefr ? "CEFR (Multilevel)" : "IELTS"} · {t("cf.change")}</Link>
           <h1>{sat ? "SAT Section Practice" : cefr ? "CEFR Section Practice" : t("sp.title")}</h1>
           <p>{sat ? t("sat.sub") : cefr ? t("cf.sub") : t("sp.sub")}</p>
           <button type="button" className="spx-random" onClick={randomTest}><ShuffleIcon />{t("sp.random")}</button>
         </div>
         <div className="spx-ring" aria-label={`${solved}/${tests?.length ?? 0} ${t("sp.solved")}`}>
-          <BigRing value={pct} />
-          <span><b>{solved}</b><small>/{tests?.length ?? 0}</small><em>{t("sp.solved")}</em></span>
+          <BigRing value={ringPct} />
+          <span><b>{shownSolved}</b><small>/{tests?.length ?? 0}</small><em>{t("sp.solved")}</em></span>
         </div>
       </header>
 
