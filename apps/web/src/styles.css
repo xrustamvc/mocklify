@@ -5929,3 +5929,9 @@ html[data-theme="dark"] .st-cells i { background: rgb(40 42 48); }
 .st-pd-stage .pa-name { max-width: none; } .st-pd-stage .pa-name .nc { overflow: visible; }
 @media (max-width: 760px) { .st-grid.g-streak > .pt:nth-child(5), .st-grid.g-xp > .pt:nth-child(5), .st-grid.g-frame > .pt:nth-child(5), .st-grid.g-name > .pt:nth-child(5), .st-grid.g-title > .pt:nth-child(5), .st-grid.g-badge > .pt:nth-child(5) { display: none; }
   .st-grid.g-bundle > .pt:nth-child(3), .st-grid.g-banner > .pt:nth-child(3) { grid-column: 1 / -1; } .st-ticker { display: none; } }
+/* kichik rasmlar: mahsulot har doim aniq markazda */
+.st-thumbs button > span { position: absolute; left: 50%; top: 50%; width: max-content; transform: translate(-50%, -50%) scale(var(--ts, .42)); transform-origin: center; }
+.st-thumbs button .pa-card { width: 150px; } .st-thumbs button .pa-chest { width: 120px; height: auto; } .st-thumbs button .pa-token { width: 130px; height: 130px; }
+.st-thumbs button .pa-frame { padding: 0; } .st-thumbs button .pa-frame .avf { --ts: 1; }
+.st-thumbs button:has(.pa-frame) > span { --ts: .62; } .st-thumbs button:has(.pa-chest) > span { --ts: .48; } .st-thumbs button:has(.pa-bundle) > span { --ts: .3; }
+@media (max-width: 760px) { .st-thumbs button > span { --ts: .32; } .st-thumbs button:has(.pa-frame) > span { --ts: .48; } .st-thumbs button:has(.pa-bundle) > span { --ts: .23; } }
