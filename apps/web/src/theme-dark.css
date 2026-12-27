@@ -2517,44 +2517,6 @@ html[data-theme="dark"] .st-stat i::before { background: var(--ink); }
 html[data-theme="dark"] .st-ticker span { color: transparent; }
 html[data-theme="dark"] .st-cells i { background: var(--ink); }
 html[data-theme="dark"] html[data-theme="dark"] .st-cells i { background: rgb(40 42 48); }
-html[data-theme="dark"] .ig { --ink: rgb(15 17 21); --line: rgb(219 219 219); color: var(--ink); }
-html[data-theme="dark"] html[data-theme="dark"] .ig.ig { --ink: rgb(245 245 245); --line: rgb(38 38 38); }
-html[data-theme="dark"] .ig-ring:not(.framed) { background: conic-gradient(from 210deg, rgb(77 124 255), rgb(155 107 255), rgb(255 138 61), rgb(43 201 122), rgb(77 124 255)); }
-html[data-theme="dark"] .ig-ring:not(.framed)::before { background: var(--bgc, rgb(248 250 252)); }
-html[data-theme="dark"] html[data-theme="dark"] .ig-ring:not(.framed)::before { background: rgb(0 0 0); }
-html[data-theme="dark"] .ig-head.cov .ig-ring { background-color: rgb(255 255 255); }
-html[data-theme="dark"] .ig-btn { background: var(--btn); color: var(--ink); }
-html[data-theme="dark"] .ig-btn:hover { background: var(--btnh); }
-html[data-theme="dark"] .ig-btn.primary { background: rgb(0 149 246); color: rgb(255 255 255); }
-html[data-theme="dark"] .ig-btn.primary:hover { background: rgb(24 119 242); }
-html[data-theme="dark"] .ig-stats button { background: none; }
-html[data-theme="dark"] .ig-stats button:hover span { color: var(--ink); }
-html[data-theme="dark"] .ig-stats span { color: var(--ink); }
-html[data-theme="dark"] .ig-meta { color: var(--mut); }
-html[data-theme="dark"] .ig-hl-i { color: var(--ink); }
-html[data-theme="dark"] .ig-hl-c { background: var(--btn); box-shadow: 0 0 0 1px var(--line), 0 0 0 4px var(--bgc, rgb(248 250 252)), 0 0 0 5px var(--line); }
-html[data-theme="dark"] html[data-theme="dark"] .ig-hl-c { box-shadow: 0 0 0 1px var(--line), 0 0 0 4px rgb(0 0 0), 0 0 0 5px var(--line); }
-html[data-theme="dark"] .ig-hl-c.k-streak { color: rgb(234 88 12); }
-html[data-theme="dark"] .ig-hl-c.k-xp { color: rgb(202 138 4); }
-html[data-theme="dark"] .ig-hl-c.k-les { color: rgb(47 91 234); }
-html[data-theme="dark"] .ig-hl-c.k-streak b, html[data-theme="dark"] .ig-hl-c.k-xp b, html[data-theme="dark"] .ig-hl-c.k-les b { color: var(--ink); }
-html[data-theme="dark"] .ig-hl-c.band { background: linear-gradient(140deg, var(--s1), var(--s2)); color: rgb(255 255 255); }
-html[data-theme="dark"] .ig-tabs { border-top: 1px solid var(--line); }
-html[data-theme="dark"] .ig-tabs button { border-top: 1px solid transparent; background: none; color: var(--mut); }
-html[data-theme="dark"] .ig-tabs button.on { color: var(--ink); border-top-color: var(--ink); }
-html[data-theme="dark"] .ig-post { color: rgb(255 255 255); background: linear-gradient(140deg, var(--s1, rgb(77 124 255)), var(--s2, rgb(33 67 194))); }
-html[data-theme="dark"] .ig-post::after { background: rgb(255 255 255 / .1); }
-html[data-theme="dark"] .ig-post-hov { background: rgb(0 0 0 / .35); }
-html[data-theme="dark"] .ig-ach { background: var(--btn); }
-html[data-theme="dark"] .ig-ach small { color: var(--mut); }
-html[data-theme="dark"] .ig-ach:not(.ok) b { color: var(--mut); }
-html[data-theme="dark"] .ig-ach-bar::before { background: var(--line); }
-html[data-theme="dark"] .ig-ach-bar i { background: var(--ink); }
-html[data-theme="dark"] .ig-ach-bar em { color: var(--mut); }
-html[data-theme="dark"] .ig-empty-ico { border: 2px solid var(--ink); }
-html[data-theme="dark"] .ig-link { color: rgb(0 149 246); }
-@media (max-width: 760px) { html[data-theme="dark"] .ig-stats.mob { border-top: 1px solid var(--line); } }
-@media (max-width: 760px) { html[data-theme="dark"] .ig-stats.mob span { color: var(--mut); } }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

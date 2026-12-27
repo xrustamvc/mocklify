@@ -119,7 +119,7 @@ export const SHELL = {
     "pf2.notFound": "Profil topilmadi", "pf2.notFoundText": "@{u} nomli foydalanuvchi yo'q.", "pf2.home": "Bosh sahifaga",
     "pf2.changePhoto": "Rasmni almashtirish", "pf2.removePhoto": "Rasmni o'chirish", "pf2.edit": "Profilni tahrirlash", "pf2.league": "Liga",
     "pf2.follow": "Obuna bo'lish", "pf2.following": "Obuna bo'lingan", "pf2.followBack": "Javoban obuna", "pf2.tests": "test",
-    "pf2.followers": "obunachi", "pf2.followingN": "obunalar", "pf2.joined": "{d}dan beri", "pf2.followsYou": "Sizga obuna",
+    "pf2.followers": "obunachi", "pf2.followingN": "obunalar", "pf2.joined": "{d} dan beri", "pf2.followsYou": "Sizga obuna",
     "pf2.streak": "Streak", "pf2.lessons": "Darslar", "pf2.results": "Natijalar", "pf2.badges": "Yutuqlar",
     "pf2.noResultsMe": "Test natijalaringiz shu yerda chiqadi", "pf2.noResults": "Hali natijalar yo'q", "pf2.startTest": "Test ishlash",
     "pf2.cancel": "Bekor qilish", "pf2.done": "Tayyor", "pf2.name": "Ism", "pf2.username": "Username", "pf2.bio": "Bio",

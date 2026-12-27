@@ -1,6 +1,5 @@
 // Do'kon matnlari
 const EN = {
-  "ig.style": "Style",
   "sh.f4.h": "Nobody knows what is inside", "sh.f5.h": "Diamond frame, the rarest look", "sh.st.items": "items", "sh.st.cats": "categories", "sh.st.deal": "today's deal",
   "sh.i.premium_month": "Premium · 1 month",
   "sh.i.premium_week": "Premium · 1 week",
@@ -178,7 +177,6 @@ const EN = {
   "sh.preview": "Preview", "sh.premium": "Premium",
 };
 const UZ = {
-  "ig.style": "Bezaklar",
   "sh.f4.h": "Ichida nima borligini hech kim bilmaydi", "sh.f5.h": "Olmos ramka: eng nodir bezak", "sh.st.items": "mahsulot", "sh.st.cats": "toifa", "sh.st.deal": "bugungi chegirma",
   "sh.i.premium_month": "Premium · 1 oy",
   "sh.i.premium_week": "Premium · 1 hafta",
