@@ -97,16 +97,7 @@ export default function Layout() {
 
   return (
     <div className={`shell${wide ? " wide" : ""}${folded ? " folded" : ""}`}>
-      <span className="shell-bg" aria-hidden="true"><i /><i /><i /></span>
-      <svg className="mk-defs" aria-hidden="true" focusable="false">
-        <filter id="app-liquid" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.01 0.025" numOctaves="2" seed="4" result="n" />
-          <feGaussianBlur in="n" stdDeviation="2" result="nb" />
-          <feDisplacementMap in="SourceGraphic" in2="nb" scale="18" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-      <aside className="side" aria-label="Main" onPointerMove={sheen}>
-        <span className="glass-fx" aria-hidden="true" />
+      <aside className="side" aria-label="Main">
         <div className="side-top">
           <Link to="/dashboard" className="side-brand" aria-label="Mocklify">
             <img src="/logo.svg" alt="" width="28" height="28" /><span>Mocklify</span>

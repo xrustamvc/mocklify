@@ -3963,7 +3963,6 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 :hover > .glass-fx::before { opacity: 1; }
 :root[data-theme="dark"] .glass-fx::before { background: radial-gradient(240px 140px at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.08), transparent 65%); }
 :root[data-theme="dark"] .glass-fx::after { opacity: .12; }
-@supports (backdrop-filter: url(#a)) { .side, .hdr-in { backdrop-filter: url(#app-liquid) blur(20px) saturate(180%); } }
 
 /* chap panel: chetdan ajralib suzib turadi */
 .shell { --gap: 12px; }
@@ -4009,3 +4008,35 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 }
 @media (prefers-reduced-motion: reduce) { .shell-bg i { animation: none; } .hdr, .hdr.hide { transition: none; } .hdr-in { transform: none; } }
 @media (max-width: 1020px) { .db-grid { grid-template-columns: minmax(0, 1fr) !important; } }
+/* ============ Silliq ishlash: oddiy fon, shisha faqat panellarda, og'ir filtrlar yo'q ============ */
+.shell { background: #FFFFFF; }
+:root[data-theme="dark"] .shell { background: #0B0C0F; }
+.shell-bg { display: none; }
+/* kartalar: shisha emas, oddiy va tez */
+.shell .card, .shell .mockcard, .hl-btn {
+  background: #FFFFFF !important; border: 1px solid #E8ECF2 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04) !important; }
+:root[data-theme="dark"] .shell .card, :root[data-theme="dark"] .shell .mockcard, :root[data-theme="dark"] .hl-btn {
+  background: #15171C !important; border-color: #23262E !important; box-shadow: none !important; }
+/* panellar va oynalar: yengil shisha (suyuqlik filtrisiz) */
+.side, .hdr-in, .more-pop, .pm-pop, .sk-pop, .shell .us-pop, .bnav, .sheet {
+  background: rgba(255,255,255,.78) !important; border: 1px solid rgba(15,23,42,.07) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important; backdrop-filter: blur(14px) saturate(160%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 30px -18px rgba(15,23,42,.25) !important; }
+.side { background: #F7F8FA !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+:root[data-theme="dark"] .side, :root[data-theme="dark"] .hdr-in, :root[data-theme="dark"] .more-pop, :root[data-theme="dark"] .pm-pop, :root[data-theme="dark"] .sk-pop,
+:root[data-theme="dark"] .shell .us-pop, :root[data-theme="dark"] .bnav, :root[data-theme="dark"] .sheet {
+  background: rgba(22,24,30,.78) !important; border-color: rgba(255,255,255,.08) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 10px 30px -18px rgba(0,0,0,.7) !important; }
+:root[data-theme="dark"] .side { background: #111317 !important; box-shadow: none !important; }
+/* qidiruv va ko'rsatkichlar: shaffof emas, oddiy pill (ikki marta xiralashtirmaslik uchun) */
+.shell .us-field, .hdr-stats { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(241,245,249,.9) !important; border: 1px solid transparent !important; box-shadow: none !important; }
+.shell .us-field:focus-within { background: #FFFFFF !important; border-color: rgba(47,91,234,.5) !important; box-shadow: 0 0 0 3px rgba(47,91,234,.12) !important; }
+:root[data-theme="dark"] .shell .us-field, :root[data-theme="dark"] .hdr-stats { background: rgba(255,255,255,.06) !important; }
+.side .glass-fx { display: none; }
+.hdr-in { will-change: transform; contain: layout paint; }
+.hdr { will-change: transform; }
+.side-link:hover { background: rgba(15,23,42,.05); }
+:root[data-theme="dark"] .side-link:hover { background: rgba(255,255,255,.05); }
+.plan-item:hover, .pm-opt:hover, .more-item:hover, .us-item:hover, .us-item.on { background: #F5F7FA !important; }
+/* kartalar kirish animatsiyasi qisqaroq (sahifa ochilganda qotmasin) */
+.db-main > *, .db-rail > * { animation-duration: .35s !important; }

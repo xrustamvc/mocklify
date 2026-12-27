@@ -46,14 +46,6 @@ function recommendSat(tests, today) {
 }
 
 
-// Sana: o'zbek tilida brauzerlarda ko'pincha ma'lumot yo'q, shuning uchun o'zimiz yozamiz
-const UZ_DAYS = ["yakshanba", "dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba"];
-const UZ_MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
-const today = (lang, locale) => {
-  const d = new Date();
-  if (lang === "uz") return `${UZ_DAYS[d.getDay()]}, ${d.getDate()}-${UZ_MONTHS[d.getMonth()]}`;
-  return new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(d);
-};
 
 export default function Dashboard() {
   return useWorkspace() === "msmath" ? <MsDashboard /> : <MainDashboard />;
@@ -98,23 +90,11 @@ function MainDashboard() {
   if (error) return <div className="alert error">{error}</div>;
   if (!sum || !rec || lesson === undefined) return <div className="loader" />;
 
-  const h = new Date().getHours();
-  const hello = t(h < 12 ? "db.morning" : h < 18 ? "db.afternoon" : "db.evening", { name: profile.first_name || (profile.full_name || "").split(" ")[0] || "" });
   const planDone = (sum.daily_done_today ? 1 : 0) + rec.picks.filter((x) => x.done).length;
   const planTotal = Math.max(1, 1 + rec.picks.length);
-  const date = today(lang, locale);
 
   return (
     <div className="db">
-      <div className="db-hero">
-        <div>
-          <p className="db-date">{date}</p>
-          <h1>{hello}</h1>
-          <p className="db-sub">
-            {sum.current_streak > 0 ? t("db.streakOn", { n: sum.current_streak }) : t("db.streakOff")}
-          </p>
-        </div>
-      </div>
 
       <Highlights day={Math.max(1, sum.current_streak)} />
 
@@ -363,9 +343,6 @@ function MsDashboard() {
   if (error) return <div className="alert error">{error}</div>;
   if (!sum || !index || !prog) return <div className="loader" />;
 
-  const h = new Date().getHours();
-  const hello = t(h < 12 ? "db.morning" : h < 18 ? "db.afternoon" : "db.evening", { name: profile.first_name || (profile.full_name || "").split(" ")[0] || "" });
-  const date = today(lang, locale);
   const all = flatTopics(index);
   const done = all.filter((x) => passed(prog[x.code])).length;
   const next = all.find((x) => !passed(prog[x.code]));
@@ -373,13 +350,6 @@ function MsDashboard() {
 
   return (
     <div className="db">
-      <div className="db-hero">
-        <div>
-          <p className="db-date">{date}</p>
-          <h1>{hello}</h1>
-          <p className="db-sub">{sum.current_streak > 0 ? t("db.streakOn", { n: sum.current_streak }) : t("db.streakOff")}</p>
-        </div>
-      </div>
       <Highlights day={Math.max(1, sum.current_streak)} />
       <div className="db-grid">
         <div className="db-main">
