@@ -82,7 +82,7 @@ export default function Layout() {
                 const Icon = icon === "home" ? HomeIcon : Icons[icon];
                 return (
                   <NavLink key={to} to={to} end={to === "/dashboard"} className={({ isActive }) => `side-link${isActive && !to.includes("#") ? " active" : ""}`} data-tip={t(label)}>
-                    <Icon /><span>{t(label)}</span>
+                    <i className={`side-ico c-${icon}`} aria-hidden="true"><Icon /></i><span>{t(label)}</span>
                   </NavLink>
                 );
               })}
@@ -185,7 +185,7 @@ function SideLinks({ withProfile }) {
     <nav className="side-links">
       {items.map(([to, label, icon]) => {
         const Icon = Icons[icon];
-        return <NavLink key={to} to={to} className="side-link"><Icon /><span>{t(label)}</span></NavLink>;
+        return <NavLink key={to} to={to} className="side-link"><i className={`side-ico c-${icon}`} aria-hidden="true"><Icon /></i><span>{t(label)}</span></NavLink>;
       })}
     </nav>
   );

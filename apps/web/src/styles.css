@@ -3909,3 +3909,30 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
   .hs-body { padding-top: 92px; }
 }
 @media (prefers-reduced-motion: reduce) { .mk-nav, .mk-nav.hide { transition: none; } .mk-nav-in { transform: none; } }
+/* chap panel: har bo'lim o'z rangidagi ikonka bilan */
+.side-ico { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #FFFFFF; font-style: normal;
+  background: linear-gradient(140deg, var(--g1, #4D7CFF), var(--g2, #2143C2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 8px -4px var(--g2, #2143C2);
+  transition: transform .2s var(--ease); }
+.side-link .side-ico svg, .side-link.active .side-ico svg, :root[data-theme="dark"] .side-link .side-ico svg { width: 17px; height: 17px; color: #FFFFFF; }
+.side-link:hover .side-ico { transform: scale(1.06); }
+.side-link { gap: 11px; padding-left: 7px; }
+.side-ico.c-home { --g1: #4D7CFF; --g2: #2143C2; }
+.side-ico.c-practice { --g1: #38A0FF; --g2: #1F66E0; }
+.side-ico.c-mock { --g1: #475569; --g2: #0F172A; }
+.side-ico.c-daily { --g1: #FF8A3D; --g2: #E5530C; }
+.side-ico.c-aiTalk { --g1: #9B6BFF; --g2: #6D3BE0; }
+.side-ico.c-shadowing { --g1: #22C3A6; --g2: #0E8F7E; }
+.side-ico.c-speaking { --g1: #FFB020; --g2: #E07B00; }
+.side-ico.c-games { --g1: #FF6BA8; --g2: #D6286F; }
+.side-ico.c-vocab { --g1: #FFC53D; --g2: #E89400; }
+.side-ico.c-leaderboard { --g1: #6E8BFF; --g2: #4338CA; }
+.side-ico.c-shop { --g1: #2EC5E6; --g2: #0789AA; }
+:root[data-theme="dark"] .side-ico.c-mock { --g1: #64748B; --g2: #334155; }
+.shell.folded .side-group .side-link, .side-group .side-link { --w: 44px; }
+.shell.folded .side-ico { width: 32px; height: 32px; }
+@media (max-width: 1100px) { .side-ico { width: 32px; height: 32px; } }
+.sheet .side-ico { width: 32px; height: 32px; }
+.side-ico.c-profile { --g1: #94A3B8; --g2: #475569; }
+/* telefondagi menyu: nomlar doim ko'rinadi */
+.sheet .side-link, .shell .sheet .side-link { width: auto !important; height: 48px !important; margin: 0 !important; padding: 0 12px 0 8px !important; justify-content: flex-start !important; border-radius: 14px; }
+.sheet .side-link > span { display: inline !important; }
