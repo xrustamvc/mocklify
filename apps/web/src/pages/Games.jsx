@@ -42,6 +42,8 @@ export default function Games() {
   const [room, setRoom] = useState(null); // game_state natijasi
   const [picker, setPicker] = useState(false);
   const [err, setErr] = useState(null);
+  const [view, setView] = useState(() => { try { return localStorage.getItem("mocklify.gmview") || "stage"; } catch { return "stage"; } });
+  useEffect(() => { try { localStorage.setItem("mocklify.gmview", view); } catch { /* */ } }, [view]);
 
   const loadLobby = useCallback(() => supabase.rpc("game_lobby").then(({ data }) => data && setLobby(data)), []);
   useEffect(() => { loadLobby(); const id = setInterval(loadLobby, 8000); return () => clearInterval(id); }, [loadLobby]);
@@ -63,36 +65,31 @@ export default function Games() {
   return (
     <div className="gm">
       {(picker || (!native && ready)) && <NativePicker current={native} onPick={async (c) => { setPicker(false); if (await saveNativeLang(c)) refreshProfile(); }} onClose={native ? () => setPicker(false) : null} />}
-      <section className="gm-hero">
-        <div className="gm-hero-txt">
+      <header className="gx-head">
+        <div>
           <h1>{t("gm.title")}</h1>
           <p>{t("gm.sub")}</p>
+        </div>
+        <div className="gx-head-r">
           {lobby?.today && (
-            <div className="gm-stats">
-              <span className="gm-st"><b>{lobby.today.played}</b><small>{t("gm.played")}</small></span>
-              <span className="gm-st"><b>{lobby.today.won}</b><small>{t("gm.won")}</small></span>
-              <span className="gm-st wide">
-                <b>{lobby.today.xp}<em>/50 XP</em></b>
-                <span className="gm-xpbar"><i style={{ width: `${Math.min(100, lobby.today.xp * 2)}%` }} /></span>
-              </span>
-              <span className="gm-st">
-                <span className="gm-gems">{[0, 1, 2].map((i) => <i key={i} className={i < lobby.today.gems ? "on" : ""} />)}</span>
-                <small>{lobby.today.gems}/3 {t("gm.gems")}</small>
-              </span>
+            <div className="gx-stats">
+              <span><b>{lobby.today.played}</b> {t("gm.played")}</span>
+              <span><b>{lobby.today.won}</b> {t("gm.won")}</span>
+              <span className="xp"><b>{lobby.today.xp}</b>/50 XP<i><em style={{ width: `${Math.min(100, lobby.today.xp * 2)}%` }} /></i></span>
+              <span className="gems">{[0, 1, 2].map((i) => <i key={i} className={i < lobby.today.gems ? "on" : ""} />)}</span>
             </div>
           )}
+          {lobby && <span className="gx-league" title={t("gm.bucketHint")}><LeagueBadge n={lobby.division} size={20} />{div.name} · {lobby.level}</span>}
+          <span className="gx-views" role="group" aria-label={t("gm.view")}>
+            <button type="button" className={view === "stage" ? "on" : ""} onClick={() => setView("stage")} aria-label={t("gm.viewStage")}>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><rect x="7" y="5" width="10" height="14" rx="2" /><path d="M3 8v8M21 8v8" strokeLinecap="round" /></svg>
+            </button>
+            <button type="button" className={view === "grid" ? "on" : ""} onClick={() => setView("grid")} aria-label={t("gm.viewGrid")}>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></svg>
+            </button>
+          </span>
         </div>
-        <div className="gm-arena" aria-hidden="true">
-          <span className="gm-ar-me"><Avatar user={profile} size={84} /></span>
-          <span className="gm-ar-vs"><i /><i /><b>VS</b></span>
-          <span className="gm-ar-opp"><span className="gm-ar-q">?</span><Avatar user={{ id: "x1", full_name: "A" }} size={84} /><Avatar user={{ id: "y7", full_name: "M" }} size={84} /><Avatar user={{ id: "z3", full_name: "S" }} size={84} /></span>
-          {lobby && (
-            <span className="gm-ar-league" title={t("gm.bucketHint")}>
-              <LeagueBadge n={lobby.division} size={22} /> {div.name} · {lobby.level}
-            </span>
-          )}
-        </div>
-      </section>
+      </header>
 
       {native && ready && !glOk && (
         <div className="de-prep" role="status">
@@ -102,7 +99,9 @@ export default function Games() {
       )}
       {err && <div className="alert error">{err}</div>}
 
-      <div className="gm-grid">
+      {view === "stage" && <Stage t={t} lobby={lobby} canPlay={canPlay} onPlay={start} />}
+
+      {view === "grid" && <div className="gm-grid">
         {GAMES.map((g, i) => {
           const waiting = lobby?.waiting?.[g.id] || 0;
           const ok = canPlay(g);
@@ -124,8 +123,99 @@ export default function Games() {
             </button>
           );
         })}
-      </div>
+      </div>}
     </div>
+  );
+}
+
+// Vitrina: markazda tanlangan o'yin, yonlarida xiralashgan qo'shnilari, pastda katta nom.
+// Markazdagisini bossangiz chapga suriladi va o'ngda batafsil panel ochiladi.
+function Stage({ t, lobby, canPlay, onPlay }) {
+  const n = GAMES.length;
+  const [idx, setIdx] = useState(0);
+  const [open, setOpen] = useState(false);
+  const [dir, setDir] = useState(1);
+  const touch = useRef(null);
+  const go = (to) => { const j = (to + n) % n; if (j === idx) return; setDir(((j - idx + n) % n) <= n / 2 ? 1 : -1); setIdx(j); };
+  useEffect(() => {
+    const k = (e) => {
+      if (e.target.closest?.("input, textarea")) return;
+      if (e.key === "ArrowRight" && !open) go(idx + 1);
+      else if (e.key === "ArrowLeft" && !open) go(idx - 1);
+      else if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  });
+  const g = GAMES[idx];
+  const ok = canPlay(g);
+  const waiting = lobby?.waiting?.[g.id] || 0;
+  const off = (i) => { let d = i - idx; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; };
+  return (
+    <section className={`gx${open ? " open" : ""}`} style={{ "--gc": g.color, "--gc2": g.c2 }}
+      onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => { if (touch.current == null || open) return; const dx = e.changedTouches[0].clientX - touch.current; if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1)); touch.current = null; }}>
+      <nav className="gx-list" aria-label={t("gm.title")}>
+        {GAMES.map((x, i) => (
+          <button key={x.id} type="button" className={i === idx ? "on" : ""} style={{ "--gc": x.color }} onClick={() => go(i)}>
+            {t(`gm.${x.id}`)}
+            {(lobby?.waiting?.[x.id] || 0) > 0 && <i className="gx-dot" />}
+          </button>
+        ))}
+      </nav>
+
+      <div className="gx-track">
+        {GAMES.map((x, i) => {
+          const d = off(i);
+          return (
+            <button key={x.id} type="button" tabIndex={d === 0 ? 0 : -1} aria-hidden={d !== 0}
+              className={`gx-item${d === 0 ? " cur" : ""}${Math.abs(d) > 1 ? " far" : ""}`}
+              style={{ "--d": d, "--gc": x.color, "--gc2": x.c2 }}
+              onClick={() => (d === 0 ? setOpen(true) : go(i))}>
+              <span className="gx-tile"><GameArt id={x.id} /></span>
+              <span className="gx-shadow" />
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="gx-foot">
+        <div className="gx-name" key={`n${idx}`} data-dir={dir}>
+          <h2><span>{t(`gm.${g.id}`)}</span></h2>
+          <p><span>{t(`gm.${g.id}.t`)} · {t("gm.mode1v1")}{waiting > 0 ? ` · ${t("gm.waiting", { n: waiting })}` : ""}</span></p>
+        </div>
+        <div className="gx-cta">
+          <button type="button" className="gx-more" onClick={() => setOpen(true)}>{t("gm.details")}</button>
+          <button type="button" className="gx-play" disabled={!ok} onClick={() => onPlay(g.id)}>{ok ? t("gm.play") : t("gm.locked")}</button>
+        </div>
+        <span className="gx-arrows">
+          <button type="button" onClick={() => go(idx - 1)} aria-label={t("hl.prev")}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg></button>
+          <span className="gx-count"><b>{String(idx + 1).padStart(2, "0")}</b> / {String(n).padStart(2, "0")}</span>
+          <button type="button" onClick={() => go(idx + 1)} aria-label={t("hl.next")}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg></button>
+        </span>
+      </div>
+
+      <aside className="gx-panel" aria-hidden={!open}>
+        <button type="button" className="gx-back" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>{t("gm.back")}
+        </button>
+        <div className="gx-panel-in" key={`p${idx}${open}`}>
+          <h2>{t(`gm.${g.id}`)}</h2>
+          <div className="gx-tags">
+            <span>{t(`gm.${g.id}.t`)}</span>
+            <span>{t("gm.mode1v1")}</span>
+            {waiting > 0 && <span className="live"><i />{t("gm.waiting", { n: waiting })}</span>}
+          </div>
+          <p className="gx-desc">{t(`gm.${g.id}.d`)}</p>
+          <h3>{t("gm.how")}</h3>
+          <ol className="gx-steps">
+            {[1, 2, 3].map((k) => <li key={k}><b>{k}</b>{t(`gm.${g.id}.s${k}`)}</li>)}
+          </ol>
+          <div className="gx-reward"><span>+ XP</span><span>💎 {t("gm.gemsWin")}</span></div>
+          <button type="button" className="gx-play big" disabled={!ok} onClick={() => onPlay(g.id)} tabIndex={open ? 0 : -1}>{ok ? t("gm.findOpp") : t("gm.locked")}</button>
+        </div>
+      </aside>
+    </section>
   );
 }
 

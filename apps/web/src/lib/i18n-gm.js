@@ -1,5 +1,12 @@
 // O'yinlar matnlari (inglizcha asos va o'zbekcha).
 const EN = {
+  "gm.view": "View", "gm.viewStage": "Showcase", "gm.viewGrid": "Grid", "gm.mode1v1": "1v1", "gm.details": "How to play", "gm.locked": "Locked", "gm.back": "Back", "gm.how": "How to play", "gm.gemsWin": "for a win", "gm.findOpp": "Find an opponent",
+  "gm.word_rush.s1": "A word appears in the middle of the screen.", "gm.word_rush.s2": "Tap its meaning from four options as fast as you can.", "gm.word_rush.s3": "In 60 seconds, the one with more correct answers wins.",
+  "gm.true_false.s1": "You see a word and a translation.", "gm.true_false.s2": "Decide: is the translation right or wrong?", "gm.true_false.s3": "Fast and correct answers earn the most points.",
+  "gm.sentence.s1": "You get the words of a sentence in random order.", "gm.sentence.s2": "Tap them in the right order to build the sentence.", "gm.sentence.s3": "More correct sentences in 2 minutes wins.",
+  "gm.paraphrase.s1": "Read a sentence from an IELTS-style text.", "gm.paraphrase.s2": "Find the option that says the same thing in other words.", "gm.paraphrase.s3": "Accuracy matters more than speed.",
+  "gm.streak.s1": "Questions keep coming, one after another.", "gm.streak.s2": "One wrong answer and your run ends.", "gm.streak.s3": "The longer streak wins the match.",
+  "gm.duel.s1": "You both get the same 10 mixed questions.", "gm.duel.s2": "Answer at the same time as your opponent.", "gm.duel.s3": "Faster correct answers give more points.",
   "gm.title": "Games", "gm.sub": "Play 1v1 against real people at your level and in your league.",
   "gm.youPlay": "You play in", "gm.bucketHint": "Opponents are only from your league and your English level",
   "gm.played": "played today", "gm.gems": "gems", "gm.play": "Play", "gm.won": "won", "gm.limits": "Games give up to 50 XP and 3 gems a day",
@@ -23,6 +30,13 @@ const EN = {
   "gm.capReached": "You've reached today's XP limit for games.", "gm.again": "Play again",
 };
 const UZ = {
+  "gm.view": "Ko'rinish", "gm.viewStage": "Vitrina", "gm.viewGrid": "Jadval", "gm.mode1v1": "1v1", "gm.details": "Qanday o'ynaladi", "gm.locked": "Yopiq", "gm.back": "Orqaga", "gm.how": "Qanday o'ynaladi", "gm.gemsWin": "g'alaba uchun", "gm.findOpp": "Raqib topish",
+  "gm.word_rush.s1": "Ekran o'rtasida so'z chiqadi.", "gm.word_rush.s2": "To'rt variantdan uning ma'nosini iloji boricha tez tanlang.", "gm.word_rush.s3": "60 soniyada kim ko'p to'g'ri topsa, o'sha yutadi.",
+  "gm.true_false.s1": "So'z va uning tarjimasi chiqadi.", "gm.true_false.s2": "Tarjima to'g'rimi yoki noto'g'rimi — qaror qiling.", "gm.true_false.s3": "Tez va to'g'ri javoblar eng ko'p ochko beradi.",
+  "gm.sentence.s1": "Gapning so'zlari aralash holda beriladi.", "gm.sentence.s2": "Ularni to'g'ri tartibda bosib gap tuzing.", "gm.sentence.s3": "2 daqiqada ko'proq to'g'ri gap tuzgan yutadi.",
+  "gm.paraphrase.s1": "IELTS uslubidagi matndan bir gap o'qiysiz.", "gm.paraphrase.s2": "Xuddi shu ma'noni boshqa so'zlar bilan aytgan variantni toping.", "gm.paraphrase.s3": "Bu yerda tezlikdan ko'ra aniqlik muhim.",
+  "gm.streak.s1": "Savollar ketma-ket kelib turadi.", "gm.streak.s2": "Bitta xato javob — seriyangiz tugaydi.", "gm.streak.s3": "Seriyasi uzunroq bo'lgan yutadi.",
+  "gm.duel.s1": "Ikkalangizga bir xil 10 ta aralash savol beriladi.", "gm.duel.s2": "Raqib bilan bir vaqtda javob berasiz.", "gm.duel.s3": "Tezroq to'g'ri javob ko'proq ochko beradi.",
   "gm.title": "O'yinlar", "gm.sub": "O'z darajangiz va ligangizdagi real odamlar bilan 1v1 o'ynang.",
   "gm.youPlay": "Siz o'ynaysiz", "gm.bucketHint": "Raqiblar faqat sizning ligangiz va ingliz tili darajangizdan",
   "gm.played": "ta o'yin bugun", "gm.gems": "olmos", "gm.play": "O'ynash", "gm.won": "ta g'alaba", "gm.limits": "O'yinlar kuniga 50 XP va 3 olmosgacha beradi",
