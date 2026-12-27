@@ -98,7 +98,7 @@ def walk(block, wrap=None):
             nv = convert(p, val.strip())
             if nv: changed = True
             # O'zgarmagan rang ham qayta yoziladi: aks holda yuqoridagi umumiy qoida ustun kelib qoladi
-            if HEX.search(val) or "gradient" in val or "var(" in val or re.search(r"\b(white|black|transparent|none)\b", val):
+            if HEX.search(val) or "gradient" in val or "var(" in val or "rgb" in val or "hsl" in val or "color-mix" in val or re.search(r"\b(white|black|transparent|none)\b", val):
                 decls.append(f"{p.strip()}: {nv or val.strip()}")
         if not decls: continue
         sels = []

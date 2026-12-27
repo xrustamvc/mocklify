@@ -6,8 +6,13 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { Icons } from "../components/Icons";
 import Highlights from "../components/Highlights";
+import { useCountUp } from "../components/MockCards";
 import { useWorkspace } from "../lib/workspace";
 
+// O'zbekcha sana nomlari (brauzer uz tilini to'liq bilmaydi)
+const UZ_MS = ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"];
+const UZ_WD = ["Y", "D", "S", "Ch", "P", "J", "Sh"];
+const isUz = (locale) => String(locale || "").startsWith("uz");
 const SECTIONS = ["listening", "reading", "writing", "speaking"];
 const WEEK_GOAL = 5;
 const num = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
@@ -93,59 +98,282 @@ function MainDashboard() {
   const planDone = (sum.daily_done_today ? 1 : 0) + rec.picks.filter((x) => x.done).length;
   const planTotal = Math.max(1, 1 + rec.picks.length);
 
+  const bandVals = SECTIONS.map((x) => rec.bands?.[x]).filter((v) => v != null);
+  const overall = bandVals.length ? Math.round(avg(bandVals) * 2) / 2 : null;
+  const nextUp = !sum.daily_done_today
+    ? { to: lesson ? `/daily/lesson/${lesson.id}` : "/daily" }
+    : rec.picks.find((x) => !x.done) ? { to: `/practice/${rec.picks.find((x) => !x.done).id}` } : null;
+  const items = [
+    sat
+      ? { key: "daily", done: sum.daily_done_today, to: "/daily", kind: "daily", title: t("sd.title"), meta: t("sd.meta") }
+      : { key: "daily", done: sum.daily_done_today, to: lesson ? `/daily/lesson/${lesson.id}` : "/daily", kind: "daily", title: lesson ? lesson.title : t("db.dailyAll"), meta: t("db.dailyMeta") },
+    ...rec.picks.map((x) => ({
+      key: x.id, done: x.done, to: `/practice/${x.id}`, kind: x.section, warn: x.reason === "weak", tag: t(`db.tag.${x.reason}`),
+      title: new RegExp(`\\b${x.number}$`).test(x.title) ? x.title : `${x.number}. ${x.title}`,
+      meta: `${t(`sp.${x.section}`)} · ${x.duration_min} ${t("sp.min")}`,
+    })),
+  ];
+
   return (
-    <div className="db">
-
-      <Highlights day={Math.max(1, sum.current_streak)} />
-
-      <div className="db-grid">
-        <div className="db-main">
-          <section className="card plan">
-            <div className="card-head">
-              <div>
-                <h2>{t("db.plan")}</h2>
-                <p>{sat ? t("sat.plan") : rec.level ? t("db.planLevel", { band: rec.level.toFixed(1) }) : t("db.planNew")}</p>
-              </div>
-              <div className="plan-count"><b>{planDone}</b>/{planTotal}</div>
-            </div>
-            <div className="plan-bar"><i style={{ width: `${(planDone / planTotal) * 100}%` }} /></div>
-            <ul className="plan-list">
-              {sat
-                ? <PlanItem done={sum.daily_done_today} to="/daily" kind="daily" title={t("sd.title")} meta={t("sd.meta")} tag={t("db.tag.streak")} />
-                : <PlanItem done={sum.daily_done_today} to={lesson ? `/daily/lesson/${lesson.id}` : "/daily"} kind="daily"
-                            title={lesson ? lesson.title : t("db.dailyAll")} meta={t("db.dailyMeta")} tag={t("db.tag.streak")} />}
-              {rec.picks.map((x) => (
-                <PlanItem key={x.id} done={x.done} to={`/practice/${x.id}`} kind={x.section}
-                          title={new RegExp(`\\b${x.number}$`).test(x.title) ? x.title : `${x.number}. ${x.title}`}
-                          meta={sat ? `${t(`sp.${x.section}`)} · ${x.duration_min} ${t("sp.min")}` : `${t(`sp.${x.section}`)} · ${x.duration_min} ${t("sp.min")} · ${t(`sp.lvl.${x.level}`)}`}
-                          tag={t(`db.tag.${x.reason}`)} warn={x.reason === "weak"} />
-              ))}
-            </ul>
-          </section>
-
-          <Link to="/mock" className="mockcard">
-            <div>
-              {!sat && <span className="mock-badge">{t("db.soon")}</span>}
-              <h3>{t("db.mock")}</h3>
-              <p>{t(sat ? "db.mock.sat" : "db.mock.text")}</p>
-            </div>
-            <div className="mock-art" aria-hidden="true">
-              <span>{sat ? "SAT" : "IELTS"}</span><b>{sat ? "1600" : "9.0"}</b>
-            </div>
-          </Link>
-
-          <Heatmap activity={sum.activity} best={sum.best_streak} current={sum.current_streak} />
-
-        </div>
-
-        <aside className="db-rail">
-          <StreakCard sum={sum} />
-          {!sat && <SkillCard bands={rec.bands} target={num(profile.target_band)} />}
-          <WeekCard n={sum.tests_week} />
-          <BoardCard board={board} me={session.user.id} />
-        </aside>
+    <div className="db bxd">
+      <div className="bx-grid">
+        <PlanHero t={t} locale={locale} items={items} done={planDone} total={planTotal} next={nextUp}
+          sub={sat ? t("sat.plan") : rec.level ? t("db.planLevel", { band: rec.level.toFixed(1) }) : t("db.planNew")} />
+        <FireTile sum={sum} />
+        {!sat && <BandTile bands={rec.bands} overall={overall} target={num(profile.target_band)} />}
+        <WeekTile n={sum.tests_week} />
+        <MockTile sat={sat} />
+        <div className="bx-shelf"><Highlights day={Math.max(1, sum.current_streak)} /></div>
+        <Heatmap activity={sum.activity} best={sum.best_streak} current={sum.current_streak} />
+        <PodiumTile board={board} me={session.user.id} />
       </div>
     </div>
+  );
+}
+
+// ===== Yangi bosh sahifa bloklari =====
+function PlanHero({ t, locale, items, done, total, next, sub }) {
+  const shown = Math.round(useCountUp(done));
+  const R = 54, C = 2 * Math.PI * R;
+  const now = new Date();
+  const UZ_D = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
+  const UZ_M = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+  const uz = String(locale || "").startsWith("uz");
+  const wd = uz ? UZ_D[now.getDay()] : new Intl.DateTimeFormat(locale, { weekday: "long" }).format(now);
+  const date = uz ? `${now.getDate()}-${UZ_M[now.getMonth()]}` : new Intl.DateTimeFormat(locale, { day: "numeric", month: "long" }).format(now);
+  return (
+    <section className="bx bx-hero">
+      <span className="bx-wipe" aria-hidden="true" />
+      <span className="bx-word" aria-hidden="true">{wd}</span>
+      <div className="bx-hero-l">
+        <small className="bx-date">{wd} · {date}</small>
+        <h1>{t("db.plan")}</h1>
+        <p>{sub}</p>
+        <ol className="bx-plan">
+          {items.map((x, i) => {
+            const Icon = Icons[KIND_ICON[x.kind]] || Icons.practice;
+            return (
+              <li key={x.key} style={{ "--i": i }}>
+                <Link to={x.to} className={`bx-row${x.done ? " done" : ""}`}>
+                  <span className={`bx-row-ico k-${x.kind}`}><Icon /></span>
+                  <span className="bx-row-txt"><b>{x.title}</b><small>{x.meta}</small></span>
+                  {x.tag && <span className={`bx-tag${x.warn ? " warn" : ""}`}>{x.tag}</span>}
+                  <span className="bx-row-st">
+                    {x.done
+                      ? <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="currentColor" /><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      : <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <div className="bx-hero-r">
+        <div className="bx-ring">
+          <svg viewBox="0 0 128 128" aria-hidden="true">
+            <circle cx="64" cy="64" r={R} className="bg" />
+            <circle cx="64" cy="64" r={R} className="fg" style={{ strokeDasharray: C, strokeDashoffset: C * (1 - shown / total) }} />
+          </svg>
+          <span><b>{shown}</b><em>/{total}</em></span>
+        </div>
+        <small className="bx-ring-cap">{done >= total ? t("db.planDone") : t("db.planLeft", { n: total - done })}</small>
+        {next && <Link to={next.to} className="bx-cta">{t("db.start")}<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg></Link>}
+      </div>
+    </section>
+  );
+}
+
+// Streak: kartaning tagidan haqiqiyga o'xshash olov ko'tariladi, streak qancha uzun bo'lsa shuncha kuchli
+function FireTile({ sum }) {
+  const { t, lang, locale } = useI18n();
+  const n = sum.current_streak || 0;
+  const shown = Math.round(useCountUp(n));
+  const days = useMemo(() => {
+    const set = new Set((sum.activity || []).filter((a) => a.xp > 0).map((a) => a.d));
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    const monday = new Date(now); monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+    const wd = isUz(locale) ? { format: (d) => UZ_WD[d.getDay()] } : new Intl.DateTimeFormat(locale, { weekday: "narrow" });
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(monday); d.setDate(monday.getDate() + i);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      return { label: wd.format(d), on: set.has(key), today: +d === +now };
+    });
+  }, [sum.activity, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <section className={`bx bx-fire${n > 0 ? " lit" : ""}`}>
+      {n > 0 && <TileFire power={Math.min(1, 0.35 + n / 30)} />}
+      <div className="bx-fire-top">
+        <small>{t("stat.streak")}</small>
+        <span className="bx-fire-best">{t("db.best", { n: sum.best_streak })}</span>
+      </div>
+      <div className="bx-fire-num"><b>{shown}</b><small>{t("db.streakDays")}</small></div>
+      <div className="bx-week">
+        {days.map((d, i) => <span key={i} className={`${d.on ? "on" : ""}${d.today ? " today" : ""}`}><i /><small>{d.label}</small></span>)}
+      </div>
+    </section>
+  );
+}
+
+function TileFire({ power = 0.6 }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const cv = ref.current;
+    if (!cv || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = cv.getContext("2d");
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let W = 0, H = 0;
+    const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    fit();
+    const P = [];
+    let raf, tm = 0, vis = true;
+    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; });
+    io.observe(cv);
+    const col = (t) => {
+      if (t < 0.15) return [255, 232, 165, 0.3];
+      if (t < 0.45) return [255, 150 - (t - 0.15) * 180, 30, 0.28];
+      if (t < 0.8) return [215, 55 - (t - 0.45) * 70, 15, 0.2 * (1 - (t - 0.45) * 2.4)];
+      return [120, 110, 110, 0.03];
+    };
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      if (!vis) return;
+      tm += 0.016;
+      ctx.clearRect(0, 0, W, H);
+      const n = Math.round(10 + 34 * power);
+      for (let i = 0; i < n; i++) {
+        const x = Math.random() * W;
+        const hot = 0.3 + 0.7 * Math.max(0, Math.sin(x * 0.035 + tm * 2.1) * Math.sin(x * 0.013 - tm * 1.2 + 1));
+        if (Math.random() > hot) continue;
+        const ember = Math.random() < 0.025;
+        P.push({ x, y: H + 8, vx: (Math.random() - 0.5) * 0.3, vy: -(1 + Math.random() * 1.4) * (0.7 + power * 0.6), s: ember ? 1.6 : 14 + Math.random() * 14, life: 0, max: ember ? 90 : 34 + Math.random() * 30 * power, seed: Math.random() * 6.3, ember });
+      }
+      for (let i = P.length - 1; i >= 0; i--) {
+        const p = P[i]; p.life++;
+        const t = p.life / p.max;
+        if (t >= 1) { P.splice(i, 1); continue; }
+        p.x += p.vx + Math.sin(tm * 6 + p.x * 0.05 + p.seed * 0.3) * 0.7 * t;
+        p.y += p.vy; p.vy -= 0.045;
+        if (p.ember) {
+          ctx.globalCompositeOperation = "lighter";
+          ctx.fillStyle = `rgba(255,${200 - t * 120 | 0},80,${1 - t})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 6.283); ctx.fill();
+          continue;
+        }
+        const [r, g, b, a] = col(t);
+        const rad = p.s * (t < 0.8 ? 1 - t * 0.75 : 0.5 + (t - 0.8) * 3);
+        ctx.globalCompositeOperation = t < 0.8 ? "lighter" : "source-over";
+        ctx.save(); ctx.translate(p.x, p.y); ctx.scale(0.62, 1.6);
+        const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
+        gr.addColorStop(0, `rgba(${r | 0},${g | 0},${b | 0},${a})`);
+        gr.addColorStop(0.55, `rgba(${r | 0},${g | 0},${b | 0},${a * 0.45})`);
+        gr.addColorStop(1, `rgba(${r | 0},${g | 0},${b | 0},0)`);
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, rad, 0, 6.283); ctx.fill(); ctx.restore();
+      }
+    };
+    tick();
+    window.addEventListener("resize", fit);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", fit); };
+  }, [power]);
+  return <canvas ref={ref} className="bx-firecv" aria-hidden="true" />;
+}
+
+function BandTile({ bands, overall, target }) {
+  const { t } = useI18n();
+  const shown = useCountUp(overall || 0);
+  return (
+    <section className="bx bx-band">
+      <div className="bx-head">
+        <h2>{t("db.skills")}</h2>
+        <Link to="/placement" className="bx-link">{target ? t("db.target", { band: target.toFixed(1) }) : t("pl.setGoal")}</Link>
+      </div>
+      <div className="bx-band-body">
+        <div className="bx-band-big">
+          <b>{overall != null ? shown.toFixed(1) : "—"}</b>
+          <small>{t("db.overall")}</small>
+        </div>
+        <div className="bx-bars">
+          {target && <span className="bx-goal" style={{ bottom: `${(target / 9) * 100}%` }}><em>{target.toFixed(1)}</em></span>}
+          {SECTIONS.map((s, i) => (
+            <div key={s} className="bx-bar" style={{ "--i": i }}>
+              <span className="bx-bar-v">{bands[s] != null ? (Math.round(bands[s] * 2) / 2).toFixed(1) : "—"}</span>
+              <span className="bx-bar-col"><i className={`k-${s}`} style={{ height: `${bands[s] != null ? (bands[s] / 9) * 100 : 3}%` }} /></span>
+              <small>{t(`sp.${s}`)}</small>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WeekTile({ n }) {
+  const { t } = useI18n();
+  const shown = Math.round(useCountUp(Math.min(n, 99)));
+  const f = Math.min(1, n / WEEK_GOAL);
+  return (
+    <section className="bx bx-week-t">
+      <h2>{t("db.week")}</h2>
+      <div className="bx-dots" aria-hidden="true">
+        {Array.from({ length: WEEK_GOAL }, (_, i) => <i key={i} className={i < n ? "on" : ""} style={{ "--i": i }} />)}
+      </div>
+      <div className="bx-week-num"><b>{shown}</b><em>/{WEEK_GOAL}</em></div>
+      <p>{n >= WEEK_GOAL ? t("db.week.done") : t("db.week.left", { n: WEEK_GOAL - n })}</p>
+      <span className="bx-week-fill" style={{ height: `${f * 100}%` }} aria-hidden="true" />
+    </section>
+  );
+}
+
+function MockTile({ sat }) {
+  const { t } = useI18n();
+  return (
+    <Link to="/mock" className="bx bx-mock">
+      <div className="bx-mock-obj" aria-hidden="true">
+        <span className="p p3" /><span className="p p2" />
+        <span className="p p1">
+          <small>{sat ? "SAT" : "IELTS"} · Academic</small>
+          <b>{sat ? "1600" : "9.0"}</b>
+          <i /><i /><i className="s" />
+        </span>
+      </div>
+      <div className="bx-mock-txt">
+        {!sat && <span className="bx-soon">{t("db.soon")}</span>}
+        <h2>{t("db.mock")}</h2>
+        <p>{t(sat ? "db.mock.sat" : "db.mock.text")}</p>
+      </div>
+    </Link>
+  );
+}
+
+function PodiumTile({ board, me }) {
+  const { t } = useI18n();
+  const top = [board[1], board[0], board[2]];
+  return (
+    <section className="bx bx-pod">
+      <div className="bx-head">
+        <h2>{t("db.board")}</h2>
+        <Link to="/explore/leaderboard" className="bx-link">{t("db.all")}</Link>
+      </div>
+      {board.length === 0 ? <p className="bx-note">{t("db.board.empty")}</p> : (
+        <>
+          <div className="bx-podium">
+            {top.map((u, i) => u && (
+              <div key={u.user_id} className={`bx-step p${[2, 1, 3][i]}${u.user_id === me ? " me" : ""}`} style={{ "--i": i }}>
+                <span className="bx-av">{(u.full_name || "?")[0]}</span>
+                <b>{(u.full_name || "—").split(" ")[0]}</b>
+                <small>{u.xp} XP</small>
+                <span className="bx-block">{[2, 1, 3][i]}</span>
+              </div>
+            ))}
+          </div>
+          <ol className="bx-rest" start={4}>
+            {board.slice(3).map((u, i) => (
+              <li key={u.user_id} className={u.user_id === me ? "me" : ""}><span>{i + 4}</span><b>{u.full_name || "—"}</b><small>{u.xp} XP</small></li>
+            ))}
+          </ol>
+        </>
+      )}
+    </section>
   );
 }
 
@@ -195,8 +423,8 @@ function Heatmap({ activity, best, current }) {
   }, [map]);
   useEffect(() => { if (scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth; }, []);
   const lvl = (xp) => (xp <= 0 ? 0 : xp < 10 ? 1 : xp < 30 ? 2 : xp < 60 ? 3 : 4);
-  const fmt = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" });
-  const mfmt = new Intl.DateTimeFormat(locale, { month: "short" });
+  const fmt = isUz(locale) ? { format: (d) => `${d.getDate()}-${UZ_MS[d.getMonth()].toLowerCase()}` } : new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" });
+  const mfmt = isUz(locale) ? { format: (d) => UZ_MS[d.getMonth()] } : new Intl.DateTimeFormat(locale, { month: "short" });
   const activeDays = (activity || []).filter((a) => a.xp > 0).length;
   const totalXp = (activity || []).reduce((s, a) => s + a.xp, 0);
 
