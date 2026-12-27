@@ -3,21 +3,18 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useI18n } from "../lib/i18n";
 import { ObIcon } from "../components/ObIcons";
+import Examiner from "../components/Examiner";
 
-// Kayfiyat: gap matniga qarab shar rangi o'zgaradi
-const MOODS = {
-  calm: ["#2F5BEA", "#6E8EF7", "#22D3EE"],
-  happy: ["#F59E0B", "#FB7185", "#FDE047"],
-  curious: ["#7C3AED", "#6366F1", "#22D3EE"],
-  caring: ["#0D9488", "#34D399", "#93C5FD"],
-  correcting: ["#EA580C", "#F59E0B", "#F43F5E"],
-};
+// Kayfiyat: gap matniga qarab Buddy'ning yuzi va rangi o'zgaradi
 function moodOf(text = "", who = "ai") {
   const x = ` ${text.toLowerCase()} `;
-  if (/\b(sorry|sad|tired|hard|difficult|upset|stress|worried|bad day|miss)\b/.test(x)) return "caring";
+  if (who === "me" && /\b(shut up|stupid|idiot|hate you|dumb|useless|boring|go away|fool|loser)\b/.test(x)) return "angry";
+  if (/\b(angry|annoyed|not okay|that's rude|not nice|please don't)\b/.test(x)) return "angry";
+  if (/\b(sorry|sad|tired|hard|difficult|upset|stress|worried|bad day|miss|lonely|sick)\b/.test(x)) return "sad";
+  if (/\b(wow|really\?|no way|seriously|unbelievable|incredible|surprised)\b/.test(x)) return "surprised";
   if (who === "ai" && /\b(actually|instead|correct|should say|better to say|small mistake|we say|try saying)\b/.test(x)) return "correcting";
-  if (/\b(great|awesome|amazing|love|wonderful|fantastic|nice|cool|happy|haha|excellent|well done|fun)\b/.test(x) || /!\s*$/.test(text.trim())) return "happy";
-  if ((text.match(/\?/g) || []).length) return "curious";
+  if (/\b(great|awesome|amazing|love|wonderful|fantastic|nice|cool|happy|haha|excellent|well done|fun|glad)\b/.test(x) || /!\s*$/.test(text.trim())) return "happy";
+  if (who === "ai" && /\?/.test(text)) return "curious";
   return "calm";
 }
 
@@ -151,9 +148,13 @@ export default function AiTalk() {
     setMode("speaking");
     if (audio) {
       await new Promise((res) => {
-        e.el.onended = e.el.onerror = () => res();
+        let done = false, loud = 0;
+        const fin = () => { if (done) return; done = true; clearInterval(iv); res(); };
+        // Buddy gapirayotganda siz gap boshlasangiz, u to'xtab sizni tinglaydi
+        const iv = setInterval(() => { loud = rms(e.mic) > 0.06 ? loud + 1 : 0; if (loud >= 5) { e.el.pause(); fin(); } }, 100);
+        e.el.onended = e.el.onerror = fin;
         e.el.src = audio;
-        e.el.play().catch(() => res());
+        e.el.play().catch(fin);
       });
     } else if (window.speechSynthesis) {
       ctl.current.fake = true;
@@ -176,10 +177,11 @@ export default function AiTalk() {
     if (res?.error || !res?.reply) {
       setMode("idle");
       setErr(t(res?.error === "daily_limit" ? "at.limit" : "at.err"));
+      if (res?.error !== "daily_limit" && !finish) setTimeout(() => { if (!ctl.current.cancel && !ctl.current.ended) { setErr(null); listen(); } }, 2500);
       return;
     }
     history.current = [...history.current, { role: "ai", text: res.reply }];
-    setMood(moodOf(res.reply, "ai")); setCap({ who: "ai", text: res.reply });
+    setMood((p) => { const n = moodOf(res.reply, "ai"); return n === "calm" ? p : n; }); setCap({ who: "ai", text: res.reply });
     await play(res.audio, res.reply);
     if (ctl.current.cancel) return;
     if (finish) { setMode("idle"); setPhase("done"); return; }
@@ -231,17 +233,10 @@ export default function AiTalk() {
       history.current = [...history.current, { role: "user", text: said }];
       setMood(moodOf(said, "me")); setCap({ who: "me", text: said });
       turn();
-    } else {
-      setMode("idle"); // jim qoldi: mikrofonni bosib davom etadi
+    } else if (!ctl.current.cancel) {
+      listen(); // jim qoldi: odamdek kutishda davom etadi
     }
   }
-
-  const micTap = () => {
-    setErr(null);
-    if (mode === "listening") { ctl.current.stop = true; return; }
-    if (mode === "speaking") { eng.current?.el.pause(); window.speechSynthesis?.cancel(); eng.current?.el.onended?.(); return; }
-    if (mode === "idle") listen();
-  };
 
   async function finish() {
     if (history.current.filter((m) => m.role === "user").length < 2) { close(); return; }
@@ -283,22 +278,20 @@ export default function AiTalk() {
 
       <main className="vt-stage">
         {phase === "intro" ? <TopicStage t={t} ti={ti} setTi={setTi} onStart={start} canStart={!!SR} /> : (
-        <div className={`vt-orb2 m-${mood}`} style={{ "--l": level.toFixed(3), "--c1": MOODS[mood][0], "--c2": MOODS[mood][1], "--c3": MOODS[mood][2] }}>
-          <span className="vt-halo" /><span className="vt-halo h2" />
-          <span className="vt-core"><i /><i /><i /><b /></span>
+        <div className={`vt-buddy m-${mood}`} style={{ "--l": level.toFixed(3) }}>
+          <Examiner state={mode === "idle" ? "idle" : mode} level={level} size={280} mood={mood} />
         </div>
         )}
         {phase !== "intro" && phase !== "done" && (
           <p className={`vt-cap ${cap?.who || ""}`} key={cap ? cap.who + (cap.who === "ai" ? cap.text.slice(0, 24) : "") : "none"}>
-            {cap ? <><small>{cap.who === "ai" ? "Buddy" : t("at4.you")}</small>{cap.text}</> : <small>{t(`at5.${mood}`)}</small>}
+            {cap ? <><small>{cap.who === "ai" ? "Buddy" : t("at4.you")}</small>{cap.text}</> : <span className="vt-wait"><i /><i /><i /></span>}
           </p>
         )}
 
         {phase === "intro" && !SR && <p className="vt-warn">{t("at.noSr")}</p>}
 
-        {(phase === "live" || phase === "feedback") && (
-          <p className="vt-status" aria-live="polite" style={{ "--c1": MOODS[mood][0] }}>
-            <span className="vt-mood" title={t(`at5.${mood}`)} />
+        {phase === "feedback" && (
+          <p className="vt-status" aria-live="polite">
             {mode === "thinking" || (phase === "feedback" && mode !== "speaking") ? <span className="vt-dots"><i /><i /><i /></span> : null}
             {status}
           </p>
@@ -319,18 +312,10 @@ export default function AiTalk() {
       </main>
 
       {phase === "live" && (
-        <footer className="vt-bar">
-          <span className="vt-side" />
-          <button className={`vt-mic ${mode}`} onClick={micTap} disabled={mode === "thinking"}
-                  aria-label={mode === "listening" ? t("at2.done") : mode === "speaking" ? t("at2.interrupt") : t("at2.talk")}>
-            {mode === "listening"
-              ? <svg viewBox="0 0 24 24" width="30" height="30"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" /></svg>
-              : <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>}
-          </button>
+        <footer className="vt-bar solo">
           <button className="vt-end" onClick={finish} disabled={mode === "thinking"}>{t("at2.end")}</button>
         </footer>
       )}
-      {phase === "live" && <p className="vt-hint">{mode === "listening" ? t("at2.hintListen") : mode === "speaking" ? t("at2.hintSpeak") : ""}</p>}
     </div>
   );
 }

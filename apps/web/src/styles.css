@@ -4472,38 +4472,26 @@ html[data-theme="dark"] .vt-li-ico { color: var(--c1); }
 @keyframes vt-bar { from { transform: scaleX(0); } }
 .vt-warn { color: var(--vmut) !important; text-align: center; }
 
-/* Suhbat: kayfiyatga qarab rangi o'zgaradigan suyuq shar */
-@property --c1 { syntax: "<color>"; inherits: true; initial-value: #2F5BEA; }
-@property --c2 { syntax: "<color>"; inherits: true; initial-value: #6E8EF7; }
-@property --c3 { syntax: "<color>"; inherits: true; initial-value: #22D3EE; }
+/* Suhbat: Buddy o'zi — kayfiyatiga qarab yuzi va rangi o'zgaradi, atrofida hech narsa yo'q */
 .vt-title em { font-style: normal; color: var(--vfg); }
-.vt-orb2 { position: relative; width: 280px; height: 280px; flex-shrink: 0; transition: --c1 1.4s ease, --c2 1.4s ease, --c3 1.4s ease; animation: vt-o2-in .9s cubic-bezier(.22,1,.36,1) both; }
-@keyframes vt-o2-in { from { opacity: 0; transform: scale(.6); } }
-.vt-core { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; isolation: isolate;
-  background: radial-gradient(circle at 50% 65%, var(--c2), var(--c1) 70%);
-  box-shadow: 0 40px 90px -30px var(--c1), inset 0 -20px 50px -10px rgba(0,0,0,.25);
-  transform: scale(calc(.95 + var(--l) * .1)); transition: transform .12s linear; }
-.vt-core i { position: absolute; border-radius: 50%; filter: blur(26px); animation: vt-swirl 14s linear infinite; }
-.vt-core i:nth-child(1) { width: 75%; height: 75%; left: -12%; top: -8%; background: var(--c3); opacity: .85; transform-origin: 75% 70%; }
-.vt-core i:nth-child(2) { width: 65%; height: 65%; right: -14%; bottom: -10%; background: var(--c2); transform-origin: 20% 25%; animation-duration: 18s; animation-direction: reverse; }
-.vt-core i:nth-child(3) { width: 40%; height: 40%; left: 30%; top: 28%; background: rgb(255 255 255); opacity: .3; transform-origin: 40% 120%; animation-duration: 11s; }
-.vt-core b { position: absolute; left: 18%; right: 18%; top: 5%; height: 32%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.28), transparent); z-index: 1; }
-@keyframes vt-swirl { to { transform: rotate(360deg); } }
-/* Buddy gapirganda: shar tirik, shakli o'zgaradi */
-.vt.speaking .vt-core { animation: vt-morph 3.2s ease-in-out infinite; }
-.vt.speaking .vt-core i { animation-duration: 4s; }
-.vt.speaking .vt-core i:nth-child(2) { animation-duration: 5s; }
-@keyframes vt-morph { 0%, 100% { border-radius: 50%; } 25% { border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%; } 50% { border-radius: 53% 47% 46% 54% / 47% 54% 46% 53%; } 75% { border-radius: 48% 52% 55% 45% / 54% 48% 52% 46%; } }
-/* Siz gapirganda: atrofida ovozga mos halqalar */
-.vt-halo { position: absolute; inset: -14px; border-radius: 50%; border: 2px solid var(--c3); opacity: 0; transform: scale(1); transition: opacity .3s, transform .12s linear; }
-.vt.listening .vt-halo { opacity: .55; transform: scale(calc(1 + var(--l) * .22)); }
-.vt.listening .vt-halo.h2 { inset: -34px; opacity: .25; transform: scale(calc(1 + var(--l) * .35)); border-width: 1px; }
-/* O'ylayotganda: kichrayib, sekin nafas oladi */
-.vt.thinking .vt-orb2 { animation: vt-think 1.8s ease-in-out infinite; }
-@keyframes vt-think { 50% { transform: scale(.92); filter: saturate(.75); } }
-.vt.thinking .vt-core i { animation-duration: 2.6s; }
-.vt.idle .vt-orb2, .vt.feedback .vt-orb2 { filter: saturate(.85); }
-
+.vt-buddy { position: relative; display: grid; place-items: center; animation: vt-bd-in .8s cubic-bezier(.22,1,.36,1) both; }
+@keyframes vt-bd-in { from { opacity: 0; transform: translateY(20px) scale(.9); } }
+.vt-buddy .ex { overflow: visible; }
+/* jahli chiqqanda titraydi, ajablanganda sakraydi */
+.vt-buddy.m-angry .ex { animation: vt-shake .5s ease 2; }
+@keyframes vt-shake { 20%, 60% { transform: translateX(-5px) rotate(-1.5deg); } 40%, 80% { transform: translateX(5px) rotate(1.5deg); } }
+.vt-buddy.m-surprised .ex { animation: vt-hop .6s cubic-bezier(.34,1.6,.64,1); }
+@keyframes vt-hop { 40% { transform: translateY(-14px) scale(1.04); } }
+.vt-buddy.m-happy .ex { animation: vt-bob 1.6s ease-in-out infinite; }
+@keyframes vt-bob { 50% { transform: translateY(-5px) rotate(1deg); } }
+.vt-buddy.m-sad .ex { filter: saturate(.8); }
+.ex-brows { animation: vt-brow .4s cubic-bezier(.34,1.5,.64,1) both; }
+@keyframes vt-brow { from { opacity: 0; transform: translateY(6px); } }
+.vt-wait { display: inline-flex; gap: 6px; }
+.vt-wait i { width: 7px; height: 7px; border-radius: 50%; background: var(--vmut); opacity: .4; animation: vt-wait 1.2s ease-in-out infinite; }
+.vt-wait i:nth-child(2) { animation-delay: .15s; } .vt-wait i:nth-child(3) { animation-delay: .3s; }
+@keyframes vt-wait { 40% { opacity: 1; transform: translateY(-3px); } }
+.vt-bar.solo { display: flex !important; justify-content: center; }
 .vt-cap { margin: 0; max-width: 620px; min-height: 84px; font-size: 20px; line-height: 1.45; font-weight: 600; color: var(--vfg); text-align: center;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; animation: vt-cap .5s cubic-bezier(.22,1,.36,1) both; }
 .vt-cap small { display: block; font-size: 13px; font-weight: 700; color: var(--vmut); margin-bottom: 6px; }
@@ -4535,8 +4523,8 @@ html[data-theme="dark"] .vt-li-ico { color: var(--c1); }
   .vt-left { order: 3; text-align: center; } .vt-left h1 { font-size: 28px; margin-top: 4px; } .vt-left p { margin: 0 auto 18px; }
   .vt-kicker, .vt-steps { display: none; }
   .vt-card { padding: 16px; gap: 8px; } .vt-voice, .vt-fix { display: none; } .vt-card-ico { width: 40px; height: 40px; border-radius: 13px; } .vt-card-foot b { font-size: 21px; } .vt-bub { font-size: 12.5px; }
-  .vt-orb2 { width: 220px; height: 220px; } .vt-cap { font-size: 17px; min-height: 74px; }
+  .vt-buddy .ex { width: 220px; height: 220px; } .vt-cap { font-size: 17px; min-height: 74px; }
 }
-@media (prefers-reduced-motion: reduce) { .vt-voice i, .vt-bub, .vt-fix, .vt-back, .vt-li-bar, .vt-live-dot, .vt-card, .vt-glow, .vt-shadow, .vt-next, .vt-right > b, .vt-orb, .vt-mic.listening { animation: none !important; } .vt-card.out { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vt-buddy .ex, .ex-brows, .vt-voice i, .vt-bub, .vt-fix, .vt-back, .vt-li-bar, .vt-live-dot, .vt-card, .vt-glow, .vt-shadow, .vt-next, .vt-right > b, .vt-orb, .vt-mic.listening { animation: none !important; } .vt-card.out { display: none; } }
 .vt { z-index: 120 !important; }
 .shell .body { z-index: auto !important; }
