@@ -160,39 +160,39 @@ export default function Shop() {
   };
 
   const Price = ({ id }) => (
-    <span className="pt-price">
+    <span className="stp-price">
       <Gem size={15} />
       {st.deal === id && <s>{BY_ID[id].price}</s>}
       <b>{priceOf(id).toLocaleString("en-US")}</b>
     </span>
   );
   const Tag = ({ id }) => {
-    if (st.deal === id) return <span className="pt-tag deal">-30%</span>;
+    if (st.deal === id) return <span className="stp-tag deal">-30%</span>;
     const tg = BY_ID[id].tag;
-    return tg && tg !== "prem" ? <span className={`pt-tag ${tg}`}>{t(`sh.tag.${tg}`)}</span> : tg === "prem" ? <span className="pt-tag prem"><Icon k="crown" size={12} w={2.2} />Premium</span> : null;
+    return tg && tg !== "prem" ? <span className={`stp-tag ${tg}`}>{t(`sh.tag.${tg}`)}</span> : tg === "prem" ? <span className="stp-tag prem"><Icon k="crown" size={12} w={2.2} />Premium</span> : null;
   };
 
   const Tile = ({ x, i }) => {
     const s = stateOf(x.id);
     return (
-      <button key={x.id} type="button" className={`pt c-${x.cat}${s === "on" ? " is-on" : ""}`} style={{ "--i": i }} onClick={() => open(x.id)}>
-        <span className="pt-stage">
+      <button key={x.id} type="button" className={`stp c-${x.cat}${s === "on" ? " is-on" : ""}`} style={{ "--i": i }} onClick={() => open(x.id)}>
+        <span className="stp-stage">
           {Tag({ id: x.id })}
-          {(s === "on" || s === "own") && <span className="pt-own" title={t(s === "on" ? "sh.equipped" : "sh.owned")}><Icon k="check" size={13} w={3} /></span>}
-          <span className="pt-obj"><Product id={x.id} profile={profile} /></span>
-          <span className="pt-floor" aria-hidden="true" />
+          {(s === "on" || s === "own") && <span className="stp-own" title={t(s === "on" ? "sh.equipped" : "sh.owned")}><Icon k="check" size={13} w={3} /></span>}
+          <span className="stp-obj"><Product id={x.id} profile={profile} /></span>
+          <span className="stp-floor" aria-hidden="true" />
         </span>
-        <span className="pt-info">
-          <span className="pt-name">{nameOf(x.id)}</span>
-          <span className="pt-meta"><i className={`rd r-${x.rar}`} />{t(`sh.r.${x.rar}`)} · {t(`sh.cat1.${x.cat}`)}</span>
-          <span className="pt-foot">
-            {s === "on" ? <span className="pt-st ok">{t("sh.equipped")}</span>
-              : s === "own" ? <span className="pt-st">{t("sh.owned")}</span>
-              : s === "prem" ? <span className="pt-st gold">{t("sh.withPremium")}</span>
-              : s === "active" ? <span className="pt-st ok">{t("sh.active")}</span>
-              : s === "claim" ? <span className="pt-st ok">{t("sh.wager.claim")}</span>
+        <span className="stp-info">
+          <span className="stp-name">{nameOf(x.id)}</span>
+          <span className="stp-meta"><i className={`rd r-${x.rar}`} />{t(`sh.r.${x.rar}`)} · {t(`sh.cat1.${x.cat}`)}</span>
+          <span className="stp-foot">
+            {s === "on" ? <span className="stp-st ok">{t("sh.equipped")}</span>
+              : s === "own" ? <span className="stp-st">{t("sh.owned")}</span>
+              : s === "prem" ? <span className="stp-st gold">{t("sh.withPremium")}</span>
+              : s === "active" ? <span className="stp-st ok">{t("sh.active")}</span>
+              : s === "claim" ? <span className="stp-st ok">{t("sh.wager.claim")}</span>
               : Price({ id: x.id })}
-            <span className="pt-go" aria-hidden="true">{s === "own" || s === "on" ? <Icon k="check" size={15} w={2.4} /> : <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>}</span>
+            <span className="stp-go" aria-hidden="true">{s === "own" || s === "on" ? <Icon k="check" size={15} w={2.4} /> : <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>}</span>
           </span>
         </span>
       </button>
@@ -330,15 +330,15 @@ export default function Shop() {
               <button type="button" className="st-x" onClick={() => setView(null)} aria-label={t("sh.cancel")}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
               <div className="st-pd-stage">
                 {Tag({ id: view })}
-                <span className="pt-obj"><Product id={view} profile={profile} big /></span>
-                <span className="pt-floor" aria-hidden="true" />
+                <span className="stp-obj"><Product id={view} profile={profile} big /></span>
+                <span className="stp-floor" aria-hidden="true" />
               </div>
               <div className="st-pd-info">
-                <span className="pt-meta"><i className={`rd r-${x.rar}`} />{t(`sh.r.${x.rar}`)} · {t(`sh.cat1.${x.cat}`)}</span>
+                <span className="stp-meta"><i className={`rd r-${x.rar}`} />{t(`sh.r.${x.rar}`)} · {t(`sh.cat1.${x.cat}`)}</span>
                 <h2>{nameOf(view)}</h2>
                 <p>{descOf(view)}</p>
                 {x.cat === "bundle" && (
-                  <ul className="st-inc">{BUNDLE[view].map((b) => <li key={b}><span className="st-inc-obj"><Product id={b} profile={profile} /></span>{nameOf(b)}<span className="pt-price"><Gem size={12} />{BY_ID[b].price}</span></li>)}
+                  <ul className="st-inc">{BUNDLE[view].map((b) => <li key={b}><span className="st-inc-obj"><Product id={b} profile={profile} /></span>{nameOf(b)}<span className="stp-price"><Gem size={12} />{BY_ID[b].price}</span></li>)}
                     <li className="sum">{t("sh.saveN", { n: BUNDLE[view].reduce((a, b) => a + BY_ID[b].price, 0) - x.price })}</li></ul>
                 )}
                 {x.cat === "premium" && (
@@ -368,9 +368,9 @@ export default function Shop() {
                     : s === "own" ? <button type="button" className="st-btn" onClick={() => equip(view, false)}>{t("sh.equip")}</button>
                     : s === "prem" ? <button type="button" className="st-btn gold" onClick={() => open("premium_month")}>{t("sh.getPremium")}</button>
                     : s === "claim" ? <button type="button" className="st-btn" onClick={claim}><Gem size={16} />{t("sh.wager.claim")}</button>
-                    : s === "active" ? <span className="pt-st ok big">{view === "amulet" ? t("sh.amulet.on") : t("sh.active")}</span>
-                    : s === "na" ? <span className="pt-st big">{t("sh.repair.none")}</span>
-                    : s === "full" ? <span className="pt-st big">{t("sh.err.freeze_max")}</span>
+                    : s === "active" ? <span className="stp-st ok big">{view === "amulet" ? t("sh.amulet.on") : t("sh.active")}</span>
+                    : s === "na" ? <span className="stp-st big">{t("sh.repair.none")}</span>
+                    : s === "full" ? <span className="stp-st big">{t("sh.err.freeze_max")}</span>
                     : <>
                         <button type="button" className="st-btn" disabled={!can(view) || busy} onClick={() => buy(view)}>
                           {busy ? "…" : <>{s === "renew" ? t("sh.renew") : t("sh.buy")} · <Gem size={16} />{priceOf(view).toLocaleString("en-US")}</>}
