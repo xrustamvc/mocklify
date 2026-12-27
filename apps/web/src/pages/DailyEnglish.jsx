@@ -30,6 +30,7 @@ function roadPath(pts) {
 const CHAT = [
   ["ai", "Hi! How are you today?"], ["me", "I'm great, thanks! And you?"],
   ["ai", "Ready for today's lesson?"], ["me", "Yes, let's go! 🚀"],
+  ["ai", "Today: ordering food at a café ☕"], ["me", "Sounds fun! I'm ready."],
 ];
 function DeChat() {
   const [n, setN] = useState(0);
