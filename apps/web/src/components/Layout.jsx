@@ -96,7 +96,7 @@ export default function Layout() {
   }, [profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className={`shell${wide ? " wide" : ""}${folded ? " folded" : ""}`}>
+    <div className={`shell${wide ? " wide" : ""}${folded ? " folded" : ""}${hideHdr && !sheet ? " hdr-off" : ""}`}>
       <aside className="side" aria-label="Main">
         <div className="side-top">
           <Link to="/dashboard" className="side-brand" aria-label="Mocklify">
