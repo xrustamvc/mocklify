@@ -10,12 +10,28 @@ const Check = () => (<svg viewBox="0 0 24 24" width="14" height="14" fill="none"
 const Clock = () => (<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>);
 
 // Banner bezagi: rang almashganda supuriladigan qatlam, katta xira yozuv va suzuvchi shisha varaqlar
-export function HeroDecor({ tone, mark }) {
+export function HeroDecor({ tone, mark, art = "sheets", day }) {
   return (
     <>
       <span key={`w-${tone}`} className="spx-wipe" aria-hidden="true" />
       <span key={`m-${mark}`} className="spx-mark" aria-hidden="true">{mark}</span>
       <span className="spx-art" aria-hidden="true">
+        {art === "calendar" ? (
+          <svg viewBox="0 0 170 150">
+            <g className="a3"><rect x="96" y="20" width="66" height="54" rx="14" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.35)" />
+              <rect x="108" y="36" width="40" height="6" rx="3" fill="rgba(255,255,255,.8)" /><rect x="108" y="50" width="26" height="6" rx="3" fill="rgba(255,255,255,.5)" /></g>
+            <g className="a1">
+              <rect x="20" y="26" width="104" height="104" rx="18" fill="rgba(255,255,255,.26)" stroke="rgba(255,255,255,.6)" transform="rotate(-6 72 78)" />
+              <g transform="rotate(-6 72 78)">
+                <rect x="20" y="26" width="104" height="28" rx="18" fill="rgba(255,255,255,.3)" />
+                <circle cx="46" cy="22" r="4.5" fill="#fff" /><circle cx="98" cy="22" r="4.5" fill="#fff" />
+                <text x="72" y="110" textAnchor="middle" fill="#fff" fontSize="46" fontWeight="800" fontFamily="Onest, sans-serif">{day}</text>
+              </g>
+            </g>
+            <g className="a2"><circle cx="140" cy="116" r="20" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.5)" />
+              <path d="M131 116l6 6 12-12" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></g>
+          </svg>
+        ) : (
         <svg viewBox="0 0 170 150">
           <g className="a3"><rect x="70" y="8" width="88" height="112" rx="14" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.35)" transform="rotate(12 114 64)" /></g>
           <g className="a2"><rect x="44" y="16" width="88" height="112" rx="14" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.45)" transform="rotate(4 88 72)" /></g>
@@ -31,6 +47,7 @@ export function HeroDecor({ tone, mark }) {
             </g>
           </g>
         </svg>
+        )}
       </span>
     </>
   );

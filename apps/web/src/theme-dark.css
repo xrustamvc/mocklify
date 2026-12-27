@@ -1770,6 +1770,23 @@ html[data-theme="dark"] .mkc-review { color: #FFFFFF; }
 html[data-theme="dark"] .mkc-review:hover { color: #FFFFFF; }
 html[data-theme="dark"] :root[data-theme="dark"] .mkc-review { color: #FFFFFF; }
 html[data-theme="dark"] .spx-wipe { background: linear-gradient(135deg, var(--s1), var(--s2)); }
+html[data-theme="dark"] .de-banner { color: #FFFFFF; background: linear-gradient(135deg, color-mix(in srgb, var(--uc) 78%, white), var(--uc) 55%, color-mix(in srgb, var(--uc) 80%, black)) !important; box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--uc) 80%, transparent) !important; }
+html[data-theme="dark"] .de-banner h2 { color: #FFFFFF !important; }
+html[data-theme="dark"] .de-count { color: #FFFFFF !important; }
+html[data-theme="dark"] .de-unit.fog .de-banner { background: linear-gradient(135deg, #CBD5E1, #94A3B8) !important; box-shadow: none !important; }
+html[data-theme="dark"] .de-unit.fog .de-banner h2 { color: #FFFFFF !important; }
+html[data-theme="dark"] .de-node::after { background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0)); }
+html[data-theme="dark"] .de-node.open { background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--uc) 70%, white), var(--uc) 60%, color-mix(in srgb, var(--uc) 75%, black)) !important; box-shadow: 0 7px 0 color-mix(in srgb, var(--uc) 62%, black), 0 18px 28px -10px color-mix(in srgb, var(--uc) 80%, transparent) !important; }
+html[data-theme="dark"] .de-node.open::before { border: 4px solid color-mix(in srgb, var(--uc) 45%, transparent); }
+html[data-theme="dark"] .de-node.done { background: radial-gradient(circle at 35% 30%, #FFE066, #FFC800 60%, #E0A800) !important; box-shadow: 0 7px 0 #C99400, 0 16px 26px -12px rgba(224,168,0,.7) !important; }
+html[data-theme="dark"] .de-node.locked { background: radial-gradient(circle at 35% 30%, #0F1115, #253447 70%) !important; color: #A0AEC0 !important; box-shadow: 0 6px 0 #384B61 !important; }
+html[data-theme="dark"] .de-start { color: #FFFFFF !important; background: var(--uc) !important; box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--uc) 80%, transparent); }
+html[data-theme="dark"] .de-start::after { background: var(--uc) !important; }
+html[data-theme="dark"] .de-label { color: #C1C4CA !important; background: #17191F; }
+html[data-theme="dark"] .de-label.locked { color: #94A3B8 !important; }
+html[data-theme="dark"] :root[data-theme="dark"] .de-label { background: #1C1F26; color: #E2E8F0 !important; box-shadow: none; }
+html[data-theme="dark"] :root[data-theme="dark"] .de-node.locked { background: radial-gradient(circle at 35% 30%, #3A3F4B, #262A33 70%) !important; color: #94999E !important; box-shadow: 0 6px 0 #1A1D24 !important; }
+html[data-theme="dark"] :root[data-theme="dark"] .de-banner, html[data-theme="dark"] :root[data-theme="dark"] .de-banner h2 { color: #FFFFFF !important; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

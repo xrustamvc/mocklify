@@ -5,6 +5,7 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import Examiner from "../components/Examiner";
 import UnitIcon from "../components/UnitIcon";
+import { HeroDecor, useCountUp } from "../components/MockCards";
 import { NativePicker, langInfo, saveNativeLang, useGlossary, useNativeLang } from "../lib/glossary";
 
 // Duolingo uslubidagi yo'l: pastdan tepaga, darslar bitta yo'l bilan ulangan.
@@ -23,6 +24,22 @@ function roadPath(pts) {
     d += ` C${x0},${y0 - m} ${x1},${y1 + m} ${x1},${y1}`;
   }
   return d;
+}
+
+function DeRing({ done, total, label }) {
+  const shown = Math.round(useCountUp(done));
+  const [p, setP] = useState(0);
+  useEffect(() => { const id = requestAnimationFrame(() => setP(total ? done / total : 0)); return () => cancelAnimationFrame(id); }, [done, total]);
+  const r = 42, c = 2 * Math.PI * r;
+  return (
+    <div className="spx-ring" aria-label={`${done}/${total} ${label}`}>
+      <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+        <circle cx="52" cy="52" r={r} fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="9" />
+        <circle cx="52" cy="52" r={r} fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" className="spx-ring-fg" strokeDasharray={`${c * p} ${c}`} transform="rotate(-90 52 52)" />
+      </svg>
+      <span><b>{shown}</b><small>/{total}</small><em>{label}</em></span>
+    </div>
+  );
 }
 
 export default function DailyEnglish() {
@@ -80,19 +97,22 @@ export default function DailyEnglish() {
 
   return (
     <div className="daily de">
-      <div className="de-top">
-        <div>
-          <h1>Daily English</h1>
-          <p>{t("de.sub")}</p>
-        </div>
-        <button type="button" className="de-native" onClick={() => setPicker(true)} title={t("de.nativeTitle")}>
-          <small>{t("de.nativeShort")}</small>
-          <b dir="auto">{native ? langInfo(native).name : "—"}</b>
-        </button>
-        <div className="de-progress">
-          <b>{doneCount}</b><span>/{flat.length}</span>
-          <small>{t("de.lessons")}</small>
-        </div>
+      <div className="de-hero-wrap">
+        <header className="spx-hero de-hero t-daily">
+          <HeroDecor tone="daily" mark="DAILY" art="calendar" day={Math.min(doneCount + 1, flat.length || 1)} />
+          <div className="spx-hero-txt">
+            <button type="button" className="spx-ws de-lang" onClick={() => setPicker(true)} title={t("de.nativeTitle")}>
+              {t("de.nativeShort")}: <b dir="auto">{native ? langInfo(native).name : "—"}</b>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <h1>Daily English</h1>
+            <p>{t("de.sub")}</p>
+            {firstOpen && <button type="button" className="spx-random" onClick={() => cur.current?.scrollIntoView({ block: "center", behavior: "smooth" })}>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>{t("de.continue")}
+            </button>}
+          </div>
+          <DeRing done={doneCount} total={flat.length} label={t("de.lessons")} />
+        </header>
       </div>
 
       {units.length === 0 && <div className="card">{t("de.empty")}</div>}
@@ -152,7 +172,7 @@ export default function DailyEnglish() {
                   );
                   return (
                     <div key={l.id} className="de-step" style={{ left: `calc(50% + ${x - ROAD_W / 2}px)`, top: y }} ref={state === "open" ? cur : null}>
-                      {state === "open" && <span className="de-start">{t("de.start")}</span>}
+                      {state === "open" && <span className={`de-start${x >= ROAD_W / 2 ? " to-left" : ""}`}>{t("de.start")}</span>}
                       {state === "locked"
                         ? <span className="de-node-wrap" title={t("de.locked")}>{node}</span>
                         : <Link to={`/daily/lesson/${l.id}`} className="de-node-wrap" aria-label={`${lessonTitle(l, i)}: ${state === "done" ? t("de.again") : t("de.start")}`}>{node}</Link>}
