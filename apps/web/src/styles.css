@@ -6132,3 +6132,101 @@ html[data-theme="dark"] .ls.ls { --ink: rgb(241 245 249); --slate: rgb(148 163 1
 :root:root .ls-card-spk { color: var(--acc); }
 :root:root .ls-intro-sub { color: var(--slate); }
 @media (prefers-reduced-motion: reduce) { .ls *, .ls *::before, .ls *::after { animation: none !important; } }
+/* ============ Umumiy tugma (.btn): Duolingo uslubidan ilova uslubiga ============ */
+:root:root .btn { border: 1px solid var(--rule, rgb(226 232 240)); border-radius: 14px; padding: 12px 20px; font-weight: 700; background: rgb(255 255 255); color: rgb(15 23 42);
+  box-shadow: none; transition: transform .2s, opacity .2s, box-shadow .2s, background .2s; }
+:root:root .btn:hover:not(:disabled) { transform: translateY(-1px); }
+:root:root .btn:active:not(:disabled) { transform: scale(.98); border-bottom-width: 1px; }
+:root:root .btn.primary { background: rgb(15 23 42); border-color: rgb(15 23 42); color: rgb(255 255 255); }
+:root:root .btn.primary:hover:not(:disabled) { box-shadow: 0 12px 24px -14px rgb(0 0 0 / .5); }
+:root:root .btn.danger { background: rgb(225 45 57); border-color: rgb(225 45 57); color: rgb(255 255 255); }
+:root:root .btn.outline { background: transparent; }
+:root:root .btn:disabled { background: rgb(241 245 249); border-color: rgb(226 232 240); color: rgb(148 163 184); }
+:root:root .btn.listen { background: rgb(255 241 230); border-color: transparent; color: rgb(234 98 24); }
+html[data-theme="dark"]:root .btn { background: rgb(22 24 30); border-color: rgb(38 41 50); color: rgb(241 245 249); }
+html[data-theme="dark"]:root .btn.primary { background: rgb(255 255 255); border-color: rgb(255 255 255); color: rgb(15 23 42); }
+html[data-theme="dark"]:root .btn.danger { background: rgb(225 45 57); border-color: rgb(225 45 57); color: rgb(255 255 255); }
+html[data-theme="dark"]:root .btn.outline { background: transparent; }
+html[data-theme="dark"]:root .btn:disabled { background: rgb(28 31 38); border-color: rgb(38 41 50); color: rgb(100 116 139); }
+html[data-theme="dark"]:root .btn.listen { background: rgb(255 140 50 / .14); color: rgb(255 160 90); }
+
+/* ============ Lug'at mashg'uloti (Session) va Tarjimon: yangi uslub ============ */
+:root .vs, :root .tr { --s1: rgb(247 168 40); --s2: rgb(214 94 14); --acc: rgb(214 100 14); --accb: rgb(255 243 226); --ink: rgb(15 23 42); --mut: rgb(100 116 139); --card: rgb(255 255 255);
+  --line: rgb(226 232 240); --soft: rgb(241 245 249); --ok: rgb(18 161 80); --okb: rgb(232 246 238); --bad: rgb(225 45 57); --badb: rgb(254 236 238); color: var(--ink); }
+html[data-theme="dark"] .vs.vs, html[data-theme="dark"] .tr.tr { --acc: rgb(251 170 80); --accb: rgb(251 160 60 / .13); --ink: rgb(241 245 249); --mut: rgb(148 163 184); --card: rgb(21 23 28);
+  --line: rgb(38 41 50); --soft: rgb(28 31 38); --ok: rgb(74 222 128); --okb: rgb(18 161 80 / .15); --bad: rgb(251 113 133); --badb: rgb(225 45 57 / .15); color: var(--ink); }
+:root:root .vs-x { display: grid; place-items: center; background: var(--soft); color: var(--mut); }
+:root:root .vs-x:hover { background: var(--line); color: var(--ink); }
+:root:root .vs-prog { height: 10px; background: var(--soft); }
+:root:root .vs-prog span { background: linear-gradient(90deg, var(--s1), var(--s2)); box-shadow: 0 0 14px -2px var(--s1); transition: width .6s cubic-bezier(.22,1,.36,1); }
+:root:root .vs-count { color: var(--mut); }
+/* kartochka: daftar o'rniga toza karta, tepada rangli chiziq */
+:root:root .vs-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px 26px 24px; box-shadow: 0 20px 40px -30px rgb(0 0 0 / .45); overflow: hidden;
+  animation: vs2-in .55s cubic-bezier(.22,1,.36,1) both; }
+:root:root .vs-card::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 4px; background: linear-gradient(90deg, var(--s1), var(--s2)); }
+@keyframes vs2-in { from { opacity: 0; transform: perspective(900px) rotateY(-14deg) translateX(30px); } }
+:root:root .vs-card h2 { color: var(--ink); font-size: 40px; letter-spacing: -.035em; }
+:root:root .vs-speak { background: linear-gradient(140deg, var(--s1), var(--s2)); color: rgb(255 255 255); box-shadow: 0 10px 20px -12px var(--s2); transition: transform .2s; }
+:root:root .vs-speak:hover { transform: scale(1.06); }
+:root:root .vs-speak.lg { width: 96px; height: 96px; border-radius: 30px; }
+:root:root .vs-speak.lg svg { width: 34px; height: 34px; }
+:root:root .vs-tr { color: var(--acc); font-size: 22px; }
+:root:root .vs-def { color: var(--mut); }
+:root:root .vs-ex { background: var(--soft); border-left: 3px solid var(--s1); border-radius: 0 14px 14px 0; }
+:root:root .vs-ex mark { background: var(--accb); color: var(--acc); font-weight: 700; padding: 0 3px; border-radius: 4px; }
+:root:root .vs-ex-tr { color: var(--mut); }
+:root:root .vs-ex-say { background: var(--accb); color: var(--acc); display: grid; place-items: center; }
+:root:root .vs-back { color: var(--mut); }
+/* savol va variantlar */
+:root:root .vs-ex-wrap { animation: vs2-up .45s cubic-bezier(.22,1,.36,1) both; }
+@keyframes vs2-up { from { opacity: 0; transform: translateX(24px); } }
+:root:root .vs-q { font-size: 26px; letter-spacing: -.025em; }
+:root:root .vs-big { font-size: 34px; letter-spacing: -.03em; }
+:root:root .vs-letters { color: var(--mut); }
+:root:root .vc-gap { border-bottom-color: var(--acc); }
+:root:root .vs-opt, :root:root .vs-m { border: 1px solid var(--line); border-bottom-width: 1px; background: var(--card); color: var(--ink); border-radius: 16px; font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .04); transition: transform .2s cubic-bezier(.22,1,.36,1), border-color .2s, background .2s, box-shadow .2s; }
+:root:root .vs-opts .vs-opt { animation: vs2-o .4s cubic-bezier(.22,1,.36,1) both; } :root:root .vs-opts .vs-opt:nth-child(2) { animation-delay: .05s; }
+:root:root .vs-opts .vs-opt:nth-child(3) { animation-delay: .1s; } :root:root .vs-opts .vs-opt:nth-child(4) { animation-delay: .15s; }
+@keyframes vs2-o { from { opacity: 0; transform: translateY(10px); } }
+:root:root .vs-opt:hover:not(:disabled), :root:root .vs-m:hover:not(:disabled) { background: var(--card); transform: translateY(-2px); border-color: color-mix(in srgb, var(--acc) 40%, var(--line)); box-shadow: 0 12px 24px -16px rgb(0 0 0 / .35); }
+:root:root .vs-opt kbd { border-color: var(--line); background: var(--soft); color: var(--mut); border-radius: 8px; width: 26px; height: 26px; }
+:root:root .vs-opt.right { border-color: var(--ok); background: var(--okb); color: var(--ok); }
+:root:root .vs-opt.right kbd { background: var(--ok); border-color: var(--ok); color: rgb(255 255 255); }
+:root:root .vs-opt.wrong { border-color: var(--bad); background: var(--badb); color: var(--bad); }
+:root:root .vs-m.sel { border-color: var(--acc); background: var(--accb); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 18%, transparent); }
+:root:root .vs-m.bad { border-color: var(--bad); background: var(--badb); }
+:root:root .vs-m.paired { border-color: var(--ok); background: var(--okb); opacity: .5; transform: scale(.97); }
+:root:root .vs-input { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 16px; transition: border-color .2s, box-shadow .2s; }
+:root:root .vs-input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 18%, transparent); }
+:root:root .vs-input.right { border-color: var(--ok); background: var(--okb); } :root:root .vs-input.wrong { border-color: var(--bad); background: var(--badb); }
+/* javob paneli: pastdan suzib chiquvchi karta */
+:root:root .vs-fb { left: 50%; right: auto; bottom: 18px; width: min(640px, calc(100vw - 32px)); transform: translateX(-50%); padding: 14px 16px; border: 1px solid; border-radius: 20px;
+  box-shadow: 0 24px 50px -24px rgb(0 0 0 / .5); animation: vs2-fb .45s cubic-bezier(.22,1,.36,1) both; backdrop-filter: blur(10px); }
+@keyframes vs2-fb { from { opacity: 0; transform: translate(-50%, 30px); } }
+:root:root .vs-fb.ok { background: color-mix(in srgb, var(--okb) 85%, var(--card)); border-color: color-mix(in srgb, var(--ok) 30%, transparent); color: var(--ok); }
+:root:root .vs-fb.bad { background: color-mix(in srgb, var(--badb) 85%, var(--card)); border-color: color-mix(in srgb, var(--bad) 30%, transparent); color: var(--bad); }
+:root:root .vs-fb span { color: var(--ink); }
+:root:root .vs-fb .btn.primary { background: var(--ok); border-color: var(--ok); color: rgb(255 255 255); }
+/* yakun */
+:root:root .vs-burst { background: linear-gradient(140deg, var(--s1), var(--s2)); color: rgb(255 255 255); font-size: 46px; box-shadow: 0 20px 40px -20px var(--s2); }
+:root:root .vs-done h2 { font-size: 30px; letter-spacing: -.03em; } :root:root .vs-done p { color: var(--mut); }
+:root:root .vs .pill { display: inline-flex; align-items: center; gap: 6px; }
+/* tarjimon */
+:root:root .tr-box, :root:root .tr .vc-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; }
+:root:root .tr-sel { color: var(--mut); }
+:root:root .tr-sel select, :root:root .tr-swap { border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 12px; }
+:root:root .tr-swap { display: grid; place-items: center; transition: transform .3s cubic-bezier(.34,1.56,.64,1), background .2s; }
+:root:root .tr-swap:hover { background: var(--accb); color: var(--acc); transform: rotate(180deg); }
+:root:root .tr-in, :root:root .tr-out { border: 1px solid var(--line); border-radius: 18px; }
+:root:root .tr-in { background: var(--card); } :root:root .tr-in textarea { color: var(--ink); }
+:root:root .tr-in:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 15%, transparent); }
+:root:root .tr-out { background: var(--soft); }
+:root:root .tr-out.busy { background: linear-gradient(90deg, var(--soft), var(--card), var(--soft)); background-size: 200% 100%; }
+:root:root .tr-in-foot, :root:root .tr-det, :root:root .tr-hint, :root:root .tr-wait, :root:root .tr-clear { color: var(--mut); }
+:root:root .tr-clear { display: grid; place-items: center; }
+:root:root .tr-act button { border: 1px solid var(--line); background: var(--card); color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+:root:root .tr-ipa { color: var(--mut); }
+@media (prefers-reduced-motion: reduce) { .vs *, .tr * { animation: none !important; } }
+:root:root .vs-fb { position: sticky; left: auto; right: auto; bottom: 18px; width: 100%; margin-top: 22px; transform: none; animation: vs2-fb2 .45s cubic-bezier(.22,1,.36,1) both; }
+@keyframes vs2-fb2 { from { opacity: 0; transform: translateY(30px); } }

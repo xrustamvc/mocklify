@@ -2625,6 +2625,72 @@ html[data-theme="dark"] :root:root .ls-card:hover { box-shadow: 0 14px 26px -18p
 html[data-theme="dark"] :root:root .ls-card.heard { border-color: var(--acc); background: var(--accb); }
 html[data-theme="dark"] :root:root .ls-card-spk { color: var(--acc); }
 html[data-theme="dark"] :root:root .ls-intro-sub { color: var(--slate); }
+html[data-theme="dark"] :root:root .btn { border: 1px solid var(--rule, rgb(226 232 240)); background: rgb(255 255 255); color: rgb(15 23 42); box-shadow: none; }
+html[data-theme="dark"] :root:root .btn.primary { background: rgb(15 23 42); border-color: rgb(15 23 42); color: rgb(255 255 255); }
+html[data-theme="dark"] :root:root .btn.primary:hover:not(:disabled) { box-shadow: 0 12px 24px -14px rgb(0 0 0 / .5); }
+html[data-theme="dark"] :root:root .btn.danger { background: rgb(225 45 57); border-color: rgb(225 45 57); color: rgb(255 255 255); }
+html[data-theme="dark"] :root:root .btn.outline { background: transparent; }
+html[data-theme="dark"] :root:root .btn:disabled { background: rgb(241 245 249); border-color: rgb(226 232 240); color: rgb(148 163 184); }
+html[data-theme="dark"] :root:root .btn.listen { background: rgb(255 241 230); border-color: transparent; color: rgb(234 98 24); }
+html[data-theme="dark"] html[data-theme="dark"]:root .btn { background: rgb(22 24 30); border-color: rgb(38 41 50); color: rgb(241 245 249); }
+html[data-theme="dark"] html[data-theme="dark"]:root .btn.primary { background: rgb(255 255 255); border-color: rgb(255 255 255); color: rgb(15 23 42); }
+html[data-theme="dark"] html[data-theme="dark"]:root .btn.danger { background: rgb(225 45 57); border-color: rgb(225 45 57); color: rgb(255 255 255); }
+html[data-theme="dark"] html[data-theme="dark"]:root .btn.outline { background: transparent; }
+html[data-theme="dark"] html[data-theme="dark"]:root .btn:disabled { background: rgb(28 31 38); border-color: rgb(38 41 50); color: rgb(100 116 139); }
+html[data-theme="dark"] html[data-theme="dark"]:root .btn.listen { background: rgb(255 140 50 / .14); color: rgb(255 160 90); }
+html[data-theme="dark"] :root .vs, html[data-theme="dark"] :root .tr { --ink: rgb(15 23 42); --card: rgb(255 255 255); --line: rgb(226 232 240); color: var(--ink); }
+html[data-theme="dark"] html[data-theme="dark"] .vs.vs, html[data-theme="dark"] html[data-theme="dark"] .tr.tr { --ink: rgb(241 245 249); --card: rgb(21 23 28); --line: rgb(38 41 50); color: var(--ink); }
+html[data-theme="dark"] :root:root .vs-x { background: var(--soft); color: var(--mut); }
+html[data-theme="dark"] :root:root .vs-x:hover { background: var(--line); color: var(--ink); }
+html[data-theme="dark"] :root:root .vs-prog { background: var(--soft); }
+html[data-theme="dark"] :root:root .vs-prog span { background: linear-gradient(90deg, var(--s1), var(--s2)); box-shadow: 0 0 14px -2px var(--s1); }
+html[data-theme="dark"] :root:root .vs-count { color: var(--mut); }
+html[data-theme="dark"] :root:root .vs-card { background: var(--card); border: 1px solid var(--line); box-shadow: 0 20px 40px -30px rgb(0 0 0 / .45); }
+html[data-theme="dark"] :root:root .vs-card::before { background: linear-gradient(90deg, var(--s1), var(--s2)); }
+html[data-theme="dark"] :root:root .vs-card h2 { color: var(--ink); }
+html[data-theme="dark"] :root:root .vs-speak { background: linear-gradient(140deg, var(--s1), var(--s2)); color: rgb(255 255 255); box-shadow: 0 10px 20px -12px var(--s2); }
+html[data-theme="dark"] :root:root .vs-tr { color: var(--acc); }
+html[data-theme="dark"] :root:root .vs-def { color: var(--mut); }
+html[data-theme="dark"] :root:root .vs-ex { background: var(--soft); border-left: 3px solid var(--s1); }
+html[data-theme="dark"] :root:root .vs-ex mark { background: var(--accb); color: var(--acc); }
+html[data-theme="dark"] :root:root .vs-ex-tr { color: var(--mut); }
+html[data-theme="dark"] :root:root .vs-ex-say { background: var(--accb); color: var(--acc); }
+html[data-theme="dark"] :root:root .vs-back { color: var(--mut); }
+html[data-theme="dark"] :root:root .vs-letters { color: var(--mut); }
+html[data-theme="dark"] :root:root .vc-gap { border-bottom-color: var(--acc); }
+html[data-theme="dark"] :root:root .vs-opt, html[data-theme="dark"] :root:root .vs-m { border: 1px solid var(--line); background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
+html[data-theme="dark"] :root:root .vs-opt:hover:not(:disabled), html[data-theme="dark"] :root:root .vs-m:hover:not(:disabled) { background: var(--card); border-color: color-mix(in srgb, var(--acc) 40%, var(--line)); box-shadow: 0 12px 24px -16px rgb(0 0 0 / .35); }
+html[data-theme="dark"] :root:root .vs-opt kbd { border-color: var(--line); background: var(--soft); color: var(--mut); }
+html[data-theme="dark"] :root:root .vs-opt.right { border-color: var(--ok); background: var(--okb); color: var(--ok); }
+html[data-theme="dark"] :root:root .vs-opt.right kbd { background: var(--ok); border-color: var(--ok); color: rgb(255 255 255); }
+html[data-theme="dark"] :root:root .vs-opt.wrong { border-color: var(--bad); background: var(--badb); color: var(--bad); }
+html[data-theme="dark"] :root:root .vs-m.sel { border-color: var(--acc); background: var(--accb); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 18%, transparent); }
+html[data-theme="dark"] :root:root .vs-m.bad { border-color: var(--bad); background: var(--badb); }
+html[data-theme="dark"] :root:root .vs-m.paired { border-color: var(--ok); background: var(--okb); }
+html[data-theme="dark"] :root:root .vs-input { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+html[data-theme="dark"] :root:root .vs-input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 18%, transparent); }
+html[data-theme="dark"] :root:root .vs-input.right { border-color: var(--ok); background: var(--okb); }
+html[data-theme="dark"] :root:root .vs-input.wrong { border-color: var(--bad); background: var(--badb); }
+html[data-theme="dark"] :root:root .vs-fb { box-shadow: 0 24px 50px -24px rgb(0 0 0 / .5); }
+html[data-theme="dark"] :root:root .vs-fb.ok { background: color-mix(in srgb, var(--okb) 85%, var(--card)); border-color: color-mix(in srgb, var(--ok) 30%, transparent); color: var(--ok); }
+html[data-theme="dark"] :root:root .vs-fb.bad { background: color-mix(in srgb, var(--badb) 85%, var(--card)); border-color: color-mix(in srgb, var(--bad) 30%, transparent); color: var(--bad); }
+html[data-theme="dark"] :root:root .vs-fb span { color: var(--ink); }
+html[data-theme="dark"] :root:root .vs-fb .btn.primary { background: var(--ok); border-color: var(--ok); color: rgb(255 255 255); }
+html[data-theme="dark"] :root:root .vs-burst { background: linear-gradient(140deg, var(--s1), var(--s2)); color: rgb(255 255 255); box-shadow: 0 20px 40px -20px var(--s2); }
+html[data-theme="dark"] :root:root .vs-done p { color: var(--mut); }
+html[data-theme="dark"] :root:root .tr-box, html[data-theme="dark"] :root:root .tr .vc-card { background: var(--card); border: 1px solid var(--line); }
+html[data-theme="dark"] :root:root .tr-sel { color: var(--mut); }
+html[data-theme="dark"] :root:root .tr-sel select, html[data-theme="dark"] :root:root .tr-swap { border: 1px solid var(--line); background: var(--soft); color: var(--ink); }
+html[data-theme="dark"] :root:root .tr-swap:hover { background: var(--accb); color: var(--acc); }
+html[data-theme="dark"] :root:root .tr-in, html[data-theme="dark"] :root:root .tr-out { border: 1px solid var(--line); }
+html[data-theme="dark"] :root:root .tr-in { background: var(--card); }
+html[data-theme="dark"] :root:root .tr-in textarea { color: var(--ink); }
+html[data-theme="dark"] :root:root .tr-in:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 15%, transparent); }
+html[data-theme="dark"] :root:root .tr-out { background: var(--soft); }
+html[data-theme="dark"] :root:root .tr-out.busy { background: linear-gradient(90deg, var(--soft), var(--card), var(--soft)); }
+html[data-theme="dark"] :root:root .tr-in-foot, html[data-theme="dark"] :root:root .tr-det, html[data-theme="dark"] :root:root .tr-hint, html[data-theme="dark"] :root:root .tr-wait, html[data-theme="dark"] :root:root .tr-clear { color: var(--mut); }
+html[data-theme="dark"] :root:root .tr-act button { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+html[data-theme="dark"] :root:root .tr-ipa { color: var(--mut); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

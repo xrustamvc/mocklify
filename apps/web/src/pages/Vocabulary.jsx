@@ -2,8 +2,8 @@
 //  1) Kunlik so'zlar — darajaga mos 10 ta yangi so'z, kartochkalar va mashqlar; keyin 1/3/7/14/30 kunda takrorlash.
 //  2) Tarjimon — so'z yoki gapni tarjima qiladi (Gemini, "vocab" edge function).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { supabase } from "../lib/supabase";
+import { Gem } from "../components/ShopArt";
 import { useAuth } from "../lib/auth";
 import { LANGUAGES, langInfo, useI18n } from "../lib/i18n";
 import { NativePicker, saveNativeLang, useNativeLang } from "../lib/glossary";
@@ -358,7 +358,7 @@ function Session({ mode, words, pool, onDone, onClose }) {
   return (
     <div className="vs">
       <div className="vs-bar">
-        <button className="vs-x" onClick={() => (phase === "done" ? close() : setConfirmQuit(true))} aria-label={t("vc.quit")}>✕</button>
+        <button className="vs-x" onClick={() => (phase === "done" ? close() : setConfirmQuit(true))} aria-label={t("vc.quit")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg></button>
         <div className="vs-prog" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
           <span style={{ width: `${progress * 100}%` }} />
         </div>
@@ -382,7 +382,7 @@ function Session({ mode, words, pool, onDone, onClose }) {
           {(result?.xp > 0 || result?.gems > 0) && (
             <div className="vs-reward">
               {result.xp > 0 && <span className="pill xp">+{result.xp} XP</span>}
-              {result.gems > 0 && <span className="pill gem">+{result.gems} 💎</span>}
+              {result.gems > 0 && <span className="pill gem">+{result.gems} <Gem size={14} /></span>}
             </div>
           )}
           <button className="btn big primary" onClick={close}>{t("vc.back")}</button>
@@ -464,14 +464,14 @@ function Feedback({ ok, answer, onNext }) {
   const { t } = useI18n();
   const ref = useRef(null);
   useEffect(() => { ref.current?.focus(); }, []);
-  return createPortal(
+  return (
     <div className={`vs-fb ${ok ? "ok" : "bad"}`} role="status">
       <div>
         <b>{ok ? t("vc.correct") : t("vc.wrong")}</b>
         {!ok && <span>{answer}</span>}
       </div>
       <button ref={ref} className={`btn ${ok ? "primary" : "danger"}`} onClick={onNext}>{t("vc.continue")}</button>
-    </div>, document.body
+    </div>
   );
 }
 
@@ -495,7 +495,7 @@ function Choice({ item, onAnswer }) {
     <div className="vs-ex-wrap">
       <h3 className="vs-q">{title}</h3>
       <div className="vs-prompt">
-        {type === "meaning" && <div className="vs-row"><p className="vs-big" lang="en">{w.word}</p><button className="vs-speak sm" onClick={() => speak(w.word)} aria-label={t("vc.listen")}>🔊</button></div>}
+        {type === "meaning" && <div className="vs-row"><p className="vs-big" lang="en">{w.word}</p><button className="vs-speak sm" onClick={() => speak(w.word)} aria-label={t("vc.listen")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button></div>}
         {type === "reverse" && <><p className="vs-big">{meaningOf(w)}</p>{w.tr && <p className="vs-def" lang="en">{w.def}</p>}</>}
         {type === "gap" && <><p className="vs-sent" lang="en"><Example text={w.example} form={w.form} hide={pick == null} /></p>{w.ex_tr && <p className="vs-ex-tr">{w.ex_tr}</p>}</>}
       </div>
@@ -532,7 +532,7 @@ function Spell({ w, listen, onAnswer }) {
       <h3 className="vs-q">{listen ? t("vc.q.listen") : t("vc.q.spell")}</h3>
       <div className="vs-prompt">
         {listen
-          ? <button type="button" className="vs-speak lg" onClick={() => speak(w.word)} aria-label={t("vc.listen")}>🔊</button>
+          ? <button type="button" className="vs-speak lg" onClick={() => speak(w.word)} aria-label={t("vc.listen")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
           : <><p className="vs-big">{meaningOf(w)}</p>{w.tr && <p className="vs-def" lang="en">{w.def}</p>}</>}
         <p className="vs-letters">{t("vc.letters", { n: w.word.length })}{hint > 0 && <> · <b lang="en">{w.word.slice(0, hint)}…</b></>}</p>
       </div>
@@ -636,7 +636,7 @@ function Translator() {
               {TR_LANGS.map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}
             </select>
           </label>
-          <button type="button" className="tr-swap" onClick={swap} aria-label={t("tr.swap")} title={t("tr.swap")}>⇄</button>
+          <button type="button" className="tr-swap" onClick={swap} aria-label={t("tr.swap")} title={t("tr.swap")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
           <label className="tr-sel">
             <span>{t("tr.to")}</span>
             <select value={to} onChange={(e) => setTo(e.target.value)}>
@@ -650,7 +650,7 @@ function Translator() {
               onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) go(e); }} />
             <div className="tr-in-foot">
               <span>{t("tr.chars", { n: text.length })}</span>
-              {text && <button type="button" className="tr-clear" onClick={() => { setText(""); setRes(null); }} aria-label={t("tr.clear")}>✕</button>}
+              {text && <button type="button" className="tr-clear" onClick={() => { setText(""); setRes(null); }} aria-label={t("tr.clear")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg></button>}
             </div>
           </div>
           <div className={`tr-out ${state === "busy" ? "busy" : ""}`} aria-live="polite">
@@ -663,7 +663,7 @@ function Translator() {
                 {from === "auto" && res.detected && <p className="tr-det">{t("tr.detected", { lang: langInfo(res.detected)?.name || res.detected })}</p>}
                 <p className="tr-main" lang={res.to}>{res.translation}</p>
                 <div className="tr-act">
-                  <button type="button" onClick={() => speak(res.translation, speakLang(res.to))}>🔊 {t("vc.listen")}</button>
+                  <button type="button" onClick={() => speak(res.translation, speakLang(res.to))}><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg> {t("vc.listen")}</button>
                   <button type="button" onClick={copy}>{copied ? t("tr.copied") : t("tr.copy")}</button>
                 </div>
               </>
@@ -679,7 +679,7 @@ function Translator() {
             <h3 lang={res.detected}>{res.src}</h3>
             {res.ipa && <span className="tr-ipa">{res.ipa}</span>}
             {res.pos && <PosLabel pos={res.pos.toLowerCase()} />}
-            {res.detected === "en" && <button className="vs-speak sm" onClick={() => speak(res.src)} aria-label={t("vc.listen")}>🔊</button>}
+            {res.detected === "en" && <button className="vs-speak sm" onClick={() => speak(res.src)} aria-label={t("vc.listen")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>}
           </div>
           {res.definition && <><h4>{t("tr.definition")}</h4><p lang="en">{res.definition}</p></>}
           {res.alternatives.length > 0 && <><h4>{t("tr.alts")}</h4><ul className="tr-alts">{res.alternatives.map((a) => <li key={a}>{a}</li>)}</ul></>}
