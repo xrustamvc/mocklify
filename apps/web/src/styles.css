@@ -4033,7 +4033,7 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 .shell .us-field:focus-within { background: #FFFFFF !important; border-color: rgba(47,91,234,.5) !important; box-shadow: 0 0 0 3px rgba(47,91,234,.12) !important; }
 :root[data-theme="dark"] .shell .us-field, :root[data-theme="dark"] .hdr-stats { background: rgba(255,255,255,.06) !important; }
 .side .glass-fx { display: none; }
-.hdr-in { will-change: transform; contain: layout paint; }
+.hdr-in { will-change: transform; } /* contain: paint ochiladigan menyularni kesib qo'yardi */
 .hdr { will-change: transform; }
 .side-link:hover { background: rgba(15,23,42,.05); }
 :root[data-theme="dark"] .side-link:hover { background: rgba(255,255,255,.05); }
@@ -5089,3 +5089,6 @@ html[data-theme="dark"] .dk-wipe { background: rgb(11 12 15); }
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%); }
   .dx-toc ol::-webkit-scrollbar { display: none; }
 }
+/* Tepadagi panel menyulari: orqasi ko'rinmaydigan, aniq fon (ichma-ich shisha blur ishlamaydi) */
+:root .hdr .pm-pop, :root .hdr .us-pop, :root .hdr .more-pop, :root .hdr .sk-pop { background: rgb(255 255 255) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; z-index: 60; }
+:root[data-theme="dark"] .hdr .pm-pop, :root[data-theme="dark"] .hdr .us-pop, :root[data-theme="dark"] .hdr .more-pop, :root[data-theme="dark"] .hdr .sk-pop { background: rgb(24 26 33) !important; border-color: rgb(255 255 255 / .1) !important; }

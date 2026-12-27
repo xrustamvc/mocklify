@@ -315,11 +315,12 @@ function PracticeMenu({ active }) {
   const timer = useRef(null);
   const loc = useLocation();
   useEffect(() => setOpen(false), [loc.pathname]);
-  const show = () => { clearTimeout(timer.current); setOpen(true); };
+  const hoverAt = useRef(0);
+  const show = () => { clearTimeout(timer.current); hoverAt.current = Date.now(); setOpen(true); };
   const hide = () => { timer.current = setTimeout(() => setOpen(false), 140); };
   return (
     <div className="pm" onMouseEnter={show} onMouseLeave={hide} onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
-      <button type="button" className={`hdr-link${active ? " active" : ""}`} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className={`hdr-link${active ? " active" : ""}`} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => (Date.now() - hoverAt.current < 700 ? true : !o))}>
         {t("nav.practice")}
         <svg className="pm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
