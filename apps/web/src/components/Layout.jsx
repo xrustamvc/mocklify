@@ -55,6 +55,38 @@ export default function Layout() {
   const fold = () => setFolded((f) => { try { localStorage.setItem(SIDE_KEY, f ? "0" : "1"); } catch { /* yo'q */ } return !f; });
 
   useEffect(() => setSheet(false), [loc.pathname]);
+
+  // Suyuq shisha tepadagi panel: pastga aylantirganda yashirinadi, tepaga qaytganda prujinadek qaytadi,
+  // tezlikka qarab biroz cho'ziladi; sichqoncha yurgan joyda yorug' dog' paydo bo'ladi.
+  const hdr = useRef(null);
+  const [hideHdr, setHideHdr] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY, v = 0, raf = 0;
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const frame = () => {
+      v *= 0.86;
+      const k = Math.max(-1, Math.min(1, v / 60));
+      if (hdr.current && !still) {
+        hdr.current.style.setProperty("--sx", (1 + Math.abs(k) * 0.03).toFixed(4));
+        hdr.current.style.setProperty("--sy", (1 - Math.abs(k) * 0.06).toFixed(4));
+      }
+      raf = Math.abs(v) > 0.2 ? requestAnimationFrame(frame) : 0;
+    };
+    const on = () => {
+      const y = window.scrollY, dy = y - lastY;
+      lastY = y; v = v * 0.5 + dy * 0.5;
+      if (y < 80) setHideHdr(false); else if (dy > 6) setHideHdr(true); else if (dy < -6) setHideHdr(false);
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => { window.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
+  }, []);
+  useEffect(() => setHideHdr(false), [loc.pathname]);
+  const sheen = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
   // Til: qurilmada tanlangan bo'lsa profilga yozamiz, bo'lmasa profildagi tilni olamiz
   const { lang, setLang } = useI18n();
   useEffect(() => {
@@ -65,7 +97,16 @@ export default function Layout() {
 
   return (
     <div className={`shell${wide ? " wide" : ""}${folded ? " folded" : ""}`}>
-      <aside className="side" aria-label="Main">
+      <span className="shell-bg" aria-hidden="true"><i /><i /><i /></span>
+      <svg className="mk-defs" aria-hidden="true" focusable="false">
+        <filter id="app-liquid" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.01 0.025" numOctaves="2" seed="4" result="n" />
+          <feGaussianBlur in="n" stdDeviation="2" result="nb" />
+          <feDisplacementMap in="SourceGraphic" in2="nb" scale="18" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+      <aside className="side" aria-label="Main" onPointerMove={sheen}>
+        <span className="glass-fx" aria-hidden="true" />
         <div className="side-top">
           <Link to="/dashboard" className="side-brand" aria-label="Mocklify">
             <img src="/logo.svg" alt="" width="28" height="28" /><span>Mocklify</span>
@@ -95,8 +136,9 @@ export default function Layout() {
       </aside>
 
       <div className="body">
-        <header className="hdr">
-          <div className="hdr-in">
+        <header className={`hdr${hideHdr && !sheet ? " hide" : ""}`} ref={hdr}>
+          <div className="hdr-in" onPointerMove={sheen}>
+            <span className="glass-fx" aria-hidden="true" />
             <Link to="/dashboard" className="hdr-logo" aria-label="Mocklify">
               <img src="/logo.svg" alt="" width="26" height="26" /><span>Mocklify</span>
             </Link>

@@ -3936,3 +3936,76 @@ a.de-node-wrap:active .de-node { transform: translateY(4px); box-shadow: 0 2px 0
 /* telefondagi menyu: nomlar doim ko'rinadi */
 .sheet .side-link, .shell .sheet .side-link { width: auto !important; height: 48px !important; margin: 0 !important; padding: 0 12px 0 8px !important; justify-content: flex-start !important; border-radius: 14px; }
 .sheet .side-link > span { display: inline !important; }
+/* ============ Ilova ichi: suyuq shisha ============ */
+.shell { --gl-bg: rgba(255,255,255,.58); --gl-bd: rgba(255,255,255,.75); --gl-hi: rgba(255,255,255,.9); --gl-sh: 0 18px 40px -24px rgba(15,23,42,.28);
+  --gl-blur: blur(22px) saturate(180%); background: #EAF0F8; }
+:root[data-theme="dark"] .shell { --gl-bg: rgba(28,31,40,.55); --gl-bd: rgba(255,255,255,.09); --gl-hi: rgba(255,255,255,.08); --gl-sh: 0 18px 40px -24px rgba(0,0,0,.7); background: #0C0E13; }
+/* orqa fon: sekin suzuvchi rangli dog'lar — shisha shular orqali ko'rinadi */
+.shell-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.shell-bg i { position: absolute; width: 46vw; height: 46vw; border-radius: 50%; filter: blur(70px); opacity: .55; animation: bg-drift 28s ease-in-out infinite alternate; }
+.shell-bg i:nth-child(1) { left: -8vw; top: -12vw; background: #8FB0FF; }
+.shell-bg i:nth-child(2) { right: -10vw; top: 10vh; background: #C4B5FD; animation-duration: 34s; animation-delay: -8s; }
+.shell-bg i:nth-child(3) { left: 30vw; bottom: -18vw; background: #99E6D8; animation-duration: 40s; animation-delay: -16s; }
+:root[data-theme="dark"] .shell-bg i { opacity: .22; }
+@keyframes bg-drift { 50% { transform: translate(6vw, 4vh) scale(1.08); } 100% { transform: translate(-4vw, 8vh) scale(.95); } }
+.shell .body { position: relative; z-index: 1; }
+.shell .bnav { z-index: 40; }
+
+/* umumiy shisha qatlami */
+.side, .hdr-in, .shell .card, .shell .mockcard, .hdr-stats, .shell .us-field, .more-pop, .pm-pop, .sk-pop, .shell .us-pop, .hl-btn, .bnav, .sheet {
+  background: var(--gl-bg) !important; border: 1px solid var(--gl-bd) !important;
+  -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur);
+  box-shadow: inset 0 1px 0 var(--gl-hi), var(--gl-sh) !important; }
+/* yorug' dog' (sichqonchaga ergashadi) va tepa yaltirashi */
+.glass-fx { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.glass-fx::before { content: ""; position: absolute; inset: 0; background: radial-gradient(240px 140px at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.45), transparent 65%); opacity: 0; transition: opacity .3s; }
+.glass-fx::after { content: ""; position: absolute; left: 6%; right: 6%; top: 0; height: 40px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.35), transparent); opacity: .7; }
+:hover > .glass-fx::before { opacity: 1; }
+:root[data-theme="dark"] .glass-fx::before { background: radial-gradient(240px 140px at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.08), transparent 65%); }
+:root[data-theme="dark"] .glass-fx::after { opacity: .12; }
+@supports (backdrop-filter: url(#a)) { .side, .hdr-in { backdrop-filter: url(#app-liquid) blur(20px) saturate(180%); } }
+
+/* chap panel: chetdan ajralib suzib turadi */
+.shell { --gap: 12px; }
+.side { top: var(--gap); left: var(--gap); bottom: var(--gap); border-radius: 26px; isolation: isolate; padding-top: 16px; }
+.shell .body { padding-left: calc(var(--side) + var(--gap) * 2); }
+.side-profile { border-top-color: rgba(15,23,42,.08); }
+:root[data-theme="dark"] .side-profile { border-top-color: rgba(255,255,255,.08); }
+.side-link:hover { background: rgba(255,255,255,.55); }
+.side-link.active { background: rgba(47,91,234,.14); }
+:root[data-theme="dark"] .side-link:hover { background: rgba(255,255,255,.06); }
+
+/* tepadagi panel: suzuvchi kapsula, yashirinadi va prujinadek qaytadi */
+.hdr { top: var(--gap); padding: 0 0 0; background: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  transform: translateY(0); transition: transform .75s cubic-bezier(.34,1.56,.64,1); margin-top: var(--gap); }
+.hdr.hide { transform: translateY(calc(-100% - 24px)); transition: transform .45s cubic-bezier(.6,0,.8,.3); }
+.hdr-in { position: relative; isolation: isolate; height: 60px; border-radius: 999px; margin: 0 40px 0 28px; padding: 0 10px 0 12px !important;
+  transform: scale(var(--sx, 1), var(--sy, 1)); transform-origin: 50% 0; }
+.shell .content { padding-top: 20px; }
+/* qidiruv va ko'rsatkichlar: pill */
+.shell .us-field { border-radius: 999px !important; height: 40px; padding: 0 16px; box-shadow: inset 0 1px 0 var(--gl-hi) !important; }
+.shell .us-field:focus-within { border-color: rgba(47,91,234,.55) !important; box-shadow: 0 0 0 3px rgba(47,91,234,.14), inset 0 1px 0 var(--gl-hi) !important; }
+.hdr-stats { height: 40px; box-shadow: inset 0 1px 0 var(--gl-hi) !important; }
+.hdr-link:hover { background: rgba(255,255,255,.55); }
+.hdr-link.active, .pm .hdr-link[aria-expanded="true"] { background: rgba(47,91,234,.14); }
+:root[data-theme="dark"] .hdr-link:hover { background: rgba(255,255,255,.07); }
+
+/* kartalar va oynalar */
+.shell .card, .shell .mockcard { border-radius: 22px; }
+.more-pop, .pm-pop, .shell .us-pop { border-radius: 18px; }
+.sk-pop { border-radius: 24px; }
+.plan-item:hover, .pm-opt:hover, .more-item:hover, .us-item:hover, .us-item.on { background: rgba(255,255,255,.55) !important; }
+:root[data-theme="dark"] .plan-item:hover, :root[data-theme="dark"] .pm-opt:hover, :root[data-theme="dark"] .more-item:hover, :root[data-theme="dark"] .us-item:hover { background: rgba(255,255,255,.06) !important; }
+.plan-list li + li .plan-item, .heat-stats, .heat-stats div + div { border-color: rgba(15,23,42,.07) !important; }
+:root[data-theme="dark"] .plan-list li + li .plan-item, :root[data-theme="dark"] .heat-stats, :root[data-theme="dark"] .heat-stats div + div { border-color: rgba(255,255,255,.07) !important; }
+
+/* telefon: pastki menyu ham suzuvchi shisha */
+@media (max-width: 860px) {
+  .shell .body { padding-left: 0; }
+  .hdr { margin-top: 8px; top: 8px; }
+  .hdr-in { margin: 0 10px; height: 54px; padding: 0 6px 0 12px !important; border-radius: 999px; }
+  .bnav { left: 10px !important; right: 10px !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; border-radius: 26px; padding: 6px 4px !important; }
+  .sheet { border-radius: 26px 26px 0 0; border-bottom: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .shell-bg i { animation: none; } .hdr, .hdr.hide { transition: none; } .hdr-in { transform: none; } }
+@media (max-width: 1020px) { .db-grid { grid-template-columns: minmax(0, 1fr) !important; } }

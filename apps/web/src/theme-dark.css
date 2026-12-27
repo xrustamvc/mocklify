@@ -1696,6 +1696,19 @@ html[data-theme="dark"] :root[data-theme="dark"] .mk-nav { background: none; }
 html[data-theme="dark"] :root[data-theme="dark"] .mk-nav.solid .mk-nav-in { color: #F1F5F9; }
 html[data-theme="dark"] .side-ico { color: #FFFFFF; background: linear-gradient(140deg, var(--g1, #4D7CFF), var(--g2, #2143C2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 8px -4px var(--g2, #2143C2); }
 html[data-theme="dark"] .side-link .side-ico svg, html[data-theme="dark"] .side-link.active .side-ico svg, html[data-theme="dark"] :root[data-theme="dark"] .side-link .side-ico svg { color: #FFFFFF; }
+html[data-theme="dark"] .shell { background: #192E4A; }
+html[data-theme="dark"] :root[data-theme="dark"] .shell { background: #0C0E13; }
+html[data-theme="dark"] .shell-bg i:nth-child(1) { background: #8FB0FF; }
+html[data-theme="dark"] .shell-bg i:nth-child(2) { background: #C4B5FD; }
+html[data-theme="dark"] .shell-bg i:nth-child(3) { background: #247A6B; }
+html[data-theme="dark"] .side, html[data-theme="dark"] .hdr-in, html[data-theme="dark"] .shell .card, html[data-theme="dark"] .shell .mockcard, html[data-theme="dark"] .hdr-stats, html[data-theme="dark"] .shell .us-field, html[data-theme="dark"] .more-pop, html[data-theme="dark"] .pm-pop, html[data-theme="dark"] .sk-pop, html[data-theme="dark"] .shell .us-pop, html[data-theme="dark"] .hl-btn, html[data-theme="dark"] .bnav, html[data-theme="dark"] .sheet { background: var(--gl-bg) !important; border: 1px solid var(--gl-bd) !important; box-shadow: inset 0 1px 0 var(--gl-hi), var(--gl-sh) !important; }
+html[data-theme="dark"] .glass-fx::before { background: radial-gradient(240px 140px at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.45), transparent 65%); }
+html[data-theme="dark"] .glass-fx::after { background: linear-gradient(180deg, rgba(255,255,255,.35), transparent); }
+html[data-theme="dark"] :root[data-theme="dark"] .glass-fx::before { background: radial-gradient(240px 140px at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.08), transparent 65%); }
+html[data-theme="dark"] .hdr { background: none !important; }
+html[data-theme="dark"] .shell .us-field { box-shadow: inset 0 1px 0 var(--gl-hi) !important; }
+html[data-theme="dark"] .shell .us-field:focus-within { box-shadow: 0 0 0 3px rgba(47,91,234,.14), inset 0 1px 0 var(--gl-hi) !important; }
+html[data-theme="dark"] .hdr-stats { box-shadow: inset 0 1px 0 var(--gl-hi) !important; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
