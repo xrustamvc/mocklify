@@ -30,8 +30,9 @@ export default function ExamCheck({ section, info, onStart, stream, setStream, s
   const start = () => { if (!ready) return; enterFs(); onStart(); };
 
   return (
-    <div className="ec">
+    <div className={`ec${info ? " has-info" : ""}`}>
       {info && <div className="ec-info">{info}</div>}
+      <div className="ec-main">
       <div className="ec-head">
         <h2>{t("ec.title")}</h2>
         <p>{t("ec.sub")}</p>
@@ -59,6 +60,7 @@ export default function ExamCheck({ section, info, onStart, stream, setStream, s
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           {fsSupported() ? t("ec.fsNote") : t("ec.fsNoteNo")}
         </p>
+      </div>
       </div>
     </div>
   );

@@ -232,15 +232,19 @@ export function PracticeTest() {
   if (sat && test.has_content) return <SatTest test={test} />;
 
   return (
-    <div className="practice pt">
-      <Link to="/practice" className="back-link">← {t("pt.back")}</Link>
-      <span className={`sec ${test.section}`}>{t(`sp.${test.section}`)}</span>
-      <h1>{test.number}. {test.title}</h1>
-      <dl className="pt-meta">
-        <div><dt>{t("pt.duration")}</dt><dd>{test.duration_min} {t("sp.min")}</dd></div>
-        <div><dt>{t("pt.level")}</dt><dd className={`lvl ${test.level}`}>{cefr ? "B1–C1" : t(`sp.lvl.${test.level}`)}</dd></div>
-        <div><dt>{cefr ? t("cf.scale") : t("pt.target")}</dt><dd>{cefr ? "0–75" : Number(test.target_band).toFixed(1)}</dd></div>
-      </dl>
+    <div className={`practice pt pt-${test.section}`}>
+      <header className={`spx-hero t-${test.section} pt-hero`}>
+        <HeroDecor tone={test.section} mark={t(`sp.${test.section}`)} />
+        <div className="spx-hero-txt">
+          <Link to="/practice" className="spx-ws">← {t("pt.back")}</Link>
+          <h1>{test.number}. {test.title}</h1>
+          <div className="pt-chips">
+            <span><small>{t("pt.duration")}</small>{test.duration_min} {t("sp.min")}</span>
+            <span><small>{t("pt.level")}</small>{cefr ? "B1–C1" : t(`sp.lvl.${test.level}`)}</span>
+            <span><small>{cefr ? t("cf.scale") : t("pt.target")}</small>{cefr ? "0–75" : Number(test.target_band).toFixed(1)}</span>
+          </div>
+        </div>
+      </header>
       {cefr ? (
         <>
           {test.has_content && (test.section === "reading" || test.section === "listening") && <CefrPaper test={test} kind={test.section} />}

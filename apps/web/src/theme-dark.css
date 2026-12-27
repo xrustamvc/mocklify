@@ -2691,6 +2691,54 @@ html[data-theme="dark"] :root:root .tr-out.busy { background: linear-gradient(90
 html[data-theme="dark"] :root:root .tr-in-foot, html[data-theme="dark"] :root:root .tr-det, html[data-theme="dark"] :root:root .tr-hint, html[data-theme="dark"] :root:root .tr-wait, html[data-theme="dark"] :root:root .tr-clear { color: var(--mut); }
 html[data-theme="dark"] :root:root .tr-act button { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
 html[data-theme="dark"] :root:root .tr-ipa { color: var(--mut); }
+html[data-theme="dark"] .pt-hero h1 { color: rgb(255 255 255); }
+html[data-theme="dark"] .pt-chips span { background: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); color: rgb(255 255 255); }
+html[data-theme="dark"] .ec-main { background: var(--card, rgb(255 255 255)); border: 1px solid var(--rule, rgb(228 230 235)); }
+html[data-theme="dark"] html[data-theme="dark"] .ec-main { background: rgb(18 20 25); border-color: rgb(38 41 50); }
+html[data-theme="dark"] .ec.has-info .ec-info { background: var(--accb, rgb(238 242 254)); border: 1px solid color-mix(in srgb, var(--acc, rgb(47 91 234)) 22%, transparent); }
+html[data-theme="dark"] .ec.has-info .rt-intro-meta span { background: var(--card, rgb(255 255 255)); color: var(--slate, rgb(100 116 139)); }
+html[data-theme="dark"] html[data-theme="dark"] .ec.has-info .rt-intro-meta span { background: rgb(18 20 25); }
+html[data-theme="dark"] .ec.has-info .rt-intro-meta b { color: var(--acc); }
+html[data-theme="dark"] :root:root .pt .ec-start { background: var(--acc, rgb(47 91 234)); box-shadow: 0 14px 28px -16px var(--acc); }
+html[data-theme="dark"] :root:root .pt .ec-start:disabled { background: var(--soft, rgb(241 245 249)); color: rgb(148 163 184); box-shadow: none; }
+html[data-theme="dark"] html[data-theme="dark"]:root .pt .ec-start:disabled { background: rgb(28 31 38); color: rgb(100 116 139); }
+html[data-theme="dark"] :root:root .rt { --rule: rgb(228 232 238); --slate: rgb(100 116 139); --wash: rgb(244 246 249); background: rgb(255 255 255); color: rgb(15 23 42); }
+html[data-theme="dark"] html[data-theme="dark"]:root .rt { --rule: rgb(34 37 45); --slate: rgb(148 163 184); --wash: rgb(24 26 32); background: rgb(0 0 0); color: rgb(241 245 249); }
+html[data-theme="dark"] :root:root .rt-bar::after { background: linear-gradient(90deg, var(--s1, var(--accent)), var(--s2, var(--accent))); }
+html[data-theme="dark"] :root:root .rt-exit { border: 1px solid var(--rule); background: var(--wash); }
+html[data-theme="dark"] :root:root .rt-exit:hover { background: var(--rule); }
+html[data-theme="dark"] :root:root .rt-timer { background: var(--wash); }
+html[data-theme="dark"] :root:root .rt-timer::before { background: var(--accent); }
+html[data-theme="dark"] :root:root .rt-timer.low { color: rgb(225 45 57); background: rgb(225 45 57 / .1); }
+html[data-theme="dark"] :root:root .rt-timer.low::before { background: rgb(225 45 57); }
+html[data-theme="dark"] :root:root .rt-submit { background: var(--accent); color: rgb(255 255 255); }
+html[data-theme="dark"] :root:root .rt-submit:hover:not(:disabled) { box-shadow: 0 10px 20px -12px var(--accent); }
+html[data-theme="dark"] html[data-theme="dark"]:root .rt-submit { color: rgb(10 10 12); }
+html[data-theme="dark"] :root:root .rt-passage { background: var(--wash); border-right-color: var(--rule); }
+html[data-theme="dark"] :root:root .rt-passage .para { color: var(--accent); }
+html[data-theme="dark"] :root:root .rt-progress { background: var(--wash); }
+html[data-theme="dark"] :root:root .rt-progress i { background: linear-gradient(90deg, var(--s1, var(--accent)), var(--s2, var(--accent))); }
+html[data-theme="dark"] :root:root .rt-q { border-top-color: var(--rule); }
+html[data-theme="dark"] :root:root .rt-num { background: var(--wash); color: var(--slate); }
+html[data-theme="dark"] :root:root .rt-q.done .rt-num { background: var(--accent); color: rgb(255 255 255); }
+html[data-theme="dark"] html[data-theme="dark"]:root .rt-q.done .rt-num { color: rgb(10 10 12); }
+html[data-theme="dark"] :root:root .rt-opt { border-color: var(--rule); background: transparent; }
+html[data-theme="dark"] :root:root .rt-opt:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); }
+html[data-theme="dark"] :root:root .rt-opt.on { border-color: var(--accent); background: var(--accb, rgb(238 242 254)); color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+html[data-theme="dark"] :root:root .rt-opt .ltr { border-color: var(--rule); background: var(--wash); color: var(--slate); }
+html[data-theme="dark"] :root:root .rt-opt.on .ltr { background: var(--accent); border-color: var(--accent); color: rgb(255 255 255); }
+html[data-theme="dark"] :root:root .rt-input { border-color: var(--rule); background: transparent; }
+html[data-theme="dark"] :root:root .rt-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+html[data-theme="dark"] :root:root .rt-modal-box { background: rgb(255 255 255); color: rgb(15 23 42); }
+html[data-theme="dark"] html[data-theme="dark"]:root .rt-modal-box { background: rgb(20 22 27); color: rgb(241 245 249); }
+html[data-theme="dark"] :root:root .btn-primary { background: var(--accent); border-color: var(--accent); }
+html[data-theme="dark"] html[data-theme="dark"]:root .btn-quiet { background: rgb(28 31 38); border-color: rgb(38 41 50); color: rgb(241 245 249); }
+html[data-theme="dark"] :root:root .rt-score { border-color: var(--rule); }
+html[data-theme="dark"] :root:root .rt-score.main { background: linear-gradient(140deg, var(--s1, var(--accent)), var(--s2, var(--accent))); border-color: transparent; color: rgb(255 255 255); }
+html[data-theme="dark"] :root:root .rt-score.main small { color: rgb(255 255 255 / .8); }
+html[data-theme="dark"] :root:root .rt-score.main b { color: rgb(255 255 255); }
+html[data-theme="dark"] :root:root .pt .ec-btn.main, html[data-theme="dark"] :root:root .pt .ec-btn.yes, html[data-theme="dark"] :root:root .pt .ec-sound .ec-btn:first-child { background: var(--acc); border-color: var(--acc); color: rgb(255 255 255); }
+html[data-theme="dark"] html[data-theme="dark"]:root .pt .ec-start:not(:disabled), html[data-theme="dark"] html[data-theme="dark"]:root .pt .ec-btn.main, html[data-theme="dark"] html[data-theme="dark"]:root .pt .ec-btn.yes { color: rgb(10 10 12); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

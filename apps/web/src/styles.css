@@ -6230,3 +6230,79 @@ html[data-theme="dark"] .vs.vs, html[data-theme="dark"] .tr.tr { --acc: rgb(251 
 @media (prefers-reduced-motion: reduce) { .vs *, .tr * { animation: none !important; } }
 :root:root .vs-fb { position: sticky; left: auto; right: auto; bottom: 18px; width: 100%; margin-top: 22px; transform: none; animation: vs2-fb2 .45s cubic-bezier(.22,1,.36,1) both; }
 @keyframes vs2-fb2 { from { opacity: 0; transform: translateY(30px); } }
+/* ============ Section Practice: testdan oldingi sahifa va test ekrani (yangi uslub) ============ */
+.pt-listening { --acc: rgb(47 91 234); --accb: rgb(47 91 234 / .1); --s1: rgb(77 124 255); --s2: rgb(33 67 194); }
+.pt-reading { --acc: rgb(18 150 80); --accb: rgb(18 161 80 / .1); --s1: rgb(43 201 122); --s2: rgb(14 138 76); }
+.pt-writing { --acc: rgb(124 77 219); --accb: rgb(124 77 219 / .1); --s1: rgb(155 107 255); --s2: rgb(109 59 224); }
+.pt-speaking { --acc: rgb(217 119 6); --accb: rgb(217 119 6 / .1); --s1: rgb(255 170 51); --s2: rgb(224 112 0); }
+html[data-theme="dark"] .pt-listening { --acc: rgb(120 160 255); --accb: rgb(77 124 255 / .16); }
+html[data-theme="dark"] .pt-reading { --acc: rgb(74 222 128); --accb: rgb(43 201 122 / .15); }
+html[data-theme="dark"] .pt-writing { --acc: rgb(180 150 255); --accb: rgb(155 107 255 / .16); }
+html[data-theme="dark"] .pt-speaking { --acc: rgb(255 180 80); --accb: rgb(255 170 51 / .15); }
+:root:root .practice.pt { max-width: none; }
+.pt-hero { margin-bottom: 20px; min-height: 210px; }
+.pt-hero h1 { margin: 0 0 14px; font-size: 30px; font-weight: 800; letter-spacing: -.03em; color: rgb(255 255 255); }
+.pt-hero .spx-ws { margin-bottom: 14px; }
+.pt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pt-chips span { display: grid; gap: 1px; padding: 8px 14px; border-radius: 14px; background: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); font-size: 15px; font-weight: 800; color: rgb(255 255 255); }
+.pt-chips small { font-size: 11.5px; font-weight: 600; opacity: .8; }
+/* ExamCheck: ikki ustun — chapda ma'lumot, o'ngda tekshiruvlar */
+.ec.has-info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+.ec-main { display: grid; gap: 12px; padding: 20px; border-radius: 22px; background: var(--card, rgb(255 255 255)); border: 1px solid var(--rule, rgb(228 230 235)); }
+html[data-theme="dark"] .ec-main { background: rgb(18 20 25); border-color: rgb(38 41 50); }
+.ec.has-info .ec-info { position: sticky; top: 20px; padding: 22px; border-radius: 22px; background: var(--accb, rgb(238 242 254)); border: 1px solid color-mix(in srgb, var(--acc, rgb(47 91 234)) 22%, transparent); font-size: 15px; line-height: 1.6; }
+.ec.has-info .ec-info p { margin: 0 0 14px; }
+.ec.has-info .rt-intro-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+.ec.has-info .rt-intro-meta span { display: grid; padding: 10px 14px; border-radius: 14px; background: var(--card, rgb(255 255 255)); font-size: 13px; color: var(--slate, rgb(100 116 139)); }
+html[data-theme="dark"] .ec.has-info .rt-intro-meta span { background: rgb(18 20 25); }
+.ec.has-info .rt-intro-meta b { font-size: 24px; font-weight: 800; color: var(--acc); letter-spacing: -.02em; }
+.ec-main .ec-head h2 { font-size: 18px; } .ec-main .ec-list { margin: 0; }
+:root:root .pt .ec-start { background: var(--acc, rgb(47 91 234)); border-radius: 14px; height: 52px; font-weight: 700; box-shadow: 0 14px 28px -16px var(--acc); transition: transform .2s, box-shadow .2s; }
+:root:root .pt .ec-start:hover:not(:disabled) { transform: translateY(-1px); }
+:root:root .pt .ec-start:disabled { background: var(--soft, rgb(241 245 249)); color: rgb(148 163 184); box-shadow: none; }
+html[data-theme="dark"]:root .pt .ec-start:disabled { background: rgb(28 31 38); color: rgb(100 116 139); }
+@media (max-width: 1000px) { .ec.has-info { grid-template-columns: minmax(0, 1fr); } .ec.has-info .ec-info { position: static; } }
+
+/* test ekrani */
+:root:root .rt { --rule: rgb(228 232 238); --slate: rgb(100 116 139); --wash: rgb(244 246 249); --accent: var(--acc, rgb(47 91 234)); background: rgb(255 255 255); color: rgb(15 23 42); }
+html[data-theme="dark"]:root .rt { --rule: rgb(34 37 45); --slate: rgb(148 163 184); --wash: rgb(24 26 32); background: rgb(0 0 0); color: rgb(241 245 249); }
+:root:root .rt-bar { height: 64px; gap: 14px; padding: 0 20px; background: inherit; }
+:root:root .rt-bar::after { content: ""; position: absolute; left: 0; right: 0; top: 63px; height: 2px; background: linear-gradient(90deg, var(--s1, var(--accent)), var(--s2, var(--accent))); opacity: .9; }
+:root:root .rt-bar { position: relative; }
+:root:root .rt-exit { border: 1px solid var(--rule); background: var(--wash); color: inherit; border-radius: 12px; height: 38px; padding: 0 14px; font-weight: 600; transition: background .15s; }
+:root:root .rt-exit:hover { background: var(--rule); }
+:root:root .rt-title { font-size: 15px; font-weight: 700; }
+:root:root .rt-timer { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 12px; background: var(--wash); font-size: 17px; }
+:root:root .rt-timer::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: os-blink 1.6s infinite; }
+:root:root .rt-timer.low { color: rgb(225 45 57); background: rgb(225 45 57 / .1); } :root:root .rt-timer.low::before { background: rgb(225 45 57); }
+:root:root .rt-submit { height: 38px; border-radius: 12px; padding: 0 18px; background: var(--accent); color: rgb(255 255 255); font-weight: 700; transition: transform .2s, box-shadow .2s; }
+:root:root .rt-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 20px -12px var(--accent); }
+html[data-theme="dark"]:root .rt-submit { color: rgb(10 10 12); }
+:root:root .rt-passage { background: var(--wash); border-right-color: var(--rule); }
+:root:root .rt-passage h2 { font-size: 24px; font-weight: 800; letter-spacing: -.025em; }
+:root:root .rt-passage .para { color: var(--accent); }
+:root:root .rt-progress { height: 8px; background: var(--wash); }
+:root:root .rt-progress i { background: linear-gradient(90deg, var(--s1, var(--accent)), var(--s2, var(--accent))); transition: width .5s cubic-bezier(.22,1,.36,1); }
+:root:root .rt-group h3 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+:root:root .rt-q { border-top-color: var(--rule); }
+:root:root .rt-num { border-radius: 9px; background: var(--wash); color: var(--slate); transition: background .2s, color .2s; }
+:root:root .rt-q.done .rt-num { background: var(--accent); color: rgb(255 255 255); }
+html[data-theme="dark"]:root .rt-q.done .rt-num { color: rgb(10 10 12); }
+:root:root .rt-opt { border-color: var(--rule); border-radius: 12px; background: transparent; transition: border-color .15s, background .15s, transform .15s; }
+:root:root .rt-opt:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); }
+:root:root .rt-opt.on { border-color: var(--accent); background: var(--accb, rgb(238 242 254)); color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+:root:root .rt-opt .ltr { border-color: var(--rule); background: var(--wash); color: var(--slate); border-radius: 7px; }
+:root:root .rt-opt.on .ltr { background: var(--accent); border-color: var(--accent); color: rgb(255 255 255); }
+:root:root .rt-input { border-color: var(--rule); background: transparent; color: inherit; border-radius: 12px; }
+:root:root .rt-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+:root:root .rt-modal-box { border-radius: 22px; background: rgb(255 255 255); color: rgb(15 23 42); }
+html[data-theme="dark"]:root .rt-modal-box { background: rgb(20 22 27); color: rgb(241 245 249); }
+:root:root .btn-primary { background: var(--accent); border-color: var(--accent); border-radius: 12px; }
+:root:root .btn-quiet { border-radius: 12px; }
+html[data-theme="dark"]:root .btn-quiet { background: rgb(28 31 38); border-color: rgb(38 41 50); color: rgb(241 245 249); }
+/* natija */
+:root:root .rt-score { border-radius: 18px; border-color: var(--rule); }
+:root:root .rt-score.main { background: linear-gradient(140deg, var(--s1, var(--accent)), var(--s2, var(--accent))); border-color: transparent; color: rgb(255 255 255); }
+:root:root .rt-score.main small { color: rgb(255 255 255 / .8); } :root:root .rt-score.main b { color: rgb(255 255 255); font-size: 36px; }
+:root:root .pt .ec-btn.main, :root:root .pt .ec-btn.yes, :root:root .pt .ec-sound .ec-btn:first-child { background: var(--acc); border-color: var(--acc); color: rgb(255 255 255); }
+html[data-theme="dark"]:root .pt .ec-start:not(:disabled), html[data-theme="dark"]:root .pt .ec-btn.main, html[data-theme="dark"]:root .pt .ec-btn.yes { color: rgb(10 10 12); }
