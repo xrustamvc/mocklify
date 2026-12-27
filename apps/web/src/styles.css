@@ -4284,3 +4284,72 @@ a.de-node-wrap:hover { transform: translateY(-3px) scale(1.04); }
   .de-hero .spx-ring em { display: none; }
   .de-hero { gap: 12px; }
 }
+/* ============ Daily English: chapda qotib turuvchi panel ============ */
+.de-layout { max-width: 1220px; margin: 0 auto; padding: 24px 32px 0; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 36px; align-items: start; }
+.de-main { min-width: 0; }
+.de-main .de-units { max-width: 640px; }
+.de-side { position: sticky; top: 92px; display: grid; gap: 14px; }
+.de-card { position: relative; overflow: hidden; isolation: isolate; padding: 22px 22px 20px; border-radius: 28px; color: #FFFFFF;
+  background: linear-gradient(160deg, #FFA45C 0%, #F2701F 45%, #D9480F 100%); box-shadow: 0 24px 48px -28px rgba(217,72,15,.7);
+  animation: de-in-left .8s cubic-bezier(.34,1.4,.64,1) both; }
+@keyframes de-in-left { from { opacity: 0; transform: translateX(-40px) scale(.96); } }
+.de-card-glow { position: absolute; z-index: -1; right: -70px; top: -70px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.3), transparent);
+  animation: de-glow 7s ease-in-out infinite alternate; }
+.de-card::after { content: ""; position: absolute; z-index: -1; left: -60px; bottom: -90px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,.08); }
+@keyframes de-glow { to { transform: translate(-40px, 30px) scale(1.15); } }
+.de-card .de-lang { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(255,255,255,.2); color: #FFFFFF;
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+.de-card .de-lang:hover { background: rgba(255,255,255,.3); }
+.de-card h1 { margin: 16px 0 6px; font-size: 30px; font-weight: 800; letter-spacing: -.03em; color: #FFFFFF; }
+.de-card-sub { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.88); }
+
+/* suhbat animatsiyasi */
+.de-chat { display: flex; flex-direction: column; gap: 8px; min-height: 196px; justify-content: flex-end; margin: 18px 0 16px; padding: 14px; border-radius: 20px;
+  background: rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); overflow: hidden; }
+.de-bub { max-width: 84%; margin: 0; padding: 9px 13px; font-size: 13.5px; font-weight: 600; line-height: 1.35; border-radius: 16px;
+  transform-origin: bottom left; animation: de-bub .45s cubic-bezier(.34,1.56,.64,1) both; }
+.de-bub.ai { align-self: flex-start; background: #FFFFFF; color: #7C2D12; border-bottom-left-radius: 5px; }
+.de-bub.me { align-self: flex-end; background: rgba(124,45,18,.35); color: #FFFFFF; border-bottom-right-radius: 5px; transform-origin: bottom right; }
+@keyframes de-bub { from { opacity: 0; transform: scale(.5) translateY(10px); } }
+.de-bub.typing { display: inline-flex; gap: 4px; padding: 12px 14px; }
+.de-bub.typing i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .5; animation: de-dot 1s ease-in-out infinite; }
+.de-bub.typing i:nth-child(2) { animation-delay: .15s; } .de-bub.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes de-dot { 50% { transform: translateY(-4px); opacity: 1; } }
+
+/* bo'limlar bo'yicha progress */
+.de-prog-top { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+.de-prog-top b { font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.de-prog-top span { font-size: 13.5px; color: rgba(255,255,255,.85); font-weight: 600; }
+.de-segs { display: flex; gap: 5px; }
+.de-segs span { height: 8px; border-radius: 8px; background: rgba(255,255,255,.22); overflow: hidden; }
+.de-segs i { display: block; height: 100%; border-radius: 8px; background: #FFFFFF; transform-origin: left; animation: de-seg .8s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(.5s + var(--k) * .12s); }
+@keyframes de-seg { from { transform: scaleX(0); } }
+
+/* bugungi dars */
+.de-next { display: grid; gap: 4px; padding: 18px 18px 16px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E8ECF2; animation: de-in-left .8s cubic-bezier(.34,1.4,.64,1) .12s both; }
+.de-next small { font-size: 12.5px; font-weight: 700; color: var(--uc); }
+.de-next b { font-size: 17px; font-weight: 800; letter-spacing: -.015em; color: #0F172A; }
+.de-next > span { font-size: 13px; color: #64748B; }
+.de-go { margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border: 0; border-radius: 999px; background: var(--uc); color: #FFFFFF;
+  font: inherit; font-size: 15px; font-weight: 700; box-shadow: 0 10px 20px -12px var(--uc); transition: transform .2s var(--ease), filter .15s; }
+.de-go:hover { transform: translateY(-2px); filter: brightness(1.06); }
+:root[data-theme="dark"] .de-next { background: #15171C; border-color: #23262E; }
+:root[data-theme="dark"] .de-next b { color: #F1F5F9; }
+:root[data-theme="dark"] .de-bub.ai { background: rgb(255 255 255); color: rgb(124 45 18); }
+
+/* yo'l o'ng ustunda: sarlavhalar yuqorisi */
+.de-main .de-more { margin-top: 4px !important; }
+.de-main .de-banner { top: 84px; }
+@media (max-width: 1080px) {
+  .de-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 16px 0; }
+  .de-side { position: static; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: stretch; }
+  .de-chat { min-height: 150px; }
+}
+@media (max-width: 640px) {
+  .de-side { grid-template-columns: minmax(0, 1fr); }
+  .de-card { border-radius: 24px; padding: 18px; } .de-card h1 { font-size: 26px; }
+  .de-chat { display: none; }
+  .de-prog { margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .de-card, .de-next, .de-card-glow, .de-bub, .de-bub.typing i, .de-segs i { animation: none !important; } }
+:root[data-theme="dark"] .de-segs i { background: rgb(255 255 255); }

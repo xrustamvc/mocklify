@@ -1787,6 +1787,20 @@ html[data-theme="dark"] .de-label.locked { color: #94A3B8 !important; }
 html[data-theme="dark"] :root[data-theme="dark"] .de-label { background: #1C1F26; color: #E2E8F0 !important; box-shadow: none; }
 html[data-theme="dark"] :root[data-theme="dark"] .de-node.locked { background: radial-gradient(circle at 35% 30%, #3A3F4B, #262A33 70%) !important; color: #94999E !important; box-shadow: 0 6px 0 #1A1D24 !important; }
 html[data-theme="dark"] :root[data-theme="dark"] .de-banner, html[data-theme="dark"] :root[data-theme="dark"] .de-banner h2 { color: #FFFFFF !important; }
+html[data-theme="dark"] .de-card { color: #FFFFFF; background: linear-gradient(160deg, #FFA45C 0%, #F2701F 45%, #D9480F 100%); }
+html[data-theme="dark"] .de-card-glow { background: radial-gradient(closest-side, rgba(255,255,255,.3), transparent); }
+html[data-theme="dark"] .de-card .de-lang { color: #FFFFFF; }
+html[data-theme="dark"] .de-card h1 { color: #FFFFFF; }
+html[data-theme="dark"] .de-bub.ai { background: #17191F; color: #7C2D12; }
+html[data-theme="dark"] .de-bub.me { color: #FFFFFF; }
+html[data-theme="dark"] .de-segs i { background: #17191F; }
+html[data-theme="dark"] .de-next { background: #17191F; border: 1px solid #2C3039; }
+html[data-theme="dark"] .de-next small { color: var(--uc); }
+html[data-theme="dark"] .de-next b { color: #E3E5EA; }
+html[data-theme="dark"] .de-next > span { color: #94999E; }
+html[data-theme="dark"] .de-go { background: var(--uc); color: #FFFFFF; box-shadow: 0 10px 20px -12px var(--uc); }
+html[data-theme="dark"] :root[data-theme="dark"] .de-next { background: #15171C; border-color: #23262E; }
+html[data-theme="dark"] :root[data-theme="dark"] .de-next b { color: #F1F5F9; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

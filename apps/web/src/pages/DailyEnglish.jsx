@@ -5,7 +5,7 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import Examiner from "../components/Examiner";
 import UnitIcon from "../components/UnitIcon";
-import { HeroDecor, useCountUp } from "../components/MockCards";
+import { useCountUp } from "../components/MockCards";
 import { NativePicker, langInfo, saveNativeLang, useGlossary, useNativeLang } from "../lib/glossary";
 
 // Duolingo uslubidagi yo'l: pastdan tepaga, darslar bitta yo'l bilan ulangan.
@@ -26,19 +26,65 @@ function roadPath(pts) {
   return d;
 }
 
-function DeRing({ done, total, label }) {
-  const shown = Math.round(useCountUp(done));
-  const [p, setP] = useState(0);
-  useEffect(() => { const id = requestAnimationFrame(() => setP(total ? done / total : 0)); return () => cancelAnimationFrame(id); }, [done, total]);
-  const r = 42, c = 2 * Math.PI * r;
+// Chap panel: suhbat animatsiyasi, bo'limlar bo'yicha progress, bugungi dars
+const CHAT = [
+  ["ai", "Hi! How are you today?"], ["me", "I'm great, thanks! And you?"],
+  ["ai", "Ready for today's lesson?"], ["me", "Yes, let's go! 🚀"],
+];
+function DeChat() {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setN(CHAT.length * 2); return; }
+    const id = setInterval(() => setN((x) => (x >= CHAT.length * 2 + 3 ? 0 : x + 1)), 900);
+    return () => clearInterval(id);
+  }, []);
+  // n juft: keyingi pufakcha "yozmoqda", toq: chiqqan
+  const shown = Math.min(CHAT.length, Math.floor((n + 1) / 2));
+  const typing = n < CHAT.length * 2 && n % 2 === 0 ? CHAT[n / 2] : null;
   return (
-    <div className="spx-ring" aria-label={`${done}/${total} ${label}`}>
-      <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
-        <circle cx="52" cy="52" r={r} fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="9" />
-        <circle cx="52" cy="52" r={r} fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" className="spx-ring-fg" strokeDasharray={`${c * p} ${c}`} transform="rotate(-90 52 52)" />
-      </svg>
-      <span><b>{shown}</b><small>/{total}</small><em>{label}</em></span>
+    <div className="de-chat" aria-hidden="true">
+      {CHAT.slice(0, shown).map(([who, txt], i) => <p key={`${i}-${n < 1 ? 0 : 1}`} className={`de-bub ${who}`}>{txt}</p>)}
+      {typing && <p key={`t${n}`} className={`de-bub ${typing[0]} typing`}><i /><i /><i /></p>}
     </div>
+  );
+}
+
+function DeSide({ t, native, onLang, units, done, firstOpen, doneCount, total, onGo, unitTitle, lessonTitle }) {
+  const shown = Math.round(useCountUp(doneCount));
+  let next = null;
+  units.forEach((u, ui) => u.lessons.forEach((l, li) => { if (l.id === firstOpen) next = { u, ui, l, li }; }));
+  return (
+    <aside className="de-side">
+      <div className="de-card">
+        <span className="de-card-glow" aria-hidden="true" />
+        <button type="button" className="de-lang" onClick={onLang} title={t("de.nativeTitle")}>
+          {t("de.nativeShort")}: <b dir="auto">{native ? langInfo(native).name : "—"}</b>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <h1>Daily English</h1>
+        <p className="de-card-sub">{t("de.sub")}</p>
+        <DeChat />
+        <div className="de-prog">
+          <div className="de-prog-top"><b>{shown}</b><span>/ {total} {t("de.lessons")}</span></div>
+          <div className="de-segs" aria-hidden="true">
+            {units.map((u, ui) => {
+              const d = u.lessons.filter((l) => done.has(l.id)).length;
+              return <span key={u.id} style={{ "--k": ui, flex: u.lessons.length }}><i style={{ width: `${(d / u.lessons.length) * 100}%` }} /></span>;
+            })}
+          </div>
+        </div>
+      </div>
+      {next && (
+        <div className="de-next" style={{ "--uc": COLORS[next.ui % COLORS.length] }}>
+          <small>{t("de.today")}</small>
+          <b dir="auto">{lessonTitle(next.l, next.li)}</b>
+          <span dir="auto">{next.u.level} · {unitTitle(next.u)}</span>
+          <button type="button" className="de-go" onClick={onGo}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>{t("de.continue")}
+          </button>
+        </div>
+      )}
+    </aside>
   );
 }
 
@@ -97,24 +143,11 @@ export default function DailyEnglish() {
 
   return (
     <div className="daily de">
-      <div className="de-hero-wrap">
-        <header className="spx-hero de-hero t-daily">
-          <HeroDecor tone="daily" mark="DAILY" art="calendar" day={Math.min(doneCount + 1, flat.length || 1)} />
-          <div className="spx-hero-txt">
-            <button type="button" className="spx-ws de-lang" onClick={() => setPicker(true)} title={t("de.nativeTitle")}>
-              {t("de.nativeShort")}: <b dir="auto">{native ? langInfo(native).name : "—"}</b>
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-            </button>
-            <h1>Daily English</h1>
-            <p>{t("de.sub")}</p>
-            {firstOpen && <button type="button" className="spx-random" onClick={() => cur.current?.scrollIntoView({ block: "center", behavior: "smooth" })}>
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>{t("de.continue")}
-            </button>}
-          </div>
-          <DeRing done={doneCount} total={flat.length} label={t("de.lessons")} />
-        </header>
-      </div>
-
+      <div className="de-layout">
+      <DeSide t={t} native={native} onLang={() => setPicker(true)} units={units} done={done} firstOpen={firstOpen}
+        doneCount={doneCount} total={flat.length} onGo={() => cur.current?.scrollIntoView({ block: "center", behavior: "smooth" })}
+        unitTitle={unitTitle} lessonTitle={lessonTitle} />
+      <div className="de-main">
       {units.length === 0 && <div className="card">{t("de.empty")}</div>}
 
       {pickerEl}
@@ -178,7 +211,7 @@ export default function DailyEnglish() {
                         : <Link to={`/daily/lesson/${l.id}`} className="de-node-wrap" aria-label={`${lessonTitle(l, i)}: ${state === "done" ? t("de.again") : t("de.start")}`}>{node}</Link>}
                       <span className={`de-label ${state}`} dir="auto">{lessonTitle(l, i)}</span>
                       {!fog && i === 1 && (
-                        <span className={`de-mascot ${x >= ROAD_W / 2 ? "left" : "right"}`} aria-hidden="true"><Examiner state="idle" size={84} /></span>
+                        <span className={`de-mascot ${(x >= ROAD_W / 2) !== (state === "open") ? "left" : "right"}`} aria-hidden="true"><Examiner state="idle" size={84} /></span>
                       )}
                     </div>
                   );
@@ -196,6 +229,8 @@ export default function DailyEnglish() {
             </section>
           );
         })}
+      </div>
+      </div>
       </div>
     </div>
   );
