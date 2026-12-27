@@ -1,0 +1,8 @@
+-- Do'kon (Supabase'ga MCP orqali qo'llangan): streak muzlatish, 2x XP, Premium, avatar ramkalari, profil fonlari.
+-- To'liq matn: shop_v1 migratsiyasi. Asosiy qismlar:
+--   profiles: streak_freezes, premium_until, xp_boost_until, frame, banner (foydalanuvchi o'zi o'zgartira olmaydi)
+--   user_items, shop_purchases jadvallari (RLS: faqat o'zi o'qiydi)
+--   _shop_price (narxlar faqat serverda), shop_state, shop_buy, shop_equip
+--   _streak_guard trigger: o'tkazib yuborilgan kunlar muzlatish bilan qoplanadi
+--   _xp_bonus trigger: 2x XP kuchaytirgich yoki Premium +50% XP
+--   _card: ramka, fon va premium holati qaytariladi
