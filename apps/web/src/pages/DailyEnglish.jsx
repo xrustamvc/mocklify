@@ -4,7 +4,6 @@ import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import Examiner from "../components/Examiner";
-import UnitIcon from "../components/UnitIcon";
 import { useCountUp } from "../components/MockCards";
 import { NativePicker, langInfo, saveNativeLang, useGlossary, useNativeLang } from "../lib/glossary";
 
@@ -27,77 +26,74 @@ function roadPath(pts) {
 }
 
 // Chap panel: suhbat animatsiyasi, bo'limlar bo'yicha progress, bugungi dars
-// Chap panel: "orbita" — markazda bugungi dars, atrofida bo'lim progress halqasi va 4 ko'nikma aylanadi
-const SKILLS = [
-  { k: "listen", d: "M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zm16 0a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z" },
-  { k: "read", d: "M3 5.5A1.5 1.5 0 0 1 4.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H3zM21 5.5A1.5 1.5 0 0 0 19.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z" },
-  { k: "write", d: "M4 20h4L19 9l-4-4L4 16zM14 6l4 4" },
-  { k: "speak", d: "M9 3h6v10a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3" },
-];
+// Chap panel: bo'lim rangidagi karta — katta xira so'z, ustma-ust suzib turgan shisha dars kartalari
+// (bugungi va keyingi darslar), bo'lim progress halqasi va "Davom etish".
 function DeSide({ t, native, onLang, units, done, firstOpen, doneCount, total, onGo, unitTitle, lessonTitle }) {
-  const shown = Math.round(useCountUp(doneCount));
-  let next = null;
-  units.forEach((u, ui) => u.lessons.forEach((l, li) => { if (l.id === firstOpen) next = { u, ui, l, li }; }));
+  const flat = [];
+  units.forEach((u, ui) => u.lessons.forEach((l, li) => flat.push({ u, ui, l, li })));
+  const at = Math.max(0, flat.findIndex((x) => x.l.id === firstOpen));
+  const next = flat[at] && flat[at].l.id === firstOpen ? flat[at] : null;
   const cu = next ? next.u : units[units.length - 1];
+  const cui = next ? next.ui : units.length - 1;
   const cuDone = cu ? cu.lessons.filter((l) => done.has(l.id)).length : 0;
   const cuN = cu ? cu.lessons.length : 1;
-  const pct = cuDone / cuN;
-  const C = 2 * Math.PI * 118;
-  const xp = units.reduce((s, u) => s + u.lessons.filter((l) => done.has(l.id)).reduce((a, l) => a + (l.xp_reward || 0), 0), 0);
+  const ring = Math.round(useCountUp(cuDone));
+  const coursePct = Math.round(useCountUp(Math.round((doneCount / Math.max(1, total)) * 100)));
+  const R = 26, C = 2 * Math.PI * R;
+  const stack = next ? flat.slice(at, at + 3) : [];
+  const color = COLORS[cui % COLORS.length];
   return (
     <aside className="de-side">
-      <div className="dx">
-        <div className="dx-top">
-          <div>
-            <small>Daily English</small>
-            <h1>{t("de.today")}</h1>
-          </div>
-          <button type="button" className="dx-lang" onClick={onLang} title={t("de.nativeTitle")}>
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
-            <span dir="auto">{native ? langInfo(native).name : "—"}</span>
+      <div className="dk" style={{ "--uc": color }} key={cu?.id}>
+        <span className="dk-wipe" aria-hidden="true" />
+        <span className="dk-word" aria-hidden="true">English</span>
+        <div className="dk-top">
+          <small>Daily English</small>
+          <button type="button" className="dk-lang" onClick={onLang} title={t("de.nativeTitle")}>
+            {t("de.nativeShort")}: <b dir="auto">{native ? langInfo(native).name : "—"}</b>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </button>
         </div>
-
-        <div className="dx-orbit" style={{ "--uc": COLORS[(next ? next.ui : 0) % COLORS.length] }}>
-          <span className="dx-stars" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ "--i": i }} />)}</span>
-          <svg className="dx-ring" viewBox="0 0 280 280" aria-hidden="true">
-            <circle cx="140" cy="140" r="132" className="dx-dash" />
-            <circle cx="140" cy="140" r="118" className="dx-track" />
-            <circle cx="140" cy="140" r="118" className="dx-arc" style={{ strokeDasharray: C, "--off": C * (1 - pct), "--c": C }} />
-          </svg>
-          <div className="dx-sats" aria-hidden="true">
-            {SKILLS.map((s, i) => (
-              <span key={s.k} className="dx-sat" style={{ "--a": `${i * 90}deg`, "--i": i }}>
-                <span className="dx-sat-in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={s.d} /></svg></span>
-              </span>
-            ))}
-          </div>
-          <div className="dx-core">
-            <small>{next ? `${next.u.level} · ${t("de.unit", { n: next.ui + 1 })}` : "✓"}</small>
-            <b>{cuDone}<em>/{cuN}</em></b>
-            <span>{t("de.inUnit")}</span>
-          </div>
+        <div className="dk-head">
+          <span>{cu?.level} · {t("de.unit", { n: cui + 1 })}</span>
+          <h1 dir="auto">{cu ? unitTitle(cu) : "Daily English"}</h1>
         </div>
 
-        <ul className="dx-skills">
-          {SKILLS.map((s, i) => <li key={s.k} style={{ "--i": i }}>{t(`de.sk.${s.k}`)}</li>)}
-        </ul>
+        <div className="dk-stack">
+          {stack.length === 0 && <div className="dk-sheet s0 done"><b>{t("de.allDone")}</b></div>}
+          {stack.slice().reverse().map((x) => {
+            const k = stack.indexOf(x);
+            return (
+              <div key={x.l.id} className={`dk-sheet s${k}`}>
+                <div className="dk-sheet-top">
+                  <span>{t("de.lessonN", { n: x.li + 1 })}</span>
+                  {k === 0 && <em>{t("de.todayShort")}</em>}
+                </div>
+                <b dir="auto">{lessonTitle(x.l, x.li)}</b>
+                <i /><i className="short" />
+              </div>
+            );
+          })}
+        </div>
 
-        {next && (
-          <div className="dx-lesson">
-            <small dir="auto">{next.u.level} · {unitTitle(next.u)}</small>
-            <b dir="auto">{lessonTitle(next.l, next.li)}</b>
-            <button type="button" className="dx-go" onClick={onGo}>
-              <span>{t("de.continue")}</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
-            </button>
+        <div className="dk-foot">
+          <div className="dk-ring">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r={R} className="bg" />
+              <circle cx="32" cy="32" r={R} className="fg" style={{ strokeDasharray: C, strokeDashoffset: C * (1 - ring / cuN) }} />
+            </svg>
+            <span><b>{ring}</b>/{cuN}</span>
           </div>
-        )}
-
-        <div className="dx-stats">
-          <span><b>{shown}</b><small>/ {total} {t("de.lessons")}</small></span>
-          <span><b>{Math.round((doneCount / Math.max(1, total)) * 100)}%</b><small>{t("de.course")}</small></span>
-          <span><b>{xp}</b><small>XP</small></span>
+          <div className="dk-meta">
+            <b>{coursePct}%</b>
+            <small>{t("de.course")} · {doneCount}/{total}</small>
+          </div>
+          {next && (
+            <button type="button" className="dk-go" onClick={onGo}>
+              {t("de.continue")}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+            </button>
+          )}
         </div>
       </div>
     </aside>
@@ -217,16 +213,18 @@ export default function DailyEnglish() {
           const reached = u.lessons.reduce((k, l, i) => (done.has(l.id) || l.id === firstOpen ? i + 2 : k), 0);
           return (
             <section key={u.id} id={`unit-${u.id}`} className={`de-unit${fog ? " fog" : ""}`} style={{ "--uc": color }}>
-              <header className="de-banner">
-                <div className="de-banner-text">
+              <header className="de-chapter">
+                <span className="de-ch-n" aria-hidden="true">{String(ui + 1).padStart(2, "0")}</span>
+                <div className="de-ch-txt">
                   <small>{u.level} · {t("de.unit", { n: ui + 1 })}</small>
                   <h2 dir="auto">{unitTitle(u)}</h2>
                   <p lang="en">{u.title_en || u.lessons[0]?.topic}</p>
                 </div>
-                {fog
-                  ? <span className="de-count lock" aria-label={t("de.locked")}><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg></span>
-                  : <span className="de-count">{uDone}/{n}</span>}
-                <UnitIcon index={ui} className="de-banner-ico" />
+                <div className="de-ch-prog">
+                  {fog
+                    ? <span className="de-ch-lock" title={t("de.locked")}><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>{t("de.lockedShort")}</span>
+                    : <><span className="de-ch-count"><b>{uDone}</b>/{n}</span><span className="de-ch-bar"><i style={{ width: `${(uDone / n) * 100}%` }} /></span></>}
+                </div>
               </header>
 
               <div className="de-path" style={{ height: H }}>
