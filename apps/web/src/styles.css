@@ -6306,3 +6306,17 @@ html[data-theme="dark"]:root .btn-quiet { background: rgb(28 31 38); border-colo
 :root:root .rt-score.main small { color: rgb(255 255 255 / .8); } :root:root .rt-score.main b { color: rgb(255 255 255); font-size: 36px; }
 :root:root .pt .ec-btn.main, :root:root .pt .ec-btn.yes, :root:root .pt .ec-sound .ec-btn:first-child { background: var(--acc); border-color: var(--acc); color: rgb(255 255 255); }
 html[data-theme="dark"]:root .pt .ec-start:not(:disabled), html[data-theme="dark"]:root .pt .ec-btn.main, html[data-theme="dark"]:root .pt .ec-btn.yes { color: rgb(10 10 12); }
+/* CEFR test qismlari: bo'lim rangi */
+:root:root .cf-parts button { background: transparent; border-color: var(--rule); color: inherit; border-radius: 12px; transition: border-color .2s, background .2s; }
+:root:root .cf-parts button.on { border-color: var(--accent); background: var(--accb, rgb(238 242 254)); }
+:root:root .cf-parts button i { background: linear-gradient(90deg, var(--s1, var(--accent)), var(--s2, var(--accent))); }
+:root:root .cf-instr { background: var(--accb, rgb(238 242 254)); color: inherit; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; }
+:root:root .cf-optlist b, :root:root .cf-gap b { color: var(--accent); }
+:root:root .cf-gap input { border-bottom-color: var(--accent); background: var(--accb, rgb(242 245 255)); color: inherit; }
+:root:root .cf-gap input:focus { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+:root:root .cf-short b, :root:root .cf-letters button.on { background: var(--accent); border-color: var(--accent); color: rgb(255 255 255); }
+:root:root .cf-editor textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+:root:root .cf-count-bar i { background: linear-gradient(90deg, var(--s1, var(--accent)), var(--s2, var(--accent))); }
+:root:root .cf-spart { background: var(--accb, rgb(238 242 254)); color: var(--accent); }
+:root:root .pt .ec-btn { border-radius: 10px; }
+:root:root .pt .ec-sound > .ec-btn:first-of-type, :root:root .pt .ec-sound .ec-play { background: var(--acc); border-color: var(--acc); color: rgb(255 255 255); }
