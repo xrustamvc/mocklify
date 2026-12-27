@@ -2,6 +2,7 @@
 // 1–32 bir javobli test, 33–35 moslashtirish (A–F), 36–45 ikki qismli yozma javob.
 // Javoblar har bir o'zgarishdan keyin serverga saqlanadi; baholash serverda (msm_mock_finish).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { MockCard, MockHero } from "../components/MockCards";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
@@ -72,36 +73,22 @@ export function MsmMockList() {
     supabase.rpc("msm_mocks").then(({ data, error }) => (error ? setErr(error.message) : setList(data || [])));
   }, []);
   return (
-    <div className="msm mmk">
-      <p className="msm-kicker">{t("msm.ws")}</p>
-      <h1 className="msm-h1">{t("mmk.title")}</h1>
-      <p className="muted msm-lead">{t("mmk.lead")}</p>
-      <ul className="mmk-format">
-        <li><b>1–32</b> {t("mmk.f1")}</li>
-        <li><b>33–35</b> {t("mmk.f2")}</li>
-        <li><b>36–45</b> {t("mmk.f3")}</li>
-        <li><b>150</b> {t("mmk.f4")}</li>
-      </ul>
+    <div className="practice spx mmk">
+      <MockHero tone="math" ws={t("msm.ws")} title={t("mmk.title")} sub={t("mmk.lead")}
+        steps={[{ n: "1–32", label: t("mmk.f1") }, { n: "33–35", label: t("mmk.f2") }, { n: "36–45", label: t("mmk.f3") }, { n: "150", label: t("mmk.f4") }]} />
       {err && <p className="err">{err}</p>}
-      {!list && !err && <div className="loader" />}
+      {!list && !err && <ul className="spx-grid">{Array.from({ length: 6 }, (_, i) => <li key={i}><div className="spx-card skel" /></li>)}</ul>}
       {list && (
-        <div className="mmk-grid">
+        <ul className="spx-grid">
           {list.map((m, i) => (
-            <article key={m.number} className="msm-card mmk-card">
-              {/* Ichki raqam (m.number) emas, ro'yxatdagi o'rni: nom bilan mos ("1-variant" -> 1) */}
-              <div className="mmk-num">{i + 1}</div>
-              <div className="mmk-body">
-                <h2>{m.title}</h2>
-                <p className="muted">{t("mmk.meta", { q: 45, m: m.minutes })}</p>
-                {m.tries > 0 && <p className="mmk-best">{t("mmk.best", { p: m.best })} · {t("mmk.tries", { n: m.tries })}</p>}
-              </div>
-              <div className="mmk-acts">
-                <Link className="msm-btn" to={`/mock/msm/${m.number}`}>{m.open ? t("mmk.resume") : m.tries ? t("mmk.again") : t("mmk.start")}</Link>
-                {m.last && <Link className="msm-btn ghost" to={`/mock/msm/r/${m.last}`}>{t("mmk.review")}</Link>}
-              </div>
-            </article>
+            /* Ichki raqam (m.number) emas, ro'yxatdagi o'rni: nom bilan mos ("1-variant" -> 1) */
+            <MockCard key={m.number} i={i} label={`${i + 1}-variant`} title={m.title} meta={t("mmk.meta", { q: 45, m: m.minutes })}
+              done={m.tries > 0 ? t("sp.f.solved") : null}
+              best={m.tries > 0 ? <>{t("mmk.best", { p: m.best })}</> : null}
+              action={m.open ? t("mmk.resume") : m.tries ? t("mmk.again") : t("mmk.start")} to={`/mock/msm/${m.number}`}
+              extra={m.last ? <Link className="mkc-review" to={`/mock/msm/r/${m.last}`}>{t("mmk.review")}</Link> : null} />
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );

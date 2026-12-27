@@ -9,6 +9,7 @@ import { Link, useParams } from "react-router-dom";
 import { Icons } from "../components/Icons";
 import { useI18n } from "../lib/i18n";
 import { MsmMockList } from "./MsmMock";
+import { SoonCard } from "../components/MockCards";
 
 export const EXPLORE = [
   { slug: "shadowing", title: "Shadowing", icon: "shadowing", color: "#ff8a3d" },
@@ -40,15 +41,9 @@ export function Explore() {
   );
 }
 
-export function ComingSoon({ title, text }) {
+export function ComingSoon({ title, text, icon = "mock", tone = "all" }) {
   const { t } = useI18n();
-  return (
-    <div className="coming">
-      <div className="big-emoji">🚧</div>
-      <h1>{title}</h1>
-      <p className="muted">{text || t("ex.soon")}</p>
-    </div>
-  );
+  return <SoonCard icon={icon} tone={tone} title={title} text={text || t("ex.soon")} badge={t("soon.badge")} back={t("soon.back")} />;
 }
 
 export function ExploreFeature() {
@@ -59,7 +54,7 @@ export function ExploreFeature() {
   if (slug === "shadowing") return <ShadowLibrary />;
   if (slug === "games") return <Games />;
   const f = EXPLORE.find((e) => e.slug === slug);
-  return <ComingSoon title={f ? t(f.title) : t("ex.notFound")} text={f && `${t(`ex.${f.slug}`)}. ${t("ex.soonShort")}`} />;
+  return <ComingSoon title={f ? t(f.title) : t("ex.notFound")} icon={f?.icon} tone={slug === "shop" ? "rw" : "speaking"} text={f && `${t(`ex.${f.slug}`)}. ${t("ex.soonShort")}`} />;
 }
 
 export function SectionPractice() {
@@ -73,7 +68,7 @@ export function FullMock() {
   if (ws === "cefr") return <CefrMockList />;
   if (ws === "sat") return <SatMockList />;
   if (ws === "msmath") return <MsmMockList />;
-  return <ComingSoon title="Full Mock" text={t("ex.mock")} />;
+  return <ComingSoon title="Full Mock" icon="mock" tone="all" text={t("ex.mock")} />;
 }
 
 

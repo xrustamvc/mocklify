@@ -8,6 +8,7 @@ import ExamCheck, { FsGuard } from "../components/ExamCheck";
 import { exitFs } from "../lib/fullscreen";
 import Examiner from "../components/Examiner";
 import { CefrPaper, CefrSpeaking, CefrWriting } from "./CefrTest";
+import { MockCard, MockHero } from "../components/MockCards";
 
 const ORDER = ["listening", "reading", "writing", "speaking"];
 const MIN = { listening: 45, reading: 60, writing: 60, speaking: 15 };
@@ -21,27 +22,21 @@ export default function CefrMockList() {
   useEffect(() => { load(); }, []);
   if (open) return <MockRun mock={open} onClose={() => { setOpen(null); load(); }} />;
   return (
-    <div className="practice cm">
-      <header className="sp-head">
-        <h1>CEFR Full Mock</h1>
-        <p>{t("cm.sub")}</p>
-        <Link to="/profile" className="sp-ws">CEFR (Multilevel) · {t("cf.change")}</Link>
-      </header>
-      <div className="cm-flow" aria-hidden="true">
-        {ORDER.map((s, i) => <span key={s} className={`cm-step k-${s}`}><b>{i + 1}</b>{t(`sp.${s}`)}<small>{MIN[s]} {t("sp.min")}</small></span>)}
-      </div>
-      {!list && <div className="loader" />}
+    <div className="practice spx cm">
+      <MockHero tone="rw" ws={`CEFR (Multilevel) · ${t("cf.change")}`} title="CEFR Full Mock" sub={t("cm.sub")}
+        steps={ORDER.map((s) => ({ label: t(`sp.${s}`), meta: `${MIN[s]} ${t("sp.min")}` }))} />
+      {!list && <ul className="spx-grid">{Array.from({ length: 6 }, (_, i) => <li key={i}><div className="spx-card skel" /></li>)}</ul>}
       {list && list.length === 0 && <div className="empty">{t("cm.none")}</div>}
-      <div className="cm-grid">
-        {list?.map((m) => (
-          <button key={m.number} className="cm-card" onClick={() => setOpen(m)}>
-            <span className="cm-num">Mock {m.number}</span>
-            <b>{m.exams.listening?.title} · {m.exams.reading?.title}</b>
-            <span className="cm-meta">~3 h · 4 {t("cf.parts")}{m.tries > 0 && <> · {t("cm.tries", { n: m.tries })}</>}</span>
-            {m.best != null ? <span className={`cm-best l-${lvl(m.best)}`}>{m.best}/75 · {lvl(m.best)}</span> : <span className="cm-go">{t("cm.start")}</span>}
-          </button>
-        ))}
-      </div>
+      {list?.length > 0 && (
+        <ul className="spx-grid">
+          {list.map((m, i) => (
+            <MockCard key={m.number} i={i} label={`Mock ${m.number}`} title={`${m.exams.listening?.title || ""} · ${m.exams.reading?.title || ""}`}
+              meta={`~3 h · 4 ${t("cf.parts")}${m.tries > 0 ? ` · ${t("cm.tries", { n: m.tries })}` : ""}`}
+              done={m.best != null ? lvl(m.best) : null} best={m.best != null ? <><b>{m.best}</b>/75</> : null}
+              action={m.best != null ? t("sp.again") : t("sp.go")} onClick={() => setOpen(m)} />
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

@@ -10,6 +10,9 @@ import SpeakingTest from "./SpeakingTest";
 import { CefrPaper, CefrSpeaking, CefrWriting } from "./CefrTest";
 import { useWorkspace } from "../lib/workspace";
 import SatTest from "./SatTest";
+import { Icons } from "../components/Icons";
+
+const SEC_ICON = { all: "practice", listening: "headphones", reading: "reading", writing: "pen", speaking: "speaking", rw: "reading", math: "calc" };
 
 const IELTS_SECTIONS = ["listening", "reading", "writing", "speaking"];
 const SAT_SECTIONS = ["rw", "math"];
@@ -85,29 +88,43 @@ export default function SectionPractice() {
     if (from.length) navigate(`/practice/${from[Math.floor(Math.random() * from.length)].id}`);
   }
 
+  const pct = tests?.length ? solved / tests.length : 0;
+  const tone = tab === "all" ? "all" : tab;
+  const scoreOf = (x) => (sat ? `${Math.round(x.best_score)}` : cefr ? `${Math.round(x.best_score)}` : Number(x.best_score).toFixed(1));
+
   return (
-    <div className="practice">
-      <header className="sp-head">
-        <h1>{sat ? "SAT Section Practice" : cefr ? "CEFR Section Practice" : t("sp.title")}</h1>
-        <p>{sat ? t("sat.sub") : cefr ? t("cf.sub") : t("sp.sub")}</p>
-        <Link to="/profile" className="sp-ws">{sat ? "Digital SAT" : cefr ? "CEFR (Multilevel)" : "IELTS"} · {t("cf.change")}</Link>
+    <div className="practice spx">
+      <header className={`spx-hero t-${tone}`}>
+        <div className="spx-hero-txt">
+          <Link to="/profile#ws" className="spx-ws">{sat ? "Digital SAT" : cefr ? "CEFR (Multilevel)" : "IELTS"} · {t("cf.change")}</Link>
+          <h1>{sat ? "SAT Section Practice" : cefr ? "CEFR Section Practice" : t("sp.title")}</h1>
+          <p>{sat ? t("sat.sub") : cefr ? t("cf.sub") : t("sp.sub")}</p>
+          <button type="button" className="spx-random" onClick={randomTest}><ShuffleIcon />{t("sp.random")}</button>
+        </div>
+        <div className="spx-ring" aria-label={`${solved}/${tests?.length ?? 0} ${t("sp.solved")}`}>
+          <BigRing value={pct} />
+          <span><b>{solved}</b><small>/{tests?.length ?? 0}</small><em>{t("sp.solved")}</em></span>
+        </div>
       </header>
 
-      <div className="sp-tabs" role="tablist">
-        {["all", ...SECTIONS].map((s) => (
-          <button key={s} role="tab" aria-selected={tab === s} className={`sp-tab ${s}`} onClick={() => setTab(s)}>
-            {t(`sp.${s}`)} <span className="count">{counts[s] ?? 0}</span>
-          </button>
-        ))}
+      <div className="spx-tabs" role="tablist">
+        {["all", ...SECTIONS].map((s) => {
+          const Icon = Icons[SEC_ICON[s]] || Icons.practice;
+          return (
+            <button key={s} role="tab" aria-selected={tab === s} className={`spx-tab s-${s}`} onClick={() => setTab(s)}>
+              <i className="spx-tab-ico" aria-hidden="true"><Icon /></i>{t(`sp.${s}`)}<span className="count">{counts[s] ?? 0}</span>
+            </button>
+          );
+        })}
       </div>
 
-      <div className="sp-toolbar">
-        <label className="sp-search">
+      <div className="spx-toolbar">
+        <label className="spx-search">
           <SearchIcon />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("sp.search")} />
         </label>
         <Menu open={open === "sort"} onToggle={() => setOpen(open === "sort" ? null : "sort")} onClose={() => setOpen(null)}
-              label={t("sp.sort")} icon={<SortIcon />} active={sort !== "number"}>
+              label={t("sp.sort")} icon={<SortIcon />} active={sort !== "number"} text={t("sp.sort")}>
           {SORTS.map((s) => (
             <button key={s} className={`menu-item ${sort === s ? "on" : ""}`} onClick={() => { setSort(s); setOpen(null); }}>
               {t(`sp.sort.${s}`)}
@@ -115,7 +132,7 @@ export default function SectionPractice() {
           ))}
         </Menu>
         <Menu open={open === "filter"} onToggle={() => setOpen(open === "filter" ? null : "filter")} onClose={() => setOpen(null)}
-              label={t("sp.filter")} icon={<FilterIcon />} active={filtersOn}>
+              label={t("sp.filter")} icon={<FilterIcon />} active={filtersOn} text={t("sp.filter")}>
           {!cefr && !sat && (
           <div className="menu-group">
             <span>{t("sp.f.level")}</span>
@@ -146,40 +163,46 @@ export default function SectionPractice() {
             <button className="menu-reset" onClick={() => setFilters({ level: "any", status: "any", fav: false })}>{t("sp.f.reset")}</button>
           )}
         </Menu>
-
-        <div className="sp-progress">
-          <Ring value={tests?.length ? solved / tests.length : 0} />
-          <span><b>{solved}</b>/{tests?.length ?? 0} {t("sp.solved")}</span>
-        </div>
-        <button className="icon-tool" onClick={randomTest} title={t("sp.random")} aria-label={t("sp.random")}><ShuffleIcon /></button>
+        <span className="spx-shown">{visible.length} {t("sp.tests")}</span>
       </div>
 
       {error && <div className="alert error">{error}</div>}
-      {!tests && !error && <div className="loader" />}
+      {!tests && !error && <div className="spx-grid">{Array.from({ length: 6 }, (_, i) => <div key={i} className="spx-card skel" />)}</div>}
       {tests && visible.length === 0 && <div className="empty">{t("sp.empty")}</div>}
 
       {visible.length > 0 && (
-        <ul className="sp-list">
-          {visible.map((x) => (
-            <li key={x.id}>
-              <Link to={`/practice/${x.id}`} className={`sp-row ${x.solved ? "solved" : ""}`}>
-                <span className="st">{x.solved && <CheckIcon />}</span>
-                <span className="title"><span className="num">{x.number}.</span> {x.title}</span>
-                <span className={`sec ${x.section}`}>{t(`sp.${x.section}`)}</span>
-                <span className="dur">{x.duration_min} {t("sp.min")}</span>
-                <span className="best">{x.best_score != null ? <>{t("sp.best")} {sat ? `${Math.round(x.best_score)}/800` : cefr ? `${Math.round(x.best_score)}/75` : Number(x.best_score).toFixed(1)}</> : <i>–</i>}</span>
-                {sat
-                  ? <span className="lvl upper">{t("sat.adaptive")} <small>200–800</small></span>
-                  : cefr
-                  ? <span className="lvl upper">B1–C1 <small>Multilevel</small></span>
-                  : <span className={`lvl ${x.level}`}>{t(`sp.lvl.${x.level}`)} <small>{Number(x.target_band).toFixed(1)}</small></span>}
-                <button className={`fav ${x.favorite ? "on" : ""}`} onClick={(e) => toggleFav(e, x)}
-                        aria-label={x.favorite ? t("sp.unsave") : t("sp.save")} aria-pressed={x.favorite}>
-                  <StarIcon />
-                </button>
-              </Link>
-            </li>
-          ))}
+        <ul className="spx-grid">
+          {visible.map((x, i) => {
+            const Icon = Icons[SEC_ICON[x.section]] || Icons.practice;
+            return (
+              <li key={x.id} style={{ "--i": Math.min(i, 12) }}>
+                <Link to={`/practice/${x.id}`} className={`spx-card s-${x.section}${x.solved ? " solved" : ""}`}>
+                  <span className="spx-band">
+                    <i className="spx-ico" aria-hidden="true"><Icon /></i>
+                    <span className="spx-num" aria-hidden="true">{String(x.number).padStart(2, "0")}</span>
+                    <button className={`fav ${x.favorite ? "on" : ""}`} onClick={(e) => toggleFav(e, x)}
+                            aria-label={x.favorite ? t("sp.unsave") : t("sp.save")} aria-pressed={x.favorite}>
+                      <StarIcon />
+                    </button>
+                    {x.solved && <span className="spx-badge"><CheckIcon />{t("sp.f.solved")}</span>}
+                  </span>
+                  <span className="spx-body">
+                    <span className="spx-sec">{t(`sp.${x.section}`)} {x.number}</span>
+                    <b className="spx-title">{x.title}</b>
+                    <span className="spx-meta">
+                      <ClockIcon />{x.duration_min} {t("sp.min")}
+                      <span className="sep">·</span>
+                      {sat ? t("sat.adaptive") : cefr ? "B1–C1" : <>{t(`sp.lvl.${x.level}`)} {Number(x.target_band).toFixed(1)}</>}
+                    </span>
+                    <span className="spx-foot">
+                      <span className="spx-btn">{x.solved ? t("sp.again") : t("sp.go")}</span>
+                      {x.best_score != null && <span className="spx-best">{t("sp.best")} <b>{scoreOf(x)}</b></span>}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>
@@ -237,7 +260,7 @@ export function PracticeTest() {
   );
 }
 
-function Menu({ open, onToggle, onClose, label, icon, active, children }) {
+function Menu({ open, onToggle, onClose, label, icon, active, children, text }) {
   const ref = useRef(null);
   useEffect(() => {
     if (!open) return;
@@ -249,14 +272,26 @@ function Menu({ open, onToggle, onClose, label, icon, active, children }) {
   }, [open, onClose]);
   return (
     <div className="menu" ref={ref}>
-      <button className={`icon-tool ${active ? "active" : ""}`} onClick={onToggle} aria-expanded={open} aria-label={label} title={label}>
-        {icon}
+      <button className={`icon-tool${text ? " with-text" : ""} ${active ? "active" : ""}`} onClick={onToggle} aria-expanded={open} aria-label={label} title={label}>
+        {icon}{text && <span>{text}</span>}
       </button>
       {open && <div className="menu-pop" role="menu">{children}</div>}
     </div>
   );
 }
 
+function BigRing({ value }) {
+  const r = 42, c = 2 * Math.PI * r;
+  return (
+    <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+      <circle cx="52" cy="52" r={r} fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="9" />
+      <circle cx="52" cy="52" r={r} fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" className="spx-ring-fg"
+              strokeDasharray={`${c * value} ${c}`} transform="rotate(-90 52 52)" />
+    </svg>
+  );
+}
+
+// eslint-disable-next-line no-unused-vars
 function Ring({ value }) {
   const r = 8, c = 2 * Math.PI * r;
   return (
@@ -275,4 +310,5 @@ const SortIcon = () => <svg {...svg}><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l
 const FilterIcon = () => <svg {...svg}><path d="M3 5h18l-7 8v6l-4 2v-8z" /></svg>;
 const ShuffleIcon = () => <svg {...svg}><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg>;
 const CheckIcon = () => <svg {...svg} width="16" height="16" strokeWidth="2.6"><path d="M5 12.5l4.5 4.5L19 7" /></svg>;
+const ClockIcon = () => <svg {...svg} width="15" height="15"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>;
 const StarIcon = () => <svg {...svg}><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></svg>;

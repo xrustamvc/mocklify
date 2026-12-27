@@ -7,6 +7,7 @@ import { useI18n } from "../lib/i18n";
 import ExamCheck, { FsGuard } from "../components/ExamCheck";
 import { exitFs } from "../lib/fullscreen";
 import SatTest from "./SatTest";
+import { MockCard, MockHero } from "../components/MockCards";
 
 const ORDER = ["rw", "math"];
 const MIN = { rw: 64, math: 70 };
@@ -19,29 +20,21 @@ export default function SatMockList() {
   useEffect(() => { load(); }, []);
   if (open) return <MockRun mock={open} onClose={() => { setOpen(null); load(); }} />;
   return (
-    <div className="practice cm">
-      <header className="sp-head">
-        <h1>SAT Full Mock</h1>
-        <p>{t("satm.sub")}</p>
-        <Link to="/profile" className="sp-ws">Digital SAT · {t("cf.change")}</Link>
-      </header>
-      <div className="cm-flow" aria-hidden="true">
-        <span className="cm-step k-rw"><b>1</b>Reading and Writing<small>2 × 32 {t("sp.min")}</small></span>
-        <span className="cm-step k-break"><b>⏸</b>{t("satm.break")}<small>10 {t("sp.min")}</small></span>
-        <span className="cm-step k-math"><b>2</b>Math<small>2 × 35 {t("sp.min")}</small></span>
-      </div>
-      {!list && <div className="loader" />}
+    <div className="practice spx cm">
+      <MockHero tone="all" ws={`Digital SAT · ${t("cf.change")}`} title="SAT Full Mock" sub={t("satm.sub")}
+        steps={[{ label: "Reading and Writing", meta: `2 × 32 ${t("sp.min")}` }, { n: "⏸", label: t("satm.break"), meta: `10 ${t("sp.min")}` }, { n: 2, label: "Math", meta: `2 × 35 ${t("sp.min")}` }]} />
+      {!list && <ul className="spx-grid">{Array.from({ length: 6 }, (_, i) => <li key={i}><div className="spx-card skel" /></li>)}</ul>}
       {list && list.length === 0 && <div className="empty">{t("cm.none")}</div>}
-      <div className="cm-grid">
-        {list?.map((m) => (
-          <button key={m.number} className="cm-card" onClick={() => setOpen(m)}>
-            <span className="cm-num">Mock {m.number}</span>
-            <b>{m.exams.rw?.title}</b>
-            <span className="cm-meta">~2 h 15 min · 4 {t("sat.modules")}{m.tries > 0 && <> · {t("cm.tries", { n: m.tries })}</>}</span>
-            {m.best != null ? <span className="cm-best sat-best">{m.best}/1600</span> : <span className="cm-go">{t("cm.start")}</span>}
-          </button>
-        ))}
-      </div>
+      {list?.length > 0 && (
+        <ul className="spx-grid">
+          {list.map((m, i) => (
+            <MockCard key={m.number} i={i} label={`Mock ${m.number}`} title={m.exams.rw?.title || `Practice Test ${m.number}`}
+              meta={`~2 h 15 min · 4 ${t("sat.modules")}${m.tries > 0 ? ` · ${t("cm.tries", { n: m.tries })}` : ""}`}
+              done={m.best != null ? t("sp.f.solved") : null} best={m.best != null ? <>{t("sp.best")} <b>{m.best}</b>/1600</> : null}
+              action={m.best != null ? t("sp.again") : t("sp.go")} onClick={() => setOpen(m)} />
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
