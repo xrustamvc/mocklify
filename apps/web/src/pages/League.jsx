@@ -36,61 +36,104 @@ export default function League() {
   const n = s.members.length;
   const zone = (i) => (s.division < 7 && i < UP ? "up" : s.division > 1 && n >= 10 && i >= n - DOWN ? "down" : "");
 
-  return (
-    <div className="lg">
-      <div className="lg-strip" aria-label={t("lg.divisions")}>
-        {DIVISIONS.map((x) => (
-          <div key={x.n} className={`lg-step ${x.n === s.division ? "on" : ""} ${x.n > s.division ? "locked" : ""}`}>
-            <LeagueBadge n={x.n} size={x.n === s.division ? 64 : 40} locked={x.n > s.division} title={x.name} />
-          </div>
-        ))}
-      </div>
+  const meI = s.members.findIndex((m) => m.is_me);
+  const me = meI >= 0 ? s.members[meI] : null;
+  const promoteXp = me && s.division < 7 && meI >= UP && s.members[UP - 1] ? s.members[UP - 1].xp - me.xp + 1 : 0;
+  const safeXp = me && z0(meI) === "down" && s.members[n - DOWN - 1] ? s.members[n - DOWN - 1].xp - me.xp + 1 : 0;
+  function z0(i) { return zone(i); }
 
-      <header className="lg-head">
-        <h1>{t("lg.title", { name: d.name })}</h1>
-        <p>{s.division < 7 ? t("lg.sub", { up: UP }) : t("lg.subTop")}</p>
-        <span className="lg-time">⏳ {t("lg.left", { d: left.d, h: left.h, m: left.m })}</span>
+  return (
+    <div className="lg lgx">
+      <header className="lgx-head" style={{ "--c1": d.c1, "--c2": d.c2 }}>
+        <span className="lgx-glow" aria-hidden="true" />
+        <div className="lgx-badge"><LeagueBadge n={s.division} size={112} /></div>
+        <div className="lgx-title">
+          <small>{t("lg.weekly")}</small>
+          <h1>{t("lg.title", { name: d.name })}</h1>
+          <p>{s.division < 7 ? t("lg.sub", { up: UP }) : t("lg.subTop")}</p>
+        </div>
+        <div className="lgx-time">
+          <small>{t("lg.endsIn")}</small>
+          <div className="lgx-clock">
+            <span><b>{left.d}</b><i>{t("lg.dd")}</i></span>
+            <span><b>{String(left.h).padStart(2, "0")}</b><i>{t("lg.hh")}</i></span>
+            <span><b>{String(left.m).padStart(2, "0")}</b><i>{t("lg.mm")}</i></span>
+          </div>
+        </div>
       </header>
 
+      <nav className="lgx-track" aria-label={t("lg.divisions")}>
+        {DIVISIONS.map((x, i) => (
+          <div key={x.n} className={`lgx-tier${x.n === s.division ? " on" : ""}${x.n < s.division ? " past" : ""}${x.n > s.division ? " locked" : ""}`} style={{ "--i": i, "--c1": x.c1, "--c2": x.c2 }}>
+            <LeagueBadge n={x.n} size={x.n === s.division ? 68 : 52} locked={x.n > s.division} title={x.name} />
+            <small>{x.name}</small>
+          </div>
+        ))}
+      </nav>
+
       {!s.joined ? (
-        <div className="lg-join">
+        <div className="lgx-card lg-join">
           <LeagueBadge n={s.division} size={72} />
           <h2>{t("lg.joinTitle")}</h2>
           <p>{t("lg.joinText")}</p>
           <div className="lg-join-btns">
-            <Link className="pp-btn primary" to="/daily">Daily English</Link>
-            <Link className="pp-btn" to="/practice">Section Practice</Link>
+            <Link className="pd-btn" to="/daily">Daily English</Link>
+            <Link className="pd-btn ghost" to="/practice">Section Practice</Link>
           </div>
         </div>
       ) : (
-        <ol className="lg-list">
-          {s.members.map((m, i) => {
-            const z = zone(i);
-            return (
-              <li key={m.id} className={`lg-row ${z} ${m.is_me ? "me" : ""}`}>
-                {s.division < 7 && i === UP && <div className="lg-line up">▲ {t("lg.upZone")}</div>}
-                {z === "down" && i === n - DOWN && <div className="lg-line down">▼ {t("lg.downZone")}</div>}
-                <span className={`lg-rank r${i + 1}`}>{i + 1}</span>
-                <Link to={`/u/${m.username}`} className="lg-user">
-                  <Avatar user={m} size={44} />
-                  <span className="lg-names"><b>{m.full_name || m.username}</b><small>@{m.username}{m.streak_days > 0 ? ` · 🔥 ${m.streak_days}` : ""}</small></span>
-                </Link>
-                <span className="lg-xp">{m.xp} XP</span>
-              </li>
-            );
-          })}
-        </ol>
-      )}
+        <div className="lgx-grid">
+          <section className="lgx-card lgx-table">
+            <div className="lgx-th"><span>#</span><span>{t("lg.player")}</span><span>XP</span></div>
+            <ol>
+              {s.members.map((m, i) => {
+                const z = zone(i);
+                return (
+                  <li key={m.id} className={`lgx-row ${z} ${m.is_me ? "me" : ""}`} style={{ "--i": i }}>
+                    {s.division < 7 && i === UP && <div className="lgx-sep up"><span>{t("lg.upZone")}</span></div>}
+                    {z === "down" && i === n - DOWN && <div className="lgx-sep down"><span>{t("lg.downZone")}</span></div>}
+                    <span className={`lgx-rank r${i + 1}`}>{i + 1}</span>
+                    <Link to={`/u/${m.username}`} className="lgx-user">
+                      <Avatar user={m} size={38} />
+                      <span className="lgx-names"><b>{m.full_name || m.username}</b><small>@{m.username}</small></span>
+                    </Link>
+                    {m.streak_days > 0 && <span className="lgx-streak" title={t("stat.streak")}><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2c1 3.5-1.5 5-1.5 7.5 0 1.4 1 2.5 2.2 2.5 1.6 0 2.3-1.5 2-3.4C17.5 10.5 19 13 19 15.5A7 7 0 0 1 5 15.5C5 10 10.5 8 12 2z" /></svg>{m.streak_days}</span>}
+                    <span className="lgx-xp">{m.xp}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
 
-      <section className="lg-rules">
-        <h2>{t("lg.how")}</h2>
-        <ul>
-          <li>{t("lg.r1")}</li>
-          <li>{t("lg.r2", { up: UP })}</li>
-          <li>{t("lg.r3", { down: DOWN })}</li>
-          <li>{t("lg.r4")}</li>
-        </ul>
-      </section>
+          <aside className="lgx-side">
+            {me && (
+              <section className="lgx-card lgx-me">
+                <small>{t("lg.yourPlace")}</small>
+                <div className="lgx-me-row">
+                  <b>{meI + 1}<em>/{n}</em></b>
+                  <span className={`lgx-chip ${zone(meI) || "stay"}`}>{zone(meI) === "up" ? t("lg.st.up") : zone(meI) === "down" ? t("lg.st.down") : t("lg.st.stay")}</span>
+                </div>
+                <div className="lgx-me-xp"><span>{me.xp} XP</span><span>{t("lg.thisWeek")}</span></div>
+                {promoteXp > 0 && <p className="lgx-hint">{t("lg.needUp", { n: promoteXp })}</p>}
+                {safeXp > 0 && <p className="lgx-hint warn">{t("lg.needSafe", { n: safeXp })}</p>}
+                <div className="lgx-me-btns">
+                  <Link className="pd-btn" to="/daily">Daily English</Link>
+                  <Link className="pd-btn ghost" to="/practice">{t("lg.practice")}</Link>
+                </div>
+              </section>
+            )}
+            <section className="lgx-card lgx-rules">
+              <h2>{t("lg.how")}</h2>
+              <ul>
+                <li><i className="r" />{t("lg.r1")}</li>
+                <li><i className="u" />{t("lg.r2", { up: UP })}</li>
+                <li><i className="d" />{t("lg.r3", { down: DOWN })}</li>
+                <li><i className="r" />{t("lg.r4")}</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      )}
 
       {result && (
         <div className="pp-modal-bg" onClick={() => { setResult(null); supabase.rpc("league_seen"); }}>
