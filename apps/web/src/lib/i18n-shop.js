@@ -1,5 +1,6 @@
 // Do'kon matnlari
 const EN = {
+  "sh.gems": "gems", "sh.deal.t": "30% off today only", "sh.chestBtn": "Open a chest", "sh.sec.streak.s": "Your streak keeps going even on busy days.", "sh.sec.xp.s": "Earn XP faster and climb the league.", "sh.sec.style.s": "Make your profile yours.", "sh.sec.premium.s": "+50% XP everywhere and free premium styles.",
   "sh.sec.streak": "Protect your streak", "sh.sec.xp": "XP boosts", "sh.sec.names": "Name colors", "sh.sec.titles": "Profile titles", "sh.sec.deal": "Today's deal", "sh.sec.chest": "Mystery chest",
   "sh.repair": "Streak Repair", "sh.repair.d": "Lost your streak in the last 2 days? Bring it back.", "sh.repair.none": "Nothing to repair", "sh.repair.can": "Restore {n} days",
   "sh.amulet": "Weekend Amulet", "sh.amulet.d": "Skip this Saturday and Sunday without losing your streak.", "sh.amulet.on": "Active until Sunday",
@@ -32,6 +33,7 @@ const EN = {
   "sh.preview": "Preview", "sh.premium": "Premium",
 };
 const UZ = {
+  "sh.gems": "olmos", "sh.deal.t": "Faqat bugun 30% arzon", "sh.chestBtn": "Sandiq ochish", "sh.sec.streak.s": "Band kunlarda ham streakingiz uzilmaydi.", "sh.sec.xp.s": "XPni tezroq yig'ing va ligada ko'tariling.", "sh.sec.style.s": "Profilingizni o'zingizga moslang.", "sh.sec.premium.s": "Hamma joyda +50% XP va Premium bezaklar bepul.",
   "sh.sec.streak": "Streakni himoya qilish", "sh.sec.xp": "XP kuchaytirgichlar", "sh.sec.names": "Ism ranglari", "sh.sec.titles": "Profil unvonlari", "sh.sec.deal": "Bugungi taklif", "sh.sec.chest": "Sirli sandiq",
   "sh.repair": "Streakni tiklash", "sh.repair.d": "Oxirgi 2 kunda streak uzildimi? Uni qaytaring.", "sh.repair.none": "Tiklanadigan streak yo'q", "sh.repair.can": "{n} kunni qaytarish",
   "sh.amulet": "Dam olish tumori", "sh.amulet.d": "Shu shanba va yakshanba dam oling, streak uzilmaydi.", "sh.amulet.on": "Yakshanbagacha faol",

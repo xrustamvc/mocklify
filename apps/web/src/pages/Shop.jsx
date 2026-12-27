@@ -1,6 +1,6 @@
 // Do'kon: streak himoyasi, XP kuchaytirgichlar, sirli sandiq, Premium va profil bezaklari.
 // Narxlar, kunlik chegirma va tekshiruv serverda (shop_state / shop_buy / shop_equip / shop_wager_claim).
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
@@ -51,26 +51,40 @@ function Gem({ size = 18 }) {
   );
 }
 
-// Kartaga sichqoncha ergashadigan yorug'lik va yengil 3D og'ish
-function useTilt() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const root = ref.current;
-    if (!root || window.matchMedia?.("(hover: none)").matches) return;
-    const move = (e) => {
-      const card = e.target.closest?.(".si");
-      if (!card || !root.contains(card)) return;
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      card.style.setProperty("--mx", `${x * 100}%`); card.style.setProperty("--my", `${y * 100}%`);
-      card.style.setProperty("--rx", `${(0.5 - y) * 7}deg`); card.style.setProperty("--ry", `${(x - 0.5) * 9}deg`);
-    };
-    const leave = (e) => { const card = e.target.closest?.(".si"); if (card) { card.style.removeProperty("--rx"); card.style.removeProperty("--ry"); } };
-    root.addEventListener("pointermove", move);
-    root.addEventListener("pointerout", leave);
-    return () => { root.removeEventListener("pointermove", move); root.removeEventListener("pointerout", leave); };
-  }, []);
-  return ref;
+// Har bir narsaning rangi ilovadagi bo'lim ranglaridan olinadi (Section Practice bilan bir xil tizim)
+const TONE = {
+  freeze_1: "listening", freeze_3: "listening", repair: "math", amulet: "rw", wager: "reading",
+  boost_15: "speaking", boost_30: "speaking", boost_60: "speaking", chest: "writing",
+};
+const RAR_TONE = { common: "slate", rare: "listening", epic: "writing", legendary: "gold" };
+const toneOf = (id) => TONE[id] || RAR_TONE[RARITY[id]] || "listening";
+const GLYPH_OF = (id) => (id.startsWith("freeze") ? "freeze" : id.startsWith("boost") ? "bolt" : GLYPH[id] ? id : id === "chest" ? "chest" : "crown");
+const NUM = { freeze_1: "×1", freeze_3: "×3", repair: "+2", amulet: "2d", wager: "×2", boost_15: "15′", boost_30: "30′", boost_60: "60′", chest: "?" };
+
+const Glyph = ({ k, size = 22, w = 1.9 }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{GLYPH[k]}</svg>
+);
+
+// Banner bezagi: Section Practice'dagi kabi shisha varaqlar, faqat olmos va tangalar bilan
+function ShopArt() {
+  return (
+    <span className="spx-art sh-art" aria-hidden="true">
+      <svg viewBox="0 0 170 150">
+        <g className="a3"><rect x="92" y="10" width="70" height="92" rx="14" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.35)" transform="rotate(12 127 56)" /></g>
+        <g className="a2">
+          <circle cx="132" cy="118" r="22" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.55)" />
+          <circle cx="132" cy="118" r="13" fill="none" stroke="rgba(255,255,255,.8)" strokeWidth="2" />
+        </g>
+        <g className="a1">
+          <rect x="18" y="20" width="100" height="112" rx="18" fill="rgba(255,255,255,.26)" stroke="rgba(255,255,255,.6)" transform="rotate(-6 68 76)" />
+          <g transform="rotate(-6 68 76)">
+            <path d="M48 52h40l16 18-36 40-36-40z" fill="rgba(255,255,255,.9)" />
+            <path d="M48 52l20 18 20-18M32 70h72M68 70v40" fill="none" stroke="rgba(120,140,200,.45)" strokeWidth="1.6" strokeLinejoin="round" />
+          </g>
+        </g>
+      </svg>
+    </span>
+  );
 }
 
 export default function Shop() {
@@ -83,7 +97,6 @@ export default function Shop() {
   const [done, setDone] = useState(null);
   const [err, setErr] = useState(null);
   const [now, setNow] = useState(Date.now());
-  const tilt = useTilt();
 
   useEffect(() => { supabase.rpc("shop_state").then(({ data }) => data && setSt(data)); }, []);
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 20000); return () => clearInterval(id); }, []);
@@ -133,9 +146,12 @@ export default function Shop() {
   if (!st) return <div className="loader" />;
   const show = (k) => tab === "all" || tab === k;
   const equippedOf = (id) => st[slotOf(id)] === id;
+  const heroTone = { all: "all", premium: "gold", boost: "speaking", style: "writing" }[tab];
+  const counts = { all: 9 + 2 + FRAMES.length + BANNERS.length + NAMES.length + TITLES.length, premium: 2, boost: 9, style: FRAMES.length + BANNERS.length + NAMES.length + TITLES.length };
+  const TAB_ICO = { all: "chest", premium: "crown", boost: "bolt", style: "frame" };
 
-  const Price = ({ id, wide, label }) => (
-    <button type="button" className={`sh-buy${wide ? " wide" : ""}`} disabled={!can(id)} onClick={() => open(id)} title={can(id) ? "" : t("sh.notEnough")}>
+  const Price = ({ id, label }) => (
+    <button type="button" className="shc-buy" disabled={!can(id)} onClick={() => open(id)} title={can(id) ? "" : t("sh.notEnough")}>
       {label && <span>{label}</span>}
       <Gem size={15} />
       {st.deal === id && <s>{PRICES[id]}</s>}
@@ -143,94 +159,121 @@ export default function Shop() {
     </button>
   );
 
-  // Bitta mahsulot kartasi: qorong'i sahna + nom + tavsif + narx
-  const Item = ({ id, glyph, desc, children, action, note, i = 0 }) => (
-    <article className={`si r-${RARITY[id]}${st.deal === id ? " deal" : ""}`} style={{ "--i": i }}>
-      <div className="si-stage">
-        <span className="si-spot" aria-hidden="true" />
-        <span className="si-grid" aria-hidden="true" />
-        <span className="si-rar">{t(`sh.r.${RARITY[id]}`)}</span>
-        {st.deal === id && <span className="si-off">{t("sh.off")}</span>}
-        {children || (
-          <svg className="si-glyph" viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{GLYPH[glyph]}</svg>
-        )}
-        <span className="si-floor" aria-hidden="true" />
-      </div>
-      <div className="si-body">
-        <b>{nameOf(id)}</b>
-        {desc && <p>{desc}</p>}
-        {note && <small className="si-note">{note}</small>}
-        <div className="si-act">{action || <Price id={id} />}</div>
-      </div>
-    </article>
-  );
-
   const styleAction = (id) => {
     const own = has(id), on = equippedOf(id);
-    if (own) return <button type="button" className={`sh-equip${on ? " on" : ""}`} onClick={() => equip(id, on)}>{on ? t("sh.equipped") : t("sh.equip")}</button>;
-    if (PREMIUM_ONLY.has(id)) return <button type="button" className="sh-equip prem" onClick={() => setTab("premium")}>{t("sh.premium")}</button>;
+    if (own) return (
+      <button type="button" className={`shc-eq${on ? " on" : ""}`} onClick={() => equip(id, on)}>
+        {on && <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}
+        {on ? t("sh.equipped") : t("sh.equip")}
+      </button>
+    );
+    if (PREMIUM_ONLY.has(id)) return <button type="button" className="shc-eq prem" onClick={() => setTab("premium")}><Glyph k="crown" size={14} w={2.2} />{t("sh.premium")}</button>;
     return <Price id={id} />;
   };
 
+  // Karta: tepada rangli tasma (shisha belgi, katta xira yozuv), pastda nom, tavsif va narx
+  const Card = ({ id, desc, preview, action, note, i = 0 }) => {
+    const cos = !!slotOf(id);
+    return (
+      <article className={`spx-card shc s-${toneOf(id)}${cos ? " cos" : ""}${st.deal === id ? " deal" : ""}`} style={{ "--i": i }}>
+        <div className="spx-band shc-band">
+          {!cos && <i className="spx-ico shc-ico"><Glyph k={GLYPH_OF(id)} /></i>}
+          {!cos && <span className="spx-num">{NUM[id]}</span>}
+          {cos && preview}
+          {st.deal === id && <span className="shc-off">{t("sh.off")}</span>}
+        </div>
+        <div className="spx-body">
+          <span className="spx-sec">{t(`sh.r.${RARITY[id] || "rare"}`)}</span>
+          <b className="spx-title">{nameOf(id)}</b>
+          {desc && <p className="shc-desc">{desc}</p>}
+          <div className="spx-foot">{action || <Price id={id} />}{note && <span className="spx-best">{note}</span>}</div>
+        </div>
+      </article>
+    );
+  };
+  const Cos = ({ id, i }) => (
+    <Card id={id} i={i} action={styleAction(id)} preview={<StylePreview id={id} profile={profile} t={t} />}
+      note={PREMIUM_ONLY.has(id) && !has(id) ? t("sh.premiumOnly") : null} />
+  );
+  const SecHead = ({ k, s }) => (
+    <div className="shs-h"><h2>{t(`sh.sec.${k}`)}</h2>{s && <p>{t(`sh.sec.${s}.s`)}</p>}</div>
+  );
+
+  const deal = st.deal;
   return (
-    <div className="sh" ref={tilt}>
-      <section className="sh-hero">
-        <span className="sh-hero-fx" aria-hidden="true" />
-        <div className="sh-hero-l">
+    <div className="practice spx sh2">
+      <header className={`spx-hero t-${heroTone} sh2-hero`}>
+        <span key={`w-${heroTone}`} className="spx-wipe" aria-hidden="true" />
+        <span key={`m-${tab}`} className="spx-mark" aria-hidden="true">{tab === "all" ? "SHOP" : t(`sh.tab.${tab}`)}</span>
+        <ShopArt />
+        <div className="spx-hero-txt">
+          <div className="sh2-chips">
+            <span className="spx-ws"><Glyph k="freeze" size={13} w={2.2} />{t("sh.freezes")} {st.streak_freezes}/5</span>
+            {boostMin > 0 && <span className="spx-ws live"><Glyph k="bolt" size={13} w={2.2} />{t("sh.boostOn")} · {boostMin} {t("sh.min")}</span>}
+            {amuletOn && <span className="spx-ws"><Glyph k="amulet" size={13} w={2.2} />{t("sh.amulet")}</span>}
+            <span className="spx-ws"><Glyph k="crown" size={13} w={2.2} />{premium ? t("sh.premiumOn", { date: fmtDate(st.premium_until) }) : t("sh.premiumOff")}</span>
+          </div>
           <h1>{t("sh.title")}</h1>
-          <p>{t("sh.sub")}</p>
-          <div className="sh-status">
-            <span className="sh-pill"><i className="c-ice" />{t("sh.freezes")} <b>{st.streak_freezes}/5</b></span>
-            {boostMin > 0 && <span className="sh-pill live"><i className="c-amber" />{t("sh.boostOn")} <b>{boostMin} {t("sh.min")}</b></span>}
-            {amuletOn && <span className="sh-pill"><i className="c-violet" />{t("sh.amulet")}</span>}
-            <span className={`sh-pill${premium ? " prem" : ""}`}><i className="c-gold" />{premium ? t("sh.premiumOn", { date: fmtDate(st.premium_until) }) : t("sh.premiumOff")}</span>
-          </div>
+          <p>{t("sh.sub")} {t("sh.earn")}</p>
+          <button type="button" className="spx-random" onClick={() => open("chest")} disabled={!can("chest")}>
+            <Glyph k="chest" size={18} w={2} />{t("sh.chestBtn")}<span className="sh2-cost"><Gem size={14} />{PRICES.chest}</span>
+          </button>
         </div>
-        <div className="sh-wallet">
-          <div className="sh-bigGem" aria-hidden="true"><Gem size={78} /><span className="sh-ring" /></div>
-          <div>
-            <small>{t("sh.balance")}</small>
-            <b>{Math.round(gems)}</b>
-          </div>
-          <p>{t("sh.earn")}</p>
+        <div className="spx-ring sh2-wallet" aria-label={`${st.gems} ${t("sh.gems")}`}>
+          <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
+            <circle cx="64" cy="64" r="56" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.3)" strokeWidth="1.5" />
+            <circle cx="64" cy="64" r="56" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeDasharray="60 292" className="sh2-orbit" />
+          </svg>
+          <span><Gem size={26} /><b>{Math.round(gems)}</b><em>{t("sh.gems")}</em></span>
         </div>
-      </section>
+      </header>
 
-      <nav className="sh-tabs" role="tablist">
+      <div className="spx-tabs" role="tablist">
         {["all", "premium", "boost", "style"].map((k) => (
-          <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{t(`sh.tab.${k}`)}</button>
+          <button key={k} type="button" role="tab" aria-selected={tab === k} className={`spx-tab s-${{ all: "all", premium: "gold", boost: "speaking", style: "writing" }[k]}`} onClick={() => setTab(k)}>
+            <i className="spx-tab-ico" aria-hidden="true">{TAB_ICO[k] === "frame"
+              ? <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="10" r="3" /><path d="M6.8 18.2c1.2-2 3-3 5.2-3s4 1 5.2 3" /></svg>
+              : <Glyph k={TAB_ICO[k]} size={17} w={2} />}</i>
+            {t(`sh.tab.${k}`)}<span className="count">{counts[k]}</span>
+          </button>
         ))}
-      </nav>
+      </div>
 
-      {tab === "all" && st.deal && (
-        <section className="sh-sec">
-          <div className="sh-sec-h"><h2>{t("sh.sec.deal")}</h2><small>{t("sh.dealEnds")}</small></div>
-          <div className="sh-deal">
-            <Item id={st.deal} glyph={st.deal.startsWith("boost") ? "bolt" : st.deal.startsWith("freeze") ? "freeze" : st.deal === "chest" ? "chest" : "crown"}
-              action={slotOf(st.deal) ? styleAction(st.deal) : <Price id={st.deal} />}>
-              {slotOf(st.deal) && <StylePreview id={st.deal} profile={profile} t={t} />}
-            </Item>
-            <Item id="chest" glyph="chest" desc={t("sh.chest.d")} i={1} />
+      {tab === "all" && deal && (
+        <section className={`sh2-deal s-${toneOf(deal)}`}>
+          <span className="spx-mark" aria-hidden="true">-30%</span>
+          <div className="sh2-deal-txt">
+            <span className="spx-ws">{t("sh.sec.deal")} · {t("sh.dealEnds")}</span>
+            <h2>{nameOf(deal)}</h2>
+            <p>{t("sh.deal.t")} · {t(`sh.r.${RARITY[deal] || "rare"}`)}</p>
+            {slotOf(deal) && has(deal) ? styleAction(deal) : (
+              <button type="button" className="spx-random" disabled={!can(deal)} onClick={() => open(deal)}>
+                <Gem size={16} /><s>{PRICES[deal]}</s>{priceOf(deal)}
+              </button>
+            )}
+          </div>
+          <div className="sh2-deal-art">
+            {slotOf(deal) ? <StylePreview id={deal} profile={profile} t={t} /> : <i className="spx-ico"><Glyph k={GLYPH_OF(deal)} size={44} w={1.6} /></i>}
           </div>
         </section>
       )}
 
       {show("premium") && (
-        <section className="sh-sec">
-          <h2>{t("sh.sec.premium")}</h2>
-          <div className="sh-prem">
-            {[["premium_week", "sh.pw", "sh.perWeek", "sh.p4w"], ["premium_month", "sh.pm", "sh.perMonth", "sh.p4m"]].map(([id, nk, pk, fk], i) => (
-              <article key={id} className={`sh-plan si${i ? " best" : ""}`} style={{ "--i": i }}>
-                <span className="si-holo" aria-hidden="true" />
-                {i === 1 && <span className="sh-best">{t("sh.best")}</span>}
-                <div className="sh-plan-top">
-                  <span className="sh-crown" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{GLYPH.crown}</svg></span>
+        <section className="shs">
+          <SecHead k="premium" s="premium" />
+          <div className="sh2-prem">
+            {[["premium_week", "sh.pw", "sh.perWeek", "sh.p4w", "writing"], ["premium_month", "sh.pm", "sh.perMonth", "sh.p4m", "gold"]].map(([id, nk, pk, fk, tone], i) => (
+              <article key={id} className={`sh2-plan t-${tone}`} style={{ "--i": i }}>
+                <span className="spx-mark" aria-hidden="true">PRO</span>
+                {i === 1 && <span className="sh2-best">{t("sh.best")}</span>}
+                <div className="sh2-plan-top">
+                  <i className="spx-ico"><Glyph k="crown" /></i>
                   <div><b>{t(nk)}</b><small>{t(pk)}</small></div>
                 </div>
                 <ul>
-                  {["sh.p1", "sh.p2", "sh.p3", fk].map((p) => <li key={p}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{t(p)}</li>)}
+                  {["sh.p1", "sh.p2", "sh.p3", fk].map((p) => <li key={p}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{t(p)}</li>)}
                 </ul>
-                <Price id={id} wide />
+                <button type="button" className="spx-random" disabled={!can(id)} onClick={() => open(id)}><Gem size={16} />{priceOf(id)}</button>
               </article>
             ))}
           </div>
@@ -239,30 +282,25 @@ export default function Shop() {
 
       {show("boost") && (
         <>
-          <section className="sh-sec">
-            <h2>{t("sh.sec.streak")}</h2>
-            <div className="sh-row4">
-              <Item id="freeze_1" glyph="freeze" desc={t("sh.freeze1.d")} note={`${st.streak_freezes}/5`} />
-              <Item id="freeze_3" glyph="freeze" desc={t("sh.freeze3.d")} i={1}><svg className="si-glyph" viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{GLYPH.freeze}</svg><span className="si-x">×3</span></Item>
-              <Item id="repair" glyph="repair" i={2} desc={t("sh.repair.d")}
-                action={st.repair_available > 0 ? <Price id="repair" label={t("sh.repair.can", { n: st.repair_available })} /> : <span className="si-muted">{t("sh.repair.none")}</span>} />
-              <Item id="amulet" glyph="amulet" i={3} desc={t("sh.amulet.d")} action={amuletOn ? <span className="si-muted ok">{t("sh.amulet.on")}</span> : null} />
-              <Item id="wager" glyph="wager" i={4} desc={t("sh.wager.d")}
+          <section className="shs">
+            <SecHead k="streak" s="streak" />
+            <div className="shg n5">
+              <Card id="freeze_1" desc={t("sh.freeze1.d")} note={`${st.streak_freezes}/5`} />
+              <Card id="freeze_3" desc={t("sh.freeze3.d")} i={1} />
+              <Card id="repair" i={2} desc={t("sh.repair.d")}
+                action={st.repair_available > 0 ? <Price id="repair" label={t("sh.repair.can", { n: st.repair_available })} /> : <span className="shc-muted">{t("sh.repair.none")}</span>} />
+              <Card id="amulet" i={3} desc={t("sh.amulet.d")} action={amuletOn ? <span className="shc-muted ok">{t("sh.amulet.on")}</span> : null} />
+              <Card id="wager" i={4} desc={t("sh.wager.d")}
                 action={st.wager ? (st.wager.ready
-                  ? <button type="button" className="sh-equip" onClick={claim}><Gem size={14} /> {t("sh.wager.claim")}</button>
-                  : <span className="si-prog"><i><em style={{ width: `${(Math.min(7, st.wager.progress) / 7) * 100}%` }} /></i><small>{t("sh.wager.on", { n: Math.min(7, st.wager.progress) })}</small></span>) : null} />
+                  ? <button type="button" className="shc-buy" onClick={claim}><Gem size={14} />{t("sh.wager.claim")}</button>
+                  : <span className="shc-prog"><i><em style={{ width: `${(Math.min(7, st.wager.progress) / 7) * 100}%` }} /></i><small>{t("sh.wager.on", { n: Math.min(7, st.wager.progress) })}</small></span>) : null} />
             </div>
           </section>
-          <section className="sh-sec">
-            <h2>{t("sh.sec.xp")}</h2>
-            <div className="sh-row4">
-              {[["boost_15", 15], ["boost_30", 30], ["boost_60", 60]].map(([id, n], i) => (
-                <Item key={id} id={id} glyph="bolt" desc={t(`sh.boost${n}.d`)} i={i}>
-                  <svg className="si-glyph" viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{GLYPH.bolt}</svg>
-                  <span className="si-x">{n}′</span>
-                </Item>
-              ))}
-              <Item id="chest" glyph="chest" desc={t("sh.chest.d")} i={3} />
+          <section className="shs">
+            <SecHead k="xp" s="xp" />
+            <div className="shg n4">
+              {["boost_15", "boost_30", "boost_60"].map((id, i) => <Card key={id} id={id} desc={t(`sh.${id.replace("_", "")}.d`)} i={i} />)}
+              <Card id="chest" desc={t("sh.chest.d")} i={3} />
             </div>
           </section>
         </>
@@ -270,33 +308,21 @@ export default function Shop() {
 
       {show("style") && (
         <>
-          <section className="sh-sec">
-            <h2>{t("sh.sec.frames")}</h2>
-            <div className="sh-row6">
-              {FRAMES.map((id, i) => (
-                <Item key={id} id={id} i={i} action={styleAction(id)} note={equippedOf(id) ? "" : PREMIUM_ONLY.has(id) && !has(id) ? t("sh.premiumOnly") : ""}>
-                  <StylePreview id={id} profile={profile} t={t} />
-                </Item>
-              ))}
-            </div>
+          <section className="shs">
+            <SecHead k="frames" s="style" />
+            <div className="shg n6">{FRAMES.map((id, i) => <Cos key={id} id={id} i={i} />)}</div>
           </section>
-          <section className="sh-sec">
-            <h2>{t("sh.sec.banners")}</h2>
-            <div className="sh-row3">
-              {BANNERS.map((id, i) => <Item key={id} id={id} i={i} action={styleAction(id)}><StylePreview id={id} profile={profile} t={t} /></Item>)}
-            </div>
+          <section className="shs">
+            <SecHead k="banners" />
+            <div className="shg n3">{BANNERS.map((id, i) => <Cos key={id} id={id} i={i} />)}</div>
           </section>
-          <section className="sh-sec">
-            <h2>{t("sh.sec.names")}</h2>
-            <div className="sh-row4">
-              {NAMES.map((id, i) => <Item key={id} id={id} i={i} action={styleAction(id)}><StylePreview id={id} profile={profile} t={t} /></Item>)}
-            </div>
+          <section className="shs">
+            <SecHead k="names" />
+            <div className="shg n4">{NAMES.map((id, i) => <Cos key={id} id={id} i={i} />)}</div>
           </section>
-          <section className="sh-sec">
-            <h2>{t("sh.sec.titles")}</h2>
-            <div className="sh-row5">
-              {TITLES.map((id, i) => <Item key={id} id={id} i={i} action={styleAction(id)}><StylePreview id={id} profile={profile} t={t} /></Item>)}
-            </div>
+          <section className="shs">
+            <SecHead k="titles" />
+            <div className="shg n5">{TITLES.map((id, i) => <Cos key={id} id={id} i={i} />)}</div>
           </section>
         </>
       )}
@@ -341,10 +367,10 @@ export default function Shop() {
 // Bezaklarning jonli ko'rinishi: ramka avatarda, fon kichik profilda, ism rangi va unvon
 function StylePreview({ id, profile, t }) {
   const name = profile?.full_name || profile?.username || "Mocklify";
-  if (id.startsWith("frame_")) return <div className="sp-frame"><Avatar user={{ ...profile, frame: id }} size={76} /></div>;
+  if (id.startsWith("frame_")) return <div className="sp-frame"><Avatar user={{ ...profile, frame: id }} size={62} /></div>;
   if (id.startsWith("banner_")) return (
-    <div className={`sp-banner pb ${id}`}><span className="pb-fx" /><span className="sp-banner-av"><Avatar user={{ ...profile, frame: null }} size={38} /></span></div>
+    <div className={`sp-banner pb ${id}`}><span className="pb-fx" /><span className="sp-banner-av"><Avatar user={{ ...profile, frame: null }} size={34} /></span></div>
   );
-  if (id.startsWith("name_")) return <div className="sp-name"><span className={`nc ${id}`}>{name}</span></div>;
+  if (id.startsWith("name_")) return <div className="sp-name"><Avatar user={{ ...profile, frame: null }} size={26} /><span className={`nc ${id}`}>{name}</span></div>;
   return <div className="sp-title"><span className={`ut ${id}`}>{t(`sh.t.${id}`)}</span></div>;
 }
