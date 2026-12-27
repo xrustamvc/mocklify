@@ -2,9 +2,9 @@
 const EN = {
   "gm.title": "Games", "gm.sub": "Play 1v1 against real people at your level and in your league.",
   "gm.youPlay": "You play in", "gm.bucketHint": "Opponents are only from your league and your English level",
-  "gm.played": "played today", "gm.won": "won", "gm.limits": "Games give up to 50 XP and 3 gems a day",
+  "gm.played": "played today", "gm.gems": "gems", "gm.play": "Play", "gm.won": "won", "gm.limits": "Games give up to 50 XP and 3 gems a day",
   "gm.noGl": "Games with translations open once translations into your language are ready. Paraphrase Hunt is available now.",
-  "gm.waiting": "{n} waiting now",
+  "gm.waiting": "{n} waiting now", "gm.waitShort": "{n} waiting",
   "gm.word_rush": "Word Rush", "gm.word_rush.d": "A word appears: pick its meaning. As many as you can in 60 seconds.", "gm.word_rush.t": "60 sec",
   "gm.true_false": "True or False", "gm.true_false.d": "Is the translation right? Decide fast: the more correct answers, the better.", "gm.true_false.t": "60 sec",
   "gm.sentence": "Sentence Builder", "gm.sentence.d": "Put the words in the right order to build the sentence.", "gm.sentence.t": "2 min",
@@ -25,9 +25,9 @@ const EN = {
 const UZ = {
   "gm.title": "O'yinlar", "gm.sub": "O'z darajangiz va ligangizdagi real odamlar bilan 1v1 o'ynang.",
   "gm.youPlay": "Siz o'ynaysiz", "gm.bucketHint": "Raqiblar faqat sizning ligangiz va ingliz tili darajangizdan",
-  "gm.played": "ta o'yin bugun", "gm.won": "ta g'alaba", "gm.limits": "O'yinlar kuniga 50 XP va 3 olmosgacha beradi",
+  "gm.played": "ta o'yin bugun", "gm.gems": "olmos", "gm.play": "O'ynash", "gm.won": "ta g'alaba", "gm.limits": "O'yinlar kuniga 50 XP va 3 olmosgacha beradi",
   "gm.noGl": "Tarjimali o'yinlar tilingizga tarjimalar tayyor bo'lgach ochiladi. Paraphrase Hunt hozir ochiq.",
-  "gm.waiting": "{n} kishi kutmoqda",
+  "gm.waiting": "{n} kishi kutmoqda", "gm.waitShort": "{n} kutmoqda",
   "gm.word_rush": "Word Rush", "gm.word_rush.d": "So'z chiqadi — ma'nosini tanlang. 60 soniyada iloji boricha ko'p.", "gm.word_rush.t": "60 soniya",
   "gm.true_false": "To'g'rimi, noto'g'rimi", "gm.true_false.d": "Tarjima to'g'rimi? Tez qaror qiling: to'g'ri javob qancha ko'p bo'lsa, shuncha yaxshi.", "gm.true_false.t": "60 soniya",
   "gm.sentence": "Gap yig'ish", "gm.sentence.d": "So'zlarni to'g'ri tartibda qo'yib gap tuzing.", "gm.sentence.t": "2 daqiqa",

@@ -4569,3 +4569,132 @@ html[data-theme="dark"] .vt-li-ico { color: var(--c1); }
 @media (prefers-reduced-motion: reduce) { .vt-fx, .vt-buddy.m-angry::before { display: none; } .vt-bd-pop, .vt-buddy .ex, .ex-brows, .vt-voice i, .vt-bub, .vt-fix, .vt-back, .vt-li-bar, .vt-live-dot, .vt-card, .vt-glow, .vt-shadow, .vt-next, .vt-right > b, .vt-orb, .vt-mic.listening { animation: none !important; } .vt-card.out { display: none; } }
 .vt { z-index: 120 !important; }
 .shell .body { z-index: auto !important; }
+
+/* ============ O'yinlar: arena banner + jonli o'yin kartalari ============ */
+.gm { max-width: 1180px !important; }
+.gm-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 24px; padding: 30px 34px; border-radius: 28px; margin: 4px 0 18px;
+  color: rgb(255 255 255); background: radial-gradient(120% 140% at 85% 50%, rgb(59 47 158) 0%, rgb(27 31 85) 45%, rgb(14 18 51) 100%); }
+.gm-hero::before { content: ""; position: absolute; inset: -40% -10%; background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / .09) 50%, transparent 58%); animation: gm-streak 6s ease-in-out infinite; pointer-events: none; }
+@keyframes gm-streak { 0%, 55% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+.gm-hero-txt { position: relative; z-index: 1; }
+.gm-hero h1 { margin: 0 0 8px; font-size: 38px; font-weight: 800; letter-spacing: -.03em; color: rgb(255 255 255); }
+.gm-hero p { margin: 0 0 22px; color: rgb(255 255 255 / .72); font-size: 15px; max-width: 42ch; }
+.gm-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+.gm-st { display: grid; gap: 4px; align-content: center; min-width: 92px; padding: 10px 14px; border-radius: 16px; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .12); }
+.gm-st b { font-size: 22px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.gm-st b em { font-style: normal; font-size: 13px; font-weight: 700; color: rgb(255 255 255 / .6); margin-left: 2px; }
+.gm-st small { font-size: 12px; color: rgb(255 255 255 / .65); }
+.gm-st.wide { min-width: 150px; }
+.gm-xpbar { height: 6px; border-radius: 6px; background: rgb(255 255 255 / .14); overflow: hidden; }
+.gm-xpbar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, rgb(253 224 71), rgb(245 158 11)); animation: gm-xp 1.2s cubic-bezier(.22,1,.36,1) .3s both; }
+@keyframes gm-xp { from { width: 0 !important; } }
+.gm-gems { display: flex; gap: 5px; height: 22px; align-items: center; }
+.gm-gems i { width: 15px; height: 15px; transform: rotate(45deg); border-radius: 3px; background: rgb(255 255 255 / .16); }
+.gm-gems i.on { background: linear-gradient(135deg, rgb(125 211 252), rgb(59 130 246)); box-shadow: 0 0 10px rgb(125 211 252 / .6); }
+
+.gm-arena { position: relative; z-index: 1; height: 200px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+.gm-ar-me, .gm-ar-opp { position: relative; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; }
+.gm-ar-me { box-shadow: 0 0 0 4px rgb(96 165 250), 0 0 40px rgb(96 165 250 / .55); animation: gm-ar-l .7s cubic-bezier(.34,1.4,.64,1) both; }
+.gm-ar-opp { box-shadow: 0 0 0 4px rgb(244 114 182), 0 0 40px rgb(244 114 182 / .5); animation: gm-ar-r .7s cubic-bezier(.34,1.4,.64,1) .1s both; overflow: hidden; }
+.gm-ar-me .av, .gm-ar-opp .av { position: absolute; inset: 4px; width: 84px !important; height: 84px !important; }
+@keyframes gm-ar-l { from { opacity: 0; transform: translateX(-80px) scale(.7); } }
+@keyframes gm-ar-r { from { opacity: 0; transform: translateX(80px) scale(.7); } }
+/* raqib: kim chiqishi noma'lum — avatarlar almashib turadi */
+.gm-ar-opp .av, .gm-ar-q { opacity: 0; animation: gm-cycle 3.6s infinite; }
+.gm-ar-q { position: absolute; inset: 4px; border-radius: 50%; display: grid; place-items: center; font-size: 40px; font-weight: 900; background: rgb(42 47 107); color: rgb(255 255 255 / .85); }
+.gm-ar-opp > :nth-child(2) { animation-delay: .9s; } .gm-ar-opp > :nth-child(3) { animation-delay: 1.8s; } .gm-ar-opp > :nth-child(4) { animation-delay: 2.7s; }
+@keyframes gm-cycle { 0% { opacity: 0; transform: translateY(30%); } 6%, 25% { opacity: 1; transform: none; } 31%, 100% { opacity: 0; transform: translateY(-30%); } }
+.gm-ar-vs { position: relative; width: 70px; height: 90px; display: grid; place-items: center; }
+.gm-ar-vs b { position: relative; z-index: 1; font-size: 34px; font-weight: 900; font-style: italic; letter-spacing: -.04em; color: rgb(255 236 170) !important; background: none !important;
+  text-shadow: 0 0 14px rgb(253 230 138 / .8), 0 2px 0 rgb(180 83 9); animation: gm-vs-in .6s cubic-bezier(.34,1.8,.64,1) .45s both, gm-vs-beat 2.4s ease-in-out 1.2s infinite; }
+@keyframes gm-vs-in { from { opacity: 0; transform: scale(2.4) rotate(-12deg); } }
+@keyframes gm-vs-beat { 0%, 80%, 100% { transform: scale(1); } 88% { transform: scale(1.18); } }
+.gm-ar-vs i { position: absolute; left: 50%; top: 50%; width: 4px; height: 110px; margin: -55px 0 0 -2px; border-radius: 4px; background: linear-gradient(180deg, transparent, rgb(253 230 138), transparent); transform: rotate(28deg) scaleY(0); animation: gm-slash .5s ease-out .35s both; }
+.gm-ar-vs i + i { transform: rotate(-28deg) scaleY(0); animation-name: gm-slash2; animation-delay: .45s; }
+@keyframes gm-slash { to { transform: rotate(28deg) scaleY(1); opacity: .8; } }
+@keyframes gm-slash2 { to { transform: rotate(-28deg) scaleY(1); opacity: .8; } }
+.gm-ar-league { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .16); }
+
+/* Kartalar */
+.gm-grid { gap: 16px !important; }
+.gm-card { min-height: 268px !important; padding: 16px !important; gap: 12px !important; grid-template-rows: auto 1fr auto; color: rgb(255 255 255) !important;
+  background: linear-gradient(150deg, var(--gc), var(--gc2)) !important; border-radius: 24px !important;
+  box-shadow: 0 18px 34px -22px var(--gc2) !important; transition: transform .25s cubic-bezier(.34,1.4,.64,1), box-shadow .25s !important;
+  animation: gm-card-in .6s cubic-bezier(.22,1,.36,1) both calc(var(--i) * 60ms); }
+@keyframes gm-card-in { from { opacity: 0; transform: translateY(18px); } }
+.gm-card::after { display: none; }
+.gm-card:hover:not(:disabled) { transform: translateY(-4px) !important; box-shadow: 0 26px 40px -22px var(--gc2) !important; }
+.gm-card:active:not(:disabled) { transform: translateY(0) scale(.99) !important; }
+.gm-card.off { filter: grayscale(.9) !important; opacity: .5 !important; }
+.gm-card-body { display: grid; gap: 6px; align-content: start; padding: 0 4px; }
+.gm-card b { font-size: 20px !important; }
+.gm-card p { font-size: 13.5px !important; color: rgb(255 255 255 / .85) !important; }
+.gm-card-foot { padding: 0 4px; flex-wrap: nowrap !important; }
+.gm-card .gm-wait { color: rgb(23 24 28) !important; background: rgb(255 255 255) !important; white-space: nowrap; }
+.gm-time { white-space: nowrap; }
+.gm-time { display: inline-flex; align-items: center; gap: 5px; background: rgb(0 0 0 / .18) !important; }
+.gm-go { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; background: rgb(255 255 255); color: var(--gc2); transition: transform .2s; }
+.gm-card:hover .gm-go { transform: translateX(3px); }
+
+/* O'yin sahnalari */
+.ga { position: relative; height: 110px; border-radius: 18px; overflow: hidden; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .22); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.ga i, .ga em, .ga b { font-style: normal; }
+/* Word Rush: so'z, taymer, variantlar */
+.ga-word { position: relative; padding: 6px 40px 6px 16px; border-radius: 12px; background: rgb(255 255 255); color: rgb(23 24 28); font-weight: 800; font-size: 17px; }
+.ga-word svg { position: absolute; right: 6px; top: 50%; width: 26px; height: 26px; margin-top: -13px; transform: rotate(-90deg); }
+.ga-word circle { fill: none; stroke: rgb(255 150 0); stroke-width: 4; stroke-dasharray: 94.2; animation: ga-timer 3s linear infinite; }
+@keyframes ga-timer { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 94.2; } }
+.ga-opts { display: flex; gap: 6px; }
+.ga-opts i { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgb(255 255 255 / .2); }
+.ga-opts i:first-child { animation: ga-pick 3s ease infinite; }
+@keyframes ga-pick { 0%, 45% { background: rgb(255 255 255 / .2); transform: none; } 55%, 90% { background: rgb(34 197 94); transform: scale(1.08); } 100% { background: rgb(255 255 255 / .2); } }
+/* To'g'rimi: juftlik va tugmalar */
+.ga-pair { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 12px; background: rgb(255 255 255); color: rgb(23 24 28); font-size: 15px; }
+.ga-pair b { font-weight: 800; } .ga-pair em { color: rgb(11 111 196); font-weight: 700; }
+.ga-pair b::after { content: "="; margin-left: 8px; color: rgb(154 160 172); }
+.ga-btns { display: flex; gap: 12px; }
+.ga-btns i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 16px; background: rgb(255 255 255 / .22); }
+.ga-btns .y { animation: ga-press 2.6s ease infinite; }
+.ga-btns .n { animation: ga-press 2.6s ease 1.3s infinite; }
+@keyframes ga-press { 0%, 30%, 100% { transform: none; background: rgb(255 255 255 / .22); } 12% { transform: scale(.86); background: rgb(255 255 255); color: rgb(11 111 196); } }
+/* Gap yig'ish: so'zlar joyiga uchadi */
+.ga-sent { display: block; }
+.ga-slot { position: absolute; left: 10%; right: 10%; top: 30px; height: 2px; background: rgb(255 255 255 / .35); }
+.ga-sent i { position: absolute; width: 18%; text-align: center; padding: 5px 0; border-radius: 9px; font-size: 12.5px; font-weight: 800; background: rgb(255 255 255); color: rgb(22 131 58);
+  left: calc(10% + var(--from) * 20.5%); top: 66px; animation: ga-place 4s cubic-bezier(.34,1.3,.64,1) infinite; animation-delay: calc(var(--to) * .25s); }
+@keyframes ga-place { 0%, 15% { left: calc(10% + var(--from) * 20.5%); top: 66px; } 45%, 85% { left: calc(10% + var(--to) * 20.5%); top: 4px; } 100% { left: calc(10% + var(--from) * 20.5%); top: 66px; } }
+/* Paraphrase: lupa matn ustidan yuradi */
+.ga-lines { width: 74%; display: grid; gap: 9px; }
+.ga-lines i { height: 8px; border-radius: 8px; background: rgb(255 255 255 / .35); }
+.ga-lines i:nth-child(3) { width: 80%; } .ga-lines i:nth-child(4) { width: 60%; }
+.ga-lines .hit { animation: ga-hit 3.2s ease infinite; }
+@keyframes ga-hit { 0%, 35%, 85%, 100% { background: rgb(255 255 255 / .35); } 45%, 75% { background: rgb(253 224 71); } }
+.ga-lens { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 4px solid rgb(255 255 255); left: 18%; top: 14px; animation: ga-lens 3.2s ease-in-out infinite; }
+.ga-lens::after { content: ""; position: absolute; width: 4px; height: 16px; border-radius: 4px; background: rgb(255 255 255); right: -9px; bottom: -14px; transform: rotate(-45deg); }
+@keyframes ga-lens { 0% { transform: translate(0, 0); } 40%, 75% { transform: translate(120px, 8px); } 100% { transform: translate(0, 0); } }
+/* Streak: olov va o'sayotgan seriya */
+.ga-streak { flex-direction: row; gap: 14px; }
+.ga-flame svg { width: 38px; height: 50px; fill: rgb(253 224 71); filter: drop-shadow(0 0 10px rgb(253 224 71 / .8)); transform-origin: 50% 100%; animation: ga-flick .35s ease-in-out infinite alternate; }
+@keyframes ga-flick { to { transform: scale(.92, 1.08) skewX(4deg); } }
+.ga-num { height: 52px; overflow: hidden; font-size: 46px; font-weight: 900; line-height: 52px; font-variant-numeric: tabular-nums; }
+.ga-num > span { display: grid; animation: ga-roll 7s steps(6) infinite; }
+@keyframes ga-roll { from { transform: translateY(0); } to { transform: translateY(-312px); } }
+/* 1v1 Duel: ikki o'yinchi poygasi */
+.ga-duel { padding: 0 18px; align-items: stretch; gap: 14px; }
+.ga-race { display: flex; align-items: center; gap: 10px; }
+.ga-race i { height: 14px; border-radius: 8px; animation: ga-race 3.4s cubic-bezier(.4,0,.2,1) infinite; }
+.ga-race .me { background: linear-gradient(90deg, rgb(147 197 253), rgb(255 255 255)); --w: 86%; }
+.ga-race .op { background: linear-gradient(90deg, rgb(249 168 212), rgb(251 207 232)); --w: 66%; }
+.ga-race em { font-weight: 900; font-size: 15px; min-width: 14px; }
+@keyframes ga-race { 0% { width: 4%; } 70%, 90% { width: var(--w); } 100% { width: 4%; } }
+.gm-card.off .ga * { animation-play-state: paused !important; }
+
+@media (max-width: 900px) {
+  .gm-hero { grid-template-columns: 1fr; padding: 22px 20px; }
+  .gm-hero h1 { font-size: 30px; }
+  .gm-arena { order: -1; height: 150px; transform: scale(.85); }
+  .gm-grid { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 600px) { .gm-grid { grid-template-columns: 1fr !important; } .gm-stats { display: grid; grid-template-columns: 1fr 1fr; } .gm-st { min-width: 0; } }
+@media (prefers-reduced-motion: reduce) { .gm-hero::before, .gm-ar-opp .av, .gm-ar-q, .gm-ar-vs b, .ga *, .gm-card { animation: none !important; } .gm-ar-q { opacity: 1; } }

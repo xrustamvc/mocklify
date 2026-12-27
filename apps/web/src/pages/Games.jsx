@@ -10,12 +10,12 @@ import LeagueBadge, { division } from "../components/LeagueBadge";
 import Examiner from "../components/Examiner";
 
 export const GAMES = [
-  { id: "word_rush", color: "#FF9600", icon: "⚡", native: true },
-  { id: "true_false", color: "#1CB0F6", icon: "⚖️", native: true },
-  { id: "sentence", color: "#58CC02", icon: "🧩", native: true },
-  { id: "paraphrase", color: "#CE82FF", icon: "🔍", native: false },
-  { id: "streak", color: "#FF4B4B", icon: "🔥", native: true },
-  { id: "duel", color: "#2B70C9", icon: "⚔️", native: true },
+  { id: "word_rush", color: "#FF9600", c2: "#E8590C", icon: "⚡", native: true },
+  { id: "true_false", color: "#1CB0F6", c2: "#0B6FC4", icon: "⚖️", native: true },
+  { id: "sentence", color: "#58CC02", c2: "#16833A", icon: "🧩", native: true },
+  { id: "paraphrase", color: "#CE82FF", c2: "#7C3AED", icon: "🔍", native: false },
+  { id: "streak", color: "#FF4B4B", c2: "#C81E4E", icon: "🔥", native: true },
+  { id: "duel", color: "#2B70C9", c2: "#1E3A8A", icon: "⚔️", native: true },
 ];
 const gameOf = (id) => GAMES.find((g) => g.id === id) || GAMES[0];
 const GL_TOTAL = 1366;
@@ -35,7 +35,7 @@ function beep(ok) {
 
 export default function Games() {
   const { t } = useI18n();
-  const { refreshProfile } = useAuth();
+  const { profile, refreshProfile } = useAuth();
   const native = useNativeLang();
   const { dict: gl, ready } = useGlossary(native);
   const [lobby, setLobby] = useState(null);
@@ -63,28 +63,37 @@ export default function Games() {
   return (
     <div className="gm">
       {(picker || (!native && ready)) && <NativePicker current={native} onPick={async (c) => { setPicker(false); if (await saveNativeLang(c)) refreshProfile(); }} onClose={native ? () => setPicker(false) : null} />}
-      <header className="gm-head">
-        <div>
+      <section className="gm-hero">
+        <div className="gm-hero-txt">
           <h1>{t("gm.title")}</h1>
           <p>{t("gm.sub")}</p>
+          {lobby?.today && (
+            <div className="gm-stats">
+              <span className="gm-st"><b>{lobby.today.played}</b><small>{t("gm.played")}</small></span>
+              <span className="gm-st"><b>{lobby.today.won}</b><small>{t("gm.won")}</small></span>
+              <span className="gm-st wide">
+                <b>{lobby.today.xp}<em>/50 XP</em></b>
+                <span className="gm-xpbar"><i style={{ width: `${Math.min(100, lobby.today.xp * 2)}%` }} /></span>
+              </span>
+              <span className="gm-st">
+                <span className="gm-gems">{[0, 1, 2].map((i) => <i key={i} className={i < lobby.today.gems ? "on" : ""} />)}</span>
+                <small>{lobby.today.gems}/3 {t("gm.gems")}</small>
+              </span>
+            </div>
+          )}
         </div>
-        {lobby && (
-          <div className="gm-bucket" title={t("gm.bucketHint")}>
-            <LeagueBadge n={lobby.division} size={40} />
-            <div><small>{t("gm.youPlay")}</small><b>{div.name} · {lobby.level}</b></div>
-          </div>
-        )}
-      </header>
+        <div className="gm-arena" aria-hidden="true">
+          <span className="gm-ar-me"><Avatar user={profile} size={84} /></span>
+          <span className="gm-ar-vs"><i /><i /><b>VS</b></span>
+          <span className="gm-ar-opp"><span className="gm-ar-q">?</span><Avatar user={{ id: "x1", full_name: "A" }} size={84} /><Avatar user={{ id: "y7", full_name: "M" }} size={84} /><Avatar user={{ id: "z3", full_name: "S" }} size={84} /></span>
+          {lobby && (
+            <span className="gm-ar-league" title={t("gm.bucketHint")}>
+              <LeagueBadge n={lobby.division} size={22} /> {div.name} · {lobby.level}
+            </span>
+          )}
+        </div>
+      </section>
 
-      {lobby?.today && (
-        <div className="gm-today">
-          <span><b>{lobby.today.played}</b> {t("gm.played")}</span>
-          <span><b>{lobby.today.won}</b> {t("gm.won")}</span>
-          <span><b>{lobby.today.xp}</b>/50 XP</span>
-          <span><b>{lobby.today.gems}</b>/3 💎</span>
-          <small>{t("gm.limits")}</small>
-        </div>
-      )}
       {native && ready && !glOk && (
         <div className="de-prep" role="status">
           <b>{t("gm.noGl")}</b>
@@ -98,19 +107,65 @@ export default function Games() {
           const waiting = lobby?.waiting?.[g.id] || 0;
           const ok = canPlay(g);
           return (
-            <button key={g.id} type="button" className={`gm-card${ok ? "" : " off"}`} style={{ "--gc": g.color, "--i": i }} disabled={!ok} onClick={() => start(g.id)}>
-              <span className="gm-card-ico" aria-hidden="true">{g.icon}</span>
-              <b>{t(`gm.${g.id}`)}</b>
-              <p>{t(`gm.${g.id}.d`)}</p>
+            <button key={g.id} type="button" className={`gm-card${ok ? "" : " off"}`} style={{ "--gc": g.color, "--gc2": g.c2, "--i": i }} disabled={!ok} onClick={() => start(g.id)}>
+              <GameArt id={g.id} />
+              <span className="gm-card-body">
+                <b>{t(`gm.${g.id}`)}</b>
+                <p>{t(`gm.${g.id}.d`)}</p>
+              </span>
               <span className="gm-card-foot">
-                <span className="gm-time">{t(`gm.${g.id}.t`)}</span>
-                {waiting > 0 && <span className="gm-wait"><i />{t("gm.waiting", { n: waiting })}</span>}
+                <span className="gm-time">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M9 2h6" /></svg>
+                  {t(`gm.${g.id}.t`)}
+                </span>
+                {waiting > 0 && <span className="gm-wait" title={t("gm.waiting", { n: waiting })}><i />{t("gm.waitShort", { n: waiting })}</span>}
+                <span className="gm-go">{ok ? t("gm.play") : <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>}</span>
               </span>
             </button>
           );
         })}
       </div>
     </div>
+  );
+}
+
+// Har bir o'yin kartasidagi kichik jonli sahna (o'yin qanday o'ynalishini ko'rsatadi)
+function GameArt({ id }) {
+  if (id === "word_rush") return (
+    <span className="ga ga-rush" aria-hidden="true">
+      <span className="ga-word">brave<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" /></svg></span>
+      <span className="ga-opts"><i>jasur</i><i>tez</i><i>sokin</i></span>
+    </span>
+  );
+  if (id === "true_false") return (
+    <span className="ga ga-tf" aria-hidden="true">
+      <span className="ga-pair"><b>apple</b><em>olma</em></span>
+      <span className="ga-btns"><i className="y">✓</i><i className="n">✕</i></span>
+    </span>
+  );
+  if (id === "sentence") return (
+    <span className="ga ga-sent" aria-hidden="true">
+      <span className="ga-slot" />
+      <i style={{ "--from": 2, "--to": 0 }}>I</i><i style={{ "--from": 0, "--to": 1 }}>love</i><i style={{ "--from": 3, "--to": 2 }}>my</i><i style={{ "--from": 1, "--to": 3 }}>city</i>
+    </span>
+  );
+  if (id === "paraphrase") return (
+    <span className="ga ga-para" aria-hidden="true">
+      <span className="ga-lines"><i /><i className="hit" /><i /><i /></span>
+      <span className="ga-lens" />
+    </span>
+  );
+  if (id === "streak") return (
+    <span className="ga ga-streak" aria-hidden="true">
+      <span className="ga-flame"><svg viewBox="0 0 40 52"><path d="M20 52C7 52 1 42 3 31c2-9 9-12 8-24 7 5 8 11 7 16 3-5 4-9 3-16 9 7 13 17 11 28-2 10-6 17-12 17z" /></svg></span>
+      <span className="ga-num"><span><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></span></span>
+    </span>
+  );
+  return (
+    <span className="ga ga-duel" aria-hidden="true">
+      <span className="ga-race"><i className="me" /><em>8</em></span>
+      <span className="ga-race"><i className="op" /><em>6</em></span>
+    </span>
   );
 }
 
