@@ -1801,6 +1801,22 @@ html[data-theme="dark"] .de-next > span { color: #94999E; }
 html[data-theme="dark"] .de-go { background: var(--uc); color: #FFFFFF; box-shadow: 0 10px 20px -12px var(--uc); }
 html[data-theme="dark"] :root[data-theme="dark"] .de-next { background: #15171C; border-color: #23262E; }
 html[data-theme="dark"] :root[data-theme="dark"] .de-next b { color: #F1F5F9; }
+html[data-theme="dark"] .vt { color: #FFFFFF !important; background: radial-gradient(120% 90% at 50% 0%, #4C1D95 0%, #2E1065 45%, #0F0A24 100%) !important; }
+html[data-theme="dark"] .vt-bg i:nth-child(1) { background: #7C3AED; }
+html[data-theme="dark"] .vt-bg i:nth-child(2) { background: #2563EB; }
+html[data-theme="dark"] .vt-bg i:nth-child(3) { background: #DB2777; }
+html[data-theme="dark"] .vt-top .vt-icon { color: #FFFFFF !important; }
+html[data-theme="dark"] .vt-time { color: #FFFFFF !important; }
+html[data-theme="dark"] .vt-time:empty { background: none; }
+html[data-theme="dark"] .vt-ring { border: 1.5px solid color-mix(in srgb, var(--tone) 55%, transparent) !important; box-shadow: 0 0 30px -8px var(--tone); }
+html[data-theme="dark"] .vt-face { background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.95), rgba(237,233,254,.9) 45%, rgba(196,181,253,.85) 100%) !important; box-shadow: inset 0 -12px 30px rgba(124,58,237,.25), inset 0 2px 0 rgba(255,255,255,.9), 0 24px 60px -16px color-mix(in srgb, var(--tone2) 80%, transparent); }
+html[data-theme="dark"] .vt-face::after { background: linear-gradient(180deg, rgba(255,255,255,.7), transparent); }
+html[data-theme="dark"] .vt-wave i { background: linear-gradient(180deg, var(--tone), color-mix(in srgb, var(--tone) 20%, transparent)); }
+html[data-theme="dark"] .vt-intro h1 { color: #FFFFFF !important; }
+html[data-theme="dark"] .vt-start { background: linear-gradient(135deg, #17191F, #1F154A) !important; color: #4C1D95 !important; }
+html[data-theme="dark"] .vt-ghost, html[data-theme="dark"] .vt-end { color: #FFFFFF !important; }
+html[data-theme="dark"] .vt-status { color: #FFFFFF; }
+html[data-theme="dark"] .vt-mic { color: #FFFFFF !important; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tone) 70%, white), var(--tone2)) !important; box-shadow: 0 0 0 8px color-mix(in srgb, var(--tone) 18%, transparent), 0 18px 36px -12px var(--tone2) !important; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

@@ -241,8 +241,11 @@ export default function AiTalk() {
       </header>
 
       <main className="vt-stage">
-        <div className="vt-orb" style={{ "--s": scale }}>
+        <div className="vt-orb" style={{ "--s": scale, "--l": level.toFixed(3) }}>
           <span className="vt-ring r1" /><span className="vt-ring r2" /><span className="vt-ring r3" />
+          <span className="vt-wave" aria-hidden="true">
+            {Array.from({ length: 48 }, (_, i) => <i key={i} style={{ "--i": i, "--k": (0.45 + 0.55 * Math.abs(Math.sin(i * 1.7))).toFixed(2) }} />)}
+          </span>
           <div className="vt-face"><Examiner state={mode === "idle" ? "idle" : mode} level={level} size={190} /></div>
         </div>
 
@@ -250,6 +253,11 @@ export default function AiTalk() {
           <div className="vt-intro">
             <h1>{t("at2.title")}</h1>
             <p>{t("at2.sub")}</p>
+            <ul className="vt-feats">
+              <li style={{ "--d": "0.55s" }}><b>🎙️</b>{t("at3.f1")}</li>
+              <li style={{ "--d": "0.65s" }}><b>✍️</b>{t("at3.f2")}</li>
+              <li style={{ "--d": "0.75s" }}><b>📊</b>{t("at3.f3")}</li>
+            </ul>
             {!SR && <p className="vt-warn">{t("at.noSr")}</p>}
             <button className="vt-start" onClick={start} disabled={!SR}>
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
