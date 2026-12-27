@@ -5081,3 +5081,11 @@ html[data-theme="dark"] .dk-wipe { background: rgb(11 12 15); }
   .dk-sheet.s1 { transform: translate(5%, -26px) rotate(3.5deg) scale(.94); }
   .dk-sheet.s2 { transform: translate(10%, -48px) rotate(7deg) scale(.88); }
 }
+/* Bo'limlar ro'yxati ham chap karta bilan bir xil balandlikda, ingichka yashirin aylantirish */
+@media (min-width: 1280px) {
+  .dx-toc { top: 16px; height: calc(100vh - 32px); height: calc(100dvh - 32px); max-height: 860px; min-height: 520px; display: flex; flex-direction: column; padding: 18px 8px 8px; overflow: hidden; }
+  .dx-toc h3 { flex-shrink: 0; }
+  .dx-toc ol { flex: 1; min-height: 0; align-content: start; overflow-y: auto; scrollbar-width: none; padding-bottom: 8px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%); }
+  .dx-toc ol::-webkit-scrollbar { display: none; }
+}
