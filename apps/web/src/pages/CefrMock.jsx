@@ -8,7 +8,7 @@ import ExamCheck, { FsGuard } from "../components/ExamCheck";
 import { exitFs } from "../lib/fullscreen";
 import Examiner from "../components/Examiner";
 import { CefrPaper, CefrSpeaking, CefrWriting } from "./CefrTest";
-import { MockCard, MockHero } from "../components/MockCards";
+import { HeroDecor, MockCard, MockHero } from "../components/MockCards";
 
 const ORDER = ["listening", "reading", "writing", "speaking"];
 const MIN = { listening: 45, reading: 60, writing: 60, speaking: 15 };
@@ -70,9 +70,14 @@ function MockRun({ mock, onClose }) {
   const quit = () => { exitFs(); onClose(); };
 
   if (stage === "check") return (
-    <div className="practice pt">
-      <button className="back-link" onClick={onClose}>← {t("cm.back")}</button>
-      <h1>CEFR Full Mock {mock.number}</h1>
+    <div className="practice pt pt-listening">
+      <header className="spx-hero t-all pt-hero">
+        <HeroDecor tone="all" mark="CEFR" />
+        <div className="spx-hero-txt">
+          <button type="button" className="spx-ws" onClick={onClose}>← {t("cm.back")}</button>
+          <h1>CEFR Full Mock {mock.number}</h1>
+        </div>
+      </header>
       <ExamCheck section="mock" stream={stream} setStream={setStream} startLabel={t("cm.startAll")} onStart={() => setStage("run")} info={<>
         <p>{t("cm.intro")}</p>
         <ol className="cf-wtasks">{ORDER.map((s) => <li key={s}><b>{t(`sp.${s}`)}</b><span>{MIN[s]} {t("sp.min")}</span></li>)}</ol>

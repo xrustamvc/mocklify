@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useI18n } from "../lib/i18n";
+import { HeroDecor } from "../components/MockCards";
 import { useAuth } from "../lib/auth";
 import { Rich } from "./SatTest";
 import { parseAnswer } from "./MsmMock";
@@ -67,7 +68,9 @@ export default function MsmDaily() {
   if (!started) return (
     <div className="sd-wrap">
       <Header data={data} answered={answered} total={items.length} />
-      <section className="sd-card sd-intro">
+      <section className={`spx-hero t-listening sd-hero`}>
+        <HeroDecor tone="listening" mark="DAILY" art="calendar" day={new Date().getDate()} />
+        <div className="spx-hero-txt">
         <h2>{t("sd.introTitle")}</h2>
         <p>{t("mdl.introText")}</p>
         <ul className="sd-facts">
@@ -77,6 +80,7 @@ export default function MsmDaily() {
         </ul>
         <p className="sd-note">{t("sd.adaptNote")}</p>
         <button className="sd-btn" onClick={() => setStarted(true)}>{answered ? t("sd.continue") : t("sd.start")}</button>
+        </div>
       </section>
     </div>
   );

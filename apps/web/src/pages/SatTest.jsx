@@ -7,6 +7,7 @@ import "katex/dist/katex.min.css";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
+import { HeroDecor } from "../components/MockCards";
 import ExamCheck, { FsGuard } from "../components/ExamCheck";
 import { exitFs } from "../lib/fullscreen";
 
@@ -91,10 +92,19 @@ export default function SatTest({ test, mock, onMockDone, onExitMock }) {
   const m1 = mods[1];
 
   if (stage === "intro") return (
-    <div className="practice pt sat-intro">
-      <Link to="/practice" className="back-link">← {t("pt.back")}</Link>
-      <span className={`sec ${sec}`}>{t(`sp.${sec}`)}</span>
-      <h1>{test.number}. {test.title}</h1>
+    <div className={`practice pt sat-intro pt-${sec}`}>
+      <header className={`spx-hero t-${sec} pt-hero`}>
+        <HeroDecor tone={sec} mark={sec === "math" ? "MATH" : "R&W"} />
+        <div className="spx-hero-txt">
+          <Link to="/practice" className="spx-ws">← {t("pt.back")}</Link>
+          <h1>{test.number}. {test.title}</h1>
+          <div className="pt-chips">
+            <span><small>{t("sat.modules")}</small>2</span>
+            <span><small>{t("rt.questions")}</small>{m1.items.length * 2}</span>
+            <span><small>{t("sp.min")}</small>{(m1.content?.time || 32) * 2}</span>
+          </div>
+        </div>
+      </header>
       <ExamCheck section="reading" onStart={() => { setAnswers({}); setMarked(new Set()); setStage("m1"); }} info={<>
         <p>{t(sec === "math" ? "sat.intro.math" : "sat.intro.rw")}</p>
         <div className="rt-intro-meta">

@@ -6320,3 +6320,23 @@ html[data-theme="dark"]:root .pt .ec-start:not(:disabled), html[data-theme="dark
 :root:root .cf-spart { background: var(--accb, rgb(238 242 254)); color: var(--accent); }
 :root:root .pt .ec-btn { border-radius: 10px; }
 :root:root .pt .ec-sound > .ec-btn:first-of-type, :root:root .pt .ec-sound .ec-play { background: var(--acc); border-color: var(--acc); color: rgb(255 255 255); }
+.pt-rw { --acc: rgb(15 118 110); --accb: rgb(15 118 110 / .1); --s1: rgb(34 195 166); --s2: rgb(14 143 126); }
+.pt-math { --acc: rgb(194 65 12); --accb: rgb(194 65 12 / .1); --s1: rgb(255 138 61); --s2: rgb(217 72 15); }
+html[data-theme="dark"] .pt-rw { --acc: rgb(45 212 191); --accb: rgb(34 195 166 / .14); }
+html[data-theme="dark"] .pt-math { --acc: rgb(253 150 90); --accb: rgb(255 138 61 / .14); }
+html[data-theme="dark"] .ec.has-info .ec-info { background: var(--accb, rgb(77 124 255 / .12)); color: rgb(226 232 240); }
+.ec.has-info .sat-adapt { font-size: 13.5px; color: var(--slate, rgb(100 116 139)); margin: 12px 0 0; }
+/* SAT Daily / Daily Math: kirish banneri */
+.sd-hero { margin-top: 4px; min-height: 250px; }
+.sd-hero h2 { margin: 0 0 8px; font-size: 30px; font-weight: 800; letter-spacing: -.03em; color: rgb(255 255 255); }
+.sd-hero p { color: rgb(255 255 255 / .88); max-width: 52ch; }
+.sd-hero .sd-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; padding: 0; list-style: none; }
+.sd-hero .sd-facts li { display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 14px; border-radius: 14px; background: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); color: rgb(255 255 255); }
+.sd-hero .sd-facts b { font-size: 20px; font-weight: 800; color: rgb(255 255 255); } .sd-hero .sd-facts span { font-size: 13px; opacity: .85; }
+.sd-hero .sd-note { font-size: 13px; color: rgb(255 255 255 / .75); }
+:root:root .sd-hero .sd-btn { margin-top: 14px; height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: rgb(255 255 255); color: rgb(15 23 42); font-weight: 700; box-shadow: 0 10px 22px -10px rgb(0 0 0 / .35); transition: transform .2s; }
+:root:root .sd-hero .sd-btn:hover { transform: translateY(-2px); }
+.sd-hero .spx-art, .sd-hero .spx-mark { right: 40px; }
+.mmk-check { max-width: 1160px; margin: 0 auto; padding: 28px 24px 48px; }
+@media (max-width: 640px) { .mmk-check { padding: 16px 14px 40px; } }
+:root:root .pt-hero button.spx-ws { border: 0; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 600; }

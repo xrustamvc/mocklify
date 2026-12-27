@@ -2,7 +2,7 @@
 // 1–32 bir javobli test, 33–35 moslashtirish (A–F), 36–45 ikki qismli yozma javob.
 // Javoblar har bir o'zgarishdan keyin serverga saqlanadi; baholash serverda (msm_mock_finish).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { MockCard, MockHero } from "../components/MockCards";
+import { HeroDecor, MockCard, MockHero } from "../components/MockCards";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
@@ -255,10 +255,20 @@ export function MsmMockPlayer() {
 
   if (stage === "check") {
     return (
-      <div className="mmk-page">
+      <div className="practice pt pt-listening mmk-check">
+        <header className="spx-hero t-listening pt-hero">
+          <HeroDecor tone="listening" mark="MOCK" />
+          <div className="spx-hero-txt">
+            <Link to="/mock" className="spx-ws">← {t("mmk.back")}</Link>
+            <h1>{st.title} · {t("msm.ws")}</h1>
+            <div className="pt-chips">
+              <span><small>{t("rt.questions")}</small>{(st.questions || []).length}</span>
+              <span><small>{t("sp.min")}</small>{Math.max(0, Math.round((new Date(st.deadline) - new Date(st.now)) / 60000))}</span>
+            </div>
+          </div>
+        </header>
         <ExamCheck section="reading" startLabel={t("mmk.go")} onStart={() => setStage("exam")}
-          info={<><h2>{st.title} · {t("msm.ws")}</h2><p>{t("mmk.rules")}</p></>} />
-        <p className="mmk-cancel"><Link to="/mock">{t("mmk.back")}</Link></p>
+          info={<p>{t("mmk.rules")}</p>} />
       </div>
     );
   }

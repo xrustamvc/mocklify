@@ -7,7 +7,7 @@ import { useI18n } from "../lib/i18n";
 import ExamCheck, { FsGuard } from "../components/ExamCheck";
 import { exitFs } from "../lib/fullscreen";
 import SatTest from "./SatTest";
-import { MockCard, MockHero } from "../components/MockCards";
+import { HeroDecor, MockCard, MockHero } from "../components/MockCards";
 
 const ORDER = ["rw", "math"];
 const MIN = { rw: 64, math: 70 };
@@ -68,9 +68,14 @@ function MockRun({ mock, onClose }) {
   const quit = () => { exitFs(); onClose(); };
 
   if (stage === "check") return (
-    <div className="practice pt">
-      <button className="back-link" onClick={onClose}>← {t("cm.back")}</button>
-      <h1>SAT Full Mock {mock.number}</h1>
+    <div className="practice pt pt-rw">
+      <header className="spx-hero t-rw pt-hero">
+        <HeroDecor tone="rw" mark="SAT" />
+        <div className="spx-hero-txt">
+          <button type="button" className="spx-ws" onClick={onClose}>← {t("cm.back")}</button>
+          <h1>SAT Full Mock {mock.number}</h1>
+        </div>
+      </header>
       <ExamCheck section="reading" onStart={() => setStage("rw")} startLabel={t("cm.go")} info={<p>{t("satm.intro")}</p>} />
     </div>
   );

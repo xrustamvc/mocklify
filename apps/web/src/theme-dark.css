@@ -2751,6 +2751,14 @@ html[data-theme="dark"] :root:root .cf-editor textarea:focus { border-color: var
 html[data-theme="dark"] :root:root .cf-count-bar i { background: linear-gradient(90deg, var(--s1, var(--accent)), var(--s2, var(--accent))); }
 html[data-theme="dark"] :root:root .cf-spart { background: var(--accb, rgb(238 242 254)); color: var(--accent); }
 html[data-theme="dark"] :root:root .pt .ec-sound > .ec-btn:first-of-type, html[data-theme="dark"] :root:root .pt .ec-sound .ec-play { background: var(--acc); border-color: var(--acc); color: rgb(255 255 255); }
+html[data-theme="dark"] html[data-theme="dark"] .ec.has-info .ec-info { background: var(--accb, rgb(77 124 255 / .12)); color: rgb(226 232 240); }
+html[data-theme="dark"] .ec.has-info .sat-adapt { color: var(--slate, rgb(100 116 139)); }
+html[data-theme="dark"] .sd-hero h2 { color: rgb(255 255 255); }
+html[data-theme="dark"] .sd-hero p { color: rgb(255 255 255 / .88); }
+html[data-theme="dark"] .sd-hero .sd-facts li { background: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); color: rgb(255 255 255); }
+html[data-theme="dark"] .sd-hero .sd-facts b { color: rgb(255 255 255); }
+html[data-theme="dark"] .sd-hero .sd-note { color: rgb(255 255 255 / .75); }
+html[data-theme="dark"] :root:root .sd-hero .sd-btn { background: rgb(255 255 255); color: rgb(15 23 42); box-shadow: 0 10px 22px -10px rgb(0 0 0 / .35); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

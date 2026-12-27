@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useI18n } from "../lib/i18n";
+import { HeroDecor } from "../components/MockCards";
 import { useAuth } from "../lib/auth";
 import { Rich, DataTable, SprInput } from "./SatTest";
 
@@ -57,7 +58,9 @@ export default function SatDaily() {
   if (!started) return (
     <div className="sd-wrap">
       <Header data={data} answered={answered} total={items.length} />
-      <section className="sd-card sd-intro">
+      <section className={`spx-hero t-rw sd-hero`}>
+        <HeroDecor tone="rw" mark="DAILY" art="calendar" day={new Date().getDate()} />
+        <div className="spx-hero-txt">
         <h2>{t("sd.introTitle")}</h2>
         <p>{t("sd.introText")}</p>
         <ul className="sd-facts">
@@ -67,6 +70,7 @@ export default function SatDaily() {
         </ul>
         <p className="sd-note">{t("sd.adaptNote")}</p>
         <button className="sd-btn" onClick={() => setStarted(true)}>{answered ? t("sd.continue") : t("sd.start")}</button>
+        </div>
       </section>
     </div>
   );
