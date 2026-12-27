@@ -9,7 +9,7 @@ import { useCountUp } from "../components/MockCards";
 
 const PRICES = {
   freeze_1: 50, freeze_3: 130, repair: 200, amulet: 100, wager: 50, boost_15: 40, boost_30: 80, boost_60: 140, chest: 100,
-  premium_week: 350, premium_month: 1000,
+  premium_week: 1200, premium_month: 4000,
   frame_gold: 150, frame_neon: 200, frame_fire: 250, frame_ice: 250, frame_aurora: 0, frame_crown: 600,
   banner_sunset: 120, banner_ocean: 120, banner_forest: 120, banner_galaxy: 250, banner_city: 250, banner_gold: 0,
   name_gold: 180, name_ocean: 150, name_sunset: 150, name_aurora: 0,

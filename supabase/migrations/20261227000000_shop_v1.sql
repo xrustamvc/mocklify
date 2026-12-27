@@ -9,3 +9,4 @@
 -- shop_v2: streakni tiklash (streak_lost), dam olish tumori (amulet_until), ikki barobar tikish (wager_*),
 --   2x XP 15 daqiqa, sirli sandiq (tasodifiy mukofot), ism ranglari (name_color), unvonlar (title),
 --   kunlik 30% chegirma (_shop_deal), shop_wager_claim; _streak_guard tumor va tiklashni hisobga oladi.
+-- shop_premium_price: Premium 1 hafta 1200, 1 oy 4000 olmos (faol foydalanuvchi kuniga ~15-20 olmos yig'adi)
