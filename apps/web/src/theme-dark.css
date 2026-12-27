@@ -2759,6 +2759,31 @@ html[data-theme="dark"] .sd-hero .sd-facts li { background: rgb(255 255 255 / .1
 html[data-theme="dark"] .sd-hero .sd-facts b { color: rgb(255 255 255); }
 html[data-theme="dark"] .sd-hero .sd-note { color: rgb(255 255 255 / .75); }
 html[data-theme="dark"] :root:root .sd-hero .sd-btn { background: rgb(255 255 255); color: rgb(15 23 42); box-shadow: 0 10px 22px -10px rgb(0 0 0 / .35); }
+html[data-theme="dark"] :root:root .pl { --card: rgb(255 255 255); background: rgb(248 250 252); }
+html[data-theme="dark"] html[data-theme="dark"]:root .pl { --ink: rgb(241 245 249); --slate: rgb(148 163 184); --rule: rgb(38 41 50); --wash: rgb(20 22 27); --card: rgb(18 20 25); background: rgb(0 0 0); color: var(--ink); }
+html[data-theme="dark"] html[data-theme="dark"]:root .pl-head { background: rgb(0 0 0 / .82); }
+html[data-theme="dark"] html[data-theme="dark"]:root .pl p { color: rgb(170 180 196); }
+html[data-theme="dark"] :root:root .pl-line { background: var(--rule); }
+html[data-theme="dark"] :root:root .pl-line::after { background: linear-gradient(90deg, var(--s1), var(--s2)); box-shadow: 0 0 12px var(--s1); }
+html[data-theme="dark"] :root:root .pl-ico { background: linear-gradient(140deg, var(--s1), var(--s2)); color: rgb(255 255 255); box-shadow: 0 20px 40px -18px var(--s2); }
+html[data-theme="dark"] :root:root .pl-ico::after { border: 2px solid var(--s1); }
+html[data-theme="dark"] :root:root .pl-facts { background: none; }
+html[data-theme="dark"] :root:root .pl-facts li { border: 1px solid var(--rule) !important; background: var(--card); }
+html[data-theme="dark"] :root:root .pl-facts b { background: linear-gradient(140deg, var(--s1), var(--s2)); color: transparent; }
+html[data-theme="dark"] :root:root .pl-btn { background: linear-gradient(135deg, var(--s1), var(--s2)); box-shadow: 0 16px 30px -16px var(--s2); }
+html[data-theme="dark"] :root:root .pl-btn:hover:not(:disabled) { background: linear-gradient(135deg, var(--s1), var(--s2)); box-shadow: 0 20px 34px -16px var(--s2); }
+html[data-theme="dark"] :root:root .pl-btn:disabled { background: var(--rule); color: var(--slate); box-shadow: none; }
+html[data-theme="dark"] :root:root .pl-link:hover { background: var(--wash); }
+html[data-theme="dark"] :root:root .pl-back { background: var(--card); border-color: var(--rule); color: var(--ink); }
+html[data-theme="dark"] :root:root .pl-passage { background: var(--wash); border-color: var(--rule); color: var(--ink); border-left: 3px solid var(--s1); }
+html[data-theme="dark"] :root:root .pl-opt { background: var(--card); border-color: var(--rule); color: var(--ink); }
+html[data-theme="dark"] :root:root .pl-opt:hover { background: var(--card); border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); box-shadow: 0 12px 24px -16px rgb(0 0 0 / .35); }
+html[data-theme="dark"] :root:root .pl-opt.on { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+html[data-theme="dark"] :root:root .pl-key { border-color: var(--rule); background: var(--wash); color: var(--slate); }
+html[data-theme="dark"] :root:root .pl-band { background: linear-gradient(140deg, var(--s1), var(--s2)); color: transparent; }
+html[data-theme="dark"] :root:root .pl-scale-bar { background: var(--rule); }
+html[data-theme="dark"] :root:root .pl-scale-bar i { background: linear-gradient(90deg, var(--s1), var(--s2)); }
+html[data-theme="dark"] :root:root .gc-col i { background: var(--rule); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
