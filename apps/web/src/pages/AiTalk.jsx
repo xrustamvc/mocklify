@@ -7,12 +7,18 @@ import { ObIcon } from "../components/ObIcons";
 
 // Suhbat mavzulari: en — Buddy'ga yuboriladigan mavzu (bo'sh = erkin suhbat)
 const TOPICS = [
-  { k: "free", en: "", icon: "spark", c1: "#A78BFA", c2: "#6D28D9" },
-  { k: "travel", en: "travel and holidays", icon: "plane", c1: "#38BDF8", c2: "#0369A1" },
-  { k: "work", en: "work and jobs", icon: "briefcase", c1: "#2DD4BF", c2: "#0F766E" },
-  { k: "daily", en: "daily life and hobbies", icon: "home", c1: "#FB923C", c2: "#C2410C" },
-  { k: "ielts", en: "IELTS Speaking practice questions", icon: "doc", c1: "#60A5FA", c2: "#1D4ED8" },
-  { k: "study", en: "studying and education", icon: "cap", c1: "#F472B6", c2: "#BE185D" },
+  { k: "free", fx: ["I want talk about", "I want to talk about"], en: "", icon: "spark", c1: "#A78BFA", c2: "#6D28D9", mins: 10,
+    q: "Hey! What's on your mind today?", a: "I want to talk about my weekend.", w: ["small talk", "opinions", "stories"] },
+  { k: "travel", fx: ["I go there last year", "I went there last year"], en: "travel and holidays", icon: "plane", c1: "#38BDF8", c2: "#0369A1", mins: 8,
+    q: "Where did you go on your last trip?", a: "I went to Samarkand with my family.", w: ["book a room", "sightseeing", "luggage"] },
+  { k: "work", fx: ["I am work in IT", "I work in IT"], en: "work and jobs", icon: "briefcase", c1: "#2DD4BF", c2: "#0F766E", mins: 10,
+    q: "What would your dream job be?", a: "I'd love to work as a developer.", w: ["interview", "salary", "colleague"] },
+  { k: "daily", fx: ["I usually goes out", "I usually go out"], en: "daily life and hobbies", icon: "home", c1: "#FB923C", c2: "#C2410C", mins: 6,
+    q: "How do you usually spend your evenings?", a: "I read a bit and go for a walk.", w: ["routine", "hobby", "free time"] },
+  { k: "ielts", fx: ["more better", "much better"], en: "IELTS Speaking practice questions", icon: "doc", c1: "#60A5FA", c2: "#1D4ED8", mins: 12,
+    q: "Describe a place you would like to visit.", a: "I'd like to visit Istanbul because…", w: ["Part 1", "Part 2", "Part 3"] },
+  { k: "study", fx: ["I am agree", "I agree"], en: "studying and education", icon: "cap", c1: "#F472B6", c2: "#BE185D", mins: 8,
+    q: "What subject do you enjoy the most?", a: "Maths, because I like solving problems.", w: ["exam", "deadline", "revise"] },
 ];
 
 // AI Talk: Buddy bilan faqat ovozli suhbat. Yozishma yo'q: Buddy gapiradi, siz gapirasiz,
@@ -306,53 +312,81 @@ export default function AiTalk() {
 }
 
 // Kirish ekrani: mavzu kartalari. Joriy karta yuqori-chapga uchib ketadi, keyingisi pastki-o'ngdan markazga uchib keladi.
+const DUR = 4800;
+function TopicCard({ x, cls, t }) {
+  return (
+    <span className={`vt-card ${cls}`} style={{ "--c1": x.c1, "--c2": x.c2 }}>
+      <span className="vt-card-mark" aria-hidden="true"><ObIcon name={x.icon} size={210} /></span>
+      <span className="vt-card-top">
+        <span className="vt-card-ico"><ObIcon name={x.icon} size={26} /></span>
+        <em>~{x.mins} {t("at4.mins")}</em>
+      </span>
+      <span className="vt-bub ai"><i>Buddy</i>{x.q}</span>
+      <span className="vt-bub me"><i>{t("at4.you")}</i>{x.a}</span>
+      <span className="vt-fix">
+        <span className="vt-fix-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg></span>
+        <span><i>{t("at4.fix")}</i><s>{x.fx[0]}</s> <b>{x.fx[1]}</b></span>
+      </span>
+      <span className="vt-voice" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ "--i": i, "--h": (0.3 + 0.7 * Math.abs(Math.sin(i * 1.3) * Math.cos(i * 0.4))).toFixed(2) }} />)}</span>
+      <span className="vt-card-foot">
+        <b>{t(`at4.${x.k}`)}</b>
+        <span className="vt-words">{x.w.map((w) => <span key={w}>{w}</span>)}</span>
+      </span>
+    </span>
+  );
+}
+
 function TopicStage({ t, ti, setTi, onStart, canStart }) {
   const n = TOPICS.length;
   const [prev, setPrev] = useState(null);
   const [run, setRun] = useState(0);
   const [hold, setHold] = useState(false);
-  const go = (d) => { setPrev(ti); setTi((ti + d + n) % n); setRun((r) => r + 1); };
+  const go = (to) => { if (to === ti) return; setPrev(ti); setTi(to); setRun((r) => r + 1); };
   useEffect(() => {
     if (hold || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setTimeout(() => go(1), 4200);
+    const id = setTimeout(() => go((ti + 1) % n), DUR);
     return () => clearTimeout(id);
   }, [ti, hold]); // eslint-disable-line react-hooks/exhaustive-deps
-  const cur = TOPICS[ti], next = TOPICS[(ti + 1) % n];
-  const Card = ({ x, cls }) => (
-    <span className={`vt-card ${cls}`} style={{ "--c1": x.c1, "--c2": x.c2 }}>
-      <span className="vt-card-ico"><ObIcon name={x.icon} size={44} /></span>
-      <b>{t(`at4.${x.k}`)}</b>
-      <span className="vt-card-lines"><i /><i /><i /></span>
-    </span>
-  );
+  const cur = TOPICS[ti], b1 = TOPICS[(ti + 1) % n], b2 = TOPICS[(ti + 2) % n];
   return (
-    <div className="vt-hero" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} style={{ "--c1": cur.c1, "--c2": cur.c2 }}>
+    <div className={`vt-hero${hold ? " hold" : ""}`} style={{ "--c1": cur.c1, "--c2": cur.c2, "--dur": `${DUR}ms` }}>
       <div className="vt-left">
-        <span className="vt-kicker">AI Talk</span>
+        <span className="vt-kicker"><span className="vt-live-dot" />{t("at4.kicker")}</span>
         <h1>{t("at2.title")}</h1>
         <p>{t("at2.sub")}</p>
         <button className="vt-start" onClick={onStart} disabled={!canStart}>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
           {t("at2.start")}
         </button>
+        <ol className="vt-steps">
+          <li><span><ObIcon name="mic" size={18} /></span>{t("at4.s1")}</li>
+          <li><span><ObIcon name="repeat" size={18} /></span>{t("at4.s2")}</li>
+          <li><span><ObIcon name="chart" size={18} /></span>{t("at4.s3")}</li>
+        </ol>
       </div>
-      <div className="vt-center" aria-live="polite">
+
+      <div className="vt-center" aria-live="polite" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
         <span key={`glow${run}`} className="vt-glow" aria-hidden="true" />
-        {prev !== null && <Card key={`out${run}`} x={TOPICS[prev]} cls="out" />}
-        <Card key={`in${run}`} x={cur} cls={run ? "in" : "first"} />
+        <span key={`b2${run}`} className="vt-back b2" style={{ "--c1": b2.c1, "--c2": b2.c2 }} aria-hidden="true" />
+        <span key={`b1${run}`} className="vt-back b1" style={{ "--c1": b1.c1, "--c2": b1.c2 }} aria-hidden="true" />
+        {prev !== null && <TopicCard key={`out${run}`} x={TOPICS[prev]} cls="out" t={t} />}
+        <TopicCard key={`in${run}`} x={cur} cls={run ? "in" : "first"} t={t} />
         <span key={`sh${run}`} className="vt-shadow" aria-hidden="true" />
-        <button type="button" key={`nx${run}`} className="vt-next" onClick={() => go(1)} style={{ "--c1": next.c1, "--c2": next.c2 }} aria-label={t("hl.next")}>
-          <ObIcon name={next.icon} size={22} />
-        </button>
       </div>
+
       <div className="vt-right">
-        <small>{t("at4.topic")}</small>
-        <b key={`name${run}`}>{t(`at4.${cur.k}`)}</b>
-        <span className="vt-count"><em>{String(ti + 1).padStart(2, "0")}</em> / {String(n).padStart(2, "0")}</span>
-        <span className="vt-arrows">
-          <button type="button" onClick={() => go(-1)} aria-label={t("hl.prev")}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg></button>
-          <button type="button" onClick={() => go(1)} aria-label={t("hl.next")}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg></button>
-        </span>
+        <small>{t("at4.pick")}</small>
+        <ul className="vt-list">
+          {TOPICS.map((x, i) => (
+            <li key={x.k}>
+              <button type="button" className={i === ti ? "on" : ""} onClick={() => go(i)} style={{ "--c1": x.c1, "--c2": x.c2 }} aria-pressed={i === ti}>
+                <span className="vt-li-ico"><ObIcon name={x.icon} size={17} /></span>
+                <span className="vt-li-txt"><b>{t(`at4.${x.k}`)}</b><em>{t(`at4.${x.k}d`)}</em></span>
+                {i === ti && <span key={`bar${run}`} className="vt-li-bar" />}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

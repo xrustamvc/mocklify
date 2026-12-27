@@ -1807,21 +1807,29 @@ html[data-theme="dark"] .vt-top .vt-icon:hover { background: var(--vline) !impor
 html[data-theme="dark"] .vt-title { color: var(--vmut) !important; }
 html[data-theme="dark"] .vt-time { color: var(--vfg) !important; background: var(--vsoft); }
 html[data-theme="dark"] .vt-time:empty { background: none; }
+html[data-theme="dark"] .vt-kicker { color: var(--vfg); background: var(--vsoft); border: 1px solid var(--vline); }
+html[data-theme="dark"] .vt-live-dot { background: #22C55E; }
 html[data-theme="dark"] .vt-left h1 { color: var(--vfg); }
 html[data-theme="dark"] .vt-left p { color: var(--vmut); }
-html[data-theme="dark"] .vt-kicker { color: var(--vmut); }
-html[data-theme="dark"] .vt-hero .vt-start { background: var(--vfg) !important; color: var(--vbg) !important; box-shadow: none !important; }
-html[data-theme="dark"] .vt-glow { background: radial-gradient(closest-side, color-mix(in srgb, var(--c1) 30%, transparent), transparent); }
-html[data-theme="dark"] .vt-card { color: #FFFFFF; background: linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--c2) 80%, transparent), inset 0 1px 0 rgba(255,255,255,.35); }
-html[data-theme="dark"] .vt-shadow { background: radial-gradient(closest-side, rgba(0,0,0,.28), transparent); }
+html[data-theme="dark"] .vt-hero .vt-start { background: linear-gradient(135deg, var(--c1), var(--c2)) !important; color: #FFFFFF !important; box-shadow: 0 16px 32px -16px var(--c2) !important; }
+html[data-theme="dark"] .vt-steps::before { background: var(--vline); }
+html[data-theme="dark"] .vt-steps li { color: var(--vfg); }
+html[data-theme="dark"] .vt-steps li > span { background: var(--vbg); border: 1px solid var(--vline); color: var(--c2); }
+html[data-theme="dark"] html[data-theme="dark"] .vt-steps li > span { color: var(--c1); }
+html[data-theme="dark"] .vt-glow { background: radial-gradient(closest-side, color-mix(in srgb, var(--c1) 32%, transparent), transparent); }
+html[data-theme="dark"] .vt-back { background: linear-gradient(150deg, var(--c1), var(--c2)); }
+html[data-theme="dark"] .vt-card { color: #FFFFFF; background: linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 34px 60px -30px color-mix(in srgb, var(--c2) 85%, transparent), inset 0 1px 0 rgba(255,255,255,.35); }
+html[data-theme="dark"] .vt-shadow { background: radial-gradient(closest-side, rgba(0,0,0,.25), transparent); }
 html[data-theme="dark"] html[data-theme="dark"] .vt-shadow { background: radial-gradient(closest-side, rgb(0 0 0 / .7), transparent); }
-html[data-theme="dark"] .vt-next { color: #FFFFFF; background: linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 12px 24px -12px var(--c2); }
 html[data-theme="dark"] .vt-right small { color: var(--vmut); }
-html[data-theme="dark"] .vt-right > b { color: var(--vfg); }
-html[data-theme="dark"] .vt-count { color: var(--vmut); }
-html[data-theme="dark"] .vt-count em { color: var(--vfg); }
-html[data-theme="dark"] .vt-arrows button { border: 1px solid var(--vline); background: var(--vbg); color: var(--vfg); }
-html[data-theme="dark"] .vt-arrows button:hover { background: var(--vsoft); }
+html[data-theme="dark"] .vt-list button { border: 1px solid transparent; background: none; color: var(--vfg); }
+html[data-theme="dark"] .vt-list button:hover { background: var(--vsoft); }
+html[data-theme="dark"] .vt-list button.on { background: var(--vbg); border-color: var(--vline); }
+html[data-theme="dark"] .vt-li-ico { color: var(--c2); background: color-mix(in srgb, var(--c1) 16%, transparent); }
+html[data-theme="dark"] html[data-theme="dark"] .vt-li-ico { color: var(--c1); }
+html[data-theme="dark"] .vt-list button.on .vt-li-ico { color: #FFFFFF; background: linear-gradient(150deg, var(--c1), var(--c2)); }
+html[data-theme="dark"] .vt-li-txt em { color: var(--vmut); }
+html[data-theme="dark"] .vt-li-bar { background: linear-gradient(90deg, var(--c1), var(--c2)); }
 html[data-theme="dark"] .vt-warn { color: var(--vmut) !important; }
 html[data-theme="dark"] .vt-topic { color: var(--vfg); background: var(--vsoft); border: 1px solid var(--vline); }
 html[data-theme="dark"] .vt-topic svg { color: var(--c2); }
@@ -1834,6 +1842,7 @@ html[data-theme="dark"] .vt-ghost, html[data-theme="dark"] .vt-end { color: var(
 html[data-theme="dark"] .vt-end:hover:not(:disabled) { background: var(--vline) !important; }
 html[data-theme="dark"] .vt-start { background: var(--vfg) !important; color: var(--vbg) !important; box-shadow: none !important; }
 html[data-theme="dark"] .vt-hint { color: var(--vmut) !important; }
+@media (max-width: 900px) { html[data-theme="dark"] .vt-list button { border-color: var(--vline); } }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
