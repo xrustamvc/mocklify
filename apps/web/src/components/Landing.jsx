@@ -79,12 +79,43 @@ export default function Landing({ children, onOpen }) {
   const page = useReveal();
   const dlg = useRef(null);
 
+  // Suyuq shisha panel: pastga aylantirganda yashirinadi, tepaga qaytganda prujinadek qaytadi;
+  // aylantirish tezligiga qarab biroz cho'ziladi (jelli), slayd ustidan o'tib bo'lgach oqroq shishaga o'tadi.
+  const nav = useRef(null);
+  const [hidden, setHidden] = useState(false);
+  const [tone, setTone] = useState("blue");
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
+    let lastY = window.scrollY, v = 0, raf = 0, still = reduced();
+    const frame = () => {
+      v *= 0.86;
+      const el = nav.current;
+      if (el && !still) {
+        const k = Math.max(-1, Math.min(1, v / 60));
+        el.style.setProperty("--sx", (1 + Math.abs(k) * 0.035).toFixed(4));
+        el.style.setProperty("--sy", (1 - Math.abs(k) * 0.06).toFixed(4));
+        el.style.setProperty("--ty", `${(k * 3).toFixed(2)}px`);
+      }
+      if (Math.abs(v) > 0.2) raf = requestAnimationFrame(frame); else raf = 0;
+    };
+    const on = () => {
+      const y = window.scrollY, dy = y - lastY;
+      lastY = y;
+      v = v * 0.5 + dy * 0.5;
+      setScrolled(y > window.innerHeight - 90);
+      if (y < 80) setHidden(false);
+      else if (dy > 6) setHidden(true);
+      else if (dy < -6) setHidden(false);
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    return () => { window.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
   }, []);
+  const sheen = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -105,8 +136,16 @@ export default function Landing({ children, onOpen }) {
 
   return (
     <div className="mk" ref={page}>
-      <header className={`mk-nav ${scrolled ? "line" : ""}`}>
-        <div className="mk-wrap mk-nav-in">
+      <svg className="mk-defs" aria-hidden="true" focusable="false">
+        <filter id="mk-liquid" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="2" seed="7" result="n" />
+          <feGaussianBlur in="n" stdDeviation="2" result="nb" />
+          <feDisplacementMap in="SourceGraphic" in2="nb" scale="22" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+      <header ref={nav} className={`mk-nav${scrolled ? " solid" : ` tone-${tone}`}${hidden && !open ? " hide" : ""}`}>
+        <div className="mk-nav-in" onPointerMove={sheen}>
+          <span className="mk-glass-fx" aria-hidden="true" />
           <a href="/" className="mk-brand"><Logo size={28} /><span>Mocklify</span></a>
           <nav className="mk-links" aria-label={t("lp.nav.label")}>
             <button type="button" onClick={() => go("mk-exams")}>{t("lp.nav.exams")}</button>
@@ -122,7 +161,7 @@ export default function Landing({ children, onOpen }) {
       </header>
 
       <div className="hs-frame mk-in" style={{ "--d": "0ms" }}>
-        <HeroSlides t={t} onStart={() => start("signup")} onSignin={() => start("signin")} />
+        <HeroSlides t={t} onStart={() => start("signup")} onSignin={() => start("signin")} onTheme={setTone} />
       </div>
 
       <section className="mk-sec" id="mk-exams">

@@ -1683,6 +1683,17 @@ html[data-theme="dark"] :root[data-theme="dark"] .hs-layer.t-light { background:
 html[data-theme="dark"] :root[data-theme="dark"] .hs.t-light, html[data-theme="dark"] :root[data-theme="dark"] .hs-layer.t-light { color: #E3E5EA; }
 html[data-theme="dark"] .hs-layer.t-violet { background: radial-gradient(70% 90% at 70% 40%, #9F6BFF 0%, #7C3AED 45%, #4C1D95 100%); }
 html[data-theme="dark"] .hs-layer.t-orange { background: radial-gradient(70% 90% at 70% 40%, #FFA24D 0%, #F26B1D 45%, #B8410A 100%); }
+html[data-theme="dark"] .mk-nav { background: none; }
+html[data-theme="dark"] .mk-nav-in { color: #FFFFFF; }
+html[data-theme="dark"] .mk-glass-fx::before { background: radial-gradient(220px 110px at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.32), transparent 65%); }
+html[data-theme="dark"] .mk-glass-fx::after { background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0)); }
+html[data-theme="dark"] .mk-nav .mk-btn { background: #17191F; border-color: #2C3039; color: #E3E5EA; }
+html[data-theme="dark"] .mk-nav .mk-btn:hover { background: #22252D; border-color: #2C3039; }
+html[data-theme="dark"] .mk-nav.tone-light .mk-nav-in, html[data-theme="dark"] .mk-nav.solid .mk-nav-in { color: #E3E5EA; }
+html[data-theme="dark"] .mk-nav.tone-light .mk-btn, html[data-theme="dark"] .mk-nav.solid .mk-btn { background: #2F5BEA; border-color: #2F5BEA; color: #FFFFFF; }
+html[data-theme="dark"] .mk-nav.tone-light .mk-btn:hover, html[data-theme="dark"] .mk-nav.solid .mk-btn:hover { background: #2147C4; border-color: #2147C4; }
+html[data-theme="dark"] :root[data-theme="dark"] .mk-nav { background: none; }
+html[data-theme="dark"] :root[data-theme="dark"] .mk-nav.solid .mk-nav-in { color: #F1F5F9; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

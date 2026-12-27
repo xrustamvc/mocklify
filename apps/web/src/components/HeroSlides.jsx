@@ -50,7 +50,7 @@ const Thumb = ({ x }) => (x.kind === "lang" ? <span className="hs-thumb-flags"><
   : x.kind === "subj" ? <span className="hs-thumb-subj"><SubjectIcon id="math" /><SubjectIcon id="physics" /></span>
   : <CertSample id={x.cert} name={x.certName} />);
 
-export default function HeroSlides({ t, onStart, onSignin }) {
+export default function HeroSlides({ t, onStart, onSignin, onTheme }) {
   const [cur, setCur] = useState(0);
   const [prev, setPrev] = useState(null);
   const [dir, setDir] = useState(1);
@@ -75,6 +75,7 @@ export default function HeroSlides({ t, onStart, onSignin }) {
   }, [cur, paused]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const s = SLIDES[cur];
+  useEffect(() => { onTheme?.(s.theme); }, [s.theme]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <section className={`hs t-${s.theme}`} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-roledescription="carousel" aria-label={t("hs.label")}>
       {SLIDES.map((x, i) => (i === cur || i === prev) && (
