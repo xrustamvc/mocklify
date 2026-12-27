@@ -8,6 +8,7 @@ import { NativePicker, NO_SPACE, saveNativeLang, useGlossary, useNativeLang } fr
 import Avatar from "../components/Avatar";
 import LeagueBadge, { division } from "../components/LeagueBadge";
 import Examiner from "../components/Examiner";
+import GameObject from "../components/GameObjects";
 
 export const GAMES = [
   { id: "word_rush", color: "#FF9600", c2: "#E8590C", icon: "⚡", native: true },
@@ -101,24 +102,20 @@ export default function Games() {
 
       {view === "stage" && <Stage t={t} lobby={lobby} canPlay={canPlay} onPlay={start} />}
 
-      {view === "grid" && <div className="gm-grid">
+      {view === "grid" && <div className="gpc-grid">
         {GAMES.map((g, i) => {
           const waiting = lobby?.waiting?.[g.id] || 0;
           const ok = canPlay(g);
           return (
-            <button key={g.id} type="button" className={`gm-card${ok ? "" : " off"}`} style={{ "--gc": g.color, "--gc2": g.c2, "--i": i }} disabled={!ok} onClick={() => start(g.id)}>
-              <GameArt id={g.id} />
-              <span className="gm-card-body">
-                <b>{t(`gm.${g.id}`)}</b>
-                <p>{t(`gm.${g.id}.d`)}</p>
+            <button key={g.id} type="button" className={`gpc${ok ? "" : " off"}`} style={{ "--gc": g.color, "--gc2": g.c2, "--i": i }} disabled={!ok} onClick={() => start(g.id)}>
+              <span className="gpc-stage">
+                <GameObject id={g.id} />
+                {waiting > 0 && <span className="gpc-live"><i />{t("gm.waitShort", { n: waiting })}</span>}
               </span>
-              <span className="gm-card-foot">
-                <span className="gm-time">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M9 2h6" /></svg>
-                  {t(`gm.${g.id}.t`)}
-                </span>
-                {waiting > 0 && <span className="gm-wait" title={t("gm.waiting", { n: waiting })}><i />{t("gm.waitShort", { n: waiting })}</span>}
-                <span className="gm-go">{ok ? t("gm.play") : <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>}</span>
+              <span className="gpc-txt">
+                <span className="gpc-row"><b>{t(`gm.${g.id}`)}</b><span className="gpc-time">{t(`gm.${g.id}.t`)}</span></span>
+                <p>{t(`gm.${g.id}.d`)}</p>
+                <span className="gpc-go">{ok ? t("gm.play") : t("gm.locked")}<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
               </span>
             </button>
           );
@@ -158,7 +155,7 @@ function Stage({ t, lobby, canPlay, onPlay }) {
       <nav className="gx-list" aria-label={t("gm.title")}>
         {GAMES.map((x, i) => (
           <button key={x.id} type="button" className={i === idx ? "on" : ""} style={{ "--gc": x.color }} onClick={() => go(i)}>
-            {t(`gm.${x.id}`)}
+            <span className="gx-li-n">{String(i + 1).padStart(2, "0")}</span>{t(`gm.${x.id}`)}
             {(lobby?.waiting?.[x.id] || 0) > 0 && <i className="gx-dot" />}
           </button>
         ))}
@@ -172,12 +169,15 @@ function Stage({ t, lobby, canPlay, onPlay }) {
               className={`gx-item${d === 0 ? " cur" : ""}${Math.abs(d) > 1 ? " far" : ""}`}
               style={{ "--d": d, "--gc": x.color, "--gc2": x.c2 }}
               onClick={() => (d === 0 ? setOpen(true) : go(i))}>
-              <span className="gx-tile"><GameArt id={x.id} /></span>
+              <span className="gx-tile"><GameObject id={x.id} /></span>
               <span className="gx-shadow" />
             </button>
           );
         })}
       </div>
+
+      <button type="button" className="gx-nav prev" onClick={() => go(idx - 1)} aria-label={t("hl.prev")}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg></button>
+      <button type="button" className="gx-nav next" onClick={() => go(idx + 1)} aria-label={t("hl.next")}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg></button>
 
       <div className="gx-foot">
         <div className="gx-name" key={`n${idx}`} data-dir={dir}>
@@ -188,11 +188,7 @@ function Stage({ t, lobby, canPlay, onPlay }) {
           <button type="button" className="gx-more" onClick={() => setOpen(true)}>{t("gm.details")}</button>
           <button type="button" className="gx-play" disabled={!ok} onClick={() => onPlay(g.id)}>{ok ? t("gm.play") : t("gm.locked")}</button>
         </div>
-        <span className="gx-arrows">
-          <button type="button" onClick={() => go(idx - 1)} aria-label={t("hl.prev")}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg></button>
-          <span className="gx-count"><b>{String(idx + 1).padStart(2, "0")}</b> / {String(n).padStart(2, "0")}</span>
-          <button type="button" onClick={() => go(idx + 1)} aria-label={t("hl.next")}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg></button>
-        </span>
+        <span className="gx-dots" aria-hidden="true">{GAMES.map((x, i) => <i key={x.id} className={i === idx ? "on" : ""} />)}</span>
       </div>
 
       <aside className="gx-panel" aria-hidden={!open}>
