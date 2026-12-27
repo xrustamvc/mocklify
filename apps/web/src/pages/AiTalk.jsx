@@ -279,7 +279,8 @@ export default function AiTalk() {
       <main className="vt-stage">
         {phase === "intro" ? <TopicStage t={t} ti={ti} setTi={setTi} onStart={start} canStart={!!SR} /> : (
         <div className={`vt-buddy m-${mood}`} style={{ "--l": level.toFixed(3) }}>
-          <Examiner state={mode === "idle" ? "idle" : mode} level={level} size={280} mood={mood} />
+          <MoodFx mood={mood} />
+          <span className="vt-bd-pop" key={`pop${mood}`}><Examiner state={mode === "idle" ? "idle" : mode} level={level} size={280} mood={mood} /></span>
         </div>
         )}
         {phase !== "intro" && phase !== "done" && (
@@ -398,5 +399,40 @@ function TopicStage({ t, ti, setTi, onStart, canStart }) {
         </ul>
       </div>
     </div>
+  );
+}
+
+// Kayfiyat effektlari: almashganda portlash, har kayfiyatga o'z effekti (jahl — olov)
+const FX_COL = { calm: "#5B80F0", happy: "#FBBF24", curious: "#9B6BF7", sad: "#14B8A6", angry: "#F05252", surprised: "#F472B6", correcting: "#FB923C" };
+function MoodFx({ mood }) {
+  const burst = Array.from({ length: 12 }, (_, i) => <i key={i} style={{ "--a": `${i * 30}deg`, "--d": `${70 + (i % 3) * 22}px` }} />);
+  return (
+    <span className={`vt-fx fx-${mood}`} key={mood} aria-hidden="true" style={{ "--fx": FX_COL[mood] || FX_COL.calm }}>
+      <span className="fx-burst">{burst}</span>
+      <span className="fx-ring" />
+      {mood === "angry" && (
+        <>
+          <span className="fx-fire">
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+              <svg key={i} viewBox="0 0 40 70" style={{ "--i": i }}>
+                <defs>
+                  <linearGradient id={`fl${i}`} x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stopColor="#DC2626" /><stop offset=".55" stopColor="#F97316" /><stop offset="1" stopColor="#FDE047" />
+                  </linearGradient>
+                </defs>
+                <path d="M20 70C6 70 0 58 3 46c3-11 11-15 10-30 8 6 9 14 8 20 4-6 5-12 3-20 10 8 15 20 13 34-2 12-8 20-17 20z" fill={`url(#fl${i})`} />
+                <path d="M20 68c-6 0-9-5-8-11 1-5 5-7 5-14 4 4 5 8 4 12 2-2 3-5 2-8 4 4 6 9 5 14-1 5-4 7-8 7z" fill="#FEF08A" opacity=".85" />
+              </svg>
+            ))}
+          </span>
+          <span className="fx-steam"><i /><i /><i /><i /></span>
+        </>
+      )}
+      {mood === "happy" && <span className="fx-spark">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} style={{ "--i": i }}>✦</i>)}</span>}
+      {mood === "sad" && <span className="fx-rain">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} style={{ "--i": i }} />)}</span>}
+      {mood === "surprised" && <span className="fx-bang"><b>!</b>{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ "--i": i }} />)}</span>}
+      {mood === "curious" && <span className="fx-q">{[0, 1, 2].map((i) => <i key={i} style={{ "--i": i }}>?</i>)}</span>}
+      {mood === "correcting" && <span className="fx-pen"><i /><i /><i /></span>}
+    </span>
   );
 }
