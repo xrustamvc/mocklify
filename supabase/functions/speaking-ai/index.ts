@@ -187,6 +187,7 @@ async function msoGrade(admin: any, uid: string, p: any) {
   const words = essay.trim() ? essay.trim().split(/\s+/).length : 0;
   const tarix = mock?.subject === "tarix";
   const bio = mock?.subject === "bio";
+  const huquq = mock?.subject === "huquq";
   const tasks = qs.filter((q: any) => q.t === "task").map((q: any) => {
     const k = key[String(q.n)] ?? {}; const u = ans[String(q.n)] ?? {};
     return `### ${q.n}\nMasala: ${q.q}\n` + (q.parts ?? []).map((p: any, i: number) =>
@@ -195,6 +196,7 @@ async function msoGrade(admin: any, uid: string, p: any) {
   const openRule =
       "OCHIQ JAVOBLAR (open): har bir topshiriq uchun a va b bandga ball qo'y. Javob mazmunan namuna javobga mos bo'lsa — to'liq ball, " +
       "qisman to'g'ri bo'lsa — yarim ball, noto'g'ri yoki bo'sh bo'lsa — 0. Imlo xatosi ma'noni buzmasa ball kamaytirilmaydi. " +
+      (huquq ? "Huquqda atama, organ nomi, muddat yoki yosh chegarasi so'ralgan bo'lsa, u O'zbekiston qonunchiligiga aniq mos bo'lishi shart; noto'g'ri muddat yoki boshqa organ — 0. Mazmunan to'g'ri, boshqacha so'zlar bilan yozilgan javob to'g'ri hisoblanadi. " : "") +
       (tarix ? "Tarixda sana, shaxs, joy yoki atama so'ralgan bo'lsa, u aniq bo'lishi shart; noto'g'ri sana yoki boshqa shaxs — 0. Bir xil shaxsning boshqacha yozilishi (masalan, Temur — Amir Temur) to'g'ri hisoblanadi. " : "") +
       "fa va fb: o'quvchiga qisqa izoh (o'zbek lotin yozuvida, 1 gap). n — topshiriq raqami (satr).\n";
   const res = await gemini({
@@ -205,6 +207,10 @@ async function msoGrade(admin: any, uid: string, p: any) {
         "Baholash: yechim usuli (to'g'ri formula, qonuniyat, genotip va gametalar yozilishi) — band ballining yarmi, to'g'ri hisob va javob — qolgan yarmi. " +
         "Usul to'g'ri, lekin hisobda xato bo'lsa — faqat usul uchun ball. Hech qanday yechimsiz yozilgan yakuniy javob — 0. Javob mantiqan namuna yechimga teng bo'lsa (boshqa yo'l bilan topilgan bo'lsa ham) to'liq ball. " +
         "f massivida har bir band uchun 1–2 gaplik izoh ber: nima to'g'ri, xato qayerda. Bu fanda esse yo'q: essay maydonini qaytarma. Hammasini o'zbek tilida (lotin yozuvida) yoz."
+      : huquq
+      ? "Sen O'zbekiston Bilim va malakalarni baholash agentligining huquqshunoslik fanidan tajribali, xolis ekspertisan. " +
+        "Milliy sertifikat imtihonidagi talabgorning ochiq topshiriqlarga javoblarini O'zbekiston Respublikasi Konstitutsiyasi va qonunlari asosida baholaysan. Saxiy emas, adolatli bo'l.\n" + openRule +
+        "Bu fanda esse yo'q: essay maydonini qaytarma. Hammasini o'zbek tilida (lotin yozuvida) yoz."
       : tarix
       ? "Sen O'zbekiston Bilim va malakalarni baholash agentligining tarix fanidan tajribali, xolis ekspertisan. " +
         "Milliy sertifikat imtihonidagi talabgorning ochiq topshiriqlarga javoblarini baholaysan. Saxiy emas, adolatli bo'l.\n" + openRule +
@@ -218,7 +224,7 @@ async function msoGrade(admin: any, uid: string, p: any) {
       "Hammasini o'zbek tilida (lotin yozuvida) yoz. Esse bo'lmasa essay maydonini qoldirma: c ni 12 ta 0 bilan ber." }] },
     contents: [{ role: "user", parts: [{ text:
       bio ? `OCHIQ TOPSHIRIQLAR:\n${open}\n\nYOZMA MASALALAR:\n${tasks}` :
-      tarix ? `OCHIQ TOPSHIRIQLAR:\n${open}` :
+      (tarix || huquq) ? `OCHIQ TOPSHIRIQLAR:\n${open}` :
       `OCHIQ TOPSHIRIQLAR:\n${open}\n\nESSE TOPSHIRIG'I:\n${eq?.q ?? ""}\n\nO'QUVCHI ESSESI (${words} so'z):\n${essay || "(yozilmagan)"}` }] }],
     generationConfig: { temperature: 0.1, responseMimeType: "application/json", responseSchema: MSO_SCHEMA, maxOutputTokens: bio ? 8000 : 6000 },
   }, TEXT_MODELS, bio ? 45000 : 35000);
@@ -226,7 +232,7 @@ async function msoGrade(admin: any, uid: string, p: any) {
   ai.open = (ai.open ?? []).map((o: any) => ({ ...o, n: String(o.n).replace(/\D/g, "") }));
   ai.task = (ai.task ?? []).map((o: any) => ({ ...o, n: String(o.n).replace(/\D/g, "") }));
   if (!bio) delete ai.task;
-  if (!words || tarix || bio) delete ai.essay;
+  if (!words || tarix || bio || huquq) delete ai.essay;
   const { data: r, error } = await admin.rpc("mso_ai_apply", { p_attempt: att.id, p_ai: ai });
   if (error) throw error;
   return json(r);

@@ -28,11 +28,13 @@ const answered = (q, a) => {
 const SUBJ = {
   ona: { ws: "mso.ws", title: "mso.title", lead: "mso.lead", rules: "mso.rules", tone: "ona", essay: true,
     steps: [["1–35", "mso.f1"], ["36–44", "mso.f2"], ["45", "mso.f3"], ["180", "mso.f4"]] },
-  tarix: { ws: "mst.ws", title: "mso.title", lead: "mst.lead", rules: "mst.rules", tone: "ona", essay: false,
+  tarix: { legend: "mst.legend", ws: "mst.ws", title: "mso.title", lead: "mst.lead", rules: "mst.rules", tone: "ona", essay: false,
     steps: [["1–32", "mst.f1"], ["33–35", "mst.f2"], ["36–45", "mst.f3"], ["90", "mso.f4"]] },
-  bio: { ws: "msb.ws", title: "mso.title", lead: "msb.lead", rules: "msb.rules", tone: "bio", essay: false, note: "msb.note", ai: "msb.aiBusy",
+  bio: { legend: "msb.legend", ws: "msb.ws", title: "mso.title", lead: "msb.lead", rules: "msb.rules", tone: "bio", essay: false, note: "msb.note", ai: "msb.aiBusy",
     steps: [["1–32", "msb.f1"], ["33–40", "msb.f2"], ["41–43", "msb.f3"], ["180", "mso.f4"]] },
 };
+SUBJ.huquq = { legend: "mst.legend", ws: "msh.ws", title: "mso.title", lead: "msh.lead", rules: "msh.rules", tone: "huquq", essay: false, note: "msh.note", ai: "mst.aiBusy",
+  steps: [["1–32", "msh.f1"], ["33–35", "msh.f2"], ["36–45", "msh.f3"], ["90", "mso.f4"]] };
 const taskMax = (q) => (q.parts || []).reduce((a, p) => a + Number(p.pts || 0), 0);
 const qMax = (q) => (q.t === "open" ? (q.pts?.[0] || 0) + (q.pts?.[1] || 0) : q.t === "essay" ? 24 : q.t === "task" ? taskMax(q) : q.pt);
 const fmtB = (n) => (n == null ? "—" : String(Math.round(Number(n) * 10) / 10).replace(".", ","));
@@ -400,7 +402,7 @@ export function MsoMockPlayer() {
                 onClick={() => go(i)} aria-label={`${x.n}`} aria-current={i === cur}>{x.n}</button>
             ))}
           </div>
-          <p className="muted mmk-small">{t("mso.legend")}</p>
+          <p className="muted mmk-small">{t(S.legend || "mso.legend")}</p>
         </aside>
       </div>
       {err && <p className="err">{err}</p>}

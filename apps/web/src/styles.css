@@ -6638,6 +6638,7 @@ html[data-theme="dark"] .st .stp-pill.mute { background: rgb(120 92 20); color: 
 /* ===== Milliy sertifikat · Ona tili (mso) ===== */
 .s-ona, .t-ona { --s1: #E0567E; --s2: #8E1D45; --sc: #9F1D4A; --sb: #FDEEF3; }
 .s-bio, .t-bio { --s1: #3FA56B; --s2: #1D5C3A; --sc: #23784A; --sb: #EAF6EF; }
+.s-huquq, .t-huquq { --s1: #3C64A8; --s2: #142847; --sc: #1F3A6B; --sb: #EBF0F8; }
 .mso-scale { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 .mso-scale li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
 .mso-scale b { font-size: 18px; color: #9F1D4A; letter-spacing: .01em; }
@@ -6756,3 +6757,11 @@ html[data-theme="dark"] .mso-mpick button.on { background: rgb(214 70 116); bord
 .s-bio .mso-mpick button.on { background: rgb(35 120 74); border-color: rgb(35 120 74); color: rgb(255 255 255); }
 html[data-theme="dark"] .s-bio .mso-mpick button.on { background: rgb(63 165 107); border-color: rgb(63 165 107); }
 .s-bio .mso-level:not(.none) b { background: linear-gradient(135deg, #3FA56B, #1D5C3A); box-shadow: 0 12px 24px -14px #1D5C3A; }
+
+/* Milliy sertifikat · Huquq */
+.s-huquq .mso-scale b, .s-huquq .mso-revpass summary { color: #1F3A6B; }
+.s-huquq .mso-ctx { border-left-color: #1F3A6B; }
+.s-huquq .mso-pts { color: #1F3A6B; background: #EBF0F8; }
+.s-huquq .mso-ta:focus { border-color: #1F3A6B; }
+.s-huquq .mso-spin { border-color: #C9D5EA; border-top-color: #1F3A6B; }
+.s-huquq .mso-level:not(.none) b { background: linear-gradient(135deg, #3C64A8, #142847); box-shadow: 0 12px 24px -14px #142847; }

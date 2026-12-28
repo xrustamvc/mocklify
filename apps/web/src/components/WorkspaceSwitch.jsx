@@ -12,6 +12,7 @@ const OPTS = [
   { id: "msona", name: "Milliy sertifikat · Ona tili", color: "#9F1D4A", d: "ws.msona" },
   { id: "mstarix", name: "Milliy sertifikat · Tarix", color: "#8A5A16", d: "ws.mstarix" },
   { id: "msbio", name: "Milliy sertifikat · Biologiya", color: "#2E7D4F", d: "ws.msbio" },
+  { id: "mshuquq", name: "Milliy sertifikat · Huquq", color: "#1F3A6B", d: "ws.mshuquq" },
 ];
 
 export function WorkspaceSwitch() {
