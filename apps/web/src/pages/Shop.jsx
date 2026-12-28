@@ -32,6 +32,17 @@ const CATALOG = [
 const BY_ID = Object.fromEntries(CATALOG.map((x) => [x.id, x]));
 const CATS = ["premium", "bundle", "streak", "xp", "frame", "banner", "name", "title", "badge"];
 const BUNDLE = { bundle_start: ["freeze_3", "boost_30", "title_scholar"], bundle_exam: ["boost_180", "amulet", "freeze_1"], bundle_style: ["frame_ice", "banner_city", "name_ocean"] };
+// Sahna ranglari (har bir narsa o'z rangida)
+const STAGE = {
+  freeze_1: ["rgb(58 112 178)", "rgb(32 66 120)"], freeze_3: ["rgb(58 112 178)", "rgb(32 66 120)"], repair: ["rgb(222 110 48)", "rgb(160 56 20)"],
+  amulet: ["rgb(32 140 112)", "rgb(16 84 70)"], wager: ["rgb(112 82 200)", "rgb(64 42 130)"], chest: ["rgb(70 58 50)", "rgb(36 30 27)"],
+  boost_15: ["rgb(196 140 30)", "rgb(132 84 12)"], boost_30: ["rgb(196 140 30)", "rgb(132 84 12)"], boost_60: ["rgb(204 120 28)", "rgb(140 70 12)"], boost_180: ["rgb(200 96 40)", "rgb(130 46 16)"],
+  premium_month: ["rgb(78 64 34)", "rgb(30 24 12)"], premium_week: ["rgb(52 54 62)", "rgb(22 23 28)"],
+  bundle_start: ["rgb(64 96 200)", "rgb(36 52 130)"], bundle_exam: ["rgb(30 128 96)", "rgb(16 74 58)"], bundle_style: ["rgb(70 70 150)", "rgb(34 32 86)"],
+};
+const RAR_STAGE = { common: ["rgb(74 82 96)", "rgb(40 44 54)"], rare: ["rgb(52 98 180)", "rgb(28 56 116)"], epic: ["rgb(108 74 190)", "rgb(58 36 118)"], legendary: ["rgb(150 108 36)", "rgb(84 56 14)"] };
+const stageOf = (x) => STAGE[x.id] || RAR_STAGE[x.rar];
+const CAP = { freeze_1: 1, freeze_3: 1, repair: 1, amulet: 1, wager: 1, chest: 1, boost_15: 1, boost_30: 1, boost_60: 1, boost_180: 1, premium_month: 1, premium_week: 1, bundle_start: 1, bundle_exam: 1, bundle_style: 1 };
 const TH = {
   gold: ["rgb(74 52 16)", "rgb(16 11 4)", "rgb(232 190 100)"], violet: ["rgb(58 32 110)", "rgb(12 8 26)", "rgb(180 150 255)"],
   green: ["rgb(20 70 48)", "rgb(4 16 11)", "rgb(120 220 160)"], amber: ["rgb(84 46 14)", "rgb(18 10 4)", "rgb(250 190 90)"], ice: ["rgb(22 60 92)", "rgb(4 12 22)", "rgb(170 220 255)"],
@@ -103,7 +114,11 @@ export default function Shop() {
   const has = (id) => owned.has(id) || (BY_ID[id]?.tag === "prem" && premium);
   const priceOf = (id) => (st?.deal === id ? Math.round(BY_ID[id].price * 0.7) : BY_ID[id].price);
   const can = (id) => (st?.gems ?? 0) >= priceOf(id);
-  const fmtDate = (d) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" }).format(new Date(d));
+  const UZ_ML = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+  const fmtDate = (d) => {
+    const x = new Date(d);
+    return locale?.startsWith("uz") ? `${x.getDate()}-${UZ_ML[x.getMonth()]}` : new Intl.DateTimeFormat(locale, { day: "numeric", month: "long" }).format(x);
+  };
   const today = new Date().toISOString().slice(0, 10);
   const amuletOn = st?.amulet_until && st.amulet_until >= today;
   const nameOf = (id) => t(`sh.i.${id}`);
@@ -172,28 +187,37 @@ export default function Shop() {
     return tg && tg !== "prem" ? <span className={`stp-tag ${tg}`}>{t(`sh.tag.${tg}`)}</span> : tg === "prem" ? <span className="stp-tag prem"><Icon k="crown" size={12} w={2.2} />Premium</span> : null;
   };
 
+  // Karta: tashqi qorong'i karta, ichida o'z rangidagi sahna, pastda nom, tavsif va narx tugmasi
+  const badgeOf = (id) => {
+    if (id.startsWith("freeze")) return t("sh.have", { n: st.streak_freezes, m: 5 });
+    if (id === "repair" && st.repair_available > 0) return t("sh.repair.can", { n: st.repair_available });
+    if (id === "wager" && st.wager) return t("sh.wager.on", { n: Math.min(7, st.wager.progress) });
+    if (id.startsWith("boost") && boostMin > 0) return `${t("sh.boostOn")} · ${boostMin} ${t("sh.min")}`;
+    return null;
+  };
   const Tile = ({ x, i }) => {
     const s = stateOf(x.id);
+    const [g1, g2] = stageOf(x);
+    const badge = badgeOf(x.id);
+    const pill = s === "on" ? <span className="stp-pill ok"><Icon k="check" size={14} w={2.6} />{t("sh.equipped")}</span>
+      : s === "own" ? <span className="stp-pill soft">{t("sh.equip")}</span>
+      : s === "prem" ? <span className="stp-pill gold"><Icon k="crown" size={14} w={2.2} />Premium</span>
+      : s === "active" ? <span className="stp-pill ok">{t("sh.active")}</span>
+      : s === "claim" ? <span className="stp-pill ok"><Gem size={15} />{t("sh.wager.claim")}</span>
+      : s === "full" ? <span className="stp-pill mute">{t("sh.full")}</span>
+      : s === "na" ? <span className="stp-pill mute">{t("sh.na")}</span>
+      : <span className={`stp-pill${can(x.id) ? "" : " mute"}`}>{st.deal === x.id && <s>{x.price}</s>}{priceOf(x.id).toLocaleString("en-US")}<Gem size={16} /></span>;
     return (
-      <button key={x.id} type="button" className={`stp c-${x.cat}${s === "on" ? " is-on" : ""}`} style={{ "--i": i }} onClick={() => open(x.id)}>
+      <button key={x.id} type="button" className={`stp c-${x.cat}${s === "on" ? " is-on" : ""}`} style={{ "--i": i, "--g1": g1, "--g2": g2 }} onClick={() => open(x.id)}>
         <span className="stp-stage">
-          {Tag({ id: x.id })}
-          {(s === "on" || s === "own") && <span className="stp-own" title={t(s === "on" ? "sh.equipped" : "sh.owned")}><Icon k="check" size={13} w={3} /></span>}
+          {badge ? <span className="stp-badge">{badge}</span> : Tag({ id: x.id })}
+          {st.deal === x.id && badge && <span className="stp-tag deal stp-tag-r">-30%</span>}
           <span className="stp-obj"><Product id={x.id} profile={profile} /></span>
-          <span className="stp-floor" aria-hidden="true" />
+          <span className="stp-cap">{t(`sh.cap.${CAP[x.id] ? x.id : x.cat}`)}</span>
         </span>
         <span className="stp-info">
-          <span className="stp-name">{nameOf(x.id)}</span>
-          <span className="stp-meta"><i className={`rd r-${x.rar}`} />{t(`sh.r.${x.rar}`)} · {t(`sh.cat1.${x.cat}`)}</span>
-          <span className="stp-foot">
-            {s === "on" ? <span className="stp-st ok">{t("sh.equipped")}</span>
-              : s === "own" ? <span className="stp-st">{t("sh.owned")}</span>
-              : s === "prem" ? <span className="stp-st gold">{t("sh.withPremium")}</span>
-              : s === "active" ? <span className="stp-st ok">{t("sh.active")}</span>
-              : s === "claim" ? <span className="stp-st ok">{t("sh.wager.claim")}</span>
-              : Price({ id: x.id })}
-            <span className="stp-go" aria-hidden="true">{s === "own" || s === "on" ? <Icon k="check" size={15} w={2.4} /> : <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>}</span>
-          </span>
+          <span className="stp-txt"><b className="stp-name">{nameOf(x.id)}</b><small className="stp-desc">{descOf(x.id)}</small></span>
+          {pill}
         </span>
       </button>
     );
@@ -226,11 +250,12 @@ export default function Shop() {
         </div>
       </header>
 
+      {premium && <div className="st-pro"><Icon k="crown" size={17} w={2.2} />{t("sh.proOn", { date: fmtDate(st.premium_until) })}</div>}
       <div className="st-status">
         <span><Icon k="freeze" size={14} w={2} />{t("sh.freezes")} <b>{st.streak_freezes}/5</b></span>
         {boostMin > 0 && <span className="live"><Icon k="bolt" size={14} w={2} />{t("sh.boostOn")} <b>{boostMin} {t("sh.min")}</b></span>}
         {amuletOn && <span><Icon k="amulet" size={14} w={2} />{t("sh.i.amulet")}</span>}
-        <span className={premium ? "gold" : ""}><Icon k="crown" size={14} w={2} />{premium ? t("sh.premiumOn", { date: fmtDate(st.premium_until) }) : t("sh.premiumOff")}</span>
+        {!premium && <span><Icon k="crown" size={14} w={2} />{t("sh.premiumOff")}</span>}
         <span className="muted">{t("sh.earn")}</span>
       </div>
 
@@ -309,7 +334,7 @@ export default function Shop() {
             <p>{t(`sh.catd.${c}`)}</p>
             <button type="button" onClick={() => setCat(c)}>{t("sh.seeAll", { n: counts[c] })}</button>
           </div>
-          <div className={`st-grid g-${c}`}>{CATALOG.filter((x) => x.cat === c).slice(0, c === "premium" ? 2 : c === "bundle" || c === "banner" ? 3 : c === "streak" ? 5 : 5).map((x, i) => Tile({ x, i }))}</div>
+          <div className={`st-grid g-${c}`}>{CATALOG.filter((x) => x.cat === c).slice(0, c === "premium" ? 2 : 3).map((x, i) => Tile({ x, i }))}</div>
         </section>
       )) : (
         <section className="st-shelf">
