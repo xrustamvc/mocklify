@@ -2,7 +2,7 @@
 import { supabase } from "./supabase";
 import { useAuth } from "./auth";
 
-export const WORKSPACES = ["ielts", "cefr", "sat", "msmath", "msona", "lang-en", "lang-ru", "lang-ko", "lang-zh", "lang-tr", "lang-de", "lang-ar", "lang-ja", "lang-fr", "lang-es"];
+export const WORKSPACES = ["ielts", "cefr", "sat", "msmath", "msona", "mstarix", "lang-en", "lang-ru", "lang-ko", "lang-zh", "lang-tr", "lang-de", "lang-ar", "lang-ja", "lang-fr", "lang-es"];
 export function useWorkspace() {
   const { profile } = useAuth();
   return WORKSPACES.includes(profile?.workspace) ? profile.workspace : "ielts";

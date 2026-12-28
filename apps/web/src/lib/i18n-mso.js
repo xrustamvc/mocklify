@@ -24,6 +24,12 @@ const EN = {
   "mso.aiLimit": "You've used today's AI marking limit. Open this result again tomorrow to mark it.",
   "mso.note": "The real exam converts scores with the Rasch model, which depends on all candidates' results. The level here is an estimate: points × 0.75.",
   "mso.showText": "Show the text", "mso.checking": "being marked",
+  "ws.mstarix": "Full mock exams for the national certificate in history, with AI marking of written answers.",
+  "mst.ws": "National certificate · History",
+  "mst.lead": "Full variants in the official format: 45 tasks, 90 minutes, 100 points. Political, socio-economic and cultural history of Uzbekistan and the world. Closed tasks are marked instantly; written answers are marked by AI.",
+  "mst.f1": "single-answer questions: political, socio-economic and cultural history", "mst.f2": "three questions sharing one A–F list", "mst.f3": "short written answers in two parts (a and b)",
+  "mst.rules": "45 tasks, 90 minutes. Tasks 1–32 have four options and one correct answer. Tasks 33–35 share one list of six options (A–F): pick one letter for each. Tasks 36–45 need short written answers to parts a and b — a name, date, term or a short explanation. Answers save automatically.",
+  "mst.t2": "Pick from the shared A–F list", "mst.aiBusy": "AI is marking your written answers. This takes up to a minute.",
 };
 
 const UZ = {
@@ -51,6 +57,12 @@ const UZ = {
   "mso.aiLimit": "Bugungi AI tekshiruv limiti tugadi. Ertaga shu natijani ochsangiz, tekshiriladi.",
   "mso.note": "Haqiqiy imtihonda ball Rash modeli bilan hisoblanadi va barcha ishtirokchilar natijasiga bog'liq. Bu yerdagi daraja taxminiy: ball × 0,75.",
   "mso.showText": "Matnni ko'rsatish", "mso.checking": "tekshirilmoqda",
+  "ws.mstarix": "Tarixdan milliy sertifikat formatidagi to'liq mocklar: yozma javoblar AI tomonidan tekshiriladi.",
+  "mst.ws": "Milliy sertifikat · Tarix",
+  "mst.lead": "Rasmiy formatdagi to'liq variantlar: 45 topshiriq, 90 daqiqa, 100 ball. O'zbekiston va jahon tarixi — siyosiy, ijtimoiy-iqtisodiy va madaniy tarix. Yopiq topshiriqlar darhol tekshiriladi, yozma javoblarni AI baholaydi.",
+  "mst.f1": "bir javobli test: siyosiy, ijtimoiy-iqtisodiy va madaniy tarix", "mst.f2": "umumiy A–F ro'yxatdan uchta savol", "mst.f3": "a va b qismli qisqa yozma javob",
+  "mst.rules": "45 topshiriq, 90 daqiqa. 1–32-topshiriqlarda to'rtta variantdan bittasi to'g'ri. 33–35-topshiriqlar oltita javobli (A–F) umumiy ro'yxatga ega: har biri uchun bitta harf tanlang. 36–45-topshiriqlarda a va b bandlarga qisqa yozma javob beriladi — shaxs, sana, atama yoki qisqa izoh. Javoblar avtomatik saqlanadi.",
+  "mst.t2": "Umumiy A–F ro'yxatdan tanlang", "mst.aiBusy": "AI yozma javoblaringizni tekshirmoqda. Bu bir daqiqagacha davom etadi.",
 };
 
 export const MSO = { en: EN, uz: UZ };

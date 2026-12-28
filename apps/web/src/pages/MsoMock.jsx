@@ -1,5 +1,5 @@
-// Milliy sertifikat · Ona tili va adabiyot: to'liq mock (45 topshiriq, 180 daqiqa, 100 ball).
-// 1–32 bir javobli test, 33–35 moslashtirish (4 band, A–F), 36–44 a/b qismli ochiq javob, 45 esse.
+// Milliy sertifikat · Ona tili va adabiyot (180 daqiqa, esse bilan) va Tarix (90 daqiqa) to'liq mocklari: 45 topshiriq, 100 ball.
+// Ona tili: 1–32 test, 33–35 moslashtirish (4 band, A–F), 36–44 a/b ochiq, 45 esse. Tarix: 1–32 test, 33–35 umumiy A–F ro'yxat, 36–45 a/b ochiq.
 // Yopiq topshiriqlar serverda (mso_mock_finish), ochiq javoblar va esse AI orqali (speaking-ai, mso_grade) baholanadi.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -23,6 +23,13 @@ const answered = (q, a) => {
   if (q.t === "essay") return words(a) > 0;
   return !!a;
 };
+// Fanlar bo'yicha matnlar va format
+const SUBJ = {
+  ona: { ws: "mso.ws", title: "mso.title", lead: "mso.lead", rules: "mso.rules", tone: "ona", essay: true,
+    steps: [["1–35", "mso.f1"], ["36–44", "mso.f2"], ["45", "mso.f3"], ["180", "mso.f4"]] },
+  tarix: { ws: "mst.ws", title: "mso.title", lead: "mst.lead", rules: "mst.rules", tone: "ona", essay: false,
+    steps: [["1–32", "mst.f1"], ["33–35", "mst.f2"], ["36–45", "mst.f3"], ["90", "mso.f4"]] },
+};
 const fmtB = (n) => (n == null ? "—" : String(Math.round(Number(n) * 10) / 10).replace(".", ","));
 
 // Matnda **qalin** va _qiya_ belgilash, qatorlar saqlanadi
@@ -36,17 +43,18 @@ function Txt({ text, as: Tag = "span", className }) {
 }
 
 // ---------- Ro'yxat
-export function MsoMockList() {
+export function MsoMockList({ subject = "ona" }) {
   const { t } = useI18n();
+  const S = SUBJ[subject];
   const [list, setList] = useState(null);
   const [err, setErr] = useState(null);
   useEffect(() => {
-    supabase.rpc("mso_mocks").then(({ data, error }) => (error ? setErr(error.message) : setList(data || [])));
-  }, []);
+    supabase.rpc("mso_mocks", { p_subject: subject }).then(({ data, error }) => (error ? setErr(error.message) : setList(data || [])));
+  }, [subject]);
   return (
-    <div className="practice spx mmk mso">
-      <MockHero tone="ona" ws={t("mso.ws")} title={t("mso.title")} sub={t("mso.lead")}
-        steps={[{ n: "1–35", label: t("mso.f1") }, { n: "36–44", label: t("mso.f2") }, { n: "45", label: t("mso.f3") }, { n: "180", label: t("mso.f4") }]} />
+    <div className={`practice spx mmk mso s-${subject}`}>
+      <MockHero tone={S.tone} ws={t(S.ws)} title={t(S.title)} sub={t(S.lead)}
+        steps={S.steps.map(([n, l]) => ({ n, label: t(l) }))} />
       <ul className="mso-scale" aria-label={t("mso.scale")}>
         {[["A+", "70+"], ["A", "65–69,9"], ["B+", "60–64,9"], ["B", "55–59,9"], ["C+", "50–54,9"], ["C", "46–49,9"]].map(([l, r]) => (
           <li key={l}><b>{l}</b><span>{r}</span></li>
@@ -206,7 +214,7 @@ function Question({ q, ans, setAns, it, essayFb, result }) {
     <div className="mmk-q">
       <Txt as="p" className="msm-q" text={q.q} />
       {q.ctx && <Txt as="div" className="mso-ctx" text={q.ctx} />}
-      {q.t === "mc" && <Options letters={L4} opts={q.o} value={ans} onPick={setAns} review={it?.a} />}
+      {q.t === "mc" && <Options letters={q.o.length === 6 ? L6 : L4} opts={q.o} value={ans} onPick={setAns} review={it?.a} />}
       {q.t === "match" && <Match q={q} value={ans} onChange={setAns} review={it?.a} />}
       {q.t === "open" && (
         <>
@@ -295,6 +303,7 @@ export function MsoMockPlayer() {
 
   if (err && !st) return <div className="mmk-page"><p className="err">{err}</p><Link to="/mock" className="msm-btn ghost">{t("mmk.back")}</Link></div>;
   if (!st) return <div className="mmk-page"><div className="loader" /></div>;
+  const S = SUBJ[st.subject] || SUBJ.ona;
 
   if (stage === "check") {
     return (
@@ -303,7 +312,7 @@ export function MsoMockPlayer() {
           <HeroDecor tone="ona" mark="MOCK" />
           <div className="spx-hero-txt">
             <Link to="/mock" className="spx-ws">← {t("mmk.back")}</Link>
-            <h1>{st.title} · {t("mso.ws")}</h1>
+            <h1>{st.title} · {t(S.ws)}</h1>
             <div className="pt-chips">
               <span><small>{t("rt.questions")}</small>{qs.length}</span>
               <span><small>{t("sp.min")}</small>{Math.max(0, Math.round((new Date(st.deadline) - new Date(st.now)) / 60000))}</span>
@@ -311,14 +320,14 @@ export function MsoMockPlayer() {
             </div>
           </div>
         </header>
-        <ExamCheck section="reading" startLabel={t("mmk.go")} onStart={() => setStage("exam")} info={<p>{t("mso.rules")}</p>} />
+        <ExamCheck section="reading" startLabel={t("mmk.go")} onStart={() => setStage("exam")} info={<p>{t(S.rules)}</p>} />
       </div>
     );
   }
 
   const passage = pid ? st.passages?.[pid] : null;
   const warn = left != null && left < 900;
-  const typeLabel = q.t === "mc" ? t("mmk.t1") : q.t === "match" ? t("mso.t2") : q.t === "open" ? t("mso.t3") : t("mso.t4");
+  const typeLabel = q.t === "mc" ? (q.o.length === 6 ? t("mst.t2") : t("mmk.t1")) : q.t === "match" ? t("mso.t2") : q.t === "open" ? t("mso.t3") : t("mso.t4");
   return (
     <div className="mmk-exam mso-exam">
       <FsGuard />
@@ -407,6 +416,9 @@ export function MsoMockReview() {
   if (err) return <div className="msm"><p className="err">{err}</p><Link to="/mock" className="msm-btn ghost">{t("mmk.back")}</Link></div>;
   if (!d) return <div className="msm"><div className="loader" /></div>;
   const r = d.result; const items = r.items || {};
+  const S = SUBJ[d.subject] || SUBJ.ona;
+  const cmax = Number(r.cmax) || 59.9;
+  const omax = Math.round((100 - cmax - (S.essay ? 24 : 0)) * 10) / 10;
   const okQ = (q) => {
     const it = items[String(q.n)];
     if (q.t === "essay") return (r.essay ?? 0) >= 18;
@@ -419,7 +431,7 @@ export function MsoMockReview() {
   const pct = Math.min(100, Math.max(0, Number(r.total) || 0));
   return (
     <div className="msm mmk mso">
-      <p className="msm-kicker"><Link to="/mock">{t("mso.title")}</Link> · {d.title}</p>
+      <p className="msm-kicker"><Link to="/mock">{t(S.title)}</Link> · {d.title}</p>
       <h1 className="msm-h1">{t("mmk.result")}</h1>
       <div className="msm-card mmk-score mso-score">
         <div className="mso-score-top">
@@ -431,14 +443,14 @@ export function MsoMockReview() {
         </div>
         <div className="mmk-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
         <div className="mmk-stats">
-          <span><b>{fmtB(r.closed)}</b> / 59,9 {t("mso.sClosed")}</span>
-          <span><b>{pending ? "…" : fmtB(r.open)}</b> / 16,1 {t("mso.sOpen")}</span>
-          <span><b>{pending && r.essay == null ? "…" : fmtB(r.essay)}</b> / 24 {t("mso.sEssay")}</span>
+          <span><b>{fmtB(r.closed)}</b> / {fmtB(cmax)} {t("mso.sClosed")}</span>
+          <span><b>{pending ? "…" : fmtB(r.open)}</b> / {fmtB(omax)} {t("mso.sOpen")}</span>
+          {S.essay && <span><b>{pending && r.essay == null ? "…" : fmtB(r.essay)}</b> / 24 {t("mso.sEssay")}</span>}
           <span><b>{mins}</b> {t("mmk.min")}</span>
         </div>
         {pending && (
           <div className={`mso-ai ${ai}`} role="status">
-            {ai === "busy" ? <><span className="mso-spin" aria-hidden="true" />{t("mso.aiBusy")}</>
+            {ai === "busy" ? <><span className="mso-spin" aria-hidden="true" />{t(S.essay ? "mso.aiBusy" : "mst.aiBusy")}</>
               : ai === "limit" ? t("mso.aiLimit")
               : <>{t("mso.aiFail")} <button className="msm-btn sm" onClick={grade}>{t("mso.aiRetry")}</button></>}
           </div>

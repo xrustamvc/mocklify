@@ -73,6 +73,7 @@ export function FullMock() {
   if (ws === "sat") return <SatMockList />;
   if (ws === "msmath") return <MsmMockList />;
   if (ws === "msona") return <MsoMockList />;
+  if (ws === "mstarix") return <MsoMockList subject="tarix" />;
   return <IeltsMockList />;
 }
 

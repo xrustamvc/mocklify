@@ -169,7 +169,7 @@ async function msoGrade(admin: any, uid: string, p: any) {
   if (!att || att.user_id !== uid || !att.finished_at) return json({ error: "not_found" }, 404);
   if (att.result?.ai === "done") return json(att.result);
   const [{ data: mock }, { data: keyRow }] = await Promise.all([
-    admin.from("mso_mocks").select("passages, questions").eq("number", att.number).single(),
+    admin.from("mso_mocks").select("passages, questions, subject").eq("number", att.number).single(),
     admin.from("mso_mock_keys").select("key").eq("number", att.number).single(),
   ]);
   const key = keyRow?.key ?? {}; const qs = mock?.questions ?? []; const pas = mock?.passages ?? {};
@@ -183,25 +183,32 @@ async function msoGrade(admin: any, uid: string, p: any) {
   const eq = qs.find((q: any) => q.t === "essay");
   const essay = String(ans["45"] ?? "").slice(0, 8000);
   const words = essay.trim() ? essay.trim().split(/\s+/).length : 0;
-  const res = await gemini({
-    systemInstruction: { parts: [{ text:
-      "Sen O'zbekiston Bilim va malakalarni baholash agentligining ona tili va adabiyot fanidan tajribali, xolis ekspertisan. " +
-      "Milliy sertifikat imtihonidagi talabgor javoblarini rasmiy mezonlar asosida baholaysan. Saxiy emas, adolatli bo'l.\n" +
+  const tarix = mock?.subject === "tarix";
+  const openRule =
       "OCHIQ JAVOBLAR (open): har bir topshiriq uchun a va b bandga ball qo'y. Javob mazmunan namuna javobga mos bo'lsa — to'liq ball, " +
       "qisman to'g'ri bo'lsa — yarim ball, noto'g'ri yoki bo'sh bo'lsa — 0. Imlo xatosi ma'noni buzmasa ball kamaytirilmaydi. " +
-      "fa va fb: o'quvchiga qisqa izoh (o'zbek lotin yozuvida, 1 gap). n — topshiriq raqami (satr).\n" +
+      (tarix ? "Tarixda sana, shaxs, joy yoki atama so'ralgan bo'lsa, u aniq bo'lishi shart; noto'g'ri sana yoki boshqa shaxs — 0. Bir xil shaxsning boshqacha yozilishi (masalan, Temur — Amir Temur) to'g'ri hisoblanadi. " : "") +
+      "fa va fb: o'quvchiga qisqa izoh (o'zbek lotin yozuvida, 1 gap). n — topshiriq raqami (satr).\n";
+  const res = await gemini({
+    systemInstruction: { parts: [{ text: tarix
+      ? "Sen O'zbekiston Bilim va malakalarni baholash agentligining tarix fanidan tajribali, xolis ekspertisan. " +
+        "Milliy sertifikat imtihonidagi talabgorning ochiq topshiriqlarga javoblarini baholaysan. Saxiy emas, adolatli bo'l.\n" + openRule +
+        "Bu fanda esse yo'q: essay maydonini qaytarma. Hammasini o'zbek tilida (lotin yozuvida) yoz."
+      : "Sen O'zbekiston Bilim va malakalarni baholash agentligining ona tili va adabiyot fanidan tajribali, xolis ekspertisan. " +
+      "Milliy sertifikat imtihonidagi talabgor javoblarini rasmiy mezonlar asosida baholaysan. Saxiy emas, adolatli bo'l.\n" + openRule +
       "ESSE (essay): 12 mezon bo'yicha c massivida aynan 12 ta ball ber (har biri 0, 0.5, 1, 1.5 yoki 2):\n" + MSO_CRITERIA + "\n" +
       "Esse mavzuga mos bo'lmasa yoki boshqa manbadan ko'chirilgani aniq bo'lsa offtopic=true. Talab: kirish 2–3 gap, asosiy qism kamida 3 xatboshi " +
       "(ikki tomon fikri va o'z fikri dalillar bilan), xulosa 2–3 gap; reja va epigraf qo'yilmaydi; publitsistik uslub. " +
       "summary — 2–3 gaplik umumiy baho; strengths va improvements — 2–3 tadan qisqa band; fixes — essedan aynan olingan 5 tagacha xato parcha va to'g'ri shakli. " +
       "Hammasini o'zbek tilida (lotin yozuvida) yoz. Esse bo'lmasa essay maydonini qoldirma: c ni 12 ta 0 bilan ber." }] },
     contents: [{ role: "user", parts: [{ text:
+      tarix ? `OCHIQ TOPSHIRIQLAR:\n${open}` :
       `OCHIQ TOPSHIRIQLAR:\n${open}\n\nESSE TOPSHIRIG'I:\n${eq?.q ?? ""}\n\nO'QUVCHI ESSESI (${words} so'z):\n${essay || "(yozilmagan)"}` }] }],
     generationConfig: { temperature: 0.1, responseMimeType: "application/json", responseSchema: MSO_SCHEMA, maxOutputTokens: 6000 },
   }, TEXT_MODELS, 35000);
   const ai = JSON.parse(textOf(res));
   ai.open = (ai.open ?? []).map((o: any) => ({ ...o, n: String(o.n).replace(/\D/g, "") }));
-  if (!words) delete ai.essay;
+  if (!words || tarix) delete ai.essay;
   const { data: r, error } = await admin.rpc("mso_ai_apply", { p_attempt: att.id, p_ai: ai });
   if (error) throw error;
   return json(r);

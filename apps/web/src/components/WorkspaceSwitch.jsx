@@ -10,6 +10,7 @@ const OPTS = [
   { id: "sat", name: "Digital SAT", color: "#0F766E", d: "ws.sat" },
   { id: "msmath", name: "Milliy sertifikat · Matematika", color: "#1E3A8A", d: "ws.msmath" },
   { id: "msona", name: "Milliy sertifikat · Ona tili", color: "#9F1D4A", d: "ws.msona" },
+  { id: "mstarix", name: "Milliy sertifikat · Tarix", color: "#8A5A16", d: "ws.mstarix" },
 ];
 
 export function WorkspaceSwitch() {
