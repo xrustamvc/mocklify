@@ -243,6 +243,8 @@ function promptText(ex, t, gl) {
   const p = ex.prompt;
   if (p.startsWith("lx.")) {
     const vars = Object.fromEntries(Object.entries(ex.content?.p || {}).map(([k, v]) => [k, tr(gl, v) ?? ""]));
+    // o'rganilayotgan til nomi (rus, koreys) — lx.howL, lx.toL
+    if (ex.content?.L) vars.L = t(`lw.lang.${ex.content.L}`);
     return t(p, vars);
   }
   if (PROMPTS[p]) return t(PROMPTS[p]);
@@ -525,7 +527,7 @@ function Speak({ ex, gl, vocab, onChange, locked, onCantSpeak }) {
   const start = () => {
     if (!SR) return onCantSpeak();
     const r = new SR();
-    r.lang = "en-US"; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
+    r.lang = c?.lang || "en-US"; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
     let text = "";
     r.onresult = (e) => {
       text = Array.from(e.results).map((x) => x[0].transcript).join(" ");

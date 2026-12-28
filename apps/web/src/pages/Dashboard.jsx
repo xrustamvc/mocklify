@@ -1,13 +1,13 @@
 import { loadIndex, loadProgress, flatTopics, passed } from "./Topics";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { Icons } from "../components/Icons";
 import Highlights from "../components/Highlights";
 import { useCountUp } from "../components/MockCards";
-import { useWorkspace } from "../lib/workspace";
+import { isLangWs, useWorkspace } from "../lib/workspace";
 
 // O'zbekcha sana nomlari (brauzer uz tilini to'liq bilmaydi)
 const UZ_MS = ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"];
@@ -52,7 +52,14 @@ function recommendSat(tests, today) {
 
 
 
+// Til o'rganish yo'nalishida bosh sahifa — kurs yo'li
 export default function Dashboard() {
+  const ws = useWorkspace();
+  if (isLangWs(ws)) return <Navigate to="/daily" replace />;
+  return <DashboardMain />;
+}
+
+function DashboardMain() {
   return useWorkspace() === "msmath" ? <MsDashboard /> : <MainDashboard />;
 }
 

@@ -8,7 +8,7 @@ import Avatar from "./Avatar";
 import UserSearch from "./UserSearch";
 import { supabase } from "../lib/supabase";
 import BuddyGreeter from "./BuddyGreeter";
-import { useWorkspace } from "../lib/workspace";
+import { isLangWs, useWorkspace } from "../lib/workspace";
 
 export const GemIcon = (p) => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" {...p}>
@@ -24,6 +24,15 @@ const PanelIcon = () => (<svg viewBox="0 0 24 24" width="18" height="18" fill="n
 // Ish maydoniga qarab chap panel bo'limlari: [manzil, matn kaliti, belgi]
 function navGroups(ws, t) {
   const community = [["/explore/leaderboard", "nav.leaderboard", "leaderboard"], ["/explore/shop", "nav.shop", "shop"]];
+  if (ws === "lang-en") return [
+    [null, [["/daily", "lw.course", "daily"], ["/vocab", "nav.vocab", "vocab"]]],
+    ["nav.g.tools", [["/explore/ai-talk", "AI Talk", "aiTalk"], ["/explore/shadowing", "Shadowing", "shadowing"]]],
+    ["nav.g.community", community],
+  ];
+  if (ws === "lang-ru" || ws === "lang-ko") return [
+    [null, [["/daily", "lw.course", "daily"]]],
+    ["nav.g.community", community],
+  ];
   if (ws === "msmath") return [
     [null, [["/dashboard", "nav.dashboard", "home"], ["/topics", "msm.nav.topics", "practice"], ["/daily", "mdl.nav", "daily"], ["/mock", "msm.nav.mock", "mock"]]],
     ["nav.g.community", community],
@@ -164,8 +173,14 @@ export default function Layout() {
       </div>
 
       <nav className="bnav" aria-label="Main">
-        <NavLink to="/dashboard" className="bnav-link"><HomeIcon /><span>{t("nav.home")}</span></NavLink>
-        {msm ? (
+        {isLangWs(ws) ? (
+          <>
+            <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("lw.course")}</span></NavLink>
+            {ws === "lang-en" && <NavLink to="/vocab" className="bnav-link"><Icons.vocab /><span>{t("nav.vocab")}</span></NavLink>}
+            <NavLink to="/explore/leaderboard" className="bnav-link"><Icons.leaderboard /><span>{t("nav.leaderboard")}</span></NavLink>
+          </>
+        ) : <NavLink to="/dashboard" className="bnav-link"><HomeIcon /><span>{t("nav.home")}</span></NavLink>}
+        {isLangWs(ws) ? null : msm ? (
           <>
             <NavLink to="/topics" className="bnav-link"><Icons.practice /><span>{t("msm.nav.topics")}</span></NavLink>
             <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("mdl.nav")}</span></NavLink>
@@ -213,7 +228,8 @@ function SideLinks({ withProfile }) {
   const { t } = useI18n();
   const ws = useWorkspace();
   const sat = ws === "sat";
-  const side = ws === "msmath" ? [...SIDE.filter(([to]) => !SAT_HIDDEN.has(to) && to !== "/vocab"), ...(withProfile ? [["/explore/shop", "nav.shop", "shop"]] : [])]
+  const LANG_OK = ws === "lang-en" ? new Set(["/explore/ai-talk", "/explore/shadowing", "/explore/leaderboard", "/vocab"]) : new Set(["/explore/leaderboard"]);
+  const side = isLangWs(ws) ? SIDE.filter(([to]) => LANG_OK.has(to)) : ws === "msmath" ? [...SIDE.filter(([to]) => !SAT_HIDDEN.has(to) && to !== "/vocab"), ...(withProfile ? [["/explore/shop", "nav.shop", "shop"]] : [])]
     : sat ? SIDE.filter(([to]) => !SAT_HIDDEN.has(to)).map((x) => (x[0] === "/vocab" ? ["/vocab#translate", "sat.nav.tr", "vocab"] : x)) : SIDE;
   const items = withProfile ? [...side, ["/profile", "nav.profile", "profile"]] : side;
   return (

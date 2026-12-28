@@ -7,6 +7,7 @@ import Examiner from "../components/Examiner";
 import { useCountUp } from "../components/MockCards";
 import { Chest, Gem } from "../components/ShopArt";
 import { NativePicker, langInfo, saveNativeLang, useGlossary, useNativeLang } from "../lib/glossary";
+import { LANG_WS, setWorkspace, useWorkspace } from "../lib/workspace";
 
 // Duolingo uslubidagi yo'l: pastdan tepaga, darslar bitta yo'l bilan ulangan.
 // Har bo'lim tepasida yopishqoq sarlavha, hali ochilmagan bo'limlar tuman ichida.
@@ -29,7 +30,7 @@ function roadPath(pts) {
 // Chap panel: suhbat animatsiyasi, bo'limlar bo'yicha progress, bugungi dars
 // Chap panel: bo'lim rangidagi karta — katta xira so'z, ustma-ust suzib turgan shisha dars kartalari
 // (bugungi va keyingi darslar), bo'lim progress halqasi va "Davom etish".
-function DeSide({ t, native, onLang, units, done, firstOpen, doneCount, total, onGo, unitTitle, lessonTitle }) {
+function DeSide({ t, native, onLang, units, done, firstOpen, doneCount, total, onGo, unitTitle, lessonTitle, course, onCourse }) {
   const flat = [];
   units.forEach((u, ui) => (u.steps || u.lessons).forEach((l, li) => flat.push({ u, ui, l, li })));
   const at = Math.max(0, flat.findIndex((x) => x.l.id === firstOpen));
@@ -47,9 +48,9 @@ function DeSide({ t, native, onLang, units, done, firstOpen, doneCount, total, o
     <aside className="de-side">
       <div className="dk" style={{ "--uc": color }} key={cu?.id}>
         <span className="dk-wipe" aria-hidden="true" />
-        <span className="dk-word" aria-hidden="true">English</span>
+        <span className="dk-word" aria-hidden="true">{course.word}</span>
         <div className="dk-top">
-          <small>Daily English</small>
+          <small>{course.label}</small>
           <button type="button" className="dk-lang" onClick={onLang} title={t("de.nativeTitle")}>
             {t("de.nativeShort")}: <b dir="auto">{native ? langInfo(native).name : "—"}</b>
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
@@ -57,8 +58,17 @@ function DeSide({ t, native, onLang, units, done, firstOpen, doneCount, total, o
         </div>
         <div className="dk-head">
           <span>{cu?.level} · {t("de.unit", { n: cui + 1 })}</span>
-          <h1 dir="auto">{cu ? unitTitle(cu) : "Daily English"}</h1>
+          <h1 dir="auto">{cu ? unitTitle(cu) : course.label}</h1>
         </div>
+        {course.switch && (
+          <div className="dk-langs" role="group" aria-label={t("lw.switch")}>
+            {Object.entries(LANG_WS).map(([ws, l]) => (
+              <button key={ws} type="button" className={ws === course.ws ? "on" : ""} onClick={() => onCourse(ws)} aria-pressed={ws === course.ws}>
+                <b>{l.code.toUpperCase()}</b><span>{l.native}</span>
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="dk-stack">
           {stack.length === 0 && <div className="dk-sheet s0 done"><b>{t("de.allDone")}</b></div>}
@@ -197,6 +207,10 @@ function UnitIntro({ t, unit, onDone }) {
 export default function DailyEnglish() {
   const { t } = useI18n();
   const { session, refreshProfile } = useAuth();
+  const ws = useWorkspace();
+  const L = LANG_WS[ws] || LANG_WS["lang-en"];
+  const course = { ws, label: ws in LANG_WS ? t(`lw.title.${L.code}`) : "Daily English", word: L.native, switch: ws in LANG_WS };
+  const changeCourse = async (w) => { if (w !== ws && await setWorkspace(w)) { setUnits(null); await refreshProfile(); } };
   const native = useNativeLang();
   const { dict: gl, ready: glReady } = useGlossary(native);
   const glPct = Math.min(100, Math.round((Object.keys(gl).length / 1926) * 100));
@@ -213,13 +227,13 @@ export default function DailyEnglish() {
 
   useEffect(() => {
     (async () => {
-      const { data: track, error: e1 } = await supabase.from("tracks").select("id").eq("slug", "english").single();
+      const { data: track, error: e1 } = await supabase.from("tracks").select("id").eq("slug", L.track).single();
       if (e1) return setError(e1.message);
       const [{ data: lv, error: e2 }, { data: prog }, { data: start }, { data: ups }] = await Promise.all([
         supabase.from("levels").select("id, code, title, sort_order, units(id, title, title_en, title_k, sort_order, lessons(id, title, title_k, topic, sort_order, node, part, xp_reward, is_published))")
           .eq("track_id", track.id).order("sort_order"),
         supabase.from("lesson_progress").select("lesson_id, completed_at").eq("user_id", session.user.id),
-        supabase.rpc("daily_start_level"),
+        L.code === "en" ? supabase.rpc("daily_start_level") : Promise.resolve({ data: "A1" }),
         supabase.from("unit_progress").select("unit_id, mid_opened_at, review_done_at, test_passed_at, test_best, chest_opened_at, chest_reward").eq("user_id", session.user.id),
       ]);
       if (e2) return setError(e2.message);
@@ -236,7 +250,7 @@ export default function DailyEnglish() {
       setDone(new Set((prog || []).filter((p) => p.completed_at).map((p) => p.lesson_id)));
       setUp(Object.fromEntries((ups || []).map((p) => [p.unit_id, p])));
     })();
-  }, [session.user.id]);
+  }, [session.user.id, L.track]);
 
   useEffect(() => {
     if (units && cur.current) cur.current.scrollIntoView({ block: "center", behavior: "instant" });
@@ -294,12 +308,12 @@ export default function DailyEnglish() {
       <div className="de-layout">
       <DeSide t={t} native={native} onLang={() => setPicker(true)} units={units} done={done} firstOpen={firstOpen}
         doneCount={doneCount} total={flat.length} onGo={() => cur.current?.scrollIntoView({ block: "center", behavior: "smooth" })}
-        unitTitle={unitTitle} lessonTitle={(l, i) => l.kind === "review" ? t("ut.review") : l.kind === "test" ? t("ut.test") : l.kind === "chest" ? t("ch.title") : l.kind === "mid" ? t("ch.mid") : lessonTitle(l, (l.n || i + 1) - 1)} />
+        course={course} onCourse={changeCourse} unitTitle={unitTitle} lessonTitle={(l, i) => l.kind === "review" ? t("ut.review") : l.kind === "test" ? t("ut.test") : l.kind === "chest" ? t("ch.title") : l.kind === "mid" ? t("ch.mid") : lessonTitle(l, (l.n || i + 1) - 1)} />
       <div className="de-main">
       {units.length === 0 && <div className="card">{t("de.empty")}</div>}
 
       {pickerEl}
-      {native && glReady && glPct < 98 && (
+      {native && glReady && glPct < 98 && L.code === "en" && (
         <div className="de-prep" role="status">
           <b>{t("de.prepTitle", { lang: langInfo(native).name })}</b>
           <span>{t("de.prepText", { n: glPct })}</span>

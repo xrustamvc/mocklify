@@ -6622,3 +6622,13 @@ html[data-theme="dark"] .st .stp-pill.mute { background: rgb(120 92 20); color: 
   .lt-grid th, .lt-grid td { padding: 4px 2px; }
   .lt-grid td i { width: 24px; height: 24px; }
 }
+
+/* Til kursi: tillar orasida almashish */
+.dk:has(.dk-langs) { grid-template-rows: auto auto auto 1fr auto; }
+.dk-langs { position: relative; z-index: 2; display: flex; gap: 6px; margin-top: -4px; align-self: start; }
+.dk-langs button { flex: 1; display: grid; gap: 1px; padding: 8px 10px; border-radius: 12px; border: 1px solid rgb(255 255 255 / .28); background: rgb(255 255 255 / .1); color: rgb(255 255 255); font: inherit; text-align: left; cursor: pointer; transition: background .2s, transform .2s; }
+.dk-langs button b { font-size: 12px; letter-spacing: .04em; opacity: .8; }
+.dk-langs button span { font-size: 14px; font-weight: 700; }
+.dk-langs button:hover { background: rgb(255 255 255 / .18); }
+.dk-langs button.on { background: rgb(255 255 255); color: var(--uc); border-color: rgb(255 255 255); }
+.dk-langs button:focus-visible { outline: 2px solid rgb(255 255 255); outline-offset: 2px; }

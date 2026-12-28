@@ -34,7 +34,9 @@ function Protected({ children, allowNotOnboarded = false, allowNoPlacement = fal
   if (loading || (session && !profile)) return <div className="loader full" />;
   if (!session) return <Navigate to="/auth" replace />;
   if ((!profile.onboarded || !profile.username) && !allowNotOnboarded) return <Navigate to="/onboarding" replace />;
-  if (profile.onboarded && profile.username && !profile.placement_done_at && !allowNoPlacement && !allowNotOnboarded) return <Navigate to="/placement" replace />;
+  // Kirish testi ingliz tili uchun; rus va koreys tili kursida kerak emas
+  const noPlacementWs = profile.workspace === "lang-ru" || profile.workspace === "lang-ko";
+  if (profile.onboarded && profile.username && !profile.placement_done_at && !allowNoPlacement && !allowNotOnboarded && !noPlacementWs) return <Navigate to="/placement" replace />;
   return children;
 }
 
