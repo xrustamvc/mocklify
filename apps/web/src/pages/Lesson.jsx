@@ -87,11 +87,11 @@ export default function Lesson() {
         return;
       }
       const [{ data: ls }, { data: ex }] = await Promise.all([
-        supabase.from("lessons").select("id, title, title_k, topic, vocab").eq("id", id).single(),
+        supabase.from("lessons").select("id, title, title_k, topic, vocab, part").eq("id", id).single(),
         supabase.from("exercises").select("id, type, prompt, content, audio_url").eq("lesson_id", id).eq("status", "approved").order("sort_order"),
       ]);
       setLesson(ls);
-      setVocab(ls?.vocab || []);
+      setVocab(ls?.part > 1 ? [] : ls?.vocab || []); // so'z kartalari faqat tugunning 1-darsida
       setRaw((ex || []).filter((e) => e.type !== "essay"));
     })();
   }, [id, kind, unitMode]);

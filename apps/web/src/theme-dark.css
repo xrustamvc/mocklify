@@ -2829,6 +2829,7 @@ html[data-theme="dark"] .ui-in { color: #fff; }
 html[data-theme="dark"] .ui-num { color: transparent; }
 html[data-theme="dark"] .ui-in small { color: color-mix(in srgb, var(--uc) 60%, white); }
 html[data-theme="dark"] .ui-line { background: var(--uc); }
+html[data-theme="dark"] .de-ring circle { fill: none; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

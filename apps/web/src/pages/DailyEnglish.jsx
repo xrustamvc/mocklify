@@ -67,7 +67,7 @@ function DeSide({ t, native, onLang, units, done, firstOpen, doneCount, total, o
             return (
               <div key={x.l.id} className={`dk-sheet s${k}`}>
                 <div className="dk-sheet-top">
-                  <span>{x.l.kind && x.l.kind !== "lesson" ? t("de.unit", { n: x.ui + 1 }) : t("de.lessonN", { n: x.li + 1 })}</span>
+                  <span>{x.l.kind && x.l.kind !== "lesson" ? t("de.unit", { n: x.ui + 1 }) : t("de.lessonN", { n: x.l.n || x.li + 1 })}</span>
                   {k === 0 && <em>{t("de.todayShort")}</em>}
                 </div>
                 <b dir="auto">{lessonTitle(x.l, x.li)}</b>
@@ -145,7 +145,7 @@ function ChestOpen({ t, unit, onClose, onOpened }) {
   const open = async () => {
     if (phase !== "idle") return;
     setPhase("shake");
-    const [{ data, error }] = await Promise.all([supabase.rpc("open_unit_chest", { p_unit: unit.id }), new Promise((r) => setTimeout(r, 1100))]);
+    const [{ data, error }] = await Promise.all([supabase.rpc("open_unit_chest", { p_unit: unit.id, p_kind: unit.kind || "end" }), new Promise((r) => setTimeout(r, 1100))]);
     if (error) { setErr(error.message); setPhase("idle"); return; }
     setReward(data); setPhase("open"); onOpened?.(data);
   };
@@ -155,7 +155,7 @@ function ChestOpen({ t, unit, onClose, onOpened }) {
     <div className={`ch-ov ${phase}`} role="dialog" aria-modal="true" aria-label={t("ch.title")}>
       <div className="ch-box">
         <small>{t("de.unit", { n: unit.n })} · {t("ch.kicker")}</small>
-        <h2>{phase === "open" ? t("ch.got") : t("ch.title")}</h2>
+        <h2>{phase === "open" ? t("ch.got") : unit.kind === "mid" ? t("ch.mid") : t("ch.title")}</h2>
         <button type="button" className="ch-stage" onClick={open} disabled={phase !== "idle"} aria-label={t("ch.tap")}>
           <span className="ch-rays" aria-hidden="true" />
           <span className="ch-sparks" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ "--a": `${i * 25.7}deg`, "--d": `${(i % 4) * 40}ms` }} />)}</span>
@@ -171,7 +171,7 @@ function ChestOpen({ t, unit, onClose, onOpened }) {
         </button>
         {err && <p className="ch-err">{err}</p>}
         {phase === "open"
-          ? <button type="button" className="ls-btn wide" onClick={onClose} autoFocus>{t("ch.next")}</button>
+          ? <button type="button" className="ls-btn wide" onClick={onClose} autoFocus>{unit.kind === "mid" ? t("ls.continue") : t("ch.next")}</button>
           : <p className="ch-hint">{t("ch.tap")}</p>}
       </div>
     </div>
@@ -199,7 +199,7 @@ export default function DailyEnglish() {
   const { session, refreshProfile } = useAuth();
   const native = useNativeLang();
   const { dict: gl, ready: glReady } = useGlossary(native);
-  const glPct = Math.min(100, Math.round((Object.keys(gl).length / 1366) * 100));
+  const glPct = Math.min(100, Math.round((Object.keys(gl).length / 1926) * 100));
   const [picker, setPicker] = useState(false);
   const [units, setUnits] = useState(null);
   const [done, setDone] = useState(new Set());
@@ -216,11 +216,11 @@ export default function DailyEnglish() {
       const { data: track, error: e1 } = await supabase.from("tracks").select("id").eq("slug", "english").single();
       if (e1) return setError(e1.message);
       const [{ data: lv, error: e2 }, { data: prog }, { data: start }, { data: ups }] = await Promise.all([
-        supabase.from("levels").select("id, code, title, sort_order, units(id, title, title_en, title_k, sort_order, lessons(id, title, title_k, topic, sort_order, xp_reward, is_published))")
+        supabase.from("levels").select("id, code, title, sort_order, units(id, title, title_en, title_k, sort_order, lessons(id, title, title_k, topic, sort_order, node, part, xp_reward, is_published))")
           .eq("track_id", track.id).order("sort_order"),
         supabase.from("lesson_progress").select("lesson_id, completed_at").eq("user_id", session.user.id),
         supabase.rpc("daily_start_level"),
-        supabase.from("unit_progress").select("unit_id, review_done_at, test_passed_at, test_best, chest_opened_at, chest_reward").eq("user_id", session.user.id),
+        supabase.from("unit_progress").select("unit_id, mid_opened_at, review_done_at, test_passed_at, test_best, chest_opened_at, chest_reward").eq("user_id", session.user.id),
       ]);
       if (e2) return setError(e2.message);
       const by = (a, b) => a.sort_order - b.sort_order;
@@ -262,11 +262,18 @@ export default function DailyEnglish() {
   const lessonTitle = (l, i) => gl[l.title_k] || (native === "uz" ? l.title : t("de.lessonN", { n: i + 1 }));
 
   // Har bo'lim: darslar + takror + sinov + sandiq. Keyingi bo'lim sinovdan o'tilgach ochiladi.
-  const isDone = (st) => st.kind === "lesson" ? done.has(st.id)
+  const isDone = (st) => st.kind === "lesson" ? st.parts.every((x) => done.has(x.id))
+    : st.kind === "mid" ? !!up[st.unit]?.mid_opened_at
     : st.kind === "review" ? !!up[st.unit]?.review_done_at
     : st.kind === "test" ? !!up[st.unit]?.test_passed_at : !!up[st.unit]?.chest_opened_at;
   units.forEach((u) => {
-    u.steps = [...u.lessons.map((l) => ({ ...l, kind: "lesson" })), ...EXTRA.map((k) => ({ id: `${u.id}:${k}`, kind: k, unit: u.id }))];
+    // Duolingo kabi: har tugunda 3 ta dars; tugunlar yarmidan keyin kichik sandiq
+    const byNode = new Map();
+    u.lessons.forEach((l) => { const k = l.node || l.sort_order; if (!byNode.has(k)) byNode.set(k, []); byNode.get(k).push(l); });
+    const nodes = [...byNode.values()].map((ls, ni) => ({ ...ls[0], id: ls[0].id, kind: "lesson", n: ni + 1, parts: ls }));
+    const half = Math.ceil(nodes.length / 2);
+    u.steps = [...nodes.slice(0, half), { id: `${u.id}:mid`, kind: "mid", unit: u.id }, ...nodes.slice(half),
+      ...EXTRA.map((k) => ({ id: `${u.id}:${k}`, kind: k, unit: u.id }))];
   });
   const steps = units.flatMap((u) => u.steps);
   const firstOpen = steps.find((x) => !isDone(x))?.id;
@@ -275,7 +282,7 @@ export default function DailyEnglish() {
   firstOpenRef.current = firstOpen;
   titleRef.current = unitTitle;
 
-  const onChestOpened = (r) => setUp((m) => ({ ...m, [chest.id]: { ...(m[chest.id] || {}), chest_opened_at: new Date().toISOString(), chest_reward: r } }));
+  const onChestOpened = (r) => setUp((m) => ({ ...m, [chest.id]: { ...(m[chest.id] || {}), ...(chest.kind === "mid" ? { mid_opened_at: new Date().toISOString() } : { chest_opened_at: new Date().toISOString(), chest_reward: r }) } }));
   const closeChest = () => {
     setChest(null);
     refreshProfile();
@@ -287,7 +294,7 @@ export default function DailyEnglish() {
       <div className="de-layout">
       <DeSide t={t} native={native} onLang={() => setPicker(true)} units={units} done={done} firstOpen={firstOpen}
         doneCount={doneCount} total={flat.length} onGo={() => cur.current?.scrollIntoView({ block: "center", behavior: "smooth" })}
-        unitTitle={unitTitle} lessonTitle={(l, i) => l.kind === "review" ? t("ut.review") : l.kind === "test" ? t("ut.test") : l.kind === "chest" ? t("ch.title") : lessonTitle(l, i)} />
+        unitTitle={unitTitle} lessonTitle={(l, i) => l.kind === "review" ? t("ut.review") : l.kind === "test" ? t("ut.test") : l.kind === "chest" ? t("ch.title") : l.kind === "mid" ? t("ch.mid") : lessonTitle(l, (l.n || i + 1) - 1)} />
       <div className="de-main">
       {units.length === 0 && <div className="card">{t("de.empty")}</div>}
 
@@ -339,27 +346,42 @@ export default function DailyEnglish() {
                   const [x, y] = pts[i];
                   const extra = l.kind !== "lesson";
                   const p = up[u.id];
-                  const name = l.kind === "lesson" ? lessonTitle(l, i) : l.kind === "review" ? t("ut.review")
-                    : l.kind === "test" ? (p?.test_best != null && !p.test_passed_at ? t("ut.testBest", { n: Math.round(p.test_best * 100) }) : t("ut.test")) : t("ch.title");
-                  const icon = l.kind === "chest"
-                    ? <span className={`de-chest-ic${state === "done" ? " opened" : ""}`}><Chest size={state === "open" ? 92 : 78} /></span>
+                  const name = l.kind === "lesson" ? lessonTitle(l, l.n - 1) : l.kind === "review" ? t("ut.review")
+                    : l.kind === "test" ? (p?.test_best != null && !p.test_passed_at ? t("ut.testBest", { n: Math.round(p.test_best * 100) }) : t("ut.test"))
+                    : l.kind === "mid" ? t("ch.mid") : t("ch.title");
+                  const isChest = l.kind === "chest" || l.kind === "mid";
+                  const partsDone = l.kind === "lesson" ? l.parts.filter((x) => done.has(x.id)).length : 0;
+                  const nextPart = l.kind === "lesson" ? (l.parts.find((x) => !done.has(x.id)) || l.parts[0]) : null;
+                  const icon = isChest
+                    ? <span className={`de-chest-ic${state === "done" ? " opened" : ""}${l.kind === "mid" ? " mini" : ""}`}><Chest size={l.kind === "mid" ? (state === "open" ? 76 : 64) : state === "open" ? 92 : 78} /></span>
                     : state === "done"
                       ? <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
                       : extra ? ICON[l.kind]
                         : state === "locked"
                           ? <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
                           : <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>;
-                  const node = <span className={`de-node ${state} k-${l.kind}`}>{icon}</span>;
+                  const RR = 46, RC = 2 * Math.PI * RR;
+                  const node = (
+                    <span className={`de-node ${state} k-${isChest ? "chest" : l.kind}`}>
+                      {icon}
+                      {l.kind === "lesson" && l.parts.length > 1 && state !== "locked" && (
+                        <svg className="de-ring" viewBox="0 0 100 100" aria-hidden="true">
+                          <circle cx="50" cy="50" r={RR} className="bg" />
+                          <circle cx="50" cy="50" r={RR} className="fg" style={{ strokeDasharray: RC, strokeDashoffset: RC * (1 - partsDone / l.parts.length) }} />
+                        </svg>
+                      )}
+                    </span>
+                  );
                   const label = `${name}: ${state === "done" ? t("de.again") : t("de.start")}`;
                   let el;
                   if (state === "locked") el = <span className="de-node-wrap" title={extra ? t("ut.locked") : t("de.locked")}>{node}</span>;
-                  else if (l.kind === "chest") el = <button type="button" className="de-node-wrap" aria-label={name} onClick={() => setChest({ id: u.id, n: ui + 1 })} disabled={state === "done"}>{node}</button>;
-                  else el = <Link to={extra ? `/daily/unit/${u.id}/${l.kind}` : `/daily/lesson/${l.id}`} className="de-node-wrap" aria-label={label}>{node}</Link>;
+                  else if (isChest) el = <button type="button" className="de-node-wrap" aria-label={name} onClick={() => setChest({ id: u.id, n: ui + 1, kind: l.kind === "mid" ? "mid" : "end" })} disabled={state === "done"}>{node}</button>;
+                  else el = <Link to={extra ? `/daily/unit/${u.id}/${l.kind}` : `/daily/lesson/${nextPart.id}`} className="de-node-wrap" aria-label={label}>{node}</Link>;
                   return (
-                    <div key={l.id} className={`de-step${extra ? ` x-${l.kind}` : ""}`} style={{ left: `calc(50% + ${x - ROAD_W / 2}px)`, top: y }} ref={state === "open" ? cur : null}>
-                      {state === "open" && <span className={`de-start${x >= ROAD_W / 2 ? " to-left" : ""}`}>{l.kind === "chest" ? t("ch.tap") : l.kind === "test" ? t("ut.testGo") : t("de.start")}</span>}
+                    <div key={l.id} className={`de-step${extra ? ` x-${isChest ? "chest" : l.kind}` : ""}`} style={{ left: `calc(50% + ${x - ROAD_W / 2}px)`, top: y }} ref={state === "open" ? cur : null}>
+                      {state === "open" && <span className={`de-start${x >= ROAD_W / 2 ? " to-left" : ""}`}>{isChest ? t("ch.tap") : l.kind === "test" ? t("ut.testGo") : l.kind === "lesson" && partsDone > 0 ? t("de.partN", { n: partsDone + 1, m: l.parts.length }) : t("de.start")}</span>}
                       {el}
-                      <span className={`de-label ${state}`} dir="auto">{name}</span>
+                      <span className={`de-label ${state}`} dir="auto">{name}{l.kind === "lesson" && state === "open" && l.parts.length > 1 ? ` · ${partsDone}/${l.parts.length}` : ""}</span>
                       {!fog && i === 1 && (
                         <span className={`de-mascot ${(x >= ROAD_W / 2) !== (state === "open") ? "left" : "right"}`} aria-hidden="true"><Examiner state="idle" size={84} /></span>
                       )}

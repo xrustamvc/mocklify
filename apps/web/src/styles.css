@@ -6501,3 +6501,14 @@ html[data-theme="dark"] .st .stp-pill.mute { background: rgb(120 92 20); color: 
 @media (prefers-reduced-motion: reduce) {
   .ch-ov *, .ui-ov, .ui-ov *, .de-node .de-chest-ic { animation-duration: .01ms !important; animation-delay: 0s !important; }
 }
+
+/* Tugun ichidagi darslar halqasi (1/3, 2/3) */
+.de-ring { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); transform: rotate(-90deg); pointer-events: none; z-index: -1; overflow: visible; }
+.de-ring circle { fill: none; stroke-width: 6; }
+.de-ring .bg { stroke: color-mix(in srgb, var(--uc) 22%, transparent); }
+.de-ring .fg { stroke: var(--uc); stroke-linecap: round; transition: stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1); }
+.de-node.done .de-ring .fg { stroke: #FFC800; }
+.de-node.done .de-ring .bg { stroke: rgb(255 200 0 / .25); }
+:root:root .de-node.open:has(.de-ring)::before { inset: -20px; }
+.de-chest-ic.mini { filter: drop-shadow(0 8px 10px rgb(0 0 0 / .3)); }
+:root:root .x-chest .de-node.k-chest:has(.mini) { width: 84px !important; height: 76px !important; }

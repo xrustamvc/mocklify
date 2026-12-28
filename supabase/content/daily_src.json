@@ -9,10 +9,35 @@
 "kind": "sentence",
 "uz": "Bugun issiq."
 },
+"s00f2d0dd6f": {
+"en": "I do not drink coffee.",
+"kind": "sentence",
+"uz": "Men qahva ichmayman."
+},
+"s014ede8bdc": {
+"en": "The cat is small.",
+"kind": "sentence",
+"uz": "Mushuk kichkina."
+},
 "s01d829cf51": {
 "en": "Do you exercise every day?",
 "kind": "sentence",
 "uz": "Har kuni mashq qilasizmi?"
+},
+"s01f08aeb71": {
+"en": "I had a long meeting this morning.",
+"kind": "sentence",
+"uz": "Bugun ertalab uzoq yig'ilishim bo'ldi."
+},
+"s0207609f56": {
+"en": "He goes to school at eight.",
+"kind": "sentence",
+"uz": "U sakkizda maktabga boradi."
+},
+"s02c31842b8": {
+"en": "This custom is still popular in villages.",
+"kind": "sentence",
+"uz": "Bu odat qishloqlarda hali ham mashhur."
 },
 "s02c5061798": {
 "en": "I love my family.",
@@ -29,6 +54,26 @@
 "kind": "sentence",
 "uz": "Agar u avtobusga ulgurganida, kechikmagan bo'lardi."
 },
+"s0312b2711e": {
+"en": "Children are more resilient than we think.",
+"kind": "sentence",
+"uz": "Bolalar biz o'ylagandan bardoshliroq."
+},
+"s033b2b02f3": {
+"en": "Does your head hurt?",
+"kind": "sentence",
+"uz": "Boshingiz og'riyaptimi?"
+},
+"s0357a29f6a": {
+"en": "He watches football.",
+"kind": "sentence",
+"uz": "U futbol tomosha qiladi."
+},
+"s0370a254e4": {
+"en": "The new rules appear to be working.",
+"kind": "sentence",
+"uz": "Yangi qoidalar ish berayotganga o'xshaydi."
+},
 "s037cf6beba": {
 "en": "My colleagues are very friendly.",
 "kind": "sentence",
@@ -39,10 +84,25 @@
 "kind": "sentence",
 "uz": "O'zbekistonda odamlar kattalarni hurmat qiladi."
 },
+"s03f0f724a1": {
+"en": "Happy customers come back.",
+"kind": "sentence",
+"uz": "Mamnun mijozlar qaytib keladi."
+},
+"s03fc145c02": {
+"en": "We have known each other since school.",
+"kind": "sentence",
+"uz": "Biz bir-birimizni maktabdan beri bilamiz."
+},
 "s043893b504": {
 "en": "We eat lunch.",
 "kind": "sentence",
 "uz": "Biz tushlik qilamiz."
+},
+"s046461d264": {
+"en": "Hardly had I sat down when the phone rang.",
+"kind": "sentence",
+"uz": "O'tirishim bilan telefon jiringladi."
 },
 "s0471154d2d": {
 "en": "Overall, the advantages outweigh the disadvantages.",
@@ -54,6 +114,11 @@
 "kind": "sentence",
 "uz": "So'nggi paytlarda narxlar ancha oshdi."
 },
+"s04ccf36dcd": {
+"en": "Small rewards keep me motivated.",
+"kind": "sentence",
+"uz": "Kichik mukofotlar motivatsiyamni saqlaydi."
+},
 "s04e35eb3e4": {
 "en": "How are you?",
 "kind": "sentence",
@@ -63,6 +128,11 @@
 "en": "If I were the mayor, I would build more parks.",
 "kind": "sentence",
 "uz": "Agar shahar hokimi bo'lganimda, ko'proq bog' qurardim."
+},
+"s05587c7b2b": {
+"en": "I keep putting off my homework.",
+"kind": "sentence",
+"uz": "Uy vazifamni orqaga surishda davom etyapman."
 },
 "s0567114c82": {
 "en": "She came up with a brilliant idea.",
@@ -74,6 +144,31 @@
 "kind": "sentence",
 "uz": "Qaror qabul qilish vaqti keldi."
 },
+"s06a4b5b885": {
+"en": "Walking is good exercise.",
+"kind": "sentence",
+"uz": "Piyoda yurish yaxshi mashq."
+},
+"s0710da4540": {
+"en": "It is cold today.",
+"kind": "sentence",
+"uz": "Bugun sovuq."
+},
+"s07930795c2": {
+"en": "It's very windy today.",
+"kind": "sentence",
+"uz": "Bugun shamol juda kuchli."
+},
+"s07dd32947a": {
+"en": "She won't come today.",
+"kind": "sentence",
+"uz": "U bugun kelmaydi."
+},
+"s08008fcc4c": {
+"en": "Good morning, how are you?",
+"kind": "sentence",
+"uz": "Xayrli tong, qalaysiz?"
+},
 "s081c8e5173": {
 "en": "The task was difficult; nevertheless, we finished it.",
 "kind": "sentence",
@@ -84,40 +179,85 @@
 "kind": "sentence",
 "uz": "Televizor bormi?"
 },
+"s083d1055e9": {
+"en": "My family always supports me.",
+"kind": "sentence",
+"uz": "Oilam meni doim qo'llab-quvvatlaydi."
+},
 "s0841d46c76": {
 "en": "This is my mother.",
 "kind": "sentence",
 "uz": "Bu mening onam."
+},
+"s0848e460a8": {
+"en": "Is eight hours of sleep enough?",
+"kind": "sentence",
+"uz": "Sakkiz soat uyqu yetarlimi?"
 },
 "s086cd2c149": {
 "en": "The patient is recovering well after the treatment.",
 "kind": "sentence",
 "uz": "Bemor davolanishdan keyin yaxshi tuzalyapti."
 },
+"s091f81e33f": {
+"en": "My name is Tom.",
+"kind": "sentence",
+"uz": "Mening ismim Tom."
+},
 "s095590f094": {
 "en": "You should see a doctor.",
 "kind": "sentence",
 "uz": "Shifokorga ko'rinishingiz kerak."
+},
+"s096f0feb9f": {
+"en": "I'd like to come to your party.",
+"kind": "sentence",
+"uz": "Ziyofatingizga kelishni istardim."
 },
 "s0981b3e5b9": {
 "en": "I have a cat.",
 "kind": "sentence",
 "uz": "Mening mushugim bor."
 },
+"s09fbf1e479": {
+"en": "He changed his career at forty.",
+"kind": "sentence",
+"uz": "U qirq yoshida kasbini o'zgartirdi."
+},
 "s09fcea8161": {
 "en": "You shouldn't work so much.",
 "kind": "sentence",
 "uz": "Bunchalik ko'p ishlamasligingiz kerak."
+},
+"s0a5920ce9a": {
+"en": "She prefers tea, whereas I prefer coffee.",
+"kind": "sentence",
+"uz": "U choyni afzal ko'radi, men esa qahvani."
 },
 "s0a9993d67e": {
 "en": "Go straight.",
 "kind": "sentence",
 "uz": "To'g'riga yuring."
 },
+"s0a9e5e62cc": {
+"en": "Food waste is a big problem.",
+"kind": "sentence",
+"uz": "Ovqat isrofi katta muammo."
+},
 "s0ac1503767": {
 "en": "These are my parents.",
 "kind": "sentence",
 "uz": "Bular mening ota-onam."
+},
+"s0acb5bb388": {
+"en": "Maths is my hardest subject.",
+"kind": "sentence",
+"uz": "Matematika eng qiyin fanim."
+},
+"s0ae3fcb540": {
+"en": "He hurt his back at work.",
+"kind": "sentence",
+"uz": "U ishda belini shikastlab oldi."
 },
 "s0b6b889104": {
 "en": "I regret not taking that chance.",
@@ -129,6 +269,16 @@
 "kind": "sentence",
 "uz": "Avtobus kelmagani uchun kechikdim."
 },
+"s0c96487cf2": {
+"en": "Diversity can make teams more creative.",
+"kind": "sentence",
+"uz": "Xilma-xillik jamoalarni ijodkorroq qilishi mumkin."
+},
+"s0ca0c77ecd": {
+"en": "It's hard to persuade older consumers.",
+"kind": "sentence",
+"uz": "Keksa iste'molchilarni ko'ndirish qiyin."
+},
 "s0cfdb698bb": {
 "en": "Why were you late?",
 "kind": "sentence",
@@ -139,15 +289,60 @@
 "kind": "sentence",
 "uz": "Men do'konga boraman."
 },
+"s0d628936af": {
+"en": "Students get a discount.",
+"kind": "sentence",
+"uz": "Talabalarga chegirma bor."
+},
+"s0d7ba2a517": {
+"en": "Not only did he lie, but he also blamed me.",
+"kind": "sentence",
+"uz": "U nafaqat yolg'on gapirdi, balki meni ham aybladi."
+},
 "s0e1a771d10": {
 "en": "I'm still on the fence about the job offer.",
 "kind": "sentence",
 "uz": "Ish taklifi bo'yicha hali ikkilanib turibman."
 },
+"s0e99d0672b": {
+"en": "Did they call you?",
+"kind": "sentence",
+"uz": "Ular sizga qo'ng'iroq qilishdimi?"
+},
+"s0f002cb3b0": {
+"en": "We buy fruit from local farmers.",
+"kind": "sentence",
+"uz": "Biz mevani mahalliy fermerlardan sotib olamiz."
+},
+"s0f0e4b576b": {
+"en": "We have been close friends for years.",
+"kind": "sentence",
+"uz": "Biz yillardan beri yaqin do'stmiz."
+},
+"s0f7b3698bf": {
+"en": "Where is your city?",
+"kind": "sentence",
+"uz": "Shahringiz qayerda?"
+},
+"s0f8694c82a": {
+"en": "The launch was delayed by bad weather.",
+"kind": "sentence",
+"uz": "Uchirish yomon ob-havo tufayli kechiktirildi."
+},
+"s0fc57c21b9": {
+"en": "The teacher checks our homework online.",
+"kind": "sentence",
+"uz": "O'qituvchi uy vazifamizni onlayn tekshiradi."
+},
 "s101309f4d2": {
 "en": "What is your favourite subject?",
 "kind": "sentence",
 "uz": "Sevimli faningiz qaysi?"
+},
+"s10222ff0d7": {
+"en": "I apologised for my mistake.",
+"kind": "sentence",
+"uz": "Xatoim uchun kechirim so'radim."
 },
 "s106f05ab98": {
 "en": "I will help you.",
@@ -159,15 +354,45 @@
 "kind": "sentence",
 "uz": "Har yili minglab sayyohlar Buxoroga tashrif buyuradi."
 },
+"s113d161fec": {
+"en": "She was ill for a week.",
+"kind": "sentence",
+"uz": "U bir hafta kasal bo'ldi."
+},
 "s116f12c457": {
 "en": "She is seven.",
 "kind": "sentence",
 "uz": "U yetti yoshda."
 },
+"s11cc9f55c0": {
+"en": "We were in Samarkand last summer.",
+"kind": "sentence",
+"uz": "O'tgan yozda Samarqandda edik."
+},
 "s11d7f622ef": {
 "en": "He has a degree in economics.",
 "kind": "sentence",
 "uz": "Uning iqtisodiyot bo'yicha diplomi bor."
+},
+"s11e7e34292": {
+"en": "He has a dog.",
+"kind": "sentence",
+"uz": "Uning iti bor."
+},
+"s1230bd6a6b": {
+"en": "The bus is late.",
+"kind": "sentence",
+"uz": "Avtobus kechikdi."
+},
+"s12830bdd60": {
+"en": "We like meat.",
+"kind": "sentence",
+"uz": "Biz go'shtni yoqtiramiz."
+},
+"s12c7deea92": {
+"en": "One hour, please.",
+"kind": "sentence",
+"uz": "Bir soat, iltimos."
 },
 "s1315c8b2e1": {
 "en": "I play football.",
@@ -178,6 +403,11 @@
 "en": "How old are you?",
 "kind": "sentence",
 "uz": "Necha yoshdasiz?"
+},
+"s1431c7f8f2": {
+"en": "How can you tell if a story is fake?",
+"kind": "sentence",
+"uz": "Xabar soxta ekanini qanday bilish mumkin?"
 },
 "s1465401194": {
 "en": "The results suggest that the method works.",
@@ -199,6 +429,11 @@
 "kind": "sentence",
 "uz": "Men har kuni maktabga boraman."
 },
+"s14efbbd785": {
+"en": "The baby is my son.",
+"kind": "sentence",
+"uz": "Chaqaloq mening o'g'lim."
+},
 "s150420c419": {
 "en": "We are from Fergana.",
 "kind": "sentence",
@@ -209,15 +444,45 @@
 "kind": "sentence",
 "uz": "Ma'ruza juda qiziqarli edi."
 },
+"s158522ab62": {
+"en": "The restaurant is on the first floor.",
+"kind": "sentence",
+"uz": "Restoran birinchi qavatda."
+},
 "s16017c2c92": {
 "en": "Good night, my friend.",
 "kind": "sentence",
 "uz": "Xayrli tun, do'stim."
 },
+"s16bb07c0fe": {
+"en": "He still maintains his innocence.",
+"kind": "sentence",
+"uz": "U hali ham aybsiz ekanini qat'iy aytmoqda."
+},
+"s16c8f70006": {
+"en": "Children should learn to love nature.",
+"kind": "sentence",
+"uz": "Bolalar tabiatni sevishni o'rganishi kerak."
+},
 "s16e4849ca2": {
 "en": "Prices rose sharply; consequently, sales fell.",
 "kind": "sentence",
 "uz": "Narxlar keskin oshdi; natijada sotuvlar kamaydi."
+},
+"s1714afacd7": {
+"en": "The test was not as hard as I thought.",
+"kind": "sentence",
+"uz": "Test men o'ylagandek qiyin emas edi."
+},
+"s1727e84d28": {
+"en": "I felt very proud of my son.",
+"kind": "sentence",
+"uz": "O'g'limdan juda faxrlandim."
+},
+"s17862bd0e9": {
+"en": "I saw her a week ago.",
+"kind": "sentence",
+"uz": "Uni bir hafta oldin ko'rdim."
 },
 "s178dce8fa3": {
 "en": "Migration brings both challenges and opportunities.",
@@ -229,25 +494,80 @@
 "kind": "sentence",
 "uz": "Onlayn o'qish ko'p vaqtni tejaydi."
 },
+"s17b2a44df8": {
+"en": "He is in the bathroom.",
+"kind": "sentence",
+"uz": "U hammomda."
+},
+"s1818e88b64": {
+"en": "Wind power is a renewable source.",
+"kind": "sentence",
+"uz": "Shamol energiyasi qayta tiklanadigan manba."
+},
 "s184716ea9b": {
 "en": "Take this medicine twice a day.",
 "kind": "sentence",
 "uz": "Bu dorini kuniga ikki marta iching."
+},
+"s185a01b25d": {
+"en": "He walks to work every day.",
+"kind": "sentence",
+"uz": "U har kuni ishga piyoda boradi."
+},
+"s1902ffee13": {
+"en": "This bridge was built in 1990.",
+"kind": "sentence",
+"uz": "Bu ko'prik 1990-yilda qurilgan."
+},
+"s194b38846e": {
+"en": "Dinner is delicious.",
+"kind": "sentence",
+"uz": "Kechki ovqat mazali."
 },
 "s1960a0ec1a": {
 "en": "I read the reviews before watching it.",
 "kind": "sentence",
 "uz": "Ko'rishdan oldin taqrizlarni o'qidim."
 },
+"s19c2886922": {
+"en": "This is his grandmother.",
+"kind": "sentence",
+"uz": "Bu uning buvisi."
+},
+"s19dc3c74a3": {
+"en": "The car ran out of petrol.",
+"kind": "sentence",
+"uz": "Mashinaning benzini tugab qoldi."
+},
+"s1a102707a7": {
+"en": "I learn English.",
+"kind": "sentence",
+"uz": "Men ingliz tilini o'rganaman."
+},
+"s1a1fdbe644": {
+"en": "He is always busy.",
+"kind": "sentence",
+"uz": "U doim band."
+},
 "s1a216a4add": {
 "en": "In my opinion, newspapers are still important.",
 "kind": "sentence",
 "uz": "Menimcha, gazetalar hali ham muhim."
 },
+"s1a4074017d": {
+"en": "Can we meet the deadline?",
+"kind": "sentence",
+"uz": "Muddatga ulgura olamizmi?"
+},
 "s1a618142cd": {
 "en": "I agree with this view to some extent.",
 "kind": "sentence",
 "uz": "Bu fikrga ma'lum darajada qo'shilaman."
+},
+"s1ad29cd254": {
+"en": "You shouldn't eat so late.",
+"kind": "sentence",
+"uz": "Bunchalik kech ovqatlanmasligingiz kerak."
 },
 "s1af852f2ae": {
 "en": "This skirt is too short.",
@@ -259,25 +579,85 @@
 "kind": "sentence",
 "uz": "Biz film ko'ramiz."
 },
+"s1b21a85287": {
+"en": "This hat is too big for me.",
+"kind": "sentence",
+"uz": "Bu shapka menga juda katta."
+},
 "s1b3e63eb5b": {
 "en": "Her argument didn't convince me.",
 "kind": "sentence",
 "uz": "Uning dalili meni ishontirmadi."
+},
+"s1b3f39d276": {
+"en": "Inflation was high last year.",
+"kind": "sentence",
+"uz": "O'tgan yili inflyatsiya yuqori edi."
 },
 "s1bd3051a26": {
 "en": "I am writing to inquire about the position.",
 "kind": "sentence",
 "uz": "Lavozim haqida ma'lumot olish uchun yozyapman."
 },
+"s1beba8b48b": {
+"en": "My room is big.",
+"kind": "sentence",
+"uz": "Mening xonam katta."
+},
 "s1bf33b35d4": {
 "en": "Don't put off until tomorrow what you can do today.",
 "kind": "sentence",
 "uz": "Bugungi ishni ertaga qoldirma."
 },
+"s1c32a6117c": {
+"en": "Economic growth has slowed down.",
+"kind": "sentence",
+"uz": "Iqtisodiy o'sish sekinlashdi."
+},
+"s1c92f5ffd3": {
+"en": "How are you, Tom?",
+"kind": "sentence",
+"uz": "Qalaysiz, Tom?"
+},
+"s1ca9040b84": {
+"en": "Scientists are working on a new vaccine.",
+"kind": "sentence",
+"uz": "Olimlar yangi vaksina ustida ishlamoqda."
+},
+"s1ce66e42ed": {
+"en": "Tashkent is bigger than Fergana.",
+"kind": "sentence",
+"uz": "Toshkent Farg'onadan kattaroq."
+},
 "s1d42488f93": {
 "en": "We can thus conclude that the theory is correct.",
 "kind": "sentence",
 "uz": "Shu tariqa nazariya to'g'ri degan xulosaga kelishimiz mumkin."
+},
+"s1db529d122": {
+"en": "I like apples.",
+"kind": "sentence",
+"uz": "Men olmani yoqtiraman."
+},
+"s1e1bd2de7b": {
+"en": "They discovered water on the moon.",
+"kind": "sentence",
+"uz": "Ular Oyda suv topishdi."
+},
+"s1e407c1bed": {
+"en": "There is a table in the kitchen.",
+"kind": "sentence",
+"uz": "Oshxonada stol bor."
+},
+"s1e6313ddf2": {
+"en": "I love my parents.",
+"kind": "sentence",
+"uz": "Men ota-onamni yaxshi ko'raman."
+},
+"s1e9a129ff8": {
+"en": "I have three friends.",
+"kind": "sentence",
+"uz": "Mening uchta do'stim bor."
 },
 "s1e9f9663fa": {
 "en": "We must protect our forests.",
@@ -299,10 +679,35 @@
 "kind": "sentence",
 "uz": "Kitob stol ustida."
 },
+"s1f9f977f06": {
+"en": "Everyone has the right to an opinion.",
+"kind": "sentence",
+"uz": "Har kim o'z fikriga ega bo'lish huquqiga ega."
+},
+"s200a2b224d": {
+"en": "Living near the metro is very convenient.",
+"kind": "sentence",
+"uz": "Metro yaqinida yashash juda qulay."
+},
+"s200e888ca3": {
+"en": "Tickets for the concert are expensive.",
+"kind": "sentence",
+"uz": "Konsert chiptalari qimmat."
+},
+"s201b8824ec": {
+"en": "The population grew steadily.",
+"kind": "sentence",
+"uz": "Aholi barqaror o'sdi."
+},
 "s203f857ff8": {
 "en": "Advertisements try to persuade us to buy things.",
 "kind": "sentence",
 "uz": "Reklamalar bizni narsa sotib olishga ko'ndirishga harakat qiladi."
+},
+"s20de64484b": {
+"en": "Our school uses solar panels.",
+"kind": "sentence",
+"uz": "Maktabimiz quyosh panellaridan foydalanadi."
 },
 "s211c25874b": {
 "en": "I promise I will call you.",
@@ -319,15 +724,35 @@
 "kind": "sentence",
 "uz": "Chapga buriling."
 },
+"s215271ea67": {
+"en": "Why did you leave so early?",
+"kind": "sentence",
+"uz": "Nega bunchalik erta ketdingiz?"
+},
 "s21835eefd6": {
 "en": "I love spending time in nature.",
 "kind": "sentence",
 "uz": "Tabiat qo'ynida vaqt o'tkazishni yaxshi ko'raman."
 },
+"s2189f2bacd": {
+"en": "She runs her own business now.",
+"kind": "sentence",
+"uz": "U hozir o'z biznesini yuritadi."
+},
 "s21e8ecb8de": {
 "en": "It's hard to focus with my phone nearby.",
 "kind": "sentence",
 "uz": "Telefon yonimda bo'lsa diqqat qilish qiyin."
+},
+"s22709135c0": {
+"en": "She visited her aunt last week.",
+"kind": "sentence",
+"uz": "U o'tgan hafta xolasinikiga bordi."
+},
+"s2299fe5362": {
+"en": "Experts will assess the damage.",
+"kind": "sentence",
+"uz": "Mutaxassislar zararni baholaydi."
 },
 "s2317f76f9d": {
 "en": "This phone is expensive.",
@@ -339,25 +764,60 @@
 "kind": "sentence",
 "uz": "Yomg'irga qaramay tadbir muvaffaqiyatli o'tdi."
 },
+"s239e08d2c8": {
+"en": "The author asserts that change is inevitable.",
+"kind": "sentence",
+"uz": "Muallif o'zgarish muqarrar ekanini ta'kidlaydi."
+},
 "s23c7da99d4": {
 "en": "I am late.",
 "kind": "sentence",
 "uz": "Men kechikdim."
+},
+"s23d673e47c": {
+"en": "Reliable news takes time to check.",
+"kind": "sentence",
+"uz": "Ishonchli yangilikni tekshirish vaqt talab qiladi."
+},
+"s23fb97a865": {
+"en": "I have twelve books.",
+"kind": "sentence",
+"uz": "Mening o'n ikkita kitobim bor."
 },
 "s2429a12e68": {
 "en": "Some experts contend that the data is unreliable.",
 "kind": "sentence",
 "uz": "Ba'zi mutaxassislar ma'lumotlar ishonchsiz deb hisoblashadi."
 },
+"s25199ef943": {
+"en": "Hi! Yes, I am Ali.",
+"kind": "sentence",
+"uz": "Salom! Ha, men Aliman."
+},
 "s252d7a8236": {
 "en": "My battery is almost dead.",
 "kind": "sentence",
 "uz": "Batareyam deyarli tugadi."
 },
+"s254422798a": {
+"en": "I have a question regarding my visa.",
+"kind": "sentence",
+"uz": "Vizam bo'yicha savolim bor."
+},
 "s2559c8be02": {
 "en": "He's ambitious but never arrogant.",
 "kind": "sentence",
 "uz": "U intiluvchan, lekin hech qachon takabbur emas."
+},
+"s25601010c0": {
+"en": "She has just left the office.",
+"kind": "sentence",
+"uz": "U hozirgina ofisdan chiqdi."
+},
+"s257393b5e8": {
+"en": "Competition keeps prices low.",
+"kind": "sentence",
+"uz": "Raqobat narxlarni past ushlab turadi."
 },
 "s2638812198": {
 "en": "Do you have a fish?",
@@ -369,6 +829,11 @@
 "kind": "sentence",
 "uz": "Derazani oching, iltimos."
 },
+"s26e819226b": {
+"en": "Overall, the project was a success.",
+"kind": "sentence",
+"uz": "Umuman olganda, loyiha muvaffaqiyatli bo'ldi."
+},
 "s2731f88fc5": {
 "en": "He is a student.",
 "kind": "sentence",
@@ -379,20 +844,55 @@
 "kind": "sentence",
 "uz": "Kechirasiz, bu hafta bandman."
 },
+"s27493e4491": {
+"en": "Schools must address bullying seriously.",
+"kind": "sentence",
+"uz": "Maktablar bezorilik muammosini jiddiy hal qilishi kerak."
+},
+"s274e9c16ce": {
+"en": "Open the door, please.",
+"kind": "sentence",
+"uz": "Eshikni oching, iltimos."
+},
+"s27cd3b9105": {
+"en": "The city implemented a new recycling scheme.",
+"kind": "sentence",
+"uz": "Shahar yangi qayta ishlash tizimini joriy qildi."
+},
 "s2842071e96": {
 "en": "Is he a driver?",
 "kind": "sentence",
 "uz": "U haydovchimi?"
+},
+"s2871a96249": {
+"en": "The large one is too long.",
+"kind": "sentence",
+"uz": "Kattasi juda uzun."
 },
 "s289658ba0a": {
 "en": "I like summer.",
 "kind": "sentence",
 "uz": "Men yozni yoqtiraman."
 },
+"s28b08e3b1b": {
+"en": "Robots can't replace real friends.",
+"kind": "sentence",
+"uz": "Robotlar haqiqiy do'stlarning o'rnini bosa olmaydi."
+},
 "s28c18cfc04": {
 "en": "They finally succeeded after many attempts.",
 "kind": "sentence",
 "uz": "Ular ko'p urinishlardan keyin nihoyat muvaffaqiyatga erishdi."
+},
+"s29e311b351": {
+"en": "I felt overwhelmed by all the emails.",
+"kind": "sentence",
+"uz": "Shuncha xatdan boshim qotib qoldi."
+},
+"s2a20021736": {
+"en": "Her grandfather is a driver.",
+"kind": "sentence",
+"uz": "Uning bobosi haydovchi."
 },
 "s2a2b154d7b": {
 "en": "We go by train.",
@@ -409,6 +909,11 @@
 "kind": "sentence",
 "uz": "Buni internetdan qidirdim."
 },
+"s2ae60a1d90": {
+"en": "The company is looking for new staff.",
+"kind": "sentence",
+"uz": "Kompaniya yangi xodimlar qidiryapti."
+},
 "s2bab4d8d14": {
 "en": "Many animals live in this forest.",
 "kind": "sentence",
@@ -419,15 +924,40 @@
 "kind": "sentence",
 "uz": "U juda iste'dodli rassom."
 },
+"s2be64beaa8": {
+"en": "She was at school yesterday.",
+"kind": "sentence",
+"uz": "U kecha maktabda edi."
+},
 "s2beb619ce8": {
 "en": "Don't waste water.",
 "kind": "sentence",
 "uz": "Suvni isrof qilmang."
 },
+"s2bf656f486": {
+"en": "The deadline is next Monday.",
+"kind": "sentence",
+"uz": "Muddat keyingi dushanba."
+},
+"s2bfeeca7d7": {
+"en": "He is late.",
+"kind": "sentence",
+"uz": "U kechikdi."
+},
 "s2c00b08c69": {
 "en": "She is from Tashkent.",
 "kind": "sentence",
 "uz": "U Toshkentdan."
+},
+"s2c312c4ee4": {
+"en": "My score was better than last time.",
+"kind": "sentence",
+"uz": "Natijam o'tgan safargidan yaxshiroq bo'ldi."
+},
+"s2d0452a7ad": {
+"en": "Did you do your homework?",
+"kind": "sentence",
+"uz": "Uy vazifangizni qildingizmi?"
 },
 "s2d05ab3cea": {
 "en": "Hi, Anna!",
@@ -449,10 +979,30 @@
 "kind": "sentence",
 "uz": "Ba'zi an'analar yuzlab yillik."
 },
+"s2ddd68f529": {
+"en": "It is late now.",
+"kind": "sentence",
+"uz": "Hozir kech."
+},
+"s2e751cac4a": {
+"en": "Under no circumstances should you open this door.",
+"kind": "sentence",
+"uz": "Hech qanday holatda bu eshikni ochmang."
+},
 "s2e82767a38": {
 "en": "The apple is red.",
 "kind": "sentence",
 "uz": "Olma qizil."
+},
+"s2ed0b0ae9f": {
+"en": "Excuse me, where is the park?",
+"kind": "sentence",
+"uz": "Kechirasiz, bog' qayerda?"
+},
+"s2efb8ce767": {
+"en": "Generally, people prefer shorter meetings.",
+"kind": "sentence",
+"uz": "Umuman olganda, odamlar qisqaroq yig'ilishlarni afzal ko'radi."
 },
 "s2f1f75e8bb": {
 "en": "I am a student.",
@@ -469,20 +1019,40 @@
 "kind": "sentence",
 "uz": "Film uzun va zerikarli edi."
 },
+"s2ff39bfac9": {
+"en": "Red is my colour.",
+"kind": "sentence",
+"uz": "Qizil mening rangim."
+},
 "s300b85a699": {
 "en": "The rocket was launched last night.",
 "kind": "sentence",
 "uz": "Raketa kecha kechqurun uchirildi."
+},
+"s3029348b30": {
+"en": "I have a bad cough.",
+"kind": "sentence",
+"uz": "Qattiq yo'talyapman."
 },
 "s303766d33a": {
 "en": "The soup is delicious.",
 "kind": "sentence",
 "uz": "Sho'rva mazali."
 },
+"s30c0cf8427": {
+"en": "The lecture starts in ten minutes.",
+"kind": "sentence",
+"uz": "Ma'ruza o'n daqiqadan keyin boshlanadi."
+},
 "s30f625d47a": {
 "en": "He is a doctor.",
 "kind": "sentence",
 "uz": "U shifokor."
+},
+"s311941e2d6": {
+"en": "Which university did you go to?",
+"kind": "sentence",
+"uz": "Qaysi universitetda o'qigansiz?"
 },
 "s3148e08df6": {
 "en": "Your room is on the third floor.",
@@ -504,6 +1074,16 @@
 "kind": "sentence",
 "uz": "Ertaga juma."
 },
+"s31bb04a57f": {
+"en": "Uzbekistan is a big country.",
+"kind": "sentence",
+"uz": "O'zbekiston katta mamlakat."
+},
+"s3219824999": {
+"en": "Burnout is common among doctors.",
+"kind": "sentence",
+"uz": "Shifokorlar orasida ruhiy charchash keng tarqalgan."
+},
 "s322eb8cac5": {
 "en": "I am good.",
 "kind": "sentence",
@@ -514,6 +1094,16 @@
 "kind": "sentence",
 "uz": "Ertaga ehtimol yomg'ir yog'adi."
 },
+"s325c2a7597": {
+"en": "I got a certificate in English.",
+"kind": "sentence",
+"uz": "Ingliz tilidan sertifikat oldim."
+},
+"s32a66b4100": {
+"en": "I failed the exam, but I'll try again.",
+"kind": "sentence",
+"uz": "Imtihondan o'ta olmadim, lekin yana urinib ko'raman."
+},
 "s3332f4a69a": {
 "en": "Cities offer more jobs, whereas villages are more peaceful.",
 "kind": "sentence",
@@ -523,6 +1113,21 @@
 "en": "We want bread and tea.",
 "kind": "sentence",
 "uz": "Biz non va choy xohlaymiz."
+},
+"s33878eb57f": {
+"en": "Our manager wants the report today.",
+"kind": "sentence",
+"uz": "Rahbarimiz hisobotni bugun so'rayapti."
+},
+"s343a94eabf": {
+"en": "He reads every day.",
+"kind": "sentence",
+"uz": "U har kuni o'qiydi."
+},
+"s34ad9ad404": {
+"en": "How can I assist you today?",
+"kind": "sentence",
+"uz": "Bugun sizga qanday yordam bera olaman?"
 },
 "s34b6d8a2ca": {
 "en": "Plastic stays in the ocean for hundreds of years.",
@@ -539,10 +1144,20 @@
 "kind": "sentence",
 "uz": "Ajoyib kun bo'ldi."
 },
+"s358a4150f4": {
+"en": "I need a medium size.",
+"kind": "sentence",
+"uz": "Menga o'rta o'lcham kerak."
+},
 "s358ee57077": {
 "en": "This is the city where I was born.",
 "kind": "sentence",
 "uz": "Bu men tug'ilgan shahar."
+},
+"s3617874902": {
+"en": "Do you want juice?",
+"kind": "sentence",
+"uz": "Sharbat xohlaysizmi?"
 },
 "s3643843742": {
 "en": "For instance, many cities have banned plastic bags.",
@@ -559,6 +1174,11 @@
 "kind": "sentence",
 "uz": "Keling, birga daraxt ekamiz."
 },
+"s3789f28804": {
+"en": "Although he was tired, he kept working.",
+"kind": "sentence",
+"uz": "Charchagan bo'lsa ham, u ishlashda davom etdi."
+},
 "s378ac80e24": {
 "en": "These phones are made in Korea.",
 "kind": "sentence",
@@ -568,6 +1188,26 @@
 "en": "We are friends.",
 "kind": "sentence",
 "uz": "Biz do'stmiz."
+},
+"s37def46811": {
+"en": "He is too lazy to cook.",
+"kind": "sentence",
+"uz": "U ovqat pishirishga juda dangasa."
+},
+"s37ef1c41f1": {
+"en": "I often watch films.",
+"kind": "sentence",
+"uz": "Men tez-tez film ko'raman."
+},
+"s3813fce07c": {
+"en": "If it rains, we'll stay at home.",
+"kind": "sentence",
+"uz": "Yomg'ir yog'sa, uyda qolamiz."
+},
+"s3916f9c853": {
+"en": "She comes home at five.",
+"kind": "sentence",
+"uz": "U beshda uyga keladi."
 },
 "s39675f3037": {
 "en": "International trade creates jobs.",
@@ -589,6 +1229,26 @@
 "kind": "sentence",
 "uz": "Chiqib ketayotganda chiroqlarni o'chiring."
 },
+"s3ad9df16b7": {
+"en": "I'm certain that he'll come.",
+"kind": "sentence",
+"uz": "Uning kelishiga aminman."
+},
+"s3b20f388f3": {
+"en": "Lack of sleep leads to poor focus.",
+"kind": "sentence",
+"uz": "Uyqu yetishmasligi diqqatning susayishiga olib keladi."
+},
+"s3b2eb7f047": {
+"en": "Can I try on this jacket?",
+"kind": "sentence",
+"uz": "Bu kurtkani kiyib ko'rsam bo'ladimi?"
+},
+"s3b84590d81": {
+"en": "A colleague helped me with the report.",
+"kind": "sentence",
+"uz": "Hamkasbim hisobotda yordam berdi."
+},
 "s3b97c8a4d9": {
 "en": "She can be quite stubborn at times.",
 "kind": "sentence",
@@ -598,6 +1258,11 @@
 "en": "Millions of cars are produced every year.",
 "kind": "sentence",
 "uz": "Har yili millionlab mashina ishlab chiqariladi."
+},
+"s3cbfd3d81b": {
+"en": "Maybe we can meet on Sunday.",
+"kind": "sentence",
+"uz": "Balki yakshanba kuni uchrasharmiz."
 },
 "s3cc808f782": {
 "en": "I went to the cinema with my friends.",
@@ -613,6 +1278,16 @@
 "en": "Many students feel overwhelmed before exams.",
 "kind": "sentence",
 "uz": "Ko'plab talabalar imtihon oldidan o'zlarini og'ir yuk ostida his qilishadi."
+},
+"s3d6506808e": {
+"en": "How much is a ticket to Bukhara?",
+"kind": "sentence",
+"uz": "Buxoroga chipta qancha turadi?"
+},
+"s3d7fb03f57": {
+"en": "I bought a ticket online.",
+"kind": "sentence",
+"uz": "Chiptani internetdan sotib oldim."
 },
 "s3d9632e054": {
 "en": "Don't be worried, everything will be fine.",
@@ -639,6 +1314,11 @@
 "kind": "sentence",
 "uz": "Kasbim uchun ingliz tilimni yaxshilamoqchiman."
 },
+"s3f28a631a5": {
+"en": "This online course is free.",
+"kind": "sentence",
+"uz": "Bu onlayn kurs bepul."
+},
 "s3f3bbcb4dc": {
 "en": "Are you free on Saturday?",
 "kind": "sentence",
@@ -659,6 +1339,11 @@
 "kind": "sentence",
 "uz": "O'qituvchimiz hammasini aniq tushuntiradi."
 },
+"s3fd1001c93": {
+"en": "Paper was invented in China.",
+"kind": "sentence",
+"uz": "Qog'oz Xitoyda ixtiro qilingan."
+},
 "s400ea6bca2": {
 "en": "Please don't throw rubbish on the street.",
 "kind": "sentence",
@@ -673,6 +1358,11 @@
 "en": "Young people tend to spend more time online.",
 "kind": "sentence",
 "uz": "Yoshlar internetda ko'proq vaqt o'tkazishga moyil."
+},
+"s40a1b460d6": {
+"en": "I agree with your main point.",
+"kind": "sentence",
+"uz": "Asosiy fikringizga qo'shilaman."
 },
 "s416b1283cf": {
 "en": "The cat is in the bedroom.",
@@ -694,6 +1384,11 @@
 "kind": "sentence",
 "uz": "Ba'zan bahslashamiz, lekin baribir yaqinmiz."
 },
+"s4227d7fa29": {
+"en": "He is my friend.",
+"kind": "sentence",
+"uz": "U mening do'stim."
+},
 "s423dbf9949": {
 "en": "Will AI replace teachers?",
 "kind": "sentence",
@@ -709,6 +1404,11 @@
 "kind": "sentence",
 "uz": "Siz talabasiz."
 },
+"s429528f980": {
+"en": "The patient needs a new treatment.",
+"kind": "sentence",
+"uz": "Bemorga yangi davolash kerak."
+},
 "s42e16364dd": {
 "en": "Is this your car?",
 "kind": "sentence",
@@ -718,6 +1418,11 @@
 "en": "The old city is protected by UNESCO.",
 "kind": "sentence",
 "uz": "Eski shahar YuNESKO tomonidan muhofaza qilinadi."
+},
+"s4320415c6d": {
+"en": "I eat a melon.",
+"kind": "sentence",
+"uz": "Men qovun yeyman."
 },
 "s4329bda94a": {
 "en": "The campaign aims to raise awareness of mental health.",
@@ -729,15 +1434,35 @@
 "kind": "sentence",
 "uz": "Yukim juda og'ir."
 },
+"s43915edcd0": {
+"en": "Recycling saves energy.",
+"kind": "sentence",
+"uz": "Qayta ishlash energiyani tejaydi."
+},
 "s43cb484ad6": {
 "en": "The concert was sold out.",
 "kind": "sentence",
 "uz": "Konsert chiptalari tugab qolgan edi."
 },
+"s43edd5252c": {
+"en": "She works as a journalist for a local paper.",
+"kind": "sentence",
+"uz": "U mahalliy gazetada jurnalist bo'lib ishlaydi."
+},
+"s442c3b1629": {
+"en": "A good business needs a good plan.",
+"kind": "sentence",
+"uz": "Yaxshi biznesga yaxshi reja kerak."
+},
 "s442eb213a8": {
 "en": "There is a lamp on the table.",
 "kind": "sentence",
 "uz": "Stol ustida chiroq bor."
+},
+"s447223c64a": {
+"en": "My hair is short now.",
+"kind": "sentence",
+"uz": "Sochim hozir kalta."
 },
 "s44b52f4762": {
 "en": "I'll call you as soon as I get the results.",
@@ -753,6 +1478,16 @@
 "en": "I'm going to learn French.",
 "kind": "sentence",
 "uz": "Men fransuz tilini o'rganmoqchiman."
+},
+"s44f4f6700b": {
+"en": "I learn a lot from my mistakes.",
+"kind": "sentence",
+"uz": "Xatolarimdan ko'p narsa o'rganaman."
+},
+"s454d28e74e": {
+"en": "The mayor could build more bike lanes.",
+"kind": "sentence",
+"uz": "Hokim ko'proq velosiped yo'laklari qurishi mumkin edi."
 },
 "s45abcdee44": {
 "en": "I am not a cook.",
@@ -779,6 +1514,11 @@
 "kind": "sentence",
 "uz": "Kechirasiz, bank qayerda?"
 },
+"s472331d2d0": {
+"en": "Where do you go on holiday?",
+"kind": "sentence",
+"uz": "Ta'tilda qayerga borasiz?"
+},
 "s47970829e7": {
 "en": "He has a high fever.",
 "kind": "sentence",
@@ -789,15 +1529,40 @@
 "kind": "sentence",
 "uz": "Mening ismim Anna."
 },
+"s480254ae04": {
+"en": "This family is big.",
+"kind": "sentence",
+"uz": "Bu oila katta."
+},
 "s4883fe476c": {
 "en": "I'm not as tall as my father.",
 "kind": "sentence",
 "uz": "Men otamdek baland emasman."
 },
+"s48cf69169a": {
+"en": "One kilo of potatoes, please.",
+"kind": "sentence",
+"uz": "Bir kilo kartoshka, iltimos."
+},
+"s49205b1102": {
+"en": "Hello, Tom!",
+"kind": "sentence",
+"uz": "Salom, Tom!"
+},
 "s49933ccb88": {
 "en": "The headline was completely misleading.",
 "kind": "sentence",
 "uz": "Sarlavha butunlay chalg'ituvchi edi."
+},
+"s49dd77a2c9": {
+"en": "The park is near the bank.",
+"kind": "sentence",
+"uz": "Bog' bankka yaqin."
+},
+"s4a473b5a54": {
+"en": "Keep each paragraph short and focused.",
+"kind": "sentence",
+"uz": "Har bir xatboshini qisqa va aniq yozing."
 },
 "s4afd197394": {
 "en": "Furthermore, public transport reduces pollution.",
@@ -809,15 +1574,50 @@
 "kind": "sentence",
 "uz": "Bu kitobni albatta tavsiya qilaman."
 },
+"s4b3565d2c8": {
+"en": "Students often get into debt.",
+"kind": "sentence",
+"uz": "Talabalar ko'pincha qarzga botadi."
+},
 "s4b96da4c2b": {
 "en": "Water, please.",
 "kind": "sentence",
 "uz": "Suv, iltimos."
 },
+"s4bd84941c9": {
+"en": "Prices tend to rise before holidays.",
+"kind": "sentence",
+"uz": "Bayramlar oldidan narxlar ko'tarilishga moyil."
+},
+"s4c2bf543fe": {
+"en": "The delay was due to a technical fault.",
+"kind": "sentence",
+"uz": "Kechikish texnik nosozlik tufayli bo'ldi."
+},
+"s4c2cc882f3": {
+"en": "What can we conclude from these results?",
+"kind": "sentence",
+"uz": "Bu natijalardan qanday xulosa chiqarishimiz mumkin?"
+},
 "s4c5571d111": {
 "en": "Breakfast is ready.",
 "kind": "sentence",
 "uz": "Nonushta tayyor."
+},
+"s4c758b38de": {
+"en": "Some animals are in danger.",
+"kind": "sentence",
+"uz": "Ba'zi hayvonlar xavf ostida."
+},
+"s4c81aea3af": {
+"en": "Profit is not the only goal.",
+"kind": "sentence",
+"uz": "Foyda yagona maqsad emas."
+},
+"s4c8a5b6bf3": {
+"en": "However hard I try, I can't remember his name.",
+"kind": "sentence",
+"uz": "Qanchalik urinmay, uning ismini eslay olmayman."
 },
 "s4d118b03e1": {
 "en": "Can you give me a bag?",
@@ -834,6 +1634,21 @@
 "kind": "sentence",
 "uz": "Bu masjid o'n beshinchi asrda qurilgan."
 },
+"s4d60059147": {
+"en": "I missed the deadline by one day.",
+"kind": "sentence",
+"uz": "Muddatni bir kunga o'tkazib yubordim."
+},
+"s4da41f93e9": {
+"en": "A robot cleans our floor.",
+"kind": "sentence",
+"uz": "Polimizni robot tozalaydi."
+},
+"s4db8d59c63": {
+"en": "Arrogant people rarely listen to advice.",
+"kind": "sentence",
+"uz": "Manman odamlar kamdan-kam maslahatga quloq soladi."
+},
 "s4dc2bc66c0": {
 "en": "The chart shows a sharp rise in internet use.",
 "kind": "sentence",
@@ -843,6 +1658,11 @@
 "en": "I am hungry.",
 "kind": "sentence",
 "uz": "Men ochman."
+},
+"s4dda84597c": {
+"en": "Where is Tashkent?",
+"kind": "sentence",
+"uz": "Toshkent qayerda?"
 },
 "s4e1826bffe": {
 "en": "The loss of biodiversity threatens food security.",
@@ -854,15 +1674,45 @@
 "kind": "sentence",
 "uz": "Eng yaqin do'stingiz qanday odam?"
 },
+"s4f20cd35f9": {
+"en": "Good morning, Tom.",
+"kind": "sentence",
+"uz": "Xayrli tong, Tom."
+},
 "s4f2c19517c": {
 "en": "She's the most hard-working person I know.",
 "kind": "sentence",
 "uz": "U men biladigan eng mehnatkash odam."
 },
+"s4f758b2aea": {
+"en": "We can't afford a holiday this year.",
+"kind": "sentence",
+"uz": "Bu yil ta'tilga pulimiz yetmaydi."
+},
+"s4f7ba30347": {
+"en": "Try to see it from my perspective.",
+"kind": "sentence",
+"uz": "Bunga mening nuqtai nazarimdan qarashga harakat qiling."
+},
+"s4fd0dd9412": {
+"en": "Young people can help solve local problems.",
+"kind": "sentence",
+"uz": "Yoshlar mahalliy muammolarni hal qilishga yordam bera oladi."
+},
+"s4fde8c9ba4": {
+"en": "Exams are coming, so I'll hit the books.",
+"kind": "sentence",
+"uz": "Imtihonlar yaqin, shuning uchun qattiq o'qiyman."
+},
 "s4fe2d08931": {
 "en": "The phone is under the bed.",
 "kind": "sentence",
 "uz": "Telefon karavot ostida."
+},
+"s501cc7ddd1": {
+"en": "I'll search for a cheaper hotel.",
+"kind": "sentence",
+"uz": "Arzonroq mehmonxona qidiraman."
 },
 "s5025afadbc": {
 "en": "We must address the root causes of the problem.",
@@ -874,15 +1724,40 @@
 "kind": "sentence",
 "uz": "Chaqaloq kichkina."
 },
+"s5061e19cd9": {
+"en": "Navruz is an old spring tradition.",
+"kind": "sentence",
+"uz": "Navro'z — qadimiy bahor an'anasi."
+},
 "s507ad3a9c0": {
 "en": "The cafe is on the corner.",
 "kind": "sentence",
 "uz": "Kafe burchakda."
 },
+"s50d8679703": {
+"en": "Sorry, my friend.",
+"kind": "sentence",
+"uz": "Kechir, do'stim."
+},
+"s5143adcdae": {
+"en": "Nothing will convince him to change.",
+"kind": "sentence",
+"uz": "Hech narsa uni o'zgarishga ko'ndirmaydi."
+},
 "s51aecaa2ec": {
 "en": "What did you do last weekend?",
 "kind": "sentence",
 "uz": "O'tgan dam olish kunlari nima qildingiz?"
+},
+"s52036bc703": {
+"en": "My teacher is strict but kind.",
+"kind": "sentence",
+"uz": "O'qituvchim qattiqqo'l, lekin mehribon."
+},
+"s5224a9fdc8": {
+"en": "My father cooked dinner yesterday.",
+"kind": "sentence",
+"uz": "Kecha otam kechki ovqat pishirdi."
 },
 "s5244630801": {
 "en": "If you study hard, you will pass.",
@@ -899,10 +1774,30 @@
 "kind": "sentence",
 "uz": "Harorat har yili ko'tarilmoqda."
 },
+"s52ee2936cc": {
+"en": "Don't forget your umbrella.",
+"kind": "sentence",
+"uz": "Soyaboningizni unutmang."
+},
+"s5350dac7a5": {
+"en": "I'm going to apply for this job.",
+"kind": "sentence",
+"uz": "Men bu ishga ariza topshirmoqchiman."
+},
 "s53a8641a9d": {
 "en": "It is raining.",
 "kind": "sentence",
 "uz": "Yomg'ir yog'yapti."
+},
+"s53b2e37738": {
+"en": "He explained that the train was cancelled.",
+"kind": "sentence",
+"uz": "U poyezd bekor qilinganini tushuntirdi."
+},
+"s56111a9481": {
+"en": "Despite his age, he runs every day.",
+"kind": "sentence",
+"uz": "Yoshiga qaramay, u har kuni yuguradi."
 },
 "s563887a919": {
 "en": "This is my room.",
@@ -913,6 +1808,16 @@
 "en": "Public transport here is very convenient.",
 "kind": "sentence",
 "uz": "Bu yerda jamoat transporti juda qulay."
+},
+"s56ad6dbad8": {
+"en": "Our phones are very similar.",
+"kind": "sentence",
+"uz": "Telefonlarimiz juda o'xshash."
+},
+"s56c263b080": {
+"en": "She has five years of experience.",
+"kind": "sentence",
+"uz": "Uning besh yillik tajribasi bor."
 },
 "s5704a1e73a": {
 "en": "She uploads videos every week.",
@@ -964,6 +1869,16 @@
 "kind": "sentence",
 "uz": "Necha kecha qolasiz?"
 },
+"s59d45cf532": {
+"en": "Did you take your medicine?",
+"kind": "sentence",
+"uz": "Doringizni ichdingizmi?"
+},
+"s59db227043": {
+"en": "Most people recover in a week.",
+"kind": "sentence",
+"uz": "Ko'pchilik bir haftada sog'ayib ketadi."
+},
 "s59e7510f44": {
 "en": "I am twelve.",
 "kind": "sentence",
@@ -973,6 +1888,26 @@
 "en": "It is cheap.",
 "kind": "sentence",
 "uz": "U arzon."
+},
+"s5a51001ee2": {
+"en": "She persevered despite many setbacks.",
+"kind": "sentence",
+"uz": "U ko'p muvaffaqiyatsizliklarga qaramay sabot ko'rsatdi."
+},
+"s5a59594356": {
+"en": "Sleep is vital for mental wellbeing.",
+"kind": "sentence",
+"uz": "Uyqu ruhiy salomatlik uchun hayotiy muhim."
+},
+"s5a6364ed46": {
+"en": "Inequality is rising in many countries.",
+"kind": "sentence",
+"uz": "Ko'plab davlatlarda tengsizlik ortib bormoqda."
+},
+"s5a94500b10": {
+"en": "Can I book a room for tonight?",
+"kind": "sentence",
+"uz": "Bugun kechaga xona band qilsam bo'ladimi?"
 },
 "s5ad523f1f2": {
 "en": "Practice makes perfect.",
@@ -999,10 +1934,30 @@
 "kind": "sentence",
 "uz": "Kompaniya yangi ofis ochishini e'lon qildi."
 },
+"s5c741534af": {
+"en": "Are you worried about the exam?",
+"kind": "sentence",
+"uz": "Imtihondan xavotirdamisiz?"
+},
 "s5c7bb965ca": {
 "en": "What are you going to do tonight?",
 "kind": "sentence",
 "uz": "Bugun kechqurun nima qilmoqchisiz?"
+},
+"s5cbcc9fc6e": {
+"en": "The song, which was written in 1970, is still popular.",
+"kind": "sentence",
+"uz": "1970-yilda yozilgan bu qo'shiq hali ham mashhur."
+},
+"s5ccbc6ba34": {
+"en": "Personal data is often misused.",
+"kind": "sentence",
+"uz": "Shaxsiy ma'lumotlar ko'pincha suiiste'mol qilinadi."
+},
+"s5cd7981886": {
+"en": "We draw a conclusion from the data.",
+"kind": "sentence",
+"uz": "Ma'lumotlardan xulosa chiqaramiz."
 },
 "s5ceca96c06": {
 "en": "Rarely have I seen such talent.",
@@ -1019,25 +1974,70 @@
 "kind": "sentence",
 "uz": "O'zingiz bilan soyabon oling."
 },
+"s5d45974991": {
+"en": "What time is it now?",
+"kind": "sentence",
+"uz": "Hozir soat necha?"
+},
+"s5d4fff8b0d": {
+"en": "The hotel is close to the station.",
+"kind": "sentence",
+"uz": "Mehmonxona bekatga yaqin."
+},
 "s5dd5ae67d0": {
 "en": "This painting is worth millions.",
 "kind": "sentence",
 "uz": "Bu rasm millionlab turadi."
+},
+"s5de26c30cb": {
+"en": "The experiment proved the theory wrong.",
+"kind": "sentence",
+"uz": "Tajriba nazariyaning noto'g'ri ekanini isbotladi."
 },
 "s5e043f33f9": {
 "en": "The city centre is always crowded.",
 "kind": "sentence",
 "uz": "Shahar markazi doim gavjum."
 },
+"s5e0c87d89c": {
+"en": "Migration has shaped many modern cities.",
+"kind": "sentence",
+"uz": "Migratsiya ko'plab zamonaviy shaharlarni shakllantirgan."
+},
+"s5e6428dec2": {
+"en": "Do you want bread?",
+"kind": "sentence",
+"uz": "Non xohlaysizmi?"
+},
 "s5e9a953112": {
 "en": "The shop is next to the park.",
 "kind": "sentence",
 "uz": "Do'kon bog'ning yonida."
 },
+"s5ececc1ea3": {
+"en": "He is fifteen.",
+"kind": "sentence",
+"uz": "U o'n besh yoshda."
+},
 "s5f07a507bc": {
 "en": "The climate is changing quickly.",
 "kind": "sentence",
 "uz": "Iqlim tez o'zgaryapti."
+},
+"s5f1bdfc187": {
+"en": "There is no bread.",
+"kind": "sentence",
+"uz": "Non yo'q."
+},
+"s5f30f2de5d": {
+"en": "We study at school.",
+"kind": "sentence",
+"uz": "Biz maktabda o'qiymiz."
+},
+"s5f46161984": {
+"en": "His behaviour at the wedding was rude.",
+"kind": "sentence",
+"uz": "Uning to'ydagi xatti-harakati qo'pol edi."
 },
 "s5f64d05a87": {
 "en": "It will snow at the weekend.",
@@ -1049,15 +2049,55 @@
 "kind": "sentence",
 "uz": "Tanqidchilar siyosat muvaffaqiyatsiz bo'lganini da'vo qilishadi."
 },
+"s5ffcd8e4fc": {
+"en": "He is not a driver.",
+"kind": "sentence",
+"uz": "U haydovchi emas."
+},
+"s6009484180": {
+"en": "This is my house.",
+"kind": "sentence",
+"uz": "Bu mening uyim."
+},
+"s600caf75f2": {
+"en": "Self-discipline is a habit you can build.",
+"kind": "sentence",
+"uz": "O'z-o'zini intizomga solish — shakllantirsa bo'ladigan odat."
+},
+"s600df7594e": {
+"en": "The bird is green.",
+"kind": "sentence",
+"uz": "Qush yashil."
+},
 "s60761bf2f0": {
 "en": "What will you do in the future?",
 "kind": "sentence",
 "uz": "Kelajakda nima qilasiz?"
 },
+"s608a26ba9f": {
+"en": "Have you ever met the manager?",
+"kind": "sentence",
+"uz": "Rahbar bilan hech uchrashganmisiz?"
+},
+"s60a383f38c": {
+"en": "The plot had a surprising ending.",
+"kind": "sentence",
+"uz": "Syujetning yakuni kutilmagan edi."
+},
 "s60eac07f45": {
 "en": "What colour is it?",
 "kind": "sentence",
 "uz": "U qanday rangda?"
+},
+"s61d696796a": {
+"en": "The air is cleaner in the mountains.",
+"kind": "sentence",
+"uz": "Tog'larda havo tozaroq."
+},
+"s61df934f71": {
+"en": "How do you cope with anxiety before exams?",
+"kind": "sentence",
+"uz": "Imtihon oldidan xavotirni qanday yengasiz?"
 },
 "s61f000ffcb": {
 "en": "Your name is Tom.",
@@ -1079,6 +2119,11 @@
 "kind": "sentence",
 "uz": "Belim qattiq og'riyapti."
 },
+"s62636ede31": {
+"en": "Unless you hurry, you'll miss the bus.",
+"kind": "sentence",
+"uz": "Shoshilmasangiz, avtobusga ulgurmaysiz."
+},
 "s62637af447": {
 "en": "Is this website a reliable source?",
 "kind": "sentence",
@@ -1089,15 +2134,55 @@
 "kind": "sentence",
 "uz": "Men choy ichaman."
 },
+"s62e53a20f8": {
+"en": "It is on the left.",
+"kind": "sentence",
+"uz": "U chap tomonda."
+},
+"s6317151e4f": {
+"en": "Cameras are now everywhere; is that ethical?",
+"kind": "sentence",
+"uz": "Kameralar endi hamma joyda; bu axloqqa to'g'rimi?"
+},
+"s633301cee5": {
+"en": "This week is good.",
+"kind": "sentence",
+"uz": "Bu hafta yaxshi."
+},
 "s633a8f24ca": {
 "en": "I'd like a cup of tea.",
 "kind": "sentence",
 "uz": "Bir piyola choy xohlardim."
 },
+"s63b476cace": {
+"en": "It is ten o'clock.",
+"kind": "sentence",
+"uz": "Soat o'n."
+},
+"s63bbbb7c6e": {
+"en": "Many conflicts stem from misunderstanding.",
+"kind": "sentence",
+"uz": "Ko'p nizolar tushunmovchilikdan kelib chiqadi."
+},
+"s63c2731cee": {
+"en": "I didn't like the main character.",
+"kind": "sentence",
+"uz": "Bosh qahramon menga yoqmadi."
+},
+"s63e887fdfa": {
+"en": "Children love the snow.",
+"kind": "sentence",
+"uz": "Bolalar qorni yaxshi ko'radi."
+},
 "s64cea3cc86": {
 "en": "Work-life balance is essential for wellbeing.",
 "kind": "sentence",
 "uz": "Ish va hayot muvozanati farovonlik uchun juda muhim."
+},
+"s654cfd5495": {
+"en": "I am fine.",
+"kind": "sentence",
+"uz": "Men yaxshiman."
 },
 "s659ad16f6e": {
 "en": "He came home late.",
@@ -1109,20 +2194,50 @@
 "kind": "sentence",
 "uz": "Balki keyingi safar."
 },
+"s65b74ed196": {
+"en": "I lost the connection again.",
+"kind": "sentence",
+"uz": "Aloqa yana uzildi."
+},
 "s65d1c4394c": {
 "en": "In conclusion, both sides have valid points.",
 "kind": "sentence",
 "uz": "Xulosa qilib aytganda, ikkala tomonning ham asosli fikrlari bor."
+},
+"s65da340c80": {
+"en": "She drinks water.",
+"kind": "sentence",
+"uz": "U suv ichadi."
+},
+"s6605771080": {
+"en": "She wants to become a scientist.",
+"kind": "sentence",
+"uz": "U olim bo'lishni xohlaydi."
 },
 "s66350530ac": {
 "en": "I come home at six.",
 "kind": "sentence",
 "uz": "Men soat oltida uyga kelaman."
 },
+"s665df5e0f2": {
+"en": "We need long-term thinking, not quick fixes.",
+"kind": "sentence",
+"uz": "Bizga tezkor yechimlar emas, uzoq muddatli fikrlash kerak."
+},
+"s66e23187e5": {
+"en": "I like winter.",
+"kind": "sentence",
+"uz": "Men qishni yoqtiraman."
+},
 "s67041c5c99": {
 "en": "Water scarcity is a growing problem in Central Asia.",
 "kind": "sentence",
 "uz": "Suv tanqisligi Markaziy Osiyoda kuchayib borayotgan muammo."
+},
+"s67136ef69c": {
+"en": "In conclusion, both options have risks.",
+"kind": "sentence",
+"uz": "Xulosa qilib aytganda, ikkala variantda ham xavf bor."
 },
 "s673773e7d4": {
 "en": "The world is more interconnected than ever before.",
@@ -1133,6 +2248,11 @@
 "en": "Nice to meet you.",
 "kind": "sentence",
 "uz": "Tanishganimdan xursandman."
+},
+"s67cc274041": {
+"en": "Where were you last night?",
+"kind": "sentence",
+"uz": "Kecha kechqurun qayerda edingiz?"
 },
 "s67e07d17d4": {
 "en": "What time is it?",
@@ -1164,6 +2284,11 @@
 "kind": "sentence",
 "uz": "Ular maktabda ingliz tilini o'rganishadi."
 },
+"s68ed6e9d52": {
+"en": "Cooking plov is a piece of cake for her.",
+"kind": "sentence",
+"uz": "Palov pishirish u uchun hech gap emas."
+},
 "s6a6f0a78e6": {
 "en": "The vaccine saved millions of lives.",
 "kind": "sentence",
@@ -1179,15 +2304,90 @@
 "kind": "sentence",
 "uz": "Tajriba avvaliga muvaffaqiyatsiz bo'ldi."
 },
+"s6d30b54d3c": {
+"en": "Is she a doctor?",
+"kind": "sentence",
+"uz": "U shifokormi?"
+},
+"s6d37e2031c": {
+"en": "Hello, what is your name?",
+"kind": "sentence",
+"uz": "Salom, ismingiz nima?"
+},
+"s6d4fac3164": {
+"en": "The children are excited about the holiday.",
+"kind": "sentence",
+"uz": "Bolalar ta'tildan hayajonda."
+},
+"s6d58b06afd": {
+"en": "Trade between the two countries is growing.",
+"kind": "sentence",
+"uz": "Ikki davlat o'rtasidagi savdo o'sib bormoqda."
+},
+"s6db68c73e9": {
+"en": "He is going to learn to drive.",
+"kind": "sentence",
+"uz": "U haydashni o'rganmoqchi."
+},
+"s6df5264069": {
+"en": "My brother is small.",
+"kind": "sentence",
+"uz": "Ukam kichkina."
+},
+"s6e199a6b41": {
+"en": "Can you recommend a good book?",
+"kind": "sentence",
+"uz": "Yaxshi kitob tavsiya qila olasizmi?"
+},
+"s6e964736b1": {
+"en": "I eat lunch at school.",
+"kind": "sentence",
+"uz": "Men maktabda tushlik qilaman."
+},
+"s6ea7459872": {
+"en": "I would like to inquire about prices.",
+"kind": "sentence",
+"uz": "Narxlar haqida so'ramoqchi edim."
+},
+"s6eb9ca6537": {
+"en": "Our budget is very tight this month.",
+"kind": "sentence",
+"uz": "Bu oy byudjetimiz juda tang."
+},
+"s6ecb5428c5": {
+"en": "There is a book on the bed.",
+"kind": "sentence",
+"uz": "Karavot ustida kitob bor."
+},
+"s6ed9d2974a": {
+"en": "Give a clear example for each point.",
+"kind": "sentence",
+"uz": "Har bir fikr uchun aniq misol keltiring."
+},
 "s6f3736f251": {
 "en": "Can I have the receipt, please?",
 "kind": "sentence",
 "uz": "Chekni bera olasizmi, iltimos?"
 },
+"s6f5d4f8351": {
+"en": "The rain is cold.",
+"kind": "sentence",
+"uz": "Yomg'ir sovuq."
+},
 "s70348d90d5": {
 "en": "This approach has several limitations.",
 "kind": "sentence",
 "uz": "Bu yondashuvning bir qator cheklovlari bor."
+},
+"s706a001ae7": {
+"en": "She does not like eggs.",
+"kind": "sentence",
+"uz": "U tuxumni yoqtirmaydi."
+},
+"s70b660c434": {
+"en": "The audience loved the performance.",
+"kind": "sentence",
+"uz": "Tomoshabinlarga chiqish juda yoqdi."
 },
 "s7110f805b2": {
 "en": "My head hurts.",
@@ -1198,6 +2398,11 @@
 "en": "It's considered rude to arrive late.",
 "kind": "sentence",
 "uz": "Kechikib kelish odobsizlik hisoblanadi."
+},
+"s713218ba89": {
+"en": "Put the rubbish in the bin.",
+"kind": "sentence",
+"uz": "Axlatni chelakka tashlang."
 },
 "s713e4e208f": {
 "en": "What would you change if you could?",
@@ -1214,20 +2419,45 @@
 "kind": "sentence",
 "uz": "Ilovani yuklab oling va hisob yarating."
 },
+"s71c4d82a5c": {
+"en": "My cough is worse today.",
+"kind": "sentence",
+"uz": "Bugun yo'talim kuchaydi."
+},
 "s71e132fa09": {
 "en": "Buying local food is better for the planet.",
 "kind": "sentence",
 "uz": "Mahalliy mahsulot sotib olish sayyora uchun foydaliroq."
+},
+"s72217f15b0": {
+"en": "I wash my face.",
+"kind": "sentence",
+"uz": "Men yuzimni yuvaman."
 },
 "s72521a146d": {
 "en": "No, thank you.",
 "kind": "sentence",
 "uz": "Yo'q, rahmat."
 },
+"s725b6d3972": {
+"en": "If only I had listened to you!",
+"kind": "sentence",
+"uz": "Qani endi sizga quloq solganimda!"
+},
 "s72cbcf83aa": {
 "en": "Long hours can lead to burnout.",
 "kind": "sentence",
 "uz": "Uzoq ish soatlari charchab ado bo'lishga olib kelishi mumkin."
+},
+"s73287064ed": {
+"en": "This is the most beautiful city I've seen.",
+"kind": "sentence",
+"uz": "Bu men ko'rgan eng go'zal shahar."
+},
+"s736bdecff8": {
+"en": "My job is good.",
+"kind": "sentence",
+"uz": "Mening ishim yaxshi."
 },
 "s73c714d580": {
 "en": "Seldom do we get a second chance.",
@@ -1238,6 +2468,26 @@
 "en": "Humans want to explore other planets.",
 "kind": "sentence",
 "uz": "Insoniyat boshqa sayyoralarni o'rganmoqchi."
+},
+"s74c1078a19": {
+"en": "My leg hurts when I walk.",
+"kind": "sentence",
+"uz": "Yurganda oyog'im og'riydi."
+},
+"s75683ee327": {
+"en": "How much do you spend on transport?",
+"kind": "sentence",
+"uz": "Transportga qancha sarflaysiz?"
+},
+"s75972a2059": {
+"en": "She came to the party late.",
+"kind": "sentence",
+"uz": "U ziyofatga kech keldi."
+},
+"s75a26bdd62": {
+"en": "What have you achieved this year?",
+"kind": "sentence",
+"uz": "Bu yil nimalarga erishdingiz?"
 },
 "s765532a325": {
 "en": "Customers expect fast delivery.",
@@ -1254,6 +2504,21 @@
 "kind": "sentence",
 "uz": "Yaxshi muloqot ko'nikmalari muhim."
 },
+"s76c258334a": {
+"en": "This is my daughter.",
+"kind": "sentence",
+"uz": "Bu mening qizim."
+},
+"s77073287de": {
+"en": "He never pays attention in class.",
+"kind": "sentence",
+"uz": "U darsda hech qachon diqqat qilmaydi."
+},
+"s776b09fdbf": {
+"en": "How many students?",
+"kind": "sentence",
+"uz": "Nechta talaba?"
+},
 "s779c18d296": {
 "en": "Prices might rise again next year.",
 "kind": "sentence",
@@ -1264,10 +2529,30 @@
 "kind": "sentence",
 "uz": "Uzoq muddatli yechimlar sabr talab qiladi."
 },
+"s781ff35156": {
+"en": "He claimed he had never seen her.",
+"kind": "sentence",
+"uz": "U uni hech qachon ko'rmaganini da'vo qildi."
+},
 "s785c1cb338": {
 "en": "Many problems stem from a lack of education.",
 "kind": "sentence",
 "uz": "Ko'plab muammolar ta'lim yetishmasligidan kelib chiqadi."
+},
+"s789054e78f": {
+"en": "It might snow tonight.",
+"kind": "sentence",
+"uz": "Bugun kechasi qor yog'ishi mumkin."
+},
+"s78b5f2e558": {
+"en": "The plan is risky; nevertheless, it might work.",
+"kind": "sentence",
+"uz": "Reja xavfli; shunga qaramay, u ish berishi mumkin."
+},
+"s78c0de2207": {
+"en": "She writes a book.",
+"kind": "sentence",
+"uz": "U kitob yozadi."
 },
 "s78f33e7d02": {
 "en": "She hasn't finished yet.",
@@ -1283,6 +2568,31 @@
 "en": "Inflation makes everything more expensive.",
 "kind": "sentence",
 "uz": "Inflyatsiya hamma narsani qimmatlashtiradi."
+},
+"s793f77788e": {
+"en": "He wants milk.",
+"kind": "sentence",
+"uz": "U sut xohlaydi."
+},
+"s795461e274": {
+"en": "I need a map of the city.",
+"kind": "sentence",
+"uz": "Menga shahar xaritasi kerak."
+},
+"s79567f75f2": {
+"en": "The government promised to create new jobs.",
+"kind": "sentence",
+"uz": "Hukumat yangi ish o'rinlari yaratishga va'da berdi."
+},
+"s796e0039cd": {
+"en": "She told us she had lost her keys.",
+"kind": "sentence",
+"uz": "U kalitlarini yo'qotganini aytdi."
+},
+"s79785cadce": {
+"en": "We meet at the library after class.",
+"kind": "sentence",
+"uz": "Darsdan keyin kutubxonada uchrashamiz."
 },
 "s79976a054b": {
 "en": "Not only is she clever, but she is also kind.",
@@ -1304,6 +2614,11 @@
 "kind": "sentence",
 "uz": "U kun bo'yi uyda qoldi."
 },
+"s7b03db16c6": {
+"en": "The price is good.",
+"kind": "sentence",
+"uz": "Narxi yaxshi."
+},
 "s7b20c378c1": {
 "en": "I trust him completely.",
 "kind": "sentence",
@@ -1313,6 +2628,11 @@
 "en": "He is wearing a blue shirt.",
 "kind": "sentence",
 "uz": "U ko'k ko'ylak kiyib olgan."
+},
+"s7c769587e7": {
+"en": "The weather was cloudy all week.",
+"kind": "sentence",
+"uz": "Butun hafta havo bulutli bo'ldi."
 },
 "s7ca9ab3b08": {
 "en": "It's cloudy and windy.",
@@ -1329,10 +2649,20 @@
 "kind": "sentence",
 "uz": "Mening chiptam qayerda?"
 },
+"s7d34abd439": {
+"en": "Finding balance takes practice.",
+"kind": "sentence",
+"uz": "Muvozanat topish mashq talab qiladi."
+},
 "s7d4acf33c1": {
 "en": "My sister is a doctor.",
 "kind": "sentence",
 "uz": "Mening opam shifokor."
+},
+"s7d5bb047c2": {
+"en": "The rent here is too high for students.",
+"kind": "sentence",
+"uz": "Bu yerda ijara talabalar uchun juda qimmat."
 },
 "s7da7ff2543": {
 "en": "My name is Ali.",
@@ -1349,35 +2679,125 @@
 "kind": "sentence",
 "uz": "U qarzini to'lab qutulishga harakat qilyapti."
 },
+"s7e09b681db": {
+"en": "My brother is very funny.",
+"kind": "sentence",
+"uz": "Akam juda kulgili."
+},
+"s7e26d75b8e": {
+"en": "She gets up at six.",
+"kind": "sentence",
+"uz": "U oltida turadi."
+},
+"s7e2ab950af": {
+"en": "This is the cafe where we first met.",
+"kind": "sentence",
+"uz": "Bu biz ilk bor uchrashgan kafe."
+},
+"s7e6d649738": {
+"en": "My phone is white.",
+"kind": "sentence",
+"uz": "Telefonim oq."
+},
 "s7efa96ee2a": {
 "en": "It's likely that the bank will raise interest rates.",
 "kind": "sentence",
 "uz": "Bank foiz stavkalarini oshirishi ehtimoli bor."
+},
+"s7f411fdbd5": {
+"en": "I eat less sugar now.",
+"kind": "sentence",
+"uz": "Hozir kamroq shakar yeyman."
+},
+"s7f62b210fc": {
+"en": "He is five.",
+"kind": "sentence",
+"uz": "U besh yoshda."
+},
+"s7f6fce917e": {
+"en": "This car is cheap.",
+"kind": "sentence",
+"uz": "Bu mashina arzon."
 },
 "s7f85c51fa1": {
 "en": "Can you show me on the map?",
 "kind": "sentence",
 "uz": "Xaritada ko'rsata olasizmi?"
 },
+"s7fd8f36168": {
+"en": "You need more practice.",
+"kind": "sentence",
+"uz": "Sizga ko'proq mashq kerak."
+},
+"s8020b43268": {
+"en": "The weekend was very short.",
+"kind": "sentence",
+"uz": "Dam olish kunlari juda qisqa bo'ldi."
+},
+"s803b75116a": {
+"en": "Which country will explore Mars first?",
+"kind": "sentence",
+"uz": "Qaysi davlat Marsni birinchi bo'lib o'rganadi?"
+},
 "s806cb5c595": {
 "en": "And you?",
 "kind": "sentence",
 "uz": "Sizchi?"
+},
+"s80bfe7fb5c": {
+"en": "Her brother is a student.",
+"kind": "sentence",
+"uz": "Uning akasi talaba."
+},
+"s817053c59b": {
+"en": "Our consumption of meat keeps growing.",
+"kind": "sentence",
+"uz": "Go'sht iste'molimiz o'sishda davom etmoqda."
 },
 "s81cb5097f1": {
 "en": "I acknowledge that there are some benefits.",
 "kind": "sentence",
 "uz": "Ba'zi afzalliklar borligini tan olaman."
 },
+"s81e40fe6d6": {
+"en": "Can you finish it before lunch?",
+"kind": "sentence",
+"uz": "Uni tushlikkacha tugata olasizmi?"
+},
 "s820d1cf406": {
 "en": "My brother is two years older than me.",
 "kind": "sentence",
 "uz": "Akam mendan ikki yosh katta."
 },
+"s827363d494": {
+"en": "Will you help me with my homework?",
+"kind": "sentence",
+"uz": "Uy vazifamga yordam berasizmi?"
+},
 "s82f506df68": {
 "en": "Please pay attention to the instructions.",
 "kind": "sentence",
 "uz": "Iltimos, ko'rsatmalarga e'tibor bering."
+},
+"s8328c95819": {
+"en": "Honest people are rare.",
+"kind": "sentence",
+"uz": "Halol odamlar kam uchraydi."
+},
+"s834e0496fd": {
+"en": "They launched the app in March.",
+"kind": "sentence",
+"uz": "Ular ilovani mart oyida ishga tushirishdi."
+},
+"s83a921ee9d": {
+"en": "I am good, and you?",
+"kind": "sentence",
+"uz": "Men yaxshiman, sizchi?"
+},
+"s83bdfb64c3": {
+"en": "Good evening, my friend.",
+"kind": "sentence",
+"uz": "Xayrli kech, do'stim."
 },
 "s83cb15bde2": {
 "en": "Have you ever worked abroad?",
@@ -1389,10 +2809,20 @@
 "kind": "sentence",
 "uz": "Tuxumni yoqtirasizmi?"
 },
+"s848f9713a8": {
+"en": "I get up every day at seven.",
+"kind": "sentence",
+"uz": "Men har kuni yettida turaman."
+},
 "s850066bbd2": {
 "en": "I feel better now.",
 "kind": "sentence",
 "uz": "Hozir o'zimni yaxshiroq his qilyapman."
+},
+"s852d7055a9": {
+"en": "My sister is younger than me.",
+"kind": "sentence",
+"uz": "Singlim mendan yoshroq."
 },
 "s8600e7cbfd": {
 "en": "This is an orange.",
@@ -1439,25 +2869,60 @@
 "kind": "sentence",
 "uz": "U tez-tez shaxmat o'ynaydi."
 },
+"s87870d0026": {
+"en": "Change your password every month.",
+"kind": "sentence",
+"uz": "Parolingizni har oy o'zgartiring."
+},
 "s878e078016": {
 "en": "Several factors contributed to the company's success.",
 "kind": "sentence",
 "uz": "Kompaniya muvaffaqiyatiga bir necha omil hissa qo'shdi."
+},
+"s878ed28a9f": {
+"en": "Is sustainable fashion really possible?",
+"kind": "sentence",
+"uz": "Barqaror moda haqiqatan ham mumkinmi?"
+},
+"s879e8f0497": {
+"en": "We should respect other cultures.",
+"kind": "sentence",
+"uz": "Boshqa madaniyatlarni hurmat qilishimiz kerak."
 },
 "s87d567af2e": {
 "en": "I didn't go to work yesterday.",
 "kind": "sentence",
 "uz": "Kecha ishga bormadim."
 },
+"s8801351d15": {
+"en": "Stay at home and rest.",
+"kind": "sentence",
+"uz": "Uyda qoling va dam oling."
+},
+"s893cc517c3": {
+"en": "It is hard to regulate the internet.",
+"kind": "sentence",
+"uz": "Internetni tartibga solish qiyin."
+},
 "s895e1eea97": {
 "en": "I took a lot of photos.",
 "kind": "sentence",
 "uz": "Men ko'p surat oldim."
 },
+"s899ad38754": {
+"en": "I have a fish.",
+"kind": "sentence",
+"uz": "Mening baliqim bor."
+},
 "s89abd07bd5": {
 "en": "We saw a very old castle.",
 "kind": "sentence",
 "uz": "Biz juda eski qal'ani ko'rdik."
+},
+"s89bef21e47": {
+"en": "Let's analyse the problem step by step.",
+"kind": "sentence",
+"uz": "Muammoni bosqichma-bosqich tahlil qilaylik."
 },
 "s8a24d261c6": {
 "en": "What day is it today?",
@@ -1474,15 +2939,50 @@
 "kind": "sentence",
 "uz": "Men o'n yoshdaman."
 },
+"s8aa0679fb3": {
+"en": "We're going to watch a film tonight.",
+"kind": "sentence",
+"uz": "Bugun kechqurun film ko'rmoqchimiz."
+},
+"s8ac16000d9": {
+"en": "This is, to some extent, our fault.",
+"kind": "sentence",
+"uz": "Bu ma'lum darajada bizning aybimiz."
+},
+"s8acfa46c60": {
+"en": "The evidence was clear.",
+"kind": "sentence",
+"uz": "Dalillar aniq edi."
+},
 "s8ae1186a39": {
 "en": "I want to book a room.",
 "kind": "sentence",
 "uz": "Men xona bron qilmoqchiman."
 },
+"s8b26cf9b85": {
+"en": "I cleaned my room on Sunday.",
+"kind": "sentence",
+"uz": "Yakshanba kuni xonamni tozaladim."
+},
+"s8b3be06da1": {
+"en": "Few would argue with that conclusion.",
+"kind": "sentence",
+"uz": "Bu xulosaga kam odam e'tiroz bildiradi."
+},
+"s8b524a4d0f": {
+"en": "I like Friday.",
+"kind": "sentence",
+"uz": "Men jumani yoqtiraman."
+},
 "s8b5c80935a": {
 "en": "Bring your own bag to the shop.",
 "kind": "sentence",
 "uz": "Do'konga o'z sumkangiz bilan boring."
+},
+"s8bc702f5ac": {
+"en": "Furthermore, cycling is good for health.",
+"kind": "sentence",
+"uz": "Bundan tashqari, velosiped haydash sog'liq uchun foydali."
 },
 "s8bea658148": {
 "en": "Winter is cold.",
@@ -1499,10 +2999,30 @@
 "kind": "sentence",
 "uz": "O'tgan yili iqtisodiyot besh foizga o'sdi."
 },
+"s8cc8dcaaa9": {
+"en": "The astronaut returned after six months.",
+"kind": "sentence",
+"uz": "Kosmonavt olti oydan keyin qaytdi."
+},
+"s8cd64c8f7d": {
+"en": "She is shy with new people.",
+"kind": "sentence",
+"uz": "U yangi odamlar bilan uyatchang."
+},
+"s8d7ea880eb": {
+"en": "There is a chair in my room.",
+"kind": "sentence",
+"uz": "Xonamda stul bor."
+},
 "s8da16c8725": {
 "en": "Everyone makes mistakes.",
 "kind": "sentence",
 "uz": "Hamma xato qiladi."
+},
+"s8e084037cd": {
+"en": "They are students.",
+"kind": "sentence",
+"uz": "Ular talabalar."
 },
 "s8f583867aa": {
 "en": "When did you arrive?",
@@ -1513,6 +3033,16 @@
 "en": "The river is very clean here.",
 "kind": "sentence",
 "uz": "Bu yerda daryo juda toza."
+},
+"s8f67a577e9": {
+"en": "Do you work?",
+"kind": "sentence",
+"uz": "Siz ishlaysizmi?"
+},
+"s8fcdb45d4f": {
+"en": "We watched football together.",
+"kind": "sentence",
+"uz": "Biz birga futbol tomosha qildik."
 },
 "s9019a7e651": {
 "en": "That's a good point.",
@@ -1539,10 +3069,30 @@
 "kind": "sentence",
 "uz": "2010 va 2020-yillar oralig'ida sotuvlar barqaror o'sdi."
 },
+"s9106bf1e65": {
+"en": "Use of the app peaked in December.",
+"kind": "sentence",
+"uz": "Ilovadan foydalanish dekabrda eng yuqori nuqtaga yetdi."
+},
+"s915c7cb08d": {
+"en": "This advert is clever but annoying.",
+"kind": "sentence",
+"uz": "Bu reklama aqlli, lekin zerikarli."
+},
+"s9192c3331f": {
+"en": "Let's look into other options.",
+"kind": "sentence",
+"uz": "Boshqa variantlarni ko'rib chiqaylik."
+},
 "s91a5079351": {
 "en": "Samarkand is famous for its ancient architecture.",
 "kind": "sentence",
 "uz": "Samarqand qadimiy me'morchiligi bilan mashhur."
+},
+"s92364fd3e6": {
+"en": "I am a teacher.",
+"kind": "sentence",
+"uz": "Men o'qituvchiman."
 },
 "s9288c5dd38": {
 "en": "She cooked plov for us.",
@@ -1558,6 +3108,16 @@
 "en": "You can control the lights with your voice.",
 "kind": "sentence",
 "uz": "Chiroqlarni ovozingiz bilan boshqarishingiz mumkin."
+},
+"s936f8a602f": {
+"en": "He would have succeeded with more help.",
+"kind": "sentence",
+"uz": "Ko'proq yordam bo'lganida u muvaffaqiyatga erishgan bo'lardi."
+},
+"s93a97d12e9": {
+"en": "Turn off the tap while you brush your teeth.",
+"kind": "sentence",
+"uz": "Tish yuvayotganda jo'mrakni yoping."
 },
 "s93aa6eb901": {
 "en": "What is the problem?",
@@ -1579,6 +3139,11 @@
 "kind": "sentence",
 "uz": "Iste'molchilar sotib olishdan oldin o'ylashi kerak."
 },
+"s94a2ead309": {
+"en": "Two, five, seven!",
+"kind": "sentence",
+"uz": "Ikki, besh, yetti!"
+},
 "s94dc807a81": {
 "en": "Renewable energy can cut carbon emissions.",
 "kind": "sentence",
@@ -1588,6 +3153,21 @@
 "en": "Hello!",
 "kind": "sentence",
 "uz": "Salom!"
+},
+"s9565f62569": {
+"en": "I love my grandfather.",
+"kind": "sentence",
+"uz": "Men bobomni yaxshi ko'raman."
+},
+"s95c7349ea7": {
+"en": "Raise your hand.",
+"kind": "sentence",
+"uz": "Qo'lingizni ko'taring."
+},
+"s95e4593a6d": {
+"en": "Twenty apples, please.",
+"kind": "sentence",
+"uz": "Yigirmata olma, iltimos."
 },
 "s967d9c636a": {
 "en": "What's the weather like today?",
@@ -1609,10 +3189,25 @@
 "kind": "sentence",
 "uz": "Dizayn bo'yicha onlayn kurs o'qiyapman."
 },
+"s96ccea5296": {
+"en": "We must control how we use AI.",
+"kind": "sentence",
+"uz": "Sun'iy intellektdan qanday foydalanishni nazorat qilishimiz kerak."
+},
 "s9730a072fe": {
 "en": "A good product sells itself.",
 "kind": "sentence",
 "uz": "Yaxshi mahsulot o'zini o'zi sotadi."
+},
+"s9740797687": {
+"en": "This is a banana.",
+"kind": "sentence",
+"uz": "Bu banan."
+},
+"s976d1b8f35": {
+"en": "We go to school.",
+"kind": "sentence",
+"uz": "Biz maktabga boramiz."
 },
 "s97821ea2f4": {
 "en": "She is eleven.",
@@ -1624,6 +3219,16 @@
 "kind": "sentence",
 "uz": "Siz musiqani yoqtirasizmi?"
 },
+"s97e7fdb691": {
+"en": "This is my family.",
+"kind": "sentence",
+"uz": "Bu mening oilam."
+},
+"s9801e76798": {
+"en": "Old buildings are expensive to preserve.",
+"kind": "sentence",
+"uz": "Eski binolarni saqlash qimmatga tushadi."
+},
 "s980356e8e7": {
 "en": "The mountains are beautiful.",
 "kind": "sentence",
@@ -1633,6 +3238,11 @@
 "en": "My car is white.",
 "kind": "sentence",
 "uz": "Mening mashinam oq."
+},
+"s9868af177d": {
+"en": "We only meet once in a blue moon.",
+"kind": "sentence",
+"uz": "Biz juda kamdan-kam uchrashamiz."
 },
 "s987d97f815": {
 "en": "The journalist reported live from the scene.",
@@ -1644,10 +3254,25 @@
 "kind": "sentence",
 "uz": "Yig'ilish soat o'nda boshlanadi."
 },
+"s98c5166b0e": {
+"en": "How much is the bread?",
+"kind": "sentence",
+"uz": "Non qancha turadi?"
+},
+"s98c7df9394": {
+"en": "She has two brothers.",
+"kind": "sentence",
+"uz": "Uning ikkita akasi bor."
+},
 "s98d31c2604": {
 "en": "Many companies want to invest in Uzbekistan.",
 "kind": "sentence",
 "uz": "Ko'plab kompaniyalar O'zbekistonga sarmoya kiritmoqchi."
+},
+"s99135e2b09": {
+"en": "Is there a phone?",
+"kind": "sentence",
+"uz": "Telefon bormi?"
 },
 "s999c84cec9": {
 "en": "She felt lonely in the new city.",
@@ -1664,20 +3289,50 @@
 "kind": "sentence",
 "uz": "Kiyib ko'rsam bo'ladimi?"
 },
+"s9a5f10272d": {
+"en": "I'm free after five.",
+"kind": "sentence",
+"uz": "Beshdan keyin bo'shman."
+},
 "s9aa158dc31": {
 "en": "Unemployment reached a peak in 2009.",
 "kind": "sentence",
 "uz": "Ishsizlik 2009-yilda eng yuqori nuqtaga yetdi."
+},
+"s9b09c583e0": {
+"en": "The cat is under the table.",
+"kind": "sentence",
+"uz": "Mushuk stol tagida."
 },
 "s9b5b227d7b": {
 "en": "We read books.",
 "kind": "sentence",
 "uz": "Biz kitob o'qiymiz."
 },
+"s9b84998090": {
+"en": "This disease is very rare.",
+"kind": "sentence",
+"uz": "Bu kasallik juda kam uchraydi."
+},
 "s9ba59f1d0c": {
 "en": "The screen is broken.",
 "kind": "sentence",
 "uz": "Ekran singan."
+},
+"s9bd624d9ca": {
+"en": "I sleep in the evening.",
+"kind": "sentence",
+"uz": "Men kechqurun uxlayman."
+},
+"s9bf515483a": {
+"en": "Thanks for your advice.",
+"kind": "sentence",
+"uz": "Maslahatingiz uchun rahmat."
+},
+"s9c1aa574bf": {
+"en": "Traffic is worse in the evening.",
+"kind": "sentence",
+"uz": "Kechqurun tirbandlik battar bo'ladi."
 },
 "s9c353b56e2": {
 "en": "What are your career plans?",
@@ -1704,10 +3359,35 @@
 "kind": "sentence",
 "uz": "Men uzumni yoqtiraman."
 },
+"s9dbd690875": {
+"en": "The job requires good English.",
+"kind": "sentence",
+"uz": "Bu ish yaxshi ingliz tilini talab qiladi."
+},
+"s9dd8031336": {
+"en": "Did you see the weather forecast?",
+"kind": "sentence",
+"uz": "Ob-havo ma'lumotini ko'rdingizmi?"
+},
 "s9e508091c0": {
 "en": "She has a sister.",
 "kind": "sentence",
 "uz": "Uning opasi bor."
+},
+"s9e56a75ae3": {
+"en": "The app was designed by students.",
+"kind": "sentence",
+"uz": "Ilova talabalar tomonidan ishlab chiqilgan."
+},
+"s9e5c8649d0": {
+"en": "Upload the file before Friday.",
+"kind": "sentence",
+"uz": "Faylni jumagacha yuklang."
+},
+"s9eac4f80e1": {
+"en": "He can't be serious!",
+"kind": "sentence",
+"uz": "U jiddiy gapirayotgan bo'lishi mumkin emas!"
 },
 "s9ed5fb1177": {
 "en": "We worked all night to meet the deadline.",
@@ -1718,6 +3398,11 @@
 "en": "On the other hand, technology can isolate people.",
 "kind": "sentence",
 "uz": "Boshqa tomondan, texnologiya odamlarni yolg'izlatib qo'yishi mumkin."
+},
+"s9f3ecca31d": {
+"en": "What would you do if you were rich?",
+"kind": "sentence",
+"uz": "Boy bo'lsangiz nima qilgan bo'lardingiz?"
 },
 "s9f4c8411fc": {
 "en": "We buy fruit at the market.",
@@ -1749,20 +3434,45 @@
 "kind": "sentence",
 "uz": "Men go'shtni yoqtirmayman."
 },
+"sa0d3553f34": {
+"en": "I want new shoes for school.",
+"kind": "sentence",
+"uz": "Maktab uchun yangi poyabzal xohlayman."
+},
 "sa0d565a391": {
 "en": "Fifteen students.",
 "kind": "sentence",
 "uz": "O'n besh talaba."
+},
+"sa1344ddfc0": {
+"en": "He wants an egg.",
+"kind": "sentence",
+"uz": "U tuxum xohlaydi."
 },
 "sa142789e4a": {
 "en": "My parents are proud of me.",
 "kind": "sentence",
 "uz": "Ota-onam men bilan faxrlanadi."
 },
+"sa14c50da77": {
+"en": "Don't cross the street here.",
+"kind": "sentence",
+"uz": "Ko'chani bu yerdan kesib o'tmang."
+},
 "sa166a8c88e": {
 "en": "I need to hit the books this weekend.",
 "kind": "sentence",
 "uz": "Bu dam olish kunlari astoydil o'qishim kerak."
+},
+"sa178d3cb1b": {
+"en": "The interview went really well.",
+"kind": "sentence",
+"uz": "Suhbat juda yaxshi o'tdi."
+},
+"sa1b453137c": {
+"en": "The girl whose bag was stolen called the police.",
+"kind": "sentence",
+"uz": "Sumkasi o'g'irlangan qiz politsiyaga qo'ng'iroq qildi."
 },
 "sa1c33c4ada": {
 "en": "How many apples?",
@@ -1779,20 +3489,70 @@
 "kind": "sentence",
 "uz": "Men charchadim."
 },
+"sa2bbd1e363": {
+"en": "The tourists took photos of the old walls.",
+"kind": "sentence",
+"uz": "Sayyohlar eski devorlarni suratga olishdi."
+},
 "sa33c79f66e": {
 "en": "Mars is the planet most similar to Earth.",
 "kind": "sentence",
 "uz": "Mars Yerga eng o'xshash sayyora."
+},
+"sa33db08f6b": {
+"en": "We walked along the river.",
+"kind": "sentence",
+"uz": "Biz daryo bo'ylab sayr qildik."
+},
+"sa33e70ed58": {
+"en": "I've never been to London.",
+"kind": "sentence",
+"uz": "Men hech qachon Londonda bo'lmaganman."
+},
+"sa37cf10431": {
+"en": "Take your jacket, it's cold.",
+"kind": "sentence",
+"uz": "Kurtkangni ol, sovuq."
 },
 "sa38ac0c8ec": {
 "en": "It's important to have a monthly budget.",
 "kind": "sentence",
 "uz": "Oylik byudjetga ega bo'lish muhim."
 },
+"sa403563891": {
+"en": "Cotton is produced in Uzbekistan.",
+"kind": "sentence",
+"uz": "O'zbekistonda paxta yetishtiriladi."
+},
+"sa41965ec8e": {
+"en": "The kitchen is small.",
+"kind": "sentence",
+"uz": "Oshxona kichkina."
+},
 "sa453bb9ae5": {
 "en": "They have just arrived.",
 "kind": "sentence",
 "uz": "Ular hozirgina yetib kelishdi."
+},
+"sa53b797c80": {
+"en": "I am Ali, and he is Tom.",
+"kind": "sentence",
+"uz": "Men Aliman, u esa Tom."
+},
+"sa5b1593a18": {
+"en": "We are students.",
+"kind": "sentence",
+"uz": "Biz talabamiz."
+},
+"sa642566cbf": {
+"en": "My mother is a teacher.",
+"kind": "sentence",
+"uz": "Onam o'qituvchi."
+},
+"sa6893db5f7": {
+"en": "The hotel is near the beach.",
+"kind": "sentence",
+"uz": "Mehmonxona plyajga yaqin."
 },
 "sa6b83c72ad": {
 "en": "A good doctor needs to be empathetic.",
@@ -1809,15 +3569,60 @@
 "kind": "sentence",
 "uz": "Oxirida sertifikat olasiz."
 },
+"sa7aa458b31": {
+"en": "My grandmother is old.",
+"kind": "sentence",
+"uz": "Buvim keksa."
+},
+"sa7d54c2725": {
+"en": "Turn left at the corner.",
+"kind": "sentence",
+"uz": "Burchakda chapga buriling."
+},
+"sa80574e32e": {
+"en": "I regret what I said.",
+"kind": "sentence",
+"uz": "Aytgan gapimdan afsusdaman."
+},
 "sa8ae782ba8": {
 "en": "Support each point with a relevant example.",
 "kind": "sentence",
 "uz": "Har bir fikrni mos misol bilan asoslang."
 },
+"sa8cb6b1c30": {
+"en": "Is it hot today?",
+"kind": "sentence",
+"uz": "Bugun issiqmi?"
+},
+"sa8f1bd6081": {
+"en": "I have no money.",
+"kind": "sentence",
+"uz": "Pulim yo'q."
+},
+"sa90d9ac306": {
+"en": "A smile can break the ice.",
+"kind": "sentence",
+"uz": "Tabassum noqulaylikni yo'qotishi mumkin."
+},
+"sa91ab45f23": {
+"en": "The actor denied the rumours.",
+"kind": "sentence",
+"uz": "Aktyor mish-mishlarni rad etdi."
+},
+"sa98ef93f36": {
+"en": "Is the bank near?",
+"kind": "sentence",
+"uz": "Bank yaqinmi?"
+},
 "sa9fee4a738": {
 "en": "Can you give me some advice?",
 "kind": "sentence",
 "uz": "Menga maslahat bera olasizmi?"
+},
+"saaba08ca94": {
+"en": "The report was based on a single source.",
+"kind": "sentence",
+"uz": "Xabar faqat bitta manbaga asoslangan edi."
 },
 "saafc11fb12": {
 "en": "Solar energy is clean and cheap.",
@@ -1844,6 +3649,16 @@
 "kind": "sentence",
 "uz": "Mening akam bor."
 },
+"sad4c1a7ab2": {
+"en": "We ate plov at the restaurant.",
+"kind": "sentence",
+"uz": "Biz restoranda palov yedik."
+},
+"sad8c9b48e5": {
+"en": "Thank you for the invite!",
+"kind": "sentence",
+"uz": "Taklif uchun rahmat!"
+},
 "sadf447f1f1": {
 "en": "How much is this?",
 "kind": "sentence",
@@ -1859,6 +3674,16 @@
 "kind": "sentence",
 "uz": "Bu g'oyani qo'llab-quvvatlaydigan dalil yo'q."
 },
+"sae5cbeaa71": {
+"en": "The battery lasts all day.",
+"kind": "sentence",
+"uz": "Batareya kun bo'yi yetadi."
+},
+"sae5f521795": {
+"en": "Imagine living without the internet.",
+"kind": "sentence",
+"uz": "Internetsiz yashashni tasavvur qiling."
+},
 "saea3be1cf3": {
 "en": "I eat an apple.",
 "kind": "sentence",
@@ -1869,35 +3694,100 @@
 "kind": "sentence",
 "uz": "Ko'plab reklamalar yoshlarga qaratilgan."
 },
+"saf621ab778": {
+"en": "I always take a bag with me.",
+"kind": "sentence",
+"uz": "Men doim o'zim bilan sumka olib yuraman."
+},
 "saf6bc2ae03": {
 "en": "This is the book which changed my life.",
 "kind": "sentence",
 "uz": "Bu hayotimni o'zgartirgan kitob."
+},
+"saf759f924f": {
+"en": "The bird is blue.",
+"kind": "sentence",
+"uz": "Qush ko'k."
 },
 "saf79942b17": {
 "en": "It is difficult to assess the long-term effects.",
 "kind": "sentence",
 "uz": "Uzoq muddatli ta'sirlarni baholash qiyin."
 },
+"saf8b1b1f43": {
+"en": "The results were not significant.",
+"kind": "sentence",
+"uz": "Natijalar ahamiyatli emas edi."
+},
+"safbb64ad3d": {
+"en": "You will get another chance.",
+"kind": "sentence",
+"uz": "Sizga yana imkoniyat beriladi."
+},
 "safbfc31494": {
 "en": "She has beautiful eyes.",
 "kind": "sentence",
 "uz": "Uning ko'zlari chiroyli."
+},
+"safc8fbb5ac": {
+"en": "Who will take responsibility for this?",
+"kind": "sentence",
+"uz": "Bunga kim javobgarlikni oladi?"
+},
+"sb053dc5f9d": {
+"en": "I can't focus when it's noisy.",
+"kind": "sentence",
+"uz": "Shovqin bo'lsa diqqatimni jamlay olmayman."
 },
 "sb08f351ff5": {
 "en": "The telephone was invented by Bell.",
 "kind": "sentence",
 "uz": "Telefon Bell tomonidan ixtiro qilingan."
 },
+"sb09806b171": {
+"en": "Public transport is cheap here.",
+"kind": "sentence",
+"uz": "Bu yerda jamoat transporti arzon."
+},
+"sb0ec205f03": {
+"en": "The beach was full of people.",
+"kind": "sentence",
+"uz": "Plyaj odamga to'la edi."
+},
 "sb134e4adaa": {
 "en": "There are three books.",
 "kind": "sentence",
 "uz": "Uchta kitob bor."
 },
+"sb13bc2204b": {
+"en": "Can I pay with this card?",
+"kind": "sentence",
+"uz": "Shu karta bilan to'lasam bo'ladimi?"
+},
+"sb1f78de5b5": {
+"en": "Keep the receipt.",
+"kind": "sentence",
+"uz": "Chekni saqlab qo'ying."
+},
+"sb2aeb5ee8c": {
+"en": "A strong introduction states your position.",
+"kind": "sentence",
+"uz": "Kuchli kirish qismi pozitsiyangizni bildiradi."
+},
 "sb2b05c1b38": {
 "en": "Exercise helps people cope with stress.",
 "kind": "sentence",
 "uz": "Jismoniy mashq odamlarga stressga bardosh berishga yordam beradi."
+},
+"sb312be367f": {
+"en": "The director's new film is a comedy.",
+"kind": "sentence",
+"uz": "Rejissyorning yangi filmi komediya."
+},
+"sb3480145b5": {
+"en": "We stayed two nights in this hotel.",
+"kind": "sentence",
+"uz": "Biz bu mehmonxonada ikki kecha qoldik."
 },
 "sb3cb66d085": {
 "en": "I study English.",
@@ -1909,6 +3799,11 @@
 "kind": "sentence",
 "uz": "Hukumatlar sun'iy intellektni tartibga solishi kerak."
 },
+"sb3e1c4cce5": {
+"en": "Demand fell; therefore, prices dropped.",
+"kind": "sentence",
+"uz": "Talab kamaydi; shuning uchun narxlar tushdi."
+},
 "sb4630b3489": {
 "en": "My mother cooks dinner.",
 "kind": "sentence",
@@ -1919,6 +3814,31 @@
 "kind": "sentence",
 "uz": "Mening bobom keksa."
 },
+"sb46b74d3fd": {
+"en": "Your name is Ali.",
+"kind": "sentence",
+"uz": "Sizning ismingiz Ali."
+},
+"sb481e51286": {
+"en": "Food prices rose in winter.",
+"kind": "sentence",
+"uz": "Qishda oziq-ovqat narxlari oshdi."
+},
+"sb4aa1de27f": {
+"en": "The temperature will rise tomorrow.",
+"kind": "sentence",
+"uz": "Ertaga harorat ko'tariladi."
+},
+"sb4b8ed5bc8": {
+"en": "It's a good time to invest in property.",
+"kind": "sentence",
+"uz": "Ko'chmas mulkka sarmoya kiritish uchun yaxshi vaqt."
+},
+"sb4e00d7c0b": {
+"en": "This smart watch is very useful.",
+"kind": "sentence",
+"uz": "Bu aqlli soat juda foydali."
+},
 "sb4ed65da4e": {
 "en": "New treatments are being tested.",
 "kind": "sentence",
@@ -1928,6 +3848,46 @@
 "en": "Although it is expensive, it is worth it.",
 "kind": "sentence",
 "uz": "Garchi qimmat bo'lsa ham, bunga arziydi."
+},
+"sb559f1683f": {
+"en": "The cat is on the bed.",
+"kind": "sentence",
+"uz": "Mushuk karavot ustida."
+},
+"sb5bc640c99": {
+"en": "Rarely does the city look so quiet.",
+"kind": "sentence",
+"uz": "Shahar kamdan-kam bunchalik sokin ko'rinadi."
+},
+"sb603e2671b": {
+"en": "This tower is nine centuries old.",
+"kind": "sentence",
+"uz": "Bu minora to'qqiz asrlik."
+},
+"sb633b6cdd5": {
+"en": "No, please.",
+"kind": "sentence",
+"uz": "Yo'q, iltimos."
+},
+"sb647924567": {
+"en": "Do you have a cat?",
+"kind": "sentence",
+"uz": "Mushukingiz bormi?"
+},
+"sb64d59dae1": {
+"en": "We need a new approach to teaching.",
+"kind": "sentence",
+"uz": "O'qitishga yangicha yondashuv kerak."
+},
+"sb663cf711b": {
+"en": "I'm going to visit my grandmother.",
+"kind": "sentence",
+"uz": "Buvimnikiga bormoqchiman."
+},
+"sb67860eb9b": {
+"en": "Summer is hot.",
+"kind": "sentence",
+"uz": "Yoz issiq."
 },
 "sb691b2b048": {
 "en": "I have worked here since 2020.",
@@ -1949,10 +3909,40 @@
 "kind": "sentence",
 "uz": "Shlyapam qayerda?"
 },
+"sb6f389c164": {
+"en": "Today is Sunday.",
+"kind": "sentence",
+"uz": "Bugun yakshanba."
+},
+"sb722566bd2": {
+"en": "She likes music.",
+"kind": "sentence",
+"uz": "U musiqani yoqtiradi."
+},
+"sb723c00f72": {
+"en": "Is this your taxi?",
+"kind": "sentence",
+"uz": "Bu sizning taksingizmi?"
+},
 "sb76706b929": {
 "en": "I try to eat healthy food.",
 "kind": "sentence",
 "uz": "Men sog'lom ovqat yeyishga harakat qilaman."
+},
+"sb7729492c1": {
+"en": "I can't find my passport.",
+"kind": "sentence",
+"uz": "Pasportimni topa olmayapman."
+},
+"sb772af3f8d": {
+"en": "The climate in Fergana is mild.",
+"kind": "sentence",
+"uz": "Farg'onada iqlim mo'tadil."
+},
+"sb78e71e0b2": {
+"en": "She is wearing a red dress.",
+"kind": "sentence",
+"uz": "U qizil ko'ylak kiygan."
 },
 "sb78f0bcd80": {
 "en": "You should apologise to her.",
@@ -1964,10 +3954,25 @@
 "kind": "sentence",
 "uz": "Tayyor bo'lganingizda menga xabar yuboring."
 },
+"sb8466163de": {
+"en": "Children are an easy target for adverts.",
+"kind": "sentence",
+"uz": "Bolalar reklama uchun oson nishon."
+},
+"sb8e526679e": {
+"en": "This photo is from my holiday.",
+"kind": "sentence",
+"uz": "Bu surat ta'tilimdan."
+},
 "sb8ecc2b538": {
 "en": "The hotel has a swimming pool.",
 "kind": "sentence",
 "uz": "Mehmonxonada suzish havzasi bor."
+},
+"sb8ff67ee65": {
+"en": "My mother goes to the market on Sunday.",
+"kind": "sentence",
+"uz": "Onam yakshanba kuni bozorga boradi."
 },
 "sb911f5d024": {
 "en": "She listens to music.",
@@ -1989,10 +3994,40 @@
 "kind": "sentence",
 "uz": "Biz zamonaviy san'at ko'rgazmasiga bordik."
 },
+"sba8ae507be": {
+"en": "Call me as soon as you arrive.",
+"kind": "sentence",
+"uz": "Yetib kelishingiz bilan qo'ng'iroq qiling."
+},
+"sbabdec2217": {
+"en": "Ancient cities tell us about the past.",
+"kind": "sentence",
+"uz": "Qadimiy shaharlar bizga o'tmish haqida so'zlaydi."
+},
+"sbbb7e33280": {
+"en": "I didn't forget your birthday.",
+"kind": "sentence",
+"uz": "Tug'ilgan kuningni unutmadim."
+},
+"sbbdfbc7b6c": {
+"en": "I go by car.",
+"kind": "sentence",
+"uz": "Men mashinada boraman."
+},
 "sbc0a88f518": {
 "en": "We can't miss the deadline.",
 "kind": "sentence",
 "uz": "Muddatni o'tkazib yubora olmaymiz."
+},
+"sbc620f1081": {
+"en": "How can we protect the river?",
+"kind": "sentence",
+"uz": "Daryoni qanday himoya qilishimiz mumkin?"
+},
+"sbc7f9299d9": {
+"en": "Good night!",
+"kind": "sentence",
+"uz": "Xayrli tun!"
 },
 "sbc8f531b4f": {
 "en": "Today is Monday.",
@@ -2009,10 +4044,20 @@
 "kind": "sentence",
 "uz": "Har bir xatboshida bitta asosiy g'oya bo'lishi kerak."
 },
+"sbd4e3b79ff": {
+"en": "Do you have change for fifty?",
+"kind": "sentence",
+"uz": "Elliklikka maydangiz bormi?"
+},
 "sbd98e43b07": {
 "en": "The bank is big.",
 "kind": "sentence",
 "uz": "Bank katta."
+},
+"sbd9bcb7ccd": {
+"en": "What skills do you need for this job?",
+"kind": "sentence",
+"uz": "Bu ish uchun qanday ko'nikmalar kerak?"
 },
 "sbddff528d7": {
 "en": "How much are the potatoes?",
@@ -2034,6 +4079,21 @@
 "kind": "sentence",
 "uz": "Rahmat, Tom."
 },
+"sbe74ae8549": {
+"en": "What is your plan for next week?",
+"kind": "sentence",
+"uz": "Keyingi haftaga rejangiz qanday?"
+},
+"sbe9acd5baf": {
+"en": "Changing a habit takes time.",
+"kind": "sentence",
+"uz": "Odatni o'zgartirish vaqt oladi."
+},
+"sbe9cedcbb0": {
+"en": "You are good.",
+"kind": "sentence",
+"uz": "Siz yaxshisiz."
+},
 "sbeb7db6e7b": {
 "en": "The exam was a piece of cake.",
 "kind": "sentence",
@@ -2049,6 +4109,11 @@
 "kind": "sentence",
 "uz": "Do'stlar bilan gaplashish tashvishni kamaytirishi mumkin."
 },
+"sbfa9a8604f": {
+"en": "The station stays in orbit for years.",
+"kind": "sentence",
+"uz": "Stansiya yillab orbitada qoladi."
+},
 "sc065b504fd": {
 "en": "There is a bed in my room.",
 "kind": "sentence",
@@ -2059,10 +4124,55 @@
 "kind": "sentence",
 "uz": "Kech bo'ldi."
 },
+"sc0a20c4862": {
+"en": "Sales fell; consequently, staff were cut.",
+"kind": "sentence",
+"uz": "Sotuvlar kamaydi; natijada xodimlar qisqartirildi."
+},
+"sc107b7447b": {
+"en": "Robots will help us in the future.",
+"kind": "sentence",
+"uz": "Kelajakda robotlar bizga yordam beradi."
+},
+"sc14cafa4d2": {
+"en": "The market for electric cars is growing.",
+"kind": "sentence",
+"uz": "Elektr avtomobillar bozori o'smoqda."
+},
+"sc15caae048": {
+"en": "This website is very useful.",
+"kind": "sentence",
+"uz": "Bu sayt juda foydali."
+},
+"sc17691672e": {
+"en": "Are you hungry?",
+"kind": "sentence",
+"uz": "Ochmisiz?"
+},
+"sc1def8a369": {
+"en": "She is a student.",
+"kind": "sentence",
+"uz": "U talaba."
+},
+"sc1e8d70f0e": {
+"en": "She must be at work now.",
+"kind": "sentence",
+"uz": "U hozir ishda bo'lsa kerak."
+},
 "sc27103fcca": {
 "en": "I have to finish this report by Friday.",
 "kind": "sentence",
 "uz": "Bu hisobotni jumagacha tugatishim kerak."
+},
+"sc298020863": {
+"en": "The review was very positive.",
+"kind": "sentence",
+"uz": "Taqriz juda ijobiy edi."
+},
+"sc2ac7b1f41": {
+"en": "Is it dangerous to share photos online?",
+"kind": "sentence",
+"uz": "Internetda surat ulashish xavflimi?"
 },
 "sc2df4d334b": {
 "en": "It is difficult to prove this theory.",
@@ -2074,25 +4184,70 @@
 "kind": "sentence",
 "uz": "Bu rost bo'lishi mumkin emas."
 },
+"sc2fe672564": {
+"en": "They want to visit the mountains.",
+"kind": "sentence",
+"uz": "Ular tog'larga bormoqchi."
+},
+"sc30446bbae": {
+"en": "I'll pay in cash.",
+"kind": "sentence",
+"uz": "Naqd pul bilan to'layman."
+},
 "sc30a5e0073": {
 "en": "I feel ill today.",
 "kind": "sentence",
 "uz": "Bugun o'zimni yomon his qilyapman."
+},
+"sc30ddbabe4": {
+"en": "Khiva is like an open-air museum.",
+"kind": "sentence",
+"uz": "Xiva ochiq osmon ostidagi muzeyga o'xshaydi."
 },
 "sc3246ec76b": {
 "en": "I like bread.",
 "kind": "sentence",
 "uz": "Men nonni yoqtiraman."
 },
+"sc32694ae9e": {
+"en": "The man who lives next door is a doctor.",
+"kind": "sentence",
+"uz": "Qo'shnimiz bo'lgan kishi shifokor."
+},
 "sc32aa19c09": {
 "en": "Cross the bridge and turn right.",
 "kind": "sentence",
 "uz": "Ko'prikdan o'ting va o'ngga buriling."
 },
+"sc38ecbad03": {
+"en": "If I were you, I'd take the job.",
+"kind": "sentence",
+"uz": "Sizning o'rningizda bo'lsam, bu ishni olgan bo'lardim."
+},
+"sc3fbdf0f3c": {
+"en": "I go to the park.",
+"kind": "sentence",
+"uz": "Men bog'ga boraman."
+},
+"sc402faea70": {
+"en": "The bank is next to the shop.",
+"kind": "sentence",
+"uz": "Bank do'kon yonida."
+},
 "sc4b2b4eb7e": {
 "en": "Robots can do many boring jobs.",
 "kind": "sentence",
 "uz": "Robotlar ko'plab zerikarli ishlarni bajara oladi."
+},
+"sc4bcee03ff": {
+"en": "Children need a lot of sleep.",
+"kind": "sentence",
+"uz": "Bolalarga ko'p uyqu kerak."
+},
+"sc51c8427e8": {
+"en": "They are from Tashkent.",
+"kind": "sentence",
+"uz": "Ular Toshkentdan."
 },
 "sc540068fa7": {
 "en": "Can I pay by card?",
@@ -2104,15 +4259,35 @@
 "kind": "sentence",
 "uz": "Salom, qalaysiz?"
 },
+"sc5e73210d8": {
+"en": "Clean energy is the future.",
+"kind": "sentence",
+"uz": "Toza energiya — kelajak."
+},
 "sc66439429c": {
 "en": "We go to the sea every summer.",
 "kind": "sentence",
 "uz": "Biz har yozda dengizga boramiz."
 },
+"sc698fe587f": {
+"en": "It's polite to take off your shoes at home.",
+"kind": "sentence",
+"uz": "Uyda poyabzalni yechish odobdan."
+},
+"sc6994d0164": {
+"en": "It's likely to rain later.",
+"kind": "sentence",
+"uz": "Keyinroq yomg'ir yog'ishi ehtimoli bor."
+},
 "sc6b6e87ffd": {
 "en": "The homework deadline is on Monday.",
 "kind": "sentence",
 "uz": "Uy vazifasi muddati dushanba kuni."
+},
+"sc6b8f25c73": {
+"en": "Teachers should be empathetic and patient.",
+"kind": "sentence",
+"uz": "O'qituvchilar hamdard va sabrli bo'lishi kerak."
 },
 "sc71770c5bb": {
 "en": "Here is your money.",
@@ -2129,15 +4304,60 @@
 "kind": "sentence",
 "uz": "Erkinlik murakkab tushuncha."
 },
+"sc75fe90427": {
+"en": "Profits rose significantly last quarter.",
+"kind": "sentence",
+"uz": "O'tgan chorakda foyda sezilarli oshdi."
+},
+"sc7eafd914f": {
+"en": "Users deserve more transparency.",
+"kind": "sentence",
+"uz": "Foydalanuvchilar ko'proq shaffoflikka loyiq."
+},
 "sc8725fd09c": {
 "en": "I need a high score for my visa.",
 "kind": "sentence",
 "uz": "Vizam uchun yuqori ball kerak."
 },
+"sc8a42d739f": {
+"en": "The bridge is not far.",
+"kind": "sentence",
+"uz": "Ko'prik uzoq emas."
+},
+"sc95da91129": {
+"en": "We disagree on almost everything.",
+"kind": "sentence",
+"uz": "Deyarli hamma narsada fikrimiz mos kelmaydi."
+},
+"sc9851012a1": {
+"en": "We eat breakfast.",
+"kind": "sentence",
+"uz": "Biz nonushta qilamiz."
+},
+"sc9971dc153": {
+"en": "Can I borrow your notes?",
+"kind": "sentence",
+"uz": "Konspektingizni olib tursam bo'ladimi?"
+},
 "sc9b21adcc9": {
 "en": "My goal is to start my own business.",
 "kind": "sentence",
 "uz": "Maqsadim o'z biznesimni boshlash."
+},
+"sca4823f495": {
+"en": "He took the bus to work.",
+"kind": "sentence",
+"uz": "U ishga avtobusda bordi."
+},
+"sca64bf995c": {
+"en": "I downloaded a new language app.",
+"kind": "sentence",
+"uz": "Yangi til ilovasini yuklab oldim."
+},
+"sca6f59f79a": {
+"en": "These jeans don't fit.",
+"kind": "sentence",
+"uz": "Bu jinsi shim to'g'ri kelmaydi."
 },
 "scac05b565a": {
 "en": "This is my son.",
@@ -2153,6 +4373,11 @@
 "en": "Yes, please.",
 "kind": "sentence",
 "uz": "Ha, iltimos."
+},
+"scc3c3d39ee": {
+"en": "They announced the winner on Friday.",
+"kind": "sentence",
+"uz": "G'olibni juma kuni e'lon qilishdi."
 },
 "scc485660e3": {
 "en": "The forecast says it will be sunny.",
@@ -2179,10 +4404,80 @@
 "kind": "sentence",
 "uz": "Mening oilam katta."
 },
+"sccec7740d8": {
+"en": "She eats an orange.",
+"kind": "sentence",
+"uz": "U apelsin yeydi."
+},
+"scd1e8c2219": {
+"en": "Price is the key factor for most buyers.",
+"kind": "sentence",
+"uz": "Ko'pchilik xaridorlar uchun narx asosiy omil."
+},
 "scd49fdc30e": {
 "en": "We must preserve our cultural heritage.",
 "kind": "sentence",
 "uz": "Madaniy merosimizni saqlab qolishimiz kerak."
+},
+"scd726f0a86": {
+"en": "This room is used for meetings.",
+"kind": "sentence",
+"uz": "Bu xona yig'ilishlar uchun ishlatiladi."
+},
+"scd8963d6db": {
+"en": "Poverty affects children the most.",
+"kind": "sentence",
+"uz": "Qashshoqlik eng ko'p bolalarga ta'sir qiladi."
+},
+"scd953b2fe9": {
+"en": "His father is young.",
+"kind": "sentence",
+"uz": "Uning otasi yosh."
+},
+"sce1567aca7": {
+"en": "They made a decision too quickly.",
+"kind": "sentence",
+"uz": "Ular juda shoshib qaror qabul qilishdi."
+},
+"sce5725e907": {
+"en": "Is there a cure for the common cold?",
+"kind": "sentence",
+"uz": "Oddiy shamollashning davosi bormi?"
+},
+"sce7e423fe5": {
+"en": "Please put your luggage here.",
+"kind": "sentence",
+"uz": "Iltimos, yukingizni shu yerga qo'ying."
+},
+"sce9b701842": {
+"en": "We go to school by metro.",
+"kind": "sentence",
+"uz": "Biz maktabga metroda boramiz."
+},
+"sce9ee47815": {
+"en": "The painting shows an old market.",
+"kind": "sentence",
+"uz": "Rasmda eski bozor tasvirlangan."
+},
+"sceb5ca1eaf": {
+"en": "The impact of social media is hard to measure.",
+"kind": "sentence",
+"uz": "Ijtimoiy tarmoqlar ta'sirini o'lchash qiyin."
+},
+"scf55aec052": {
+"en": "Car sales declined sharply in 2020.",
+"kind": "sentence",
+"uz": "2020-yilda avtomobil sotuvi keskin kamaydi."
+},
+"scf8b4cfba3": {
+"en": "An ambitious plan needs a reliable team.",
+"kind": "sentence",
+"uz": "Katta rejaga ishonchli jamoa kerak."
+},
+"scfd1ead8e7": {
+"en": "The screen is too bright.",
+"kind": "sentence",
+"uz": "Ekran juda yorqin."
 },
 "scfe75083cd": {
 "en": "They discovered a new type of bacteria.",
@@ -2193,6 +4488,11 @@
 "en": "See you tomorrow.",
 "kind": "sentence",
 "uz": "Ertaga ko'rishguncha."
+},
+"sd027fe116c": {
+"en": "Where is the hospital?",
+"kind": "sentence",
+"uz": "Kasalxona qayerda?"
 },
 "sd049c102f8": {
 "en": "They played football after school.",
@@ -2239,6 +4539,26 @@
 "kind": "sentence",
 "uz": "Uning singlisi yosh."
 },
+"sd2e36778a3": {
+"en": "Celebrities influence what we wear.",
+"kind": "sentence",
+"uz": "Mashhurlar nima kiyishimizga ta'sir qiladi."
+},
+"sd2fd1beedb": {
+"en": "My goal is a promotion this year.",
+"kind": "sentence",
+"uz": "Maqsadim bu yil lavozim ko'tarilishi."
+},
+"sd3742a781b": {
+"en": "This plant needs a lot of water.",
+"kind": "sentence",
+"uz": "Bu o'simlikka ko'p suv kerak."
+},
+"sd38d55071b": {
+"en": "We are tired.",
+"kind": "sentence",
+"uz": "Biz charchadik."
+},
 "sd3921682eb": {
 "en": "I revise my notes every evening.",
 "kind": "sentence",
@@ -2254,6 +4574,21 @@
 "kind": "sentence",
 "uz": "Bu ko'chada shifoxona bor."
 },
+"sd41d950228": {
+"en": "I think it will be cold.",
+"kind": "sentence",
+"uz": "Menimcha, sovuq bo'ladi."
+},
+"sd4213c5199": {
+"en": "Close your eyes.",
+"kind": "sentence",
+"uz": "Ko'zingizni yuming."
+},
+"sd472bbbe5d": {
+"en": "She turned down three job offers.",
+"kind": "sentence",
+"uz": "U uchta ish taklifini rad etdi."
+},
 "sd474348dca": {
 "en": "Our manager is on holiday this week.",
 "kind": "sentence",
@@ -2268,6 +4603,16 @@
 "en": "She said that she was tired.",
 "kind": "sentence",
 "uz": "U charchaganini aytdi."
+},
+"sd541a96f6a": {
+"en": "Factories must cut their emissions.",
+"kind": "sentence",
+"uz": "Zavodlar chiqindilarini kamaytirishi shart."
+},
+"sd5421582a5": {
+"en": "Thank you, Anna!",
+"kind": "sentence",
+"uz": "Rahmat, Anna!"
 },
 "sd564c64bbb": {
 "en": "Is there a discount today?",
@@ -2299,6 +4644,11 @@
 "kind": "sentence",
 "uz": "Qiziqishlarimiz juda o'xshash."
 },
+"sd68311fd2a": {
+"en": "Fresh vegetables are cheap in summer.",
+"kind": "sentence",
+"uz": "Yozda yangi sabzavotlar arzon."
+},
 "sd683669502": {
 "en": "He goes to work.",
 "kind": "sentence",
@@ -2308,6 +4658,11 @@
 "en": "There are two chairs.",
 "kind": "sentence",
 "uz": "Ikkita stul bor."
+},
+"sd729907ff8": {
+"en": "I have a sister.",
+"kind": "sentence",
+"uz": "Mening opam bor."
 },
 "sd72d08d804": {
 "en": "We need to reduce our energy use.",
@@ -2319,30 +4674,115 @@
 "kind": "sentence",
 "uz": "Xabarimni ko'rdingizmi?"
 },
+"sd79cb80073": {
+"en": "He reads the news on social media.",
+"kind": "sentence",
+"uz": "U yangiliklarni ijtimoiy tarmoqlarda o'qiydi."
+},
+"sd7bf65ad9c": {
+"en": "This is a big problem.",
+"kind": "sentence",
+"uz": "Bu katta muammo."
+},
+"sd83fd0e2b7": {
+"en": "Go straight and turn left.",
+"kind": "sentence",
+"uz": "To'g'ri boring va chapga buriling."
+},
+"sd84de3976f": {
+"en": "Strict measures were taken to reduce traffic.",
+"kind": "sentence",
+"uz": "Tirbandlikni kamaytirish uchun qat'iy choralar ko'rildi."
+},
 "sd85e6a6473": {
 "en": "If I had studied harder, I would have passed.",
 "kind": "sentence",
 "uz": "Agar qattiqroq o'qiganimda, imtihondan o'tgan bo'lardim."
+},
+"sd8a6ab3e91": {
+"en": "The airport is far from the city.",
+"kind": "sentence",
+"uz": "Aeroport shahardan uzoqda."
+},
+"sd8dcc8c39f": {
+"en": "I procrastinated all week and regret it.",
+"kind": "sentence",
+"uz": "Butun hafta ishni orqaga surdim va afsusdaman."
+},
+"sd90e8a5537": {
+"en": "Where is the kitchen?",
+"kind": "sentence",
+"uz": "Oshxona qayerda?"
+},
+"sd916fde8ae": {
+"en": "He is a famous poet.",
+"kind": "sentence",
+"uz": "U mashhur shoir."
+},
+"sd91b143200": {
+"en": "Do you often play football?",
+"kind": "sentence",
+"uz": "Siz tez-tez futbol o'ynaysizmi?"
+},
+"sd93dba0728": {
+"en": "What is my name?",
+"kind": "sentence",
+"uz": "Mening ismim nima?"
 },
 "sd97f0a3505": {
 "en": "Globalisation has had a huge impact on local cultures.",
 "kind": "sentence",
 "uz": "Globallashuv mahalliy madaniyatlarga katta ta'sir ko'rsatdi."
 },
+"sd99199102a": {
+"en": "Don't be afraid to fail.",
+"kind": "sentence",
+"uz": "Muvaffaqiyatsizlikdan qo'rqmang."
+},
 "sd99886f881": {
 "en": "The dog is big.",
 "kind": "sentence",
 "uz": "It katta."
+},
+"sd9a6ca047c": {
+"en": "He is from Uzbekistan.",
+"kind": "sentence",
+"uz": "U O'zbekistondan."
+},
+"sd9e4151987": {
+"en": "See you on Monday.",
+"kind": "sentence",
+"uz": "Dushanbada ko'rishamiz."
+},
+"sd9f2e59b78": {
+"en": "Tomorrow is Monday.",
+"kind": "sentence",
+"uz": "Ertaga dushanba."
 },
 "sda3ca2f626": {
 "en": "We met two years ago.",
 "kind": "sentence",
 "uz": "Biz ikki yil oldin tanishganmiz."
 },
+"sdab9deb4f8": {
+"en": "How much is a kilo of tomatoes?",
+"kind": "sentence",
+"uz": "Bir kilo pomidor qancha turadi?"
+},
 "sdad76cba2f": {
 "en": "She maintains that she did nothing wrong.",
 "kind": "sentence",
 "uz": "U hech qanday xato qilmaganini qat'iy ta'kidlaydi."
+},
+"sdadcf34b0b": {
+"en": "Crime is falling in our city.",
+"kind": "sentence",
+"uz": "Shahrimizda jinoyatchilik kamaymoqda."
+},
+"sdb14e1d9c4": {
+"en": "I promise I won't be late.",
+"kind": "sentence",
+"uz": "Kechikmaslikka va'da beraman."
 },
 "sdb45bc9829": {
 "en": "I want juice.",
@@ -2353,6 +4793,11 @@
 "en": "Poor diet can lead to serious health problems.",
 "kind": "sentence",
 "uz": "Noto'g'ri ovqatlanish jiddiy sog'liq muammolariga olib kelishi mumkin."
+},
+"sdbb2799a49": {
+"en": "Nice to meet you, Anna.",
+"kind": "sentence",
+"uz": "Tanishganimdan xursandman, Anna."
 },
 "sdbdf6d4469": {
 "en": "You must obtain a visa before you travel.",
@@ -2374,20 +4819,60 @@
 "kind": "sentence",
 "uz": "Vazifa juda katta tuyulsa, uni orqaga surishga moyilman."
 },
+"sdc9df5dd24": {
+"en": "No country can tackle this alone.",
+"kind": "sentence",
+"uz": "Hech bir davlat buni yolg'iz hal qila olmaydi."
+},
+"sdca88fc888": {
+"en": "Close the window.",
+"kind": "sentence",
+"uz": "Derazani yoping."
+},
+"sdcaa23f82f": {
+"en": "I never cook.",
+"kind": "sentence",
+"uz": "Men hech qachon ovqat pishirmayman."
+},
+"sdccda1f016": {
+"en": "I want to buy a phone.",
+"kind": "sentence",
+"uz": "Men telefon sotib olmoqchiman."
+},
 "sdcf011ccef": {
 "en": "From an economic perspective, the plan makes sense.",
 "kind": "sentence",
 "uz": "Iqtisodiy nuqtai nazardan reja mantiqli."
+},
+"sdcf7374169": {
+"en": "Global markets are deeply interconnected.",
+"kind": "sentence",
+"uz": "Global bozorlar bir-biri bilan chambarchas bog'langan."
+},
+"sdd29f1ddd0": {
+"en": "Can you explain the concept simply?",
+"kind": "sentence",
+"uz": "Tushunchani soddaroq tushuntira olasizmi?"
 },
 "sdd2b8a15ab": {
 "en": "She wants rice.",
 "kind": "sentence",
 "uz": "U guruch xohlaydi."
 },
+"sdd3e4fba76": {
+"en": "There are two lamps.",
+"kind": "sentence",
+"uz": "Ikkita chiroq bor."
+},
 "sdd75745cc5": {
 "en": "International cooperation is needed to tackle climate change.",
 "kind": "sentence",
 "uz": "Iqlim o'zgarishiga qarshi kurashish uchun xalqaro hamkorlik zarur."
+},
+"sdef6358168": {
+"en": "I'm preparing for an important test.",
+"kind": "sentence",
+"uz": "Muhim testga tayyorlanyapman."
 },
 "sdf78cceda9": {
 "en": "I want to buy bread.",
@@ -2404,20 +4889,50 @@
 "kind": "sentence",
 "uz": "Ishsizlik yoshlar uchun jiddiy muammo."
 },
+"sdfd9b3e411": {
+"en": "The benefits clearly outweigh the risks.",
+"kind": "sentence",
+"uz": "Foydasi xavfidan aniq ustun."
+},
+"sdfda56e68d": {
+"en": "The car is black.",
+"kind": "sentence",
+"uz": "Mashina qora."
+},
 "se0459a7699": {
 "en": "Could you assist me with this application?",
 "kind": "sentence",
 "uz": "Ushbu ariza bo'yicha menga yordam bera olasizmi?"
+},
+"se05b00e778": {
+"en": "I like blue.",
+"kind": "sentence",
+"uz": "Men ko'kni yoqtiraman."
 },
 "se0671bfb8f": {
 "en": "The main character is a young doctor.",
 "kind": "sentence",
 "uz": "Bosh qahramon yosh shifokor."
 },
+"se0744b3a16": {
+"en": "My father is a doctor.",
+"kind": "sentence",
+"uz": "Otam shifokor."
+},
+"se0778f8b15": {
+"en": "My grandfather was famously stubborn.",
+"kind": "sentence",
+"uz": "Bobom o'jarligi bilan mashhur edi."
+},
 "se0c9945f42": {
 "en": "I use public transport to save money.",
 "kind": "sentence",
 "uz": "Pul tejash uchun jamoat transportidan foydalanaman."
+},
+"se19e86382d": {
+"en": "The shop is on this street.",
+"kind": "sentence",
+"uz": "Do'kon shu ko'chada."
 },
 "se1ae992549": {
 "en": "This book is better than the film.",
@@ -2454,6 +4969,21 @@
 "kind": "sentence",
 "uz": "Siz bilan umuman rozi emasman."
 },
+"se24174d292": {
+"en": "I need an appointment with a doctor.",
+"kind": "sentence",
+"uz": "Shifokorga yozilishim kerak."
+},
+"se2d2204a14": {
+"en": "She got her degree last year.",
+"kind": "sentence",
+"uz": "U diplomini o'tgan yili oldi."
+},
+"se2f8ec755c": {
+"en": "Please purchase your ticket in advance.",
+"kind": "sentence",
+"uz": "Iltimos, chiptangizni oldindan xarid qiling."
+},
 "se2fe4c2e94": {
 "en": "We arrive in London tomorrow.",
 "kind": "sentence",
@@ -2469,10 +4999,20 @@
 "kind": "sentence",
 "uz": "Bu siyosatlarni amalga oshirish qiyin."
 },
+"se3bdd5d0d9": {
+"en": "We must acknowledge our own mistakes.",
+"kind": "sentence",
+"uz": "O'z xatolarimizni tan olishimiz kerak."
+},
 "se3c8d48b4d": {
 "en": "Inequality between rich and poor countries is growing.",
 "kind": "sentence",
 "uz": "Boy va kambag'al davlatlar o'rtasidagi tengsizlik oshib bormoqda."
+},
+"se411b6e62f": {
+"en": "The price of oil fluctuates daily.",
+"kind": "sentence",
+"uz": "Neft narxi har kuni o'zgarib turadi."
 },
 "se417b77bdb": {
 "en": "I can't afford a new car right now.",
@@ -2483,6 +5023,16 @@
 "en": "I have an interview tomorrow morning.",
 "kind": "sentence",
 "uz": "Ertaga ertalab suhbatim bor."
+},
+"se483930b66": {
+"en": "The data suggest a clear link.",
+"kind": "sentence",
+"uz": "Ma'lumotlar aniq bog'liqlikni ko'rsatadi."
+},
+"se4b097b653": {
+"en": "Earth is the only planet with life.",
+"kind": "sentence",
+"uz": "Yer hayot bor yagona sayyora."
 },
 "se4c54b5f98": {
 "en": "I only have cash.",
@@ -2514,6 +5064,16 @@
 "kind": "sentence",
 "uz": "Quyosh issiq."
 },
+"se67b1a7edc": {
+"en": "I want to improve my skills.",
+"kind": "sentence",
+"uz": "Ko'nikmalarimni oshirmoqchiman."
+},
+"se6b0ebab5e": {
+"en": "The brand spent millions on one advertisement.",
+"kind": "sentence",
+"uz": "Brend bitta reklamaga millionlab pul sarfladi."
+},
 "se6c25b8d64": {
 "en": "The number of visitors declined significantly.",
 "kind": "sentence",
@@ -2524,20 +5084,50 @@
 "kind": "sentence",
 "uz": "Aniq kirish qismi bilan boshlang."
 },
+"se736cc9a55": {
+"en": "The train is fast.",
+"kind": "sentence",
+"uz": "Poyezd tez."
+},
 "se74848936c": {
 "en": "I like Sunday.",
 "kind": "sentence",
 "uz": "Men yakshanbani yoqtiraman."
+},
+"se7c40952ad": {
+"en": "What is your number?",
+"kind": "sentence",
+"uz": "Raqamingiz nechchi?"
+},
+"se7e6795310": {
+"en": "He never wears a white shirt.",
+"kind": "sentence",
+"uz": "U hech qachon oq ko'ylak kiymaydi."
 },
 "se83d04215b": {
 "en": "Never share your password.",
 "kind": "sentence",
 "uz": "Parolingizni hech kimga bermang."
 },
+"se881cc5b22": {
+"en": "Turn right.",
+"kind": "sentence",
+"uz": "O'ngga buriling."
+},
+"se8870d0dbd": {
+"en": "The grapes are good.",
+"kind": "sentence",
+"uz": "Uzum yaxshi."
+},
 "se8ac771824": {
 "en": "I see what you mean, but I'm not sure.",
 "kind": "sentence",
 "uz": "Nima demoqchiligingizni tushunaman, lekin ishonchim komil emas."
+},
+"se9407e7a65": {
+"en": "I am seven.",
+"kind": "sentence",
+"uz": "Men yetti yoshdaman."
 },
 "se9b140810e": {
 "en": "I don't get enough sleep.",
@@ -2554,10 +5144,20 @@
 "kind": "sentence",
 "uz": "Mening uyim katta."
 },
+"se9e326800f": {
+"en": "Yes, thank you.",
+"kind": "sentence",
+"uz": "Ha, rahmat."
+},
 "sea1fa3eb29": {
 "en": "I need someone reliable for this job.",
 "kind": "sentence",
 "uz": "Bu ish uchun menga ishonchli odam kerak."
+},
+"sea8ad4d6a3": {
+"en": "He gets angry very quickly.",
+"kind": "sentence",
+"uz": "U juda tez jahli chiqadi."
 },
 "seab289ad83": {
 "en": "It is arguably the best solution we have.",
@@ -2569,10 +5169,25 @@
 "kind": "sentence",
 "uz": "Kam maosh bilan pul jamg'arish mumkinmi?"
 },
+"seb41e64e32": {
+"en": "You should drink more water.",
+"kind": "sentence",
+"uz": "Ko'proq suv ichishingiz kerak."
+},
 "seb685dfd68": {
 "en": "I want to visit Samarkand.",
 "kind": "sentence",
 "uz": "Men Samarqandga borishni xohlayman."
+},
+"seb8b6e9525": {
+"en": "They argue about money.",
+"kind": "sentence",
+"uz": "Ular pul haqida tortishishadi."
+},
+"seb8e44056f": {
+"en": "They went to the mountains in May.",
+"kind": "sentence",
+"uz": "Ular may oyida tog'larga borishdi."
 },
 "sebb4b60c08": {
 "en": "What do you eat for dinner?",
@@ -2589,20 +5204,50 @@
 "kind": "sentence",
 "uz": "Qo'lingizni yuving."
 },
+"secec53b022": {
+"en": "Seldom have I felt so proud.",
+"kind": "sentence",
+"uz": "Kamdan-kam bunchalik faxrlanganman."
+},
 "sed17bea7b0": {
 "en": "She is the most intelligent student in the class.",
 "kind": "sentence",
 "uz": "U sinfdagi eng aqlli o'quvchi."
+},
+"sed1a04d2f5": {
+"en": "Stress can contribute to heart disease.",
+"kind": "sentence",
+"uz": "Stress yurak kasalligiga sabab bo'lishi mumkin."
+},
+"sed6bf333e8": {
+"en": "He's been under the weather all week.",
+"kind": "sentence",
+"uz": "U butun hafta mazasi yo'q."
+},
+"sedaaf9065d": {
+"en": "Where can I charge my laptop?",
+"kind": "sentence",
+"uz": "Noutbukimni qayerda quvvatlasam bo'ladi?"
 },
 "sede0d0d28c": {
 "en": "The metro is fast.",
 "kind": "sentence",
 "uz": "Metro tez."
 },
+"sede4bcf620": {
+"en": "The exhibition opens next week.",
+"kind": "sentence",
+"uz": "Ko'rgazma keyingi hafta ochiladi."
+},
 "see724df24f": {
 "en": "Do you drink milk?",
 "kind": "sentence",
 "uz": "Siz sut ichasizmi?"
+},
+"sef120df494": {
+"en": "Protecting biodiversity protects us too.",
+"kind": "sentence",
+"uz": "Biologik xilma-xillikni himoya qilish bizni ham himoya qiladi."
 },
 "sef4970775d": {
 "en": "This is her son.",
@@ -2614,10 +5259,30 @@
 "kind": "sentence",
 "uz": "Smartfonlar juda foydali."
 },
+"sef9ae50142": {
+"en": "I like rice.",
+"kind": "sentence",
+"uz": "Men guruchni yoqtiraman."
+},
 "sefa4272401": {
 "en": "Fake news spreads faster than the truth.",
 "kind": "sentence",
 "uz": "Soxta yangilik haqiqatdan tezroq tarqaladi."
+},
+"sf05e6eec15": {
+"en": "If I could change one thing, I'd change the traffic.",
+"kind": "sentence",
+"uz": "Bitta narsani o'zgartira olsam, tirbandlikni o'zgartirgan bo'lardim."
+},
+"sf0ab380447": {
+"en": "Tea, please.",
+"kind": "sentence",
+"uz": "Choy, iltimos."
+},
+"sf0b4c0ce2d": {
+"en": "The bread is delicious.",
+"kind": "sentence",
+"uz": "Non mazali."
 },
 "sf156fa72c8": {
 "en": "Here is your change.",
@@ -2634,10 +5299,20 @@
 "kind": "sentence",
 "uz": "Vaqtimiz tugab qoldi."
 },
+"sf18b3a1307": {
+"en": "The noise from the street keeps me awake.",
+"kind": "sentence",
+"uz": "Ko'chadagi shovqin meni uxlatmaydi."
+},
 "sf1cdeed5d1": {
 "en": "The minister denied the reports.",
 "kind": "sentence",
 "uz": "Vazir xabarlarni rad etdi."
+},
+"sf2f4688966": {
+"en": "I lost my room key.",
+"kind": "sentence",
+"uz": "Xona kalitimni yo'qotib qo'ydim."
 },
 "sf390658559": {
 "en": "Here is your key.",
@@ -2654,10 +5329,30 @@
 "kind": "sentence",
 "uz": "Mening raqamim yigirma."
 },
+"sf3f1e692bf": {
+"en": "When did you buy this car?",
+"kind": "sentence",
+"uz": "Bu mashinani qachon sotib oldingiz?"
+},
+"sf40ac812a6": {
+"en": "Can you explain your argument again?",
+"kind": "sentence",
+"uz": "Dalilingizni yana tushuntira olasizmi?"
+},
+"sf43a9ca4eb": {
+"en": "More research is needed.",
+"kind": "sentence",
+"uz": "Ko'proq tadqiqot kerak."
+},
 "sf443457b9f": {
 "en": "He told a joke to break the ice.",
 "kind": "sentence",
 "uz": "U muzni eritish uchun hazil aytdi."
+},
+"sf497a6a243": {
+"en": "They are going to move to Tashkent.",
+"kind": "sentence",
+"uz": "Ular Toshkentga ko'chib o'tmoqchi."
 },
 "sf4bfd7e5cf": {
 "en": "Cultural diversity makes cities more interesting.",
@@ -2669,15 +5364,45 @@
 "kind": "sentence",
 "uz": "Shahar chekkasida yashash tinchroq."
 },
+"sf5482aa7b8": {
+"en": "I cook dinner.",
+"kind": "sentence",
+"uz": "Men kechki ovqat pishiraman."
+},
+"sf56a8094c0": {
+"en": "He is a cook.",
+"kind": "sentence",
+"uz": "U oshpaz."
+},
 "sf5947cb9bb": {
 "en": "He took out a loan to buy a flat.",
 "kind": "sentence",
 "uz": "U kvartira olish uchun kredit oldi."
 },
+"sf5d59a40a4": {
+"en": "Prices continue to increase.",
+"kind": "sentence",
+"uz": "Narxlar o'sishda davom etmoqda."
+},
+"sf5d8cb78fc": {
+"en": "I stayed at home because I was ill.",
+"kind": "sentence",
+"uz": "Kasal bo'lganim uchun uyda qoldim."
+},
 "sf6429fe0f1": {
 "en": "What is your name?",
 "kind": "sentence",
 "uz": "Ismingiz nima?"
+},
+"sf67420f480": {
+"en": "I save ten percent of my salary.",
+"kind": "sentence",
+"uz": "Maoshimning o'n foizini jamg'araman."
+},
+"sf6dc36e979": {
+"en": "Old people often feel lonely.",
+"kind": "sentence",
+"uz": "Keksalar ko'pincha yolg'izlik his qiladi."
 },
 "sf718620e6b": {
 "en": "The plot was too complicated for me.",
@@ -2688,6 +5413,31 @@
 "en": "Resilient people recover quickly from failure.",
 "kind": "sentence",
 "uz": "Chidamli odamlar muvaffaqiyatsizlikdan tez o'ziga keladi."
+},
+"sf7f1e96f25": {
+"en": "Have you finished the report yet?",
+"kind": "sentence",
+"uz": "Hisobotni tugatdingizmi?"
+},
+"sf80382be2e": {
+"en": "It's hard to trust people online.",
+"kind": "sentence",
+"uz": "Internetdagi odamlarga ishonish qiyin."
+},
+"sf81c19cab1": {
+"en": "We moved to a suburb last year.",
+"kind": "sentence",
+"uz": "O'tgan yili shahar chetiga ko'chdik."
+},
+"sf8444ab622": {
+"en": "He's a talented singer.",
+"kind": "sentence",
+"uz": "U iste'dodli qo'shiqchi."
+},
+"sf8a64ca590": {
+"en": "We use too much plastic.",
+"kind": "sentence",
+"uz": "Biz juda ko'p plastik ishlatamiz."
 },
 "sf8cd2c38a2": {
 "en": "I hurt my leg yesterday.",
@@ -2704,10 +5454,25 @@
 "kind": "sentence",
 "uz": "Mashinasiz shaharni tasavvur qiling."
 },
+"sf96fdf4576": {
+"en": "These tomatoes are very fresh.",
+"kind": "sentence",
+"uz": "Bu pomidorlar juda yangi."
+},
+"sf9bd072059": {
+"en": "We swam in the sea every day.",
+"kind": "sentence",
+"uz": "Biz har kuni dengizda suzdik."
+},
 "sfa2dabeb34": {
 "en": "The company made a huge profit this year.",
 "kind": "sentence",
 "uz": "Kompaniya bu yil katta foyda ko'rdi."
+},
+"sfa496d85e1": {
+"en": "I don't trust that headline.",
+"kind": "sentence",
+"uz": "U sarlavhaga ishonmayman."
 },
 "sfa506c4885": {
 "en": "Please contact us regarding your order.",
@@ -2723,6 +5488,11 @@
 "en": "Air pollution is a big problem in big cities.",
 "kind": "sentence",
 "uz": "Havo ifloslanishi katta shaharlarda jiddiy muammo."
+},
+"sfabfcb57cb": {
+"en": "The study was carried out in 2024.",
+"kind": "sentence",
+"uz": "Tadqiqot 2024-yilda o'tkazildi."
 },
 "sfafa77963a": {
 "en": "Where is the bathroom?",
@@ -2749,6 +5519,11 @@
 "kind": "sentence",
 "uz": "Mening ikkita do'stim bor."
 },
+"sfc5957022a": {
+"en": "We need to reduce pollution.",
+"kind": "sentence",
+"uz": "Ifloslanishni kamaytirishimiz kerak."
+},
 "sfc5999bfa8": {
 "en": "She is going to call you.",
 "kind": "sentence",
@@ -2758,6 +5533,21 @@
 "en": "Let's keep in touch!",
 "kind": "sentence",
 "uz": "Aloqada bo'laylik!"
+},
+"sfcb5df9937": {
+"en": "The flight arrives at six.",
+"kind": "sentence",
+"uz": "Reys oltida yetib keladi."
+},
+"sfd70a32195": {
+"en": "Goodbye, Anna!",
+"kind": "sentence",
+"uz": "Xayr, Anna!"
+},
+"sfd97ef02b2": {
+"en": "Privacy laws differ from country to country.",
+"kind": "sentence",
+"uz": "Maxfiylik qonunlari davlatdan davlatga farq qiladi."
 },
 "sfdddaf6680": {
 "en": "Close the door.",
@@ -2788,6 +5578,16 @@
 "en": "English is used all over the world.",
 "kind": "sentence",
 "uz": "Ingliz tili butun dunyoda ishlatiladi."
+},
+"sff53c3b1bf": {
+"en": "They stayed in a small hotel.",
+"kind": "sentence",
+"uz": "Ular kichik mehmonxonada qolishdi."
+},
+"sff551bb69c": {
+"en": "We play football.",
+"kind": "sentence",
+"uz": "Biz futbol o'ynaymiz."
 },
 "sffa643ce92": {
 "en": "He must be very rich.",
