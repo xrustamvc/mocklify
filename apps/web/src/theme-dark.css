@@ -2940,6 +2940,8 @@ html[data-theme="dark"] .mso-crit li span::before { color: var(--muted); }
 html[data-theme="dark"] .mso-crit i { background: #22252D; }
 html[data-theme="dark"] .mso-crit em { background: linear-gradient(90deg, #E0567E, #9F1D4A); }
 html[data-theme="dark"] .mso-fixes s { color: #B42318; }
+html[data-theme="dark"] .mso-mpick button.on { background: rgb(159 29 74); border-color: rgb(159 29 74); color: rgb(255 255 255); }
+html[data-theme="dark"] html[data-theme="dark"] .mso-mpick button.on { background: rgb(214 70 116); border-color: rgb(214 70 116); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

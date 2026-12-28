@@ -336,7 +336,7 @@ export function MsoMockPlayer() {
           <div className="mmk-qhead">
             <span className="msm-pqn">{q.n}</span>
             <span className="muted">{typeLabel}</span>
-            <span className="mso-pts">{fmtB(q.t === "open" ? (q.pts?.[0] || 0) + (q.pts?.[1] || 0) : q.pt)} {t("mso.b")}</span>
+            <span className="mso-pts">{fmtB(q.t === "open" ? (q.pts?.[0] || 0) + (q.pts?.[1] || 0) : q.t === "essay" ? 24 : q.pt)} {t("mso.b")}</span>
           </div>
           <Question key={q.n} q={q} ans={answers[String(q.n)]} setAns={setAns(String(q.n))} />
           <div className="mmk-nav">

@@ -6735,3 +6735,7 @@ html[data-theme="dark"] .st .stp-pill.mute { background: rgb(120 92 20); color: 
 @media (max-width: 820px) {
   .mso-exam .mmk-main.with-pass { grid-template-columns: 1fr; }
 }
+.mkh-steps b { flex: none; white-space: nowrap; }
+.mso-exam .mmk-dots { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); }
+.mso-mpick button.on { background: rgb(159 29 74); border-color: rgb(159 29 74); color: rgb(255 255 255); }
+html[data-theme="dark"] .mso-mpick button.on { background: rgb(214 70 116); border-color: rgb(214 70 116); }
