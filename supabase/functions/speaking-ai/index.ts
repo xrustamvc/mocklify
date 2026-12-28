@@ -7,7 +7,7 @@ const TEXT_MODELS = (Deno.env.get("GEMINI_MODEL") ?? "gemini-3.5-flash,gemini-2.
 const TTS_MODELS = (Deno.env.get("GEMINI_TTS_MODEL") ?? "gemini-3.8-flash-lite-tts,gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts").split(",");
 const FAST_MODELS = (Deno.env.get("GEMINI_FAST_MODEL") ?? "gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-2.5-flash-lite").split(",");
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
-const LIMITS = { followup: 60, evaluate: 10, chat: 200 };
+const LIMITS = { followup: 60, evaluate: 10, chat: 200, mso_grade: 8 };
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -135,6 +135,78 @@ async function chat(p: any) {
   return { reply, tip: String(out.tip ?? "").trim().slice(0, 300) || null, audio: p.voice === false ? null : await speak(reply, p.female !== false, true) };
 }
 
+
+// Milliy sertifikat · Ona tili: 36–44 ochiq javoblar va 45-esse (rasmiy 12 mezon, har biri 0–2 ball)
+const MSO_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    open: { type: "ARRAY", items: { type: "OBJECT", properties: {
+      n: { type: "STRING" }, a: { type: "NUMBER" }, b: { type: "NUMBER" }, fa: { type: "STRING" }, fb: { type: "STRING" } }, required: ["n", "a", "b"] } },
+    essay: { type: "OBJECT", properties: {
+      c: { type: "ARRAY", items: { type: "NUMBER" } }, offtopic: { type: "BOOLEAN" }, summary: { type: "STRING" },
+      strengths: { type: "ARRAY", items: { type: "STRING" } }, improvements: { type: "ARRAY", items: { type: "STRING" } },
+      fixes: { type: "ARRAY", items: { type: "OBJECT", properties: { from: { type: "STRING" }, to: { type: "STRING" } }, required: ["from", "to"] } } } },
+  },
+  required: ["open"],
+};
+const MSO_CRITERIA = [
+  "1. Uslub: esse to'liq publitsistik uslubda (2), ayrim o'rinlarda chekinish (1.5), qisman publitsistik (1), to'liq badiiy (0.5), so'zlashuv (0)",
+  "2. Nuqtai nazarlar: ikki tomon fikri va muallifning o'z fikri to'liq yoritilgan (2), ikki tomon bor, o'z fikri yo'q (1.5), bir tomon to'liq (1), bir tomon qisman (0.5), yo'q (0)",
+  "3. Dalillash: ikki fikr ham dalillangan (2), faqat bittasi (1.5), ayrim dalillar vaziyatga mos emas (1), ikkala dalil ham mos emas (0.5), dalil yo'q (0)",
+  "4. Tuzilish: kirish, asosiy qism, xulosa to'liq (2), ikki qism to'liq (1.5), ikki qism yuzaki (1), bir qism to'liq (0.5), bir qism yuzaki yoki yo'q (0)",
+  "5. Mantiqiy qurilish va xatboshi: xato yo'q (2), 1–2 (1.5), 3–4 (1), 5–6 (0.5), 7+ yoki xatboshi yo'q (0)",
+  "6. Izchillik va fikr takrori: takror yo'q (2), 1–2 (1.5), 3–4 (1), 5–6 (0.5), 7+ (0)",
+  "7. Imlo xatolari: 0 (2), 1–2 (1.5), 3–4 (1), 5–6 (0.5), 7+ (0)",
+  "8. Punktuatsiya xatolari: 0 (2), 1–2 (1.5), 3–4 (1), 5–6 (0.5), 7+ (0)",
+  "9. Qo'shimchalar qo'llanishidagi xatolar: 0 (2), 1–2 (1.5), 3–4 (1), 5–6 (0.5), 7+ (0)",
+  "10. So'z qo'llashdagi uslubiy xatolar (noo'rin so'z, ortiqcha takror, ortiqcha yoki tushib qolgan so'z, bog'lovchi xatosi): 0 (2), 1–2 (1.5), 3–4 (1), 5–6 (0.5), 7+ (0)",
+  "11. Leksik boylik: ko'chma ma'noli so'zlar, vaziyatga mos atamalar, turg'un birikmalar xilma-xil va o'rinli (2), kam va ayrim o'rinda (1.5), xilma-xil, ayrimlari noo'rin (1), kam va ko'pincha noo'rin (0.5), yo'q (0)",
+  "12. Sheva so'zlari, vulgarizm, varvarizm, parazit so'zlar: yo'q (2), 1–2 (1.5), 3–4 (1), 5–6 (0.5), 7+ (0)",
+].join("\n");
+
+async function msoGrade(admin: any, uid: string, p: any) {
+  const { data: att } = await admin.from("mso_mock_attempts").select("id, user_id, number, answers, result, finished_at").eq("id", p.attempt_id).single();
+  if (!att || att.user_id !== uid || !att.finished_at) return json({ error: "not_found" }, 404);
+  if (att.result?.ai === "done") return json(att.result);
+  const [{ data: mock }, { data: keyRow }] = await Promise.all([
+    admin.from("mso_mocks").select("passages, questions").eq("number", att.number).single(),
+    admin.from("mso_mock_keys").select("key").eq("number", att.number).single(),
+  ]);
+  const key = keyRow?.key ?? {}; const qs = mock?.questions ?? []; const pas = mock?.passages ?? {};
+  const ans = att.answers ?? {};
+  const open = qs.filter((q: any) => q.t === "open").map((q: any) => {
+    const k = key[String(q.n)] ?? {}; const u = ans[String(q.n)] ?? {};
+    const ctx = q.p && pas[q.p] ? `Matn: ${String(pas[q.p].text).slice(0, 1500)}\n` : "";
+    return `### ${q.n}\n${ctx}Topshiriq: ${q.q}\n${q.ctx ? `Berilgan: ${q.ctx}\n` : ""}a) ${q.pa} [${k.pa} ball]\n  Namuna javob: ${k.ka}\n  O'quvchi: ${String(u.a ?? "").slice(0, 600) || "(javob yo'q)"}\n` +
+      `b) ${q.pb} [${k.pb} ball]\n  Namuna javob: ${k.kb}\n  O'quvchi: ${String(u.b ?? "").slice(0, 600) || "(javob yo'q)"}`;
+  }).join("\n\n");
+  const eq = qs.find((q: any) => q.t === "essay");
+  const essay = String(ans["45"] ?? "").slice(0, 8000);
+  const words = essay.trim() ? essay.trim().split(/\s+/).length : 0;
+  const res = await gemini({
+    systemInstruction: { parts: [{ text:
+      "Sen O'zbekiston Bilim va malakalarni baholash agentligining ona tili va adabiyot fanidan tajribali, xolis ekspertisan. " +
+      "Milliy sertifikat imtihonidagi talabgor javoblarini rasmiy mezonlar asosida baholaysan. Saxiy emas, adolatli bo'l.\n" +
+      "OCHIQ JAVOBLAR (open): har bir topshiriq uchun a va b bandga ball qo'y. Javob mazmunan namuna javobga mos bo'lsa — to'liq ball, " +
+      "qisman to'g'ri bo'lsa — yarim ball, noto'g'ri yoki bo'sh bo'lsa — 0. Imlo xatosi ma'noni buzmasa ball kamaytirilmaydi. " +
+      "fa va fb: o'quvchiga qisqa izoh (o'zbek lotin yozuvida, 1 gap). n — topshiriq raqami (satr).\n" +
+      "ESSE (essay): 12 mezon bo'yicha c massivida aynan 12 ta ball ber (har biri 0, 0.5, 1, 1.5 yoki 2):\n" + MSO_CRITERIA + "\n" +
+      "Esse mavzuga mos bo'lmasa yoki boshqa manbadan ko'chirilgani aniq bo'lsa offtopic=true. Talab: kirish 2–3 gap, asosiy qism kamida 3 xatboshi " +
+      "(ikki tomon fikri va o'z fikri dalillar bilan), xulosa 2–3 gap; reja va epigraf qo'yilmaydi; publitsistik uslub. " +
+      "summary — 2–3 gaplik umumiy baho; strengths va improvements — 2–3 tadan qisqa band; fixes — essedan aynan olingan 5 tagacha xato parcha va to'g'ri shakli. " +
+      "Hammasini o'zbek tilida (lotin yozuvida) yoz. Esse bo'lmasa essay maydonini qoldirma: c ni 12 ta 0 bilan ber." }] },
+    contents: [{ role: "user", parts: [{ text:
+      `OCHIQ TOPSHIRIQLAR:\n${open}\n\nESSE TOPSHIRIG'I:\n${eq?.q ?? ""}\n\nO'QUVCHI ESSESI (${words} so'z):\n${essay || "(yozilmagan)"}` }] }],
+    generationConfig: { temperature: 0.1, responseMimeType: "application/json", responseSchema: MSO_SCHEMA, maxOutputTokens: 6000 },
+  }, TEXT_MODELS, 35000);
+  const ai = JSON.parse(textOf(res));
+  ai.open = (ai.open ?? []).map((o: any) => ({ ...o, n: String(o.n).replace(/\D/g, "") }));
+  if (!words) delete ai.essay;
+  const { data: r, error } = await admin.rpc("mso_ai_apply", { p_attempt: att.id, p_ai: ai });
+  if (error) throw error;
+  return json(r);
+}
+
 const SCHEMA = {
   type: "OBJECT",
   properties: {
@@ -229,9 +301,13 @@ Deno.serve(async (req) => {
   if (!user) return json({ error: "unauthorized" }, 401);
 
   try {
-    if (p.action === "followup" || p.action === "evaluate" || p.action === "chat") {
-      const { data: ok } = await admin.rpc("ai_take", { p_user: user.id, p_kind: p.action, p_limit: LIMITS[p.action as "followup" | "evaluate" | "chat"] });
+    if (p.action === "followup" || p.action === "evaluate" || p.action === "chat" || p.action === "mso_grade") {
+      const { data: ok } = await admin.rpc("ai_take", { p_user: user.id, p_kind: p.action, p_limit: LIMITS[p.action as keyof typeof LIMITS] });
       if (!ok) return json({ error: "daily_limit" }, 429);
+      if (p.action === "mso_grade") {
+        try { return await msoGrade(admin, user.id, p); }
+        catch (e) { console.error(e); await admin.rpc("mso_ai_failed", { p_attempt: p.attempt_id }); return json({ error: "ai_failed" }, 502); }
+      }
       if (p.action === "followup") return json(await followup(p));
       if (p.action === "chat") return json(await chat(p));
       return await evaluate(admin, user.id, p);

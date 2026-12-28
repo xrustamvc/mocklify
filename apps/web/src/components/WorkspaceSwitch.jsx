@@ -9,6 +9,7 @@ const OPTS = [
   { id: "cefr", name: "CEFR (Multilevel)", color: "#2F5BEA", d: "ws.cefr" },
   { id: "sat", name: "Digital SAT", color: "#0F766E", d: "ws.sat" },
   { id: "msmath", name: "Milliy sertifikat · Matematika", color: "#1E3A8A", d: "ws.msmath" },
+  { id: "msona", name: "Milliy sertifikat · Ona tili", color: "#9F1D4A", d: "ws.msona" },
 ];
 
 export function WorkspaceSwitch() {

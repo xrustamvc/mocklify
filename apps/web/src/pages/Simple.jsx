@@ -11,6 +11,7 @@ import { Link, useParams } from "react-router-dom";
 import { Icons } from "../components/Icons";
 import { useI18n } from "../lib/i18n";
 import { MsmMockList } from "./MsmMock";
+import { MsoMockList } from "./MsoMock";
 import { SoonCard } from "../components/MockCards";
 
 export const EXPLORE = [
@@ -71,6 +72,7 @@ export function FullMock() {
   if (ws === "cefr") return <CefrMockList />;
   if (ws === "sat") return <SatMockList />;
   if (ws === "msmath") return <MsmMockList />;
+  if (ws === "msona") return <MsoMockList />;
   return <IeltsMockList />;
 }
 

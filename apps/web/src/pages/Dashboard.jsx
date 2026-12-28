@@ -56,6 +56,7 @@ function recommendSat(tests, today) {
 export default function Dashboard() {
   const ws = useWorkspace();
   if (isLangWs(ws)) return <Navigate to="/daily" replace />;
+  if (ws === "msona") return <Navigate to="/mock" replace />;
   return <DashboardMain />;
 }
 

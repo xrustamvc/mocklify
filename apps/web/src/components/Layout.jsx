@@ -33,6 +33,10 @@ function navGroups(ws, t) {
     [null, [["/daily", "lw.course", "daily"]]],
     ["nav.g.community", community],
   ];
+  if (ws === "msona") return [
+    [null, [["/mock", "mso.nav.mock", "mock"]]],
+    ["nav.g.community", community],
+  ];
   if (ws === "msmath") return [
     [null, [["/dashboard", "nav.dashboard", "home"], ["/topics", "msm.nav.topics", "practice"], ["/daily", "mdl.nav", "daily"], ["/mock", "msm.nav.mock", "mock"]]],
     ["nav.g.community", community],
@@ -173,14 +177,19 @@ export default function Layout() {
       </div>
 
       <nav className="bnav" aria-label="Main">
-        {isLangWs(ws) ? (
+        {ws === "msona" ? (
+          <>
+            <NavLink to="/mock" className="bnav-link"><Icons.mock /><span>{t("mso.nav.mock")}</span></NavLink>
+            <NavLink to="/explore/leaderboard" className="bnav-link"><Icons.leaderboard /><span>{t("nav.leaderboard")}</span></NavLink>
+          </>
+        ) : isLangWs(ws) ? (
           <>
             <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("lw.course")}</span></NavLink>
             {ws === "lang-en" && <NavLink to="/vocab" className="bnav-link"><Icons.vocab /><span>{t("nav.vocab")}</span></NavLink>}
             <NavLink to="/explore/leaderboard" className="bnav-link"><Icons.leaderboard /><span>{t("nav.leaderboard")}</span></NavLink>
           </>
         ) : <NavLink to="/dashboard" className="bnav-link"><HomeIcon /><span>{t("nav.home")}</span></NavLink>}
-        {isLangWs(ws) ? null : msm ? (
+        {isLangWs(ws) || ws === "msona" ? null : msm ? (
           <>
             <NavLink to="/topics" className="bnav-link"><Icons.practice /><span>{t("msm.nav.topics")}</span></NavLink>
             <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("mdl.nav")}</span></NavLink>
@@ -229,7 +238,7 @@ function SideLinks({ withProfile }) {
   const ws = useWorkspace();
   const sat = ws === "sat";
   const LANG_OK = ws === "lang-en" ? new Set(["/explore/ai-talk", "/explore/shadowing", "/explore/leaderboard", "/vocab"]) : new Set(["/explore/leaderboard"]);
-  const side = isLangWs(ws) ? SIDE.filter(([to]) => LANG_OK.has(to)) : ws === "msmath" ? [...SIDE.filter(([to]) => !SAT_HIDDEN.has(to) && to !== "/vocab"), ...(withProfile ? [["/explore/shop", "nav.shop", "shop"]] : [])]
+  const side = isLangWs(ws) ? SIDE.filter(([to]) => LANG_OK.has(to)) : ws === "msmath" || ws === "msona" ? [...SIDE.filter(([to]) => !SAT_HIDDEN.has(to) && to !== "/vocab"), ...(withProfile ? [["/explore/shop", "nav.shop", "shop"]] : [])]
     : sat ? SIDE.filter(([to]) => !SAT_HIDDEN.has(to)).map((x) => (x[0] === "/vocab" ? ["/vocab#translate", "sat.nav.tr", "vocab"] : x)) : SIDE;
   const items = withProfile ? [...side, ["/profile", "nav.profile", "profile"]] : side;
   return (

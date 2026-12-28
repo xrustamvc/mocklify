@@ -6634,3 +6634,104 @@ html[data-theme="dark"] .st .stp-pill.mute { background: rgb(120 92 20); color: 
 .dk-langs button.on { background: rgb(255 255 255); color: var(--uc); border-color: rgb(255 255 255); }
 .dk-langs button.on span { opacity: .9; }
 .dk-langs button:focus-visible { outline: 2px solid rgb(255 255 255); outline-offset: 2px; }
+
+/* ===== Milliy sertifikat · Ona tili (mso) ===== */
+.s-ona, .t-ona { --s1: #E0567E; --s2: #8E1D45; --sc: #9F1D4A; --sb: #FDEEF3; }
+.mso-scale { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.mso-scale li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+.mso-scale b { font-size: 18px; color: #9F1D4A; letter-spacing: .01em; }
+.mso-scale span { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) { .mso-scale { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.mso-exam .mmk-main.with-pass { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 240px; max-width: 1480px; }
+.mso-pane { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; overscroll-behavior: contain; }
+.mso-pass h3 { margin: 2px 0 12px; font-size: 19px; line-height: 1.3; }
+.mso-pk { margin: 0; font-size: 12.5px; font-weight: 700; color: #9F1D4A; text-transform: none; }
+.mso-prose { font-size: 16px; line-height: 1.75; white-space: pre-line; }
+.mso-verse { font-size: 16.5px; line-height: 1.9; white-space: pre-line; font-style: italic; padding-left: 14px; border-left: 3px solid #F3C4D3; }
+.mso-src { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.mso-ctx { padding: 12px 16px; border-radius: 12px; background: #F7F8FB; border-left: 3px solid #9F1D4A; font-size: 15.5px; line-height: 1.65; white-space: pre-line; }
+.mso-pts { margin-left: auto; font-size: 12.5px; font-weight: 700; color: #9F1D4A; background: #FDEEF3; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.mso-ph { display: flex; align-items: flex-start; gap: 10px; }
+.mso-ph .mso-pts { flex: none; }
+.mso-ta { width: 100%; box-sizing: border-box; border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 16px; line-height: 1.6; background: var(--card); color: var(--text); resize: vertical; }
+.mso-ta.sm { min-height: 64px; }
+.mso-ta:focus { outline: none; border-color: #9F1D4A; }
+.mmk-part.half { border-color: #F79009; background: #FFFAEB; }
+
+.mso-match { display: flex; flex-direction: column; gap: 12px; }
+.mso-mopts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mso-mopts li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; }
+.mso-mopts .msm-letter { flex: none; }
+.mso-mrows { display: grid; gap: 8px; }
+.mso-mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.mso-mrow.ok { border-color: #12A150; background: #ECFDF3; }
+.mso-mrow.bad { border-color: #D92D20; background: #FEF3F2; }
+.mso-mrow p { margin: 0; font-size: 15px; line-height: 1.5; }
+.mso-mpick { display: flex; gap: 4px; }
+.mso-mpick button { width: 36px; height: 36px; border-radius: 9px; border: 2px solid var(--line); background: var(--card); font-weight: 800; color: var(--text); cursor: pointer; transition: transform .12s, background .15s, border-color .15s; }
+.mso-mpick button:hover:not(:disabled) { border-color: #9F1D4A; }
+.mso-mpick button:active:not(:disabled) { transform: scale(.94); }
+.mso-mpick button.on { background: #9F1D4A; border-color: #9F1D4A; color: #fff; }
+.mso-mpick button.right { background: #12A150; border-color: #12A150; color: #fff; }
+.mso-mpick button.wrongpick { background: #D92D20; border-color: #D92D20; color: #fff; }
+.mso-mpick button.dim { opacity: .45; }
+.mso-mpick button:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+@media (max-width: 560px) { .mso-mrow { grid-template-columns: 1fr; } }
+
+.mso-essay { display: flex; flex-direction: column; gap: 12px; }
+.mso-sit { padding: 14px 16px; border-radius: 14px; background: #FDEEF3; font-size: 16px; line-height: 1.65; white-space: pre-line; }
+.mso-rules { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.mso-wc { margin: 0; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mso-wc.low { color: #B42318; }
+.mso-etext { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); white-space: pre-line; line-height: 1.7; }
+.mso-rev { display: grid; gap: 6px; font-size: 15px; }
+.mso-rev p { margin: 0; }
+.mso-rev small { display: block; font-size: 12px; color: var(--muted); }
+.mso-got { color: var(--muted); }
+.mso-got b { color: var(--text); }
+
+.mso-score-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.mso-level { display: flex; align-items: center; gap: 12px; }
+.mso-level b { min-width: 64px; height: 64px; padding: 0 12px; border-radius: 18px; display: grid; place-items: center; font-size: 28px; font-weight: 900; color: #fff;
+  background: linear-gradient(135deg, #E0567E, #8E1D45); box-shadow: 0 12px 24px -14px #8E1D45; animation: mso-pop .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+.mso-level.none b { background: #98A2B3; box-shadow: none; }
+.mso-level span { max-width: 220px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+@keyframes mso-pop { from { transform: scale(.4) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.mso-ai { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 12px; background: #F7F8FB; font-size: 14px; }
+.mso-ai.failed, .mso-ai.idle { background: #FFFAEB; }
+.mso-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #F3C4D3; border-top-color: #9F1D4A; animation: mso-spin .8s linear infinite; }
+@keyframes mso-spin { to { transform: rotate(360deg); } }
+.msm-btn.sm { padding: 6px 12px; font-size: 13.5px; min-height: 0; }
+.msm-pq.half { border-color: #F79009; }
+.msm-pq.wait { border-color: var(--line); }
+.mso-revpass { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; }
+.mso-revpass summary { cursor: pointer; font-weight: 700; color: #9F1D4A; }
+.mso-revpass .mso-pass { margin-top: 10px; }
+
+.mso-efb { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+.mso-efb-h { display: flex; align-items: baseline; gap: 10px; }
+.mso-efb-h b { font-size: 26px; color: #9F1D4A; }
+.mso-efb-h span { color: var(--muted); font-size: 14px; }
+.mso-efb p { margin: 0; line-height: 1.6; }
+.mso-crit { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; counter-reset: c; }
+.mso-crit li { display: grid; grid-template-columns: minmax(0, 1fr) 120px 34px; gap: 10px; align-items: center; font-size: 14px; counter-increment: c; }
+.mso-crit li span::before { content: counter(c) ". "; color: var(--muted); }
+.mso-crit i { height: 8px; border-radius: 99px; background: #F2F4F7; overflow: hidden; }
+.mso-crit em { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #E0567E, #9F1D4A); transform-origin: left; animation: mso-grow .8s ease-out both; }
+.mso-crit b { text-align: right; font-variant-numeric: tabular-nums; }
+@keyframes mso-grow { from { transform: scaleX(0); } }
+.mso-efb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mso-efb h4 { margin: 0 0 6px; font-size: 14px; }
+.mso-efb ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; }
+.mso-fixes p { font-size: 14px; margin: 4px 0; }
+.mso-fixes s { color: #B42318; }
+@media (max-width: 640px) { .mso-efb-cols { grid-template-columns: 1fr; } .mso-crit li { grid-template-columns: minmax(0, 1fr) 70px 30px; } }
+@media (max-width: 1100px) {
+  .mso-exam .mmk-main.with-pass { grid-template-columns: minmax(0, 1fr) 260px; }
+  .mso-exam .mmk-main.with-pass .mso-pane { grid-column: 1 / -1; position: static; max-height: 46vh; }
+}
+@media (prefers-reduced-motion: reduce) { .mso-level b, .mso-crit em, .mso-spin { animation: none; } }
+@media (max-width: 820px) {
+  .mso-exam .mmk-main.with-pass { grid-template-columns: 1fr; }
+}
