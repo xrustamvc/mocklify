@@ -46,6 +46,7 @@ function App() {
       <Route path="/onboarding" element={<Protected allowNotOnboarded><Onboarding /></Protected>} />
       <Route path="/placement" element={<Protected allowNoPlacement><Placement /></Protected>} />
       <Route path="/daily/lesson/:id" element={<Protected><Lesson /></Protected>} />
+      <Route path="/daily/unit/:id/:kind" element={<Protected><Lesson /></Protected>} />
       <Route path="/mock/msm/:n" element={<Protected><MsmMockPlayer /></Protected>} />
       <Route element={<Protected><Layout /></Protected>}>
         <Route index element={<Navigate to="/dashboard" replace />} />

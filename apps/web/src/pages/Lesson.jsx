@@ -53,7 +53,8 @@ function chime(ok) {
 }
 
 export default function Lesson() {
-  const { id } = useParams();
+  const { id, kind } = useParams(); // kind: "review" | "test" — bo'lim takrori yoki sinovi (id = bo'lim)
+  const unitMode = kind === "review" || kind === "test";
   const nav = useNavigate();
   const { t } = useI18n();
   const { refreshProfile } = useAuth();
@@ -77,6 +78,14 @@ export default function Lesson() {
 
   useEffect(() => {
     (async () => {
+      if (unitMode) {
+        const { data } = await supabase.rpc("unit_items", { p_unit: id, p_kind: kind });
+        const u = data?.unit;
+        setLesson(u ? { id: u.id, title: u.title, title_k: u.title_k, kind } : null);
+        setIntro(false);
+        setRaw((data?.exercises || []).filter((e) => e.type !== "essay"));
+        return;
+      }
       const [{ data: ls }, { data: ex }] = await Promise.all([
         supabase.from("lessons").select("id, title, title_k, topic, vocab").eq("id", id).single(),
         supabase.from("exercises").select("id, type, prompt, content, audio_url").eq("lesson_id", id).eq("status", "approved").order("sort_order"),
@@ -85,7 +94,7 @@ export default function Lesson() {
       setVocab(ls?.vocab || []);
       setRaw((ex || []).filter((e) => e.type !== "essay"));
     })();
-  }, [id]);
+  }, [id, kind, unitMode]);
 
   // Tarjima tili lug'ati yuklangach, shu tilda ko'rsatib bo'ladigan mashqlarni navbatga qo'yamiz
   const [raw, setRaw] = useState(null);
@@ -144,10 +153,12 @@ export default function Lesson() {
     }
     const correct = [...firstTry.values()].filter(Boolean).length;
     const n = Math.max(1, total);
-    const { data } = await supabase.rpc("complete_lesson", { p_lesson_id: id, p_correct: Math.min(correct, n), p_total: n });
+    const { data } = unitMode
+      ? await supabase.rpc("complete_unit", { p_unit: id, p_kind: kind, p_correct: Math.min(correct, n), p_total: n })
+      : await supabase.rpc("complete_lesson", { p_lesson_id: id, p_correct: Math.min(correct, n), p_total: n });
     await refreshProfile();
-    setSummary({ ...(data || {}), correct, total: n, secs: Math.round((Date.now() - started.current) / 1000) });
-  }, [pos, queue, firstTry, total, id, refreshProfile]);
+    setSummary({ ...(data || {}), kind: unitMode ? kind : null, correct, total: n, secs: Math.round((Date.now() - started.current) / 1000) });
+  }, [pos, queue, firstTry, total, id, kind, unitMode, refreshProfile]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -552,14 +563,14 @@ function Speak({ ex, gl, vocab, onChange, locked, onCantSpeak }) {
 function Summary({ s, title, onDone }) {
   const { t } = useI18n();
   const acc = Math.round((s.correct / s.total) * 100);
-  const passed = (s.score ?? s.correct / s.total) >= 0.6;
+  const passed = s.kind === "test" ? !!s.passed : (s.score ?? s.correct / s.total) >= 0.6;
   const mm = `${Math.floor(s.secs / 60)}:${String(s.secs % 60).padStart(2, "0")}`;
   useEffect(() => { chime(true); }, []);
   return (
     <div className="ls ls-center ls-sum">
       <Examiner state="speaking" level={0.4} size={140} />
-      <h1>{passed ? t("ls.doneTitle") : t("ls.almost")}</h1>
-      <p className="ls-sum-sub">{passed ? t("ls.doneSub", { title }) : t("ls.almostSub")}</p>
+      <h1>{s.kind === "test" ? (passed ? t("ut.passed") : t("ut.failed")) : passed ? t("ls.doneTitle") : t("ls.almost")}</h1>
+      <p className="ls-sum-sub">{s.kind === "test" ? (passed ? t("ut.passedSub") : t("ut.failedSub")) : s.kind === "review" ? t("ut.reviewSub", { title }) : passed ? t("ls.doneSub", { title }) : t("ls.almostSub")}</p>
       <div className="ls-stats">
         <div className="xp"><small>{t("ls.xp")}</small><b>+{s.xp_gained ?? 0}</b></div>
         {s.gems_gained > 0 && <div className="gem"><small>{t("ls.gems")}</small><b>+{s.gems_gained}</b></div>}

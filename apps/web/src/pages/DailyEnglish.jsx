@@ -5,6 +5,7 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import Examiner from "../components/Examiner";
 import { useCountUp } from "../components/MockCards";
+import { Chest, Gem } from "../components/ShopArt";
 import { NativePicker, langInfo, saveNativeLang, useGlossary, useNativeLang } from "../lib/glossary";
 
 // Duolingo uslubidagi yo'l: pastdan tepaga, darslar bitta yo'l bilan ulangan.
@@ -30,12 +31,12 @@ function roadPath(pts) {
 // (bugungi va keyingi darslar), bo'lim progress halqasi va "Davom etish".
 function DeSide({ t, native, onLang, units, done, firstOpen, doneCount, total, onGo, unitTitle, lessonTitle }) {
   const flat = [];
-  units.forEach((u, ui) => u.lessons.forEach((l, li) => flat.push({ u, ui, l, li })));
+  units.forEach((u, ui) => (u.steps || u.lessons).forEach((l, li) => flat.push({ u, ui, l, li })));
   const at = Math.max(0, flat.findIndex((x) => x.l.id === firstOpen));
   const next = flat[at] && flat[at].l.id === firstOpen ? flat[at] : null;
   const cu = next ? next.u : units[units.length - 1];
   const cui = next ? next.ui : units.length - 1;
-  const cuDone = cu ? cu.lessons.filter((l) => done.has(l.id)).length : 0;
+  const cuDone = cu ? cu.lessons.filter((l) => done.has(l.id)).length : 0; // halqa faqat darslar bo'yicha
   const cuN = cu ? cu.lessons.length : 1;
   const ring = Math.round(useCountUp(cuDone));
   const coursePct = Math.round(useCountUp(Math.round((doneCount / Math.max(1, total)) * 100)));
@@ -66,7 +67,7 @@ function DeSide({ t, native, onLang, units, done, firstOpen, doneCount, total, o
             return (
               <div key={x.l.id} className={`dk-sheet s${k}`}>
                 <div className="dk-sheet-top">
-                  <span>{t("de.lessonN", { n: x.li + 1 })}</span>
+                  <span>{x.l.kind && x.l.kind !== "lesson" ? t("de.unit", { n: x.ui + 1 }) : t("de.lessonN", { n: x.li + 1 })}</span>
                   {k === 0 && <em>{t("de.todayShort")}</em>}
                 </div>
                 <b dir="auto">{lessonTitle(x.l, x.li)}</b>
@@ -108,7 +109,7 @@ function DeToc({ t, units, done, firstOpen, unitTitle }) {
       <ol>
         {units.map((u, ui) => {
           const d = u.lessons.filter((l) => done.has(l.id)).length;
-          const cur = u.lessons.some((l) => l.id === firstOpen);
+          const cur = u.steps.some((l) => l.id === firstOpen);
           const locked = d === 0 && !cur;
           const r = 15, C = 2 * Math.PI * r;
           return (
@@ -129,6 +130,70 @@ function DeToc({ t, units, done, firstOpen, unitTitle }) {
   );
 }
 
+// Bo'lim oxiridagi qo'shimcha bosqichlar: takror → bo'lim sinovi → sandiq
+const EXTRA = ["review", "test", "chest"];
+const ICON = {
+  review: <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" /><path d="M3.5 4v4.5H8" /><path d="M12 8v4.2l2.8 1.8" /></svg>,
+  test: <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z" /><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5" /><path d="M12 14v3.5M8.5 20.5h7" /></svg>,
+};
+
+// Sandiq ochilishi: silkinadi, qopqog'i ko'tariladi, nur va sovg'a chiqadi
+function ChestOpen({ t, unit, onClose, onOpened }) {
+  const [phase, setPhase] = useState("idle"); // idle → shake → open
+  const [reward, setReward] = useState(null);
+  const [err, setErr] = useState(null);
+  const open = async () => {
+    if (phase !== "idle") return;
+    setPhase("shake");
+    const [{ data, error }] = await Promise.all([supabase.rpc("open_unit_chest", { p_unit: unit.id }), new Promise((r) => setTimeout(r, 1100))]);
+    if (error) { setErr(error.message); setPhase("idle"); return; }
+    setReward(data); setPhase("open"); onOpened?.(data);
+  };
+  useEffect(() => { const k = (e) => e.key === "Escape" && phase !== "shake" && onClose(); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [phase, onClose]);
+  const label = reward && (reward.type === "gems" ? t("ch.gems", { n: reward.n }) : reward.type === "freeze" ? t("ch.freeze") : t("ch.boost", { n: reward.n }));
+  return (
+    <div className={`ch-ov ${phase}`} role="dialog" aria-modal="true" aria-label={t("ch.title")}>
+      <div className="ch-box">
+        <small>{t("de.unit", { n: unit.n })} · {t("ch.kicker")}</small>
+        <h2>{phase === "open" ? t("ch.got") : t("ch.title")}</h2>
+        <button type="button" className="ch-stage" onClick={open} disabled={phase !== "idle"} aria-label={t("ch.tap")}>
+          <span className="ch-rays" aria-hidden="true" />
+          <span className="ch-sparks" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ "--a": `${i * 25.7}deg`, "--d": `${(i % 4) * 40}ms` }} />)}</span>
+          <span className="ch-art"><span className="ch-lid" aria-hidden="true" /><Chest size={190} /></span>
+          {reward && (
+            <span className="ch-prize">
+              {reward.type === "gems" ? <Gem size={44} /> : reward.type === "freeze"
+                ? <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#7DD3FC" strokeWidth="2.2" strokeLinecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 4l3 2 3-2M9 20l3-2 3 2" /></svg>
+                : <svg viewBox="0 0 24 24" width="44" height="44" fill="#FBBF24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>}
+              <b>{label}</b>
+            </span>
+          )}
+        </button>
+        {err && <p className="ch-err">{err}</p>}
+        {phase === "open"
+          ? <button type="button" className="ls-btn wide" onClick={onClose} autoFocus>{t("ch.next")}</button>
+          : <p className="ch-hint">{t("ch.tap")}</p>}
+      </div>
+    </div>
+  );
+}
+
+// Yangi bo'limga o'tish: bo'lim rangidagi parda, katta raqam va nom
+function UnitIntro({ t, unit, onDone }) {
+  useEffect(() => { const id = setTimeout(onDone, 2600); return () => clearTimeout(id); }, [onDone]);
+  return (
+    <div className="ui-ov" style={{ "--uc": unit.color }} onClick={onDone} role="status">
+      <span className="ui-curtain" aria-hidden="true" />
+      <div className="ui-in">
+        <span className="ui-num" aria-hidden="true">{String(unit.n).padStart(2, "0")}</span>
+        <small>{unit.level} · {t("ui.next")}</small>
+        <h2 dir="auto">{unit.title}</h2>
+        <span className="ui-line" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
+
 export default function DailyEnglish() {
   const { t } = useI18n();
   const { session, refreshProfile } = useAuth();
@@ -139,17 +204,23 @@ export default function DailyEnglish() {
   const [units, setUnits] = useState(null);
   const [done, setDone] = useState(new Set());
   const [error, setError] = useState(null);
+  const [up, setUp] = useState({});        // unit_id -> unit_progress
+  const [chest, setChest] = useState(null); // ochilayotgan sandiq bo'limi
+  const [intro, setIntro] = useState(null); // yangi bo'lim animatsiyasi
   const cur = useRef(null);
+  const firstOpenRef = useRef(null);
+  const titleRef = useRef((u) => u.title);
 
   useEffect(() => {
     (async () => {
       const { data: track, error: e1 } = await supabase.from("tracks").select("id").eq("slug", "english").single();
       if (e1) return setError(e1.message);
-      const [{ data: lv, error: e2 }, { data: prog }, { data: start }] = await Promise.all([
+      const [{ data: lv, error: e2 }, { data: prog }, { data: start }, { data: ups }] = await Promise.all([
         supabase.from("levels").select("id, code, title, sort_order, units(id, title, title_en, title_k, sort_order, lessons(id, title, title_k, topic, sort_order, xp_reward, is_published))")
           .eq("track_id", track.id).order("sort_order"),
         supabase.from("lesson_progress").select("lesson_id, completed_at").eq("user_id", session.user.id),
         supabase.rpc("daily_start_level"),
+        supabase.from("unit_progress").select("unit_id, review_done_at, test_passed_at, test_best, chest_opened_at, chest_reward").eq("user_id", session.user.id),
       ]);
       if (e2) return setError(e2.message);
       const by = (a, b) => a.sort_order - b.sort_order;
@@ -163,12 +234,24 @@ export default function DailyEnglish() {
       }));
       setUnits(list);
       setDone(new Set((prog || []).filter((p) => p.completed_at).map((p) => p.lesson_id)));
+      setUp(Object.fromEntries((ups || []).map((p) => [p.unit_id, p])));
     })();
   }, [session.user.id]);
 
   useEffect(() => {
     if (units && cur.current) cur.current.scrollIntoView({ block: "center", behavior: "instant" });
   }, [units]);
+
+  // Boshqa joyda (dars sahifasida) yangi bo'limga o'tilgan bo'lsa, bir marta animatsiya
+  useEffect(() => {
+    if (!units?.[0]?.steps || chest) return;
+    const u = units.find((x) => x.steps.some((s) => s.id === firstOpenRef.current));
+    if (!u) return;
+    let seen = null;
+    try { seen = localStorage.getItem("de.unitSeen"); localStorage.setItem("de.unitSeen", u.id); } catch { /* */ }
+    const ui = units.indexOf(u);
+    if (seen && seen !== u.id && ui > 0) setIntro({ id: u.id, n: ui + 1, level: u.level, title: titleRef.current(u), color: COLORS[ui % COLORS.length] });
+  }, [units, up, chest]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pick = async (code) => { setPicker(false); if (await saveNativeLang(code)) refreshProfile(); };
   const pickerEl = (picker || !native) && <NativePicker current={native} onPick={pick} onClose={native ? () => setPicker(false) : null} />;
@@ -178,16 +261,33 @@ export default function DailyEnglish() {
   const unitTitle = (u) => gl[u.title_k] || (native === "uz" ? u.title : u.title_en);
   const lessonTitle = (l, i) => gl[l.title_k] || (native === "uz" ? l.title : t("de.lessonN", { n: i + 1 }));
 
+  // Har bo'lim: darslar + takror + sinov + sandiq. Keyingi bo'lim sinovdan o'tilgach ochiladi.
+  const isDone = (st) => st.kind === "lesson" ? done.has(st.id)
+    : st.kind === "review" ? !!up[st.unit]?.review_done_at
+    : st.kind === "test" ? !!up[st.unit]?.test_passed_at : !!up[st.unit]?.chest_opened_at;
+  units.forEach((u) => {
+    u.steps = [...u.lessons.map((l) => ({ ...l, kind: "lesson" })), ...EXTRA.map((k) => ({ id: `${u.id}:${k}`, kind: k, unit: u.id }))];
+  });
+  const steps = units.flatMap((u) => u.steps);
+  const firstOpen = steps.find((x) => !isDone(x))?.id;
   const flat = units.flatMap((u) => u.lessons.map((l) => l.id));
-  const firstOpen = flat.find((x) => !done.has(x));
   const doneCount = flat.filter((x) => done.has(x)).length;
+  firstOpenRef.current = firstOpen;
+  titleRef.current = unitTitle;
+
+  const onChestOpened = (r) => setUp((m) => ({ ...m, [chest.id]: { ...(m[chest.id] || {}), chest_opened_at: new Date().toISOString(), chest_reward: r } }));
+  const closeChest = () => {
+    setChest(null);
+    refreshProfile();
+  };
+  const endIntro = () => { setIntro(null); setTimeout(() => cur.current?.scrollIntoView({ block: "center", behavior: "smooth" }), 60); };
 
   return (
     <div className="daily de">
       <div className="de-layout">
       <DeSide t={t} native={native} onLang={() => setPicker(true)} units={units} done={done} firstOpen={firstOpen}
         doneCount={doneCount} total={flat.length} onGo={() => cur.current?.scrollIntoView({ block: "center", behavior: "smooth" })}
-        unitTitle={unitTitle} lessonTitle={lessonTitle} />
+        unitTitle={unitTitle} lessonTitle={(l, i) => l.kind === "review" ? t("ut.review") : l.kind === "test" ? t("ut.test") : l.kind === "chest" ? t("ch.title") : lessonTitle(l, i)} />
       <div className="de-main">
       {units.length === 0 && <div className="card">{t("de.empty")}</div>}
 
@@ -204,13 +304,13 @@ export default function DailyEnglish() {
         {units.map((u, ui) => {
           const color = COLORS[ui % COLORS.length];
           const uDone = u.lessons.filter((l) => done.has(l.id)).length;
-          const fog = uDone === 0 && !u.lessons.some((l) => l.id === firstOpen);
-          const n = u.lessons.length;
+          const fog = uDone === 0 && !u.steps.some((l) => l.id === firstOpen);
+          const n = u.steps.length;
           const H = PAD * 2 + (n - 1) * STEP;
-          const pts = u.lessons.map((_, i) => [ROAD_W / 2 + OFFSETS[(i + ui * 2) % OFFSETS.length], H - PAD - i * STEP]);
+          const pts = u.steps.map((_, i) => [ROAD_W / 2 + OFFSETS[(i + ui * 2) % OFFSETS.length], H - PAD - i * STEP]);
           // yo'l bo'limning pastki chetidan boshlanib tepasigacha boradi, shunda bo'limlar bir-biriga ulanadi
           const road = [[ROAD_W / 2, H], ...pts, [ROAD_W / 2, 0]];
-          const reached = u.lessons.reduce((k, l, i) => (done.has(l.id) || l.id === firstOpen ? i + 2 : k), 0);
+          const reached = u.steps.reduce((k, l, i) => (isDone(l) || l.id === firstOpen ? i + 2 : k), 0);
           return (
             <section key={u.id} id={`unit-${u.id}`} className={`de-unit${fog ? " fog" : ""}`} style={{ "--uc": color }}>
               <header className="de-chapter">
@@ -223,7 +323,7 @@ export default function DailyEnglish() {
                 <div className="de-ch-prog">
                   {fog
                     ? <span className="de-ch-lock" title={t("de.locked")}><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>{t("de.lockedShort")}</span>
-                    : <><span className="de-ch-count"><b>{uDone}</b>/{n}</span><span className="de-ch-bar"><i style={{ width: `${(uDone / n) * 100}%` }} /></span></>}
+                    : <><span className="de-ch-count"><b>{uDone}</b>/{u.lessons.length}</span><span className="de-ch-bar"><i style={{ width: `${(uDone / u.lessons.length) * 100}%` }} /></span></>}
                 </div>
               </header>
 
@@ -234,25 +334,32 @@ export default function DailyEnglish() {
                   <path className="de-road-dash" d={roadPath(road)} />
                 </svg>
 
-                {u.lessons.map((l, i) => {
-                  const state = done.has(l.id) ? "done" : l.id === firstOpen ? "open" : "locked";
+                {u.steps.map((l, i) => {
+                  const state = isDone(l) ? "done" : l.id === firstOpen ? "open" : "locked";
                   const [x, y] = pts[i];
-                  const node = (
-                    <span className={`de-node ${state}`}>
-                      {state === "done"
-                        ? <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+                  const extra = l.kind !== "lesson";
+                  const p = up[u.id];
+                  const name = l.kind === "lesson" ? lessonTitle(l, i) : l.kind === "review" ? t("ut.review")
+                    : l.kind === "test" ? (p?.test_best != null && !p.test_passed_at ? t("ut.testBest", { n: Math.round(p.test_best * 100) }) : t("ut.test")) : t("ch.title");
+                  const icon = l.kind === "chest"
+                    ? <span className={`de-chest-ic${state === "done" ? " opened" : ""}`}><Chest size={state === "open" ? 92 : 78} /></span>
+                    : state === "done"
+                      ? <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+                      : extra ? ICON[l.kind]
                         : state === "locked"
                           ? <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
-                          : <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>}
-                    </span>
-                  );
+                          : <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>;
+                  const node = <span className={`de-node ${state} k-${l.kind}`}>{icon}</span>;
+                  const label = `${name}: ${state === "done" ? t("de.again") : t("de.start")}`;
+                  let el;
+                  if (state === "locked") el = <span className="de-node-wrap" title={extra ? t("ut.locked") : t("de.locked")}>{node}</span>;
+                  else if (l.kind === "chest") el = <button type="button" className="de-node-wrap" aria-label={name} onClick={() => setChest({ id: u.id, n: ui + 1 })} disabled={state === "done"}>{node}</button>;
+                  else el = <Link to={extra ? `/daily/unit/${u.id}/${l.kind}` : `/daily/lesson/${l.id}`} className="de-node-wrap" aria-label={label}>{node}</Link>;
                   return (
-                    <div key={l.id} className="de-step" style={{ left: `calc(50% + ${x - ROAD_W / 2}px)`, top: y }} ref={state === "open" ? cur : null}>
-                      {state === "open" && <span className={`de-start${x >= ROAD_W / 2 ? " to-left" : ""}`}>{t("de.start")}</span>}
-                      {state === "locked"
-                        ? <span className="de-node-wrap" title={t("de.locked")}>{node}</span>
-                        : <Link to={`/daily/lesson/${l.id}`} className="de-node-wrap" aria-label={`${lessonTitle(l, i)}: ${state === "done" ? t("de.again") : t("de.start")}`}>{node}</Link>}
-                      <span className={`de-label ${state}`} dir="auto">{lessonTitle(l, i)}</span>
+                    <div key={l.id} className={`de-step${extra ? ` x-${l.kind}` : ""}`} style={{ left: `calc(50% + ${x - ROAD_W / 2}px)`, top: y }} ref={state === "open" ? cur : null}>
+                      {state === "open" && <span className={`de-start${x >= ROAD_W / 2 ? " to-left" : ""}`}>{l.kind === "chest" ? t("ch.tap") : l.kind === "test" ? t("ut.testGo") : t("de.start")}</span>}
+                      {el}
+                      <span className={`de-label ${state}`} dir="auto">{name}</span>
                       {!fog && i === 1 && (
                         <span className={`de-mascot ${(x >= ROAD_W / 2) !== (state === "open") ? "left" : "right"}`} aria-hidden="true"><Examiner state="idle" size={84} /></span>
                       )}
@@ -274,6 +381,8 @@ export default function DailyEnglish() {
         })}
       </div>
       </div>
+      {chest && <ChestOpen t={t} unit={chest} onClose={closeChest} onOpened={onChestOpened} />}
+      {intro && <UnitIntro t={t} unit={intro} onDone={endIntro} />}
       <DeToc t={t} units={units} done={done} firstOpen={firstOpen} unitTitle={unitTitle} />
       </div>
     </div>
