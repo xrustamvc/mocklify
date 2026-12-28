@@ -203,7 +203,7 @@ function Player({ test, parts, questions, answers, setAnswers, onSubmit, onExit 
                 {g.kind === "map" ? (
                   <div className="lt-map">
                     <div className="lt-map-fig"><PlanMap spec={g.map} title={g.form || g.title} /></div>
-                    <table className="lt-grid">
+                    <div className="lt-grid-wrap"><table className="lt-grid">
                       <thead><tr><th />{g.letters.map((l) => <th key={l}>{l}</th>)}</tr></thead>
                       <tbody>
                         {g.items.map((q) => (
@@ -215,7 +215,7 @@ function Player({ test, parts, questions, answers, setAnswers, onSubmit, onExit 
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </table></div>
                   </div>
                 ) : g.kind === "form" ? (
                   <div className="lt-form">

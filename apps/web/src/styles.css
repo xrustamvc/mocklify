@@ -6614,3 +6614,11 @@ html[data-theme="dark"] .st .stp-pill.mute { background: rgb(120 92 20); color: 
 .im-big { background: linear-gradient(140deg, rgb(47 91 234), rgb(124 77 219)); color: rgb(255 255 255); }
 :root:root .lt-grid tbody th { white-space: normal; min-width: 180px; }
 :root:root .lt-grid tbody th .rt-num { display: inline-grid; vertical-align: middle; margin: 0 10px 0 0; }
+.lt-map { min-width: 0; }
+.lt-map-fig { width: 100%; }
+.lt-grid-wrap { width: 100%; max-width: 640px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 560px) {
+  :root:root .lt-grid tbody th { min-width: 120px; font-size: 13px; }
+  .lt-grid th, .lt-grid td { padding: 4px 2px; }
+  .lt-grid td i { width: 24px; height: 24px; }
+}
