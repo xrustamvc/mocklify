@@ -6637,6 +6637,7 @@ html[data-theme="dark"] .st .stp-pill.mute { background: rgb(120 92 20); color: 
 
 /* ===== Milliy sertifikat · Ona tili (mso) ===== */
 .s-ona, .t-ona { --s1: #E0567E; --s2: #8E1D45; --sc: #9F1D4A; --sb: #FDEEF3; }
+.s-bio, .t-bio { --s1: #3FA56B; --s2: #1D5C3A; --sc: #23784A; --sb: #EAF6EF; }
 .mso-scale { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 .mso-scale li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
 .mso-scale b { font-size: 18px; color: #9F1D4A; letter-spacing: .01em; }
@@ -6739,3 +6740,19 @@ html[data-theme="dark"] .st .stp-pill.mute { background: rgb(120 92 20); color: 
 .mso-exam .mmk-dots { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); }
 .mso-mpick button.on { background: rgb(159 29 74); border-color: rgb(159 29 74); color: rgb(255 255 255); }
 html[data-theme="dark"] .mso-mpick button.on { background: rgb(214 70 116); border-color: rgb(214 70 116); }
+
+/* Milliy sertifikat · Biologiya — yozma masalalar */
+.msb-task { display: grid; gap: 14px; }
+.msb-stmt { border-left-color: rgb(46, 125, 79); font-size: 16px; }
+.msb-part .mso-ph { align-items: flex-start; }
+.msb-ta { min-height: 120px; font-variant-numeric: tabular-nums; line-height: 1.6; }
+.msb-sol { white-space: pre-line; }
+.s-bio .mso-scale b, .s-bio .mso-revpass summary { color: #23784A; }
+.s-bio .mso-ctx { border-left-color: #23784A; }
+.s-bio .mso-pts { color: #1D6A40; background: #EAF6EF; }
+.s-bio .mso-ta:focus { border-color: #23784A; }
+.s-bio .mso-mpick button:hover:not(:disabled) { border-color: #23784A; }
+.s-bio .mso-spin { border-color: #BFE3CD; border-top-color: #23784A; }
+.s-bio .mso-mpick button.on { background: rgb(35 120 74); border-color: rgb(35 120 74); color: rgb(255 255 255); }
+html[data-theme="dark"] .s-bio .mso-mpick button.on { background: rgb(63 165 107); border-color: rgb(63 165 107); }
+.s-bio .mso-level:not(.none) b { background: linear-gradient(135deg, #3FA56B, #1D5C3A); box-shadow: 0 12px 24px -14px #1D5C3A; }

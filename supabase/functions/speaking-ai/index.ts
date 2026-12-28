@@ -146,6 +146,8 @@ const MSO_SCHEMA = {
       c: { type: "ARRAY", items: { type: "NUMBER" } }, offtopic: { type: "BOOLEAN" }, summary: { type: "STRING" },
       strengths: { type: "ARRAY", items: { type: "STRING" } }, improvements: { type: "ARRAY", items: { type: "STRING" } },
       fixes: { type: "ARRAY", items: { type: "OBJECT", properties: { from: { type: "STRING" }, to: { type: "STRING" } }, required: ["from", "to"] } } } },
+    task: { type: "ARRAY", items: { type: "OBJECT", properties: {
+      n: { type: "STRING" }, s: { type: "ARRAY", items: { type: "NUMBER" } }, f: { type: "ARRAY", items: { type: "STRING" } } }, required: ["n", "s"] } },
   },
   required: ["open"],
 };
@@ -184,13 +186,26 @@ async function msoGrade(admin: any, uid: string, p: any) {
   const essay = String(ans["45"] ?? "").slice(0, 8000);
   const words = essay.trim() ? essay.trim().split(/\s+/).length : 0;
   const tarix = mock?.subject === "tarix";
+  const bio = mock?.subject === "bio";
+  const tasks = qs.filter((q: any) => q.t === "task").map((q: any) => {
+    const k = key[String(q.n)] ?? {}; const u = ans[String(q.n)] ?? {};
+    return `### ${q.n}\nMasala: ${q.q}\n` + (q.parts ?? []).map((p: any, i: number) =>
+      `${i + 1}) ${p.q} [${k.parts?.[i]?.pts ?? p.pts} ball]\n  Namuna yechim: ${k.parts?.[i]?.k ?? ""}\n  O'quvchi: ${String(u[String(i + 1)] ?? "").slice(0, 1500) || "(javob yo'q)"}`).join("\n");
+  }).join("\n\n");
   const openRule =
       "OCHIQ JAVOBLAR (open): har bir topshiriq uchun a va b bandga ball qo'y. Javob mazmunan namuna javobga mos bo'lsa — to'liq ball, " +
       "qisman to'g'ri bo'lsa — yarim ball, noto'g'ri yoki bo'sh bo'lsa — 0. Imlo xatosi ma'noni buzmasa ball kamaytirilmaydi. " +
       (tarix ? "Tarixda sana, shaxs, joy yoki atama so'ralgan bo'lsa, u aniq bo'lishi shart; noto'g'ri sana yoki boshqa shaxs — 0. Bir xil shaxsning boshqacha yozilishi (masalan, Temur — Amir Temur) to'g'ri hisoblanadi. " : "") +
       "fa va fb: o'quvchiga qisqa izoh (o'zbek lotin yozuvida, 1 gap). n — topshiriq raqami (satr).\n";
   const res = await gemini({
-    systemInstruction: { parts: [{ text: tarix
+    systemInstruction: { parts: [{ text: bio
+      ? "Sen O'zbekiston Bilim va malakalarni baholash agentligining biologiya fanidan tajribali, xolis ekspertisan. " +
+        "Milliy sertifikat imtihonidagi talabgor javoblarini baholaysan. Saxiy emas, adolatli bo'l.\n" + openRule +
+        "YOZMA MASALALAR (task): har bir masalaning har bir bandiga s massivida tartib bilan ball qo'y (0 dan band balligacha, 0.5 qadam bilan). " +
+        "Baholash: yechim usuli (to'g'ri formula, qonuniyat, genotip va gametalar yozilishi) — band ballining yarmi, to'g'ri hisob va javob — qolgan yarmi. " +
+        "Usul to'g'ri, lekin hisobda xato bo'lsa — faqat usul uchun ball. Hech qanday yechimsiz yozilgan yakuniy javob — 0. Javob mantiqan namuna yechimga teng bo'lsa (boshqa yo'l bilan topilgan bo'lsa ham) to'liq ball. " +
+        "f massivida har bir band uchun 1–2 gaplik izoh ber: nima to'g'ri, xato qayerda. Bu fanda esse yo'q: essay maydonini qaytarma. Hammasini o'zbek tilida (lotin yozuvida) yoz."
+      : tarix
       ? "Sen O'zbekiston Bilim va malakalarni baholash agentligining tarix fanidan tajribali, xolis ekspertisan. " +
         "Milliy sertifikat imtihonidagi talabgorning ochiq topshiriqlarga javoblarini baholaysan. Saxiy emas, adolatli bo'l.\n" + openRule +
         "Bu fanda esse yo'q: essay maydonini qaytarma. Hammasini o'zbek tilida (lotin yozuvida) yoz."
@@ -202,13 +217,16 @@ async function msoGrade(admin: any, uid: string, p: any) {
       "summary — 2–3 gaplik umumiy baho; strengths va improvements — 2–3 tadan qisqa band; fixes — essedan aynan olingan 5 tagacha xato parcha va to'g'ri shakli. " +
       "Hammasini o'zbek tilida (lotin yozuvida) yoz. Esse bo'lmasa essay maydonini qoldirma: c ni 12 ta 0 bilan ber." }] },
     contents: [{ role: "user", parts: [{ text:
+      bio ? `OCHIQ TOPSHIRIQLAR:\n${open}\n\nYOZMA MASALALAR:\n${tasks}` :
       tarix ? `OCHIQ TOPSHIRIQLAR:\n${open}` :
       `OCHIQ TOPSHIRIQLAR:\n${open}\n\nESSE TOPSHIRIG'I:\n${eq?.q ?? ""}\n\nO'QUVCHI ESSESI (${words} so'z):\n${essay || "(yozilmagan)"}` }] }],
-    generationConfig: { temperature: 0.1, responseMimeType: "application/json", responseSchema: MSO_SCHEMA, maxOutputTokens: 6000 },
-  }, TEXT_MODELS, 35000);
+    generationConfig: { temperature: 0.1, responseMimeType: "application/json", responseSchema: MSO_SCHEMA, maxOutputTokens: bio ? 8000 : 6000 },
+  }, TEXT_MODELS, bio ? 45000 : 35000);
   const ai = JSON.parse(textOf(res));
   ai.open = (ai.open ?? []).map((o: any) => ({ ...o, n: String(o.n).replace(/\D/g, "") }));
-  if (!words || tarix) delete ai.essay;
+  ai.task = (ai.task ?? []).map((o: any) => ({ ...o, n: String(o.n).replace(/\D/g, "") }));
+  if (!bio) delete ai.task;
+  if (!words || tarix || bio) delete ai.essay;
   const { data: r, error } = await admin.rpc("mso_ai_apply", { p_attempt: att.id, p_ai: ai });
   if (error) throw error;
   return json(r);

@@ -1,4 +1,4 @@
-// Milliy sertifikat · Ona tili va adabiyot (180 daqiqa, esse bilan) va Tarix (90 daqiqa) to'liq mocklari: 45 topshiriq, 100 ball.
+// Milliy sertifikat · Ona tili va adabiyot (180 daqiqa, esse bilan), Tarix (90 daqiqa) va Biologiya (43 topshiriq, 180 daqiqa, 150 ball) to'liq mocklari.
 // Ona tili: 1–32 test, 33–35 moslashtirish (4 band, A–F), 36–44 a/b ochiq, 45 esse. Tarix: 1–32 test, 33–35 umumiy A–F ro'yxat, 36–45 a/b ochiq.
 // Yopiq topshiriqlar serverda (mso_mock_finish), ochiq javoblar va esse AI orqali (speaking-ai, mso_grade) baholanadi.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -21,6 +21,7 @@ const answered = (q, a) => {
   if (q.t === "open") return !!(a && ((a.a || "").trim() || (a.b || "").trim()));
   if (q.t === "match") return !!(a && Object.keys(a).length);
   if (q.t === "essay") return words(a) > 0;
+  if (q.t === "task") return !!(a && Object.values(a).some((v) => String(v || "").trim()));
   return !!a;
 };
 // Fanlar bo'yicha matnlar va format
@@ -29,7 +30,11 @@ const SUBJ = {
     steps: [["1–35", "mso.f1"], ["36–44", "mso.f2"], ["45", "mso.f3"], ["180", "mso.f4"]] },
   tarix: { ws: "mst.ws", title: "mso.title", lead: "mst.lead", rules: "mst.rules", tone: "ona", essay: false,
     steps: [["1–32", "mst.f1"], ["33–35", "mst.f2"], ["36–45", "mst.f3"], ["90", "mso.f4"]] },
+  bio: { ws: "msb.ws", title: "mso.title", lead: "msb.lead", rules: "msb.rules", tone: "bio", essay: false, note: "msb.note", ai: "msb.aiBusy",
+    steps: [["1–32", "msb.f1"], ["33–40", "msb.f2"], ["41–43", "msb.f3"], ["180", "mso.f4"]] },
 };
+const taskMax = (q) => (q.parts || []).reduce((a, p) => a + Number(p.pts || 0), 0);
+const qMax = (q) => (q.t === "open" ? (q.pts?.[0] || 0) + (q.pts?.[1] || 0) : q.t === "essay" ? 24 : q.t === "task" ? taskMax(q) : q.pt);
 const fmtB = (n) => (n == null ? "—" : String(Math.round(Number(n) * 10) / 10).replace(".", ","));
 
 // Matnda **qalin** va _qiya_ belgilash, qatorlar saqlanadi
@@ -65,9 +70,9 @@ export function MsoMockList({ subject = "ona" }) {
       {list && (
         <ul className="spx-grid">
           {list.map((m, i) => (
-            <MockCard key={m.number} i={i} tone="ona" label={`${i + 1}-variant`} title={m.title} meta={t("mmk.meta", { q: 45, m: m.minutes })}
+            <MockCard key={m.number} i={i} tone={S.tone} label={`${i + 1}-variant`} title={m.title} meta={t("mmk.meta", { q: m.nq || 45, m: m.minutes })}
               done={m.tries > 0 ? t("sp.f.solved") : null}
-              best={m.tries > 0 ? <>{t("mso.best", { p: m.best })}</> : null}
+              best={m.tries > 0 ? <>{t("mso.best", { p: m.best, m: m.max || 100 })}</> : null}
               action={m.open ? t("mmk.resume") : m.tries ? t("mmk.again") : t("mmk.start")} to={`/mock/mso/${m.number}`}
               extra={m.last ? <Link className="mkc-review" to={`/mock/mso/r/${m.last}`}>{t("mmk.review")}</Link> : null} />
           ))}
@@ -195,6 +200,37 @@ function EssayFb({ fb, total }) {
   );
 }
 
+// Yozma masala (Biologiya 41–43): har bir band uchun yechim yoziladi, AI usul va hisob bo'yicha baholaydi
+function Task({ q, value, onChange, it }) {
+  const { t } = useI18n();
+  const v = value || {};
+  return (
+    <div className="msb-task">
+      <Txt as="div" className="mso-ctx msb-stmt" text={q.q} />
+      {(q.parts || []).map((p, i) => {
+        const k = String(i + 1);
+        const got = it ? Number(it.ps?.[i] || 0) : null;
+        const cls = it ? (got >= Number(p.pts) - 1e-9 ? "ok" : got > 0 ? "half" : "bad") : "";
+        return (
+          <div key={k} className={`mmk-part msb-part ${it?.ai ? cls : ""}`}>
+            <div className="mso-ph"><Txt as="p" className="mmk-pq" text={`${k}) ${p.q}`} /><span className="mso-pts">{fmtB(p.pts)} {t("mso.b")}</span></div>
+            {it ? (
+              <div className="mso-rev">
+                <p><small>{t("mmk.yours")}</small>{String(v[k] || "").trim() ? <Txt as="span" className="msb-sol" text={v[k]} /> : "—"}</p>
+                <p><small>{t("mso.model")}</small><Txt text={it.ks?.[i]} /></p>
+                {it.ai && <p className="mso-got"><b>{fmtB(got)} / {fmtB(p.pts)}</b>{it.fs?.[i] ? <span> · {it.fs[i]}</span> : null}</p>}
+              </div>
+            ) : (
+              <textarea className="mso-ta msb-ta" rows={5} value={v[k] || ""} maxLength={1500} placeholder={t("msb.ph")} aria-label={`${t("msb.part")} ${k}`}
+                onChange={(e) => onChange({ ...v, [k]: e.target.value })} />
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function Passage({ p }) {
   const { t } = useI18n();
   if (!p) return null;
@@ -210,6 +246,7 @@ function Passage({ p }) {
 
 function Question({ q, ans, setAns, it, essayFb, result }) {
   if (q.t === "essay") return <Essay q={q} value={ans} onChange={setAns} review={it ? result : null} fb={essayFb} />;
+  if (q.t === "task") return <div className="mmk-q"><Task q={q} value={ans} onChange={setAns} it={it} /></div>;
   return (
     <div className="mmk-q">
       <Txt as="p" className="msm-q" text={q.q} />
@@ -308,15 +345,15 @@ export function MsoMockPlayer() {
   if (stage === "check") {
     return (
       <div className="practice pt pt-reading mmk-check">
-        <header className="spx-hero t-ona pt-hero">
-          <HeroDecor tone="ona" mark="MOCK" />
+        <header className={`spx-hero t-${S.tone} pt-hero`}>
+          <HeroDecor tone={S.tone} mark="MOCK" />
           <div className="spx-hero-txt">
             <Link to="/mock" className="spx-ws">← {t("mmk.back")}</Link>
             <h1>{st.title} · {t(S.ws)}</h1>
             <div className="pt-chips">
               <span><small>{t("rt.questions")}</small>{qs.length}</span>
               <span><small>{t("sp.min")}</small>{Math.max(0, Math.round((new Date(st.deadline) - new Date(st.now)) / 60000))}</span>
-              <span><small>{t("mso.max")}</small>100</span>
+              <span><small>{t("mso.max")}</small>{st.max || 100}</span>
             </div>
           </div>
         </header>
@@ -327,9 +364,9 @@ export function MsoMockPlayer() {
 
   const passage = pid ? st.passages?.[pid] : null;
   const warn = left != null && left < 900;
-  const typeLabel = q.t === "mc" ? (q.o.length === 6 ? t("mst.t2") : t("mmk.t1")) : q.t === "match" ? t("mso.t2") : q.t === "open" ? t("mso.t3") : t("mso.t4");
+  const typeLabel = q.t === "mc" ? (q.o.length === 6 ? t("mst.t2") : t("mmk.t1")) : q.t === "match" ? t("mso.t2") : q.t === "open" ? t("mso.t3") : q.t === "task" ? t("msb.t5") : t("mso.t4");
   return (
-    <div className="mmk-exam mso-exam">
+    <div className={`mmk-exam mso-exam s-${S.tone}`}>
       <FsGuard />
       <header className="mmk-top">
         <div className="mmk-title"><b>{st.title}</b><span className="muted">{t("mmk.progress", { a: done, n: qs.length })}</span></div>
@@ -345,7 +382,7 @@ export function MsoMockPlayer() {
           <div className="mmk-qhead">
             <span className="msm-pqn">{q.n}</span>
             <span className="muted">{typeLabel}</span>
-            <span className="mso-pts">{fmtB(q.t === "open" ? (q.pts?.[0] || 0) + (q.pts?.[1] || 0) : q.t === "essay" ? 24 : q.pt)} {t("mso.b")}</span>
+            <span className="mso-pts">{fmtB(qMax(q))} {t("mso.b")}</span>
           </div>
           <Question key={q.n} q={q} ans={answers[String(q.n)]} setAns={setAns(String(q.n))} />
           <div className="mmk-nav">
@@ -417,25 +454,28 @@ export function MsoMockReview() {
   if (!d) return <div className="msm"><div className="loader" /></div>;
   const r = d.result; const items = r.items || {};
   const S = SUBJ[d.subject] || SUBJ.ona;
+  const max = Number(r.max) || 100;
   const cmax = Number(r.cmax) || 59.9;
-  const omax = Math.round((100 - cmax - (S.essay ? 24 : 0)) * 10) / 10;
+  const wmax = d.questions.filter((q) => q.t === "task").reduce((a, q) => a + taskMax(q), 0);
+  const omax = Math.round((max - cmax - wmax - (S.essay ? 24 : 0)) * 10) / 10;
   const okQ = (q) => {
     const it = items[String(q.n)];
     if (q.t === "essay") return (r.essay ?? 0) >= 18;
     if (q.t === "open") return it && Number(it.sa) + Number(it.sb) >= Number(it.pa) + Number(it.pb) - 1e-9;
+    if (q.t === "task") return it && (it.ps || []).reduce((a, x) => a + Number(x), 0) >= taskMax(q) - 1e-9;
     return it?.ok;
   };
   const list = d.questions.filter((q) => !only || !okQ(q));
   const mins = Math.round((r.seconds || 0) / 60);
   const pending = r.ai === "pending" || r.ai === "failed";
-  const pct = Math.min(100, Math.max(0, Number(r.total) || 0));
+  const pct = Math.min(100, Math.max(0, ((Number(r.total) || 0) / max) * 100));
   return (
-    <div className="msm mmk mso">
+    <div className={`msm mmk mso s-${d.subject || "ona"}`}>
       <p className="msm-kicker"><Link to="/mock">{t(S.title)}</Link> · {d.title}</p>
       <h1 className="msm-h1">{t("mmk.result")}</h1>
       <div className="msm-card mmk-score mso-score">
         <div className="mso-score-top">
-          <div className="mmk-big"><b>{fmtB(r.total)}</b><span>/ 100</span></div>
+          <div className="mmk-big"><b>{fmtB(r.total)}</b><span>/ {max}</span></div>
           <div className={`mso-level ${r.level ? "" : "none"}`}>
             <b>{r.level || "—"}</b>
             <span>{r.level ? t("mso.levelEst", { p: fmtB(r.p75) }) : t("mso.noLevel", { p: fmtB(r.p75) })}</span>
@@ -445,18 +485,19 @@ export function MsoMockReview() {
         <div className="mmk-stats">
           <span><b>{fmtB(r.closed)}</b> / {fmtB(cmax)} {t("mso.sClosed")}</span>
           <span><b>{pending ? "…" : fmtB(r.open)}</b> / {fmtB(omax)} {t("mso.sOpen")}</span>
+          {wmax > 0 && <span><b>{pending ? "…" : fmtB(r.written)}</b> / {fmtB(wmax)} {t("msb.sWritten")}</span>}
           {S.essay && <span><b>{pending && r.essay == null ? "…" : fmtB(r.essay)}</b> / 24 {t("mso.sEssay")}</span>}
           <span><b>{mins}</b> {t("mmk.min")}</span>
         </div>
         {pending && (
           <div className={`mso-ai ${ai}`} role="status">
-            {ai === "busy" ? <><span className="mso-spin" aria-hidden="true" />{t(S.essay ? "mso.aiBusy" : "mst.aiBusy")}</>
+            {ai === "busy" ? <><span className="mso-spin" aria-hidden="true" />{t(S.ai || (S.essay ? "mso.aiBusy" : "mst.aiBusy"))}</>
               : ai === "limit" ? t("mso.aiLimit")
               : <>{t("mso.aiFail")} <button className="msm-btn sm" onClick={grade}>{t("mso.aiRetry")}</button></>}
           </div>
         )}
         {(r.xp > 0 || r.gems > 0) && <p className="mmk-reward">+{r.xp} XP{r.gems ? ` · +${r.gems} 💎` : ""}</p>}
-        <p className="muted mmk-small">{t("mso.note")}</p>
+        <p className="muted mmk-small">{t(S.note || "mso.note")}</p>
       </div>
       <div className="mmk-revbar">
         <h2>{t("mmk.analysis")}</h2>
@@ -468,15 +509,16 @@ export function MsoMockReview() {
           const ok = okQ(q);
           const prev = list[i - 1];
           const showPass = q.p && (!prev || prev.p !== q.p);
-          const got = q.t === "open" ? Number(it?.sa || 0) + Number(it?.sb || 0) : q.t === "essay" ? r.essay : it?.got;
-          const max = q.t === "open" ? (q.pts?.[0] || 0) + (q.pts?.[1] || 0) : q.t === "essay" ? 24 : q.pt;
-          const waiting = (q.t === "open" && !it?.ai && pending) || (q.t === "essay" && r.essay == null);
+          const got = q.t === "open" ? Number(it?.sa || 0) + Number(it?.sb || 0) : q.t === "essay" ? r.essay
+            : q.t === "task" ? (it?.ps || []).reduce((a, x) => a + Number(x), 0) : it?.got;
+          const qmax = qMax(q);
+          const waiting = ((q.t === "open" || q.t === "task") && !it?.ai && pending) || (q.t === "essay" && r.essay == null);
           return (
             <li key={q.n} className={`msm-card msm-pq ${waiting ? "wait" : ok ? "ok" : Number(got) > 0 ? "half" : "bad"}`}>
               {showPass && <details className="mso-revpass"><summary>{t("mso.showText")}</summary><Passage p={d.passages?.[q.p]} /></details>}
               <div className="mmk-qhead">
                 <span className="msm-pqn">{q.n}</span>
-                <span className={`mmk-tag ${waiting ? "" : ok ? "ok" : "bad"}`}>{waiting ? t("mso.checking") : `${fmtB(got)} / ${fmtB(max)} ${t("mso.b")}`}</span>
+                <span className={`mmk-tag ${waiting ? "" : ok ? "ok" : "bad"}`}>{waiting ? t("mso.checking") : `${fmtB(got)} / ${fmtB(qmax)} ${t("mso.b")}`}</span>
               </div>
               <Question q={q} ans={d.answers?.[String(q.n)]} it={it} essayFb={q.t === "essay" ? r.essay_fb : null} result={r} />
               {it?.s && (
