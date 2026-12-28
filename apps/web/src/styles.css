@@ -6512,3 +6512,105 @@ html[data-theme="dark"] .st .stp-pill.mute { background: rgb(120 92 20); color: 
 :root:root .de-node.open:has(.de-ring)::before { inset: -20px; }
 .de-chest-ic.mini { filter: drop-shadow(0 8px 10px rgb(0 0 0 / .3)); }
 :root:root .x-chest .de-node.k-chest:has(.mini) { width: 84px !important; height: 76px !important; }
+
+/* ===== Imtihon uslubidagi xarita (PlanMap) — qora-oq bosma chizma ===== */
+.pm { display: block; width: 100%; height: auto; font-family: Arial, Helvetica, sans-serif; }
+.pm-paper { fill: rgb(255 255 254); stroke: rgb(31 35 40); stroke-width: 1.6; }
+.pm-road-edge { fill: rgb(31 35 40); }
+.pm-road { fill: rgb(243 242 238); }
+.pm-road-mid { stroke: rgb(154 152 144); stroke-width: 1.2; stroke-dasharray: 7 6; }
+.pm-roadname { fill: rgb(74 78 85); font-style: italic; font-weight: 600; letter-spacing: .02em; }
+.pm-path { fill: none; stroke: rgb(107 111 118); stroke-width: 1.6; stroke-dasharray: 3 4; stroke-linecap: round; }
+.pm-label { fill: rgb(31 35 40); font-weight: 700; }
+.pm-halo .pm-label, .pm-onwater .pm-label, .pm-onrun .pm-label { paint-order: stroke; stroke-width: 3.5px; stroke-linejoin: round; }
+.pm-halo .pm-label { stroke: rgb(255 255 254); }
+.pm-onwater .pm-label { stroke: rgb(233 241 245); fill: rgb(44 74 94); font-style: italic; }
+.pm-onrun .pm-label { fill: rgb(255 255 255); stroke: rgb(58 61 66); }
+.pm-bld { fill: rgb(255 255 255); stroke: rgb(31 35 40); stroke-width: 1.5; }
+.pm-shadow { fill: rgb(217 216 211); }
+.pm-water-bg { fill: rgb(233 241 245); }
+.pm-wave { fill: none; stroke: rgb(143 169 186); stroke-width: 1; }
+.pm-water { stroke: rgb(79 111 132); stroke-width: 1.4; }
+.pm-park { fill: rgb(244 246 239); stroke: rgb(107 117 99); stroke-width: 1; stroke-dasharray: 4 3; }
+.pm-tree { fill: rgb(255 255 255); stroke: rgb(62 74 56); stroke-width: 1.2; }
+.pm-tree-hl { fill: rgb(62 74 56); opacity: .18; }
+.pm-grass-bg { fill: rgb(245 247 241); }
+.pm-tuft { fill: none; stroke: rgb(140 154 128); stroke-width: .8; }
+.pm-field { stroke: rgb(94 106 85); stroke-width: 1.2; }
+.pm-pitch { fill: none; stroke: rgb(94 106 85); stroke-width: 1.1; }
+.pm-sand-bg { fill: rgb(251 247 236); }
+.pm-dot { fill: rgb(167 155 124); }
+.pm-beach { stroke: rgb(167 155 124); stroke-width: 1; }
+.pm-contour { fill: none; stroke: rgb(122 110 91); stroke-width: 1.1; }
+.pm-pave-bg { fill: rgb(247 246 242); }
+.pm-pave { stroke: rgb(218 216 209); stroke-width: 1; }
+.pm-plaza { stroke: rgb(138 135 127); stroke-width: 1.2; }
+.pm-parking { fill: rgb(241 240 236); stroke: rgb(31 35 40); stroke-width: 1.3; stroke-dasharray: 6 3; }
+.pm-bay { stroke: rgb(138 135 127); stroke-width: 1.1; }
+.pm-pbadge { fill: rgb(31 35 40); }
+.pm-p { fill: rgb(255 255 255); font-weight: 800; font-size: 12px; }
+.pm-runway { fill: rgb(58 61 66); }
+.pm-runway-dash { stroke: rgb(255 255 255); stroke-width: 1.6; stroke-dasharray: 10 8; }
+.pm-entry { fill: rgb(255 255 255); stroke: rgb(31 35 40); stroke-width: 2.2; }
+.pm-blank-bld { fill: rgb(255 255 255); stroke: rgb(31 35 40); stroke-width: 1.4; }
+.pm-blank-tag { fill: rgb(31 35 40); }
+.pm-blank-id { fill: rgb(255 255 255); font-weight: 800; }
+.pm-you path { fill: rgb(31 35 40); }
+.pm-you-t { fill: rgb(31 35 40); font-weight: 700; font-style: italic; paint-order: stroke; stroke: rgb(255 255 254); stroke-width: 3px; }
+.pm-c-ring { fill: rgb(255 255 254); stroke: rgb(31 35 40); stroke-width: 1.2; }
+.pm-c-needle { fill: rgb(31 35 40); }
+.pm-c-n { fill: rgb(31 35 40); font-weight: 800; }
+:root:root .cf-map, :root:root .wc-map { background: none; border: 0; }
+.cf-mapfig { margin: 14px 0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 10px 30px -18px rgb(0 0 0 / .35); }
+
+/* Writing Task 1: jarayon sxemasi */
+.wc-flow { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 26px 30px; counter-reset: st; }
+.wc-flow li { position: relative; display: grid; justify-items: center; gap: 8px; text-align: center; padding: 14px 10px 12px; background: rgb(255 255 254); border: 1.5px solid rgb(31 35 40); border-radius: 12px; color: rgb(31 35 40); font: 600 13px/1.3 Arial, Helvetica, sans-serif; }
+.wc-flow li svg { width: 34px; height: 34px; stroke: rgb(31 35 40); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wc-flow li .wc-stage { position: absolute; top: -11px; left: 10px; background: rgb(31 35 40); color: rgb(255 255 255); font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+.wc-flow li:not(:last-child)::after { content: ""; position: absolute; right: -24px; top: 50%; width: 18px; height: 12px; transform: translateY(-50%);
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M0 6h15M10 1l6 5-6 5' fill='none' stroke='%231F2328' stroke-width='1.8'/%3E%3C/svg%3E"); }
+.wc-flow.cycle li:last-child::after { content: "↺"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-size: 20px; color: rgb(31 35 40); }
+.wc-flow-wrap { background: rgb(251 251 248); border: 1.6px solid rgb(31 35 40); border-radius: 12px; padding: 22px 20px 18px; }
+.wc-maps .pm { border-radius: 10px; }
+:root:root .wc-procsvg text { font-family: Arial, Helvetica, sans-serif; }
+:root:root .wc-procsvg .wc-proc-t { fill: rgb(31 35 40); font-size: 12.5px; font-weight: 600; }
+:root:root .wc-procsvg .wc-proc-nt { fill: rgb(255 255 255); font-size: 11px; font-weight: 800; }
+.wc-proc-bg { fill: rgb(251 251 248); stroke: rgb(31 35 40); stroke-width: 1.4; }
+.wc-proc-box { fill: rgb(255 255 255); stroke: rgb(31 35 40); stroke-width: 1.5; }
+.wc-proc-n { fill: rgb(31 35 40); }
+.wc-proc-nt { fill: rgb(255 255 255); font-size: 11px; font-weight: 800; }
+.wc-proc-ic { fill: none; stroke: rgb(31 35 40); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wc-proc-t { fill: rgb(31 35 40); font-size: 12.5px; font-weight: 600; }
+.wc-arrow { fill: none; stroke: rgb(31 35 40); stroke-width: 1.8; }
+.wc-arrow.dashed { stroke-dasharray: 5 4; }
+
+/* IELTS mock: matnlar orasida o'tish, ro'yxat qutisi, listening xarita jadvali */
+.rt-passnav { position: sticky; bottom: 0; z-index: 5; display: flex; gap: 8px; justify-content: center; padding: 10px; background: var(--card, rgb(255 255 255)); border-top: 1px solid var(--rule, rgb(228 230 235)); }
+.rt-passnav button { display: grid; gap: 1px; min-width: 110px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--rule, rgb(228 230 235)); background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.rt-passnav button b { font-size: 14px; }
+.rt-passnav button span { font-size: 12px; opacity: .7; }
+.rt-passnav button.on { border-color: var(--acc, rgb(47 91 234)); box-shadow: inset 0 0 0 1px var(--acc, rgb(47 91 234)); }
+.rt-pass-k { margin: 0 0 4px; font-size: 13px; font-weight: 700; opacity: .65; }
+.rt-pass-sub { margin: -4px 0 14px; font-style: italic; opacity: .8; }
+.rt-gloss { font-size: 13px; opacity: .75; border-top: 1px dashed var(--rule, rgb(228 230 235)); padding-top: 10px; }
+.rt-box { margin: 8px 0 14px; padding: 12px 16px; border: 1.5px solid var(--rule, rgb(228 230 235)); border-radius: 12px; }
+.rt-box > b { display: block; margin-bottom: 6px; }
+.rt-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.rt-box li span { display: inline-block; min-width: 34px; font-weight: 800; }
+.lt-part.cont { margin-top: -6px; }
+.lt-map { display: grid; gap: 14px; margin: 10px 0 4px; }
+.lt-map-fig { border-radius: 12px; overflow: hidden; max-width: 640px; }
+.lt-grid { border-collapse: collapse; width: 100%; max-width: 640px; font-size: 14px; }
+.lt-grid th, .lt-grid td { border: 1px solid var(--rule, rgb(228 230 235)); padding: 6px; text-align: center; }
+.lt-grid tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.lt-grid tbody th .rt-num { margin-right: 8px; }
+.lt-grid td label { display: grid; place-items: center; cursor: pointer; }
+.lt-grid td input { position: absolute; opacity: 0; pointer-events: none; }
+.lt-grid td i { font-style: normal; width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-weight: 700; font-size: 12px; opacity: .45; }
+.lt-grid td input:checked + i { opacity: 1; background: var(--acc, rgb(47 91 234)); color: rgb(255 255 255); }
+.lt-grid td input:focus-visible + i { outline: 2px solid var(--acc, rgb(47 91 234)); }
+.lt-grid tr.done th { opacity: .85; }
+.im-big { background: linear-gradient(140deg, rgb(47 91 234), rgb(124 77 219)); color: rgb(255 255 255); }
+:root:root .lt-grid tbody th { white-space: normal; min-width: 180px; }
+:root:root .lt-grid tbody th .rt-num { display: inline-grid; vertical-align: middle; margin: 0 10px 0 0; }

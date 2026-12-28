@@ -8,11 +8,11 @@ import ExamCheck, { FsGuard } from "../components/ExamCheck";
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
 // IELTS Reading testi: kirish → yechish (matn + savollar, taymer) → natija
-export default function ReadingTest({ test, onDone }) {
+export default function ReadingTest({ test, onDone, mock }) {
   const { t } = useI18n();
   const { refreshProfile } = useAuth();
   const [section, setSection] = useState(null);
-  const [stage, setStage] = useState("intro"); // intro | test | result
+  const [stage, setStage] = useState(mock ? "test" : "intro"); // intro | test | result
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
@@ -20,12 +20,14 @@ export default function ReadingTest({ test, onDone }) {
 
   useEffect(() => {
     supabase.from("exam_sections")
-      .select("id, title, content, exam_items(sort_order, exercise:exercises(id, type, prompt, content))")
-      .eq("exam_id", test.id).order("sort_order").limit(1).single()
+      .select("id, title, sort_order, content, exam_items(sort_order, exercise:exercises(id, type, prompt, content))")
+      .eq("exam_id", test.id).order("sort_order")
       .then(({ data, error: e }) => {
         if (e) return setError(e.message);
-        data.exam_items.sort((a, b) => a.sort_order - b.sort_order);
-        setSection(data);
+        if (!data?.length) return setError("no content");
+        // Mock'da 3 ta matn bo'ladi: har bir savolga qaysi matnga tegishli ekanini belgilaymiz
+        data.forEach((d, i) => { d.exam_items.sort((a, b) => a.sort_order - b.sort_order); d.exam_items.forEach((it) => { it.exercise.passage = i; }); });
+        setSection({ ...data[0], passages: data, exam_items: data.flatMap((d) => d.exam_items) });
       });
   }, [test.id]);
 
@@ -34,12 +36,13 @@ export default function ReadingTest({ test, onDone }) {
   const submit = useCallback(async (auto = false) => {
     const { data, error: e } = await supabase.rpc("submit_practice", { p_exam_id: test.id, p_answers: answers });
     if (e) return setError(e.message);
+    if (mock) { onDone?.(data); return; }
     setTimeUp(auto);
     setResult(data);
     setStage("result");
     refreshProfile();
-    onDone?.();
-  }, [answers, test.id, refreshProfile, onDone]);
+    onDone?.(data);
+  }, [answers, test.id, refreshProfile, onDone, mock]);
 
   if (error) return <div className="alert error">{error}</div>;
   if (!section) return <div className="loader" />;
@@ -62,13 +65,16 @@ export default function ReadingTest({ test, onDone }) {
   }
 
   return <Player test={test} section={section} questions={questions} answers={answers} setAnswers={setAnswers}
-                 onSubmit={submit} onExit={() => setStage("intro")} />;
+                 onSubmit={submit} onExit={mock ? mock.onExit : () => setStage("intro")} />;
 }
 
 function Player({ test, section, questions, answers, setAnswers, onSubmit, onExit }) {
   const { t } = useI18n();
   const [left, setLeft] = useState(test.duration_min * 60);
   const [pane, setPane] = useState("passage"); // telefonda: passage | questions
+  const [pi, setPi] = useState(0); // qaysi matn (mock'da 3 ta)
+  const passages = section.passages || [section];
+  const cur = passages[pi];
   const [confirm, setConfirm] = useState(null); // "submit" | "exit" | null
   const [sending, setSending] = useState(false);
   const submitted = useRef(false);
@@ -92,7 +98,7 @@ function Player({ test, section, questions, answers, setAnswers, onSubmit, onExi
   const ss = String(Math.max(0, left % 60)).padStart(2, "0");
 
   const groups = [];
-  questions.forEach((q) => {
+  questions.filter((q) => (q.passage ?? 0) === pi).forEach((q) => {
     const g = q.content.group;
     if (!groups.length || groups[groups.length - 1].id !== g.id) groups.push({ ...g, items: [] });
     groups[groups.length - 1].items.push(q);
@@ -117,11 +123,14 @@ function Player({ test, section, questions, answers, setAnswers, onSubmit, onExi
       </div>
 
       <div className="rt-body">
-        <article className={`rt-passage ${pane === "passage" ? "show" : ""}`}>
-          <h2>{section.content.title}</h2>
-          {section.content.paragraphs.map((p) => (
-            <p key={p.label}><b className="para">{p.label}</b>{p.text}</p>
+        <article className={`rt-passage ${pane === "passage" ? "show" : ""}`} key={pi}>
+          {passages.length > 1 && <p className="rt-pass-k">Reading Passage {pi + 1}</p>}
+          <h2>{cur.content.title}</h2>
+          {cur.content.subtitle && <p className="rt-pass-sub">{cur.content.subtitle}</p>}
+          {cur.content.paragraphs.map((p, i) => (
+            <p key={p.label || i}>{p.label && <b className="para">{p.label}</b>}{p.text}</p>
           ))}
+          {cur.content.glossary && <p className="rt-gloss">{cur.content.glossary}</p>}
         </article>
 
         <section className={`rt-questions ${pane === "questions" ? "show" : ""}`}>
@@ -131,15 +140,31 @@ function Player({ test, section, questions, answers, setAnswers, onSubmit, onExi
             <div key={g.id} className="rt-group">
               <h3>{g.title}</h3>
               <p className="rt-instr">{g.instructions}</p>
+              <GroupBox g={g} />
               {g.items.map((q) => (
                 <Question key={q.id} q={q} value={answers[q.id]} onChange={(v) => set(q.id, v)} />
               ))}
             </div>
           ))}
-          <button className="submit-btn rt-bottom-submit" disabled={sending}
-                  onClick={() => (answered < questions.length ? setConfirm("submit") : send(false))}>{t("rt.submit")}</button>
+          {pi + 1 < passages.length
+            ? <button className="submit-btn rt-bottom-submit" onClick={() => { setPi(pi + 1); setPane("passage"); window.scrollTo(0, 0); }}>Reading Passage {pi + 2} →</button>
+            : <button className="submit-btn rt-bottom-submit" disabled={sending}
+                  onClick={() => (answered < questions.length ? setConfirm("submit") : send(false))}>{t("rt.submit")}</button>}
         </section>
       </div>
+      {passages.length > 1 && (
+        <nav className="rt-passnav" aria-label="Passages">
+          {passages.map((p, i) => {
+            const qs = questions.filter((q) => q.passage === i);
+            const done = qs.filter((q) => answers[q.id] != null && String(answers[q.id]).trim() !== "").length;
+            return (
+              <button key={i} type="button" className={i === pi ? "on" : ""} onClick={() => { setPi(i); setPane("passage"); }}>
+                <b>Part {i + 1}</b><span>{done}/{qs.length}</span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
 
       {confirm && (
         <div className="rt-modal" role="dialog" aria-modal="true">
@@ -155,6 +180,17 @@ function Player({ test, section, questions, answers, setAnswers, onSubmit, onExi
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+// Guruh oldidagi ro'yxat (sarlavhalar, odamlar, so'zlar banki)
+export function GroupBox({ g }) {
+  if (!g.box) return null;
+  return (
+    <div className="rt-box">
+      {g.box.title && <b>{g.box.title}</b>}
+      <ul>{g.box.items.map(([k, v]) => <li key={k}><span>{k}</span>{v}</li>)}</ul>
     </div>
   );
 }

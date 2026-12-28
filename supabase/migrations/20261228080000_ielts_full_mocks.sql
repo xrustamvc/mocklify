@@ -1,0 +1,4 @@
+-- IELTS Full Mock: import_ielts_mock(jsonb), ielts_mocks(), finish_ielts_mock(int, uuid[]).
+-- To'liq matn Supabase'da "ielts_full_mocks" migratsiyasi sifatida qo'llangan; kontent: supabase/content/ielts_mock/build.py json > ielts_mocks.json
+-- Import (admin): select net.http_get('https://raw.githubusercontent.com/xrustamvc/mocklify/<sha>/supabase/content/ielts_mocks.json');
+--                 select public.import_ielts_mock(x) from jsonb_array_elements((select content::jsonb from net._http_response where id = <id>)) x;

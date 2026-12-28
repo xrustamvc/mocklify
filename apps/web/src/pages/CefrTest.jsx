@@ -1,5 +1,6 @@
 // CEFR (Multilevel) testlari: Listening (6 qism), Reading (5 qism), Writing (yangi format), Speaking (yangi format).
 // Natija 75 ballik shkalada: B1 38+, B2 51+, C1 65+.
+import PlanMap, { fromCefr } from "../components/PlanMap";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
@@ -185,22 +186,7 @@ function PartAudio({ src }) {
 }
 
 function MapView({ map }) {
-  return (
-    <svg className="cf-map" viewBox="0 0 600 420" role="img" aria-label="Map">
-      <rect x="0" y="0" width="600" height="420" rx="14" fill="#EAF6E4" />
-      {map.streets.map(([x, y, w, h], i) => <rect key={i} x={x} y={y} width={w} height={h} fill="#fff" stroke="#D5DDE5" />)}
-      {map.fixed.map(([name, x, y, w, h]) => (
-        <g key={name}>
-          <rect x={x} y={y} width={w} height={h} rx="8" fill={/lake|river|pond/i.test(name) ? "#BFE3F8" : "#E7E3F7"} stroke="#9AA3B2" />
-          <text x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" fontSize="14" fontWeight="700" fill="#3B4252">{name}</text>
-        </g>
-      ))}
-      {map.you && <g><circle cx={map.you[0]} cy={map.you[1]} r="9" fill="#E5484D" /><text x={map.you[0] + 14} y={map.you[1] - 10} fontSize="12" fontWeight="700" fill="#E5484D">You are here</text></g>}
-      {Object.entries(map.letters).map(([l, [x, y]]) => (
-        <g key={l}><circle cx={x} cy={y} r="15" fill="#2F5BEA" /><text x={x} y={y + 5} textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff">{l}</text></g>
-      ))}
-    </svg>
-  );
+  return <div className="cf-mapfig"><PlanMap spec={fromCefr(map)} className="cf-map" /></div>;
 }
 
 function ListeningMaterial({ p }) {

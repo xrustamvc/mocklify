@@ -1,5 +1,8 @@
 // CEFR (Multilevel) workspace matnlari (inglizcha asos va o'zbekcha).
 const EN = {
+  "im.sub": "A full IELTS Academic exam in the real order and timing: Listening, Reading, Writing, then Speaking.",
+  "im.intro": "The mock takes about three hours. Listening has 4 parts and 40 questions, Reading has 3 passages and 40 questions, then two writing tasks and a three-part speaking test. You can take a short break between sections.",
+  "im.overallNote": "Overall band is the average of the section bands, rounded to the nearest half band. Writing and Speaking are added when their assessment is ready.",
   "ws.title": "Exam you are preparing for", "ws.sub": "Section Practice and Full Mock change to match this exam.",
   "ws.ielts": "International exam, bands 0–9", "ws.cefr": "Uzbekistan's Multilevel exam, scores 0–75 (B1, B2, C1)",
   "cf.sub": "Practise each part of the Multilevel exam in the real format. Scores are shown on the 75-point scale.",
@@ -27,6 +30,9 @@ const EN = {
   "cm.overallNote": "Estimated score from Listening and Reading. Writing and Speaking are submitted and can be reviewed in their sections.", "cm.submitted": "submitted",
 };
 const UZ = {
+  "im.sub": "To'liq IELTS Academic imtihoni haqiqiy tartib va vaqtda: Listening, Reading, Writing va Speaking.",
+  "im.intro": "Mock taxminan uch soat davom etadi. Listening — 4 qism va 40 savol, Reading — 3 ta matn va 40 savol, keyin ikkita writing vazifasi va uch qismli speaking. Bo'limlar orasida qisqa dam olishingiz mumkin.",
+  "im.overallNote": "Umumiy band bo'limlar band'larining o'rtachasi, eng yaqin yarim ballgacha yaxlitlanadi. Writing va Speaking bahosi tayyor bo'lgach qo'shiladi.",
   "ws.title": "Qaysi imtihonga tayyorlanyapsiz", "ws.sub": "Section Practice va Full Mock shu imtihonga qarab o'zgaradi.",
   "ws.ielts": "Xalqaro imtihon, 0–9 band", "ws.cefr": "O'zbekiston Multilevel imtihoni, 0–75 ball (B1, B2, C1)",
   "cf.sub": "Multilevel imtihonining har bir qismini haqiqiy formatda mashq qiling. Natija 75 ballik shkalada ko'rsatiladi.",

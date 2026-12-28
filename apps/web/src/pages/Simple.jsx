@@ -1,3 +1,4 @@
+import IeltsMockList from "./IeltsMock";
 import AiTalk from "./AiTalk";
 import { ShadowLibrary } from "./Shadowing";
 import League from "./League";
@@ -70,7 +71,7 @@ export function FullMock() {
   if (ws === "cefr") return <CefrMockList />;
   if (ws === "sat") return <SatMockList />;
   if (ws === "msmath") return <MsmMockList />;
-  return <ComingSoon title="Full Mock" icon="mock" tone="all" text={t("ex.mock")} />;
+  return <IeltsMockList />;
 }
 
 

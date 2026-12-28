@@ -33,7 +33,7 @@ async function ai(body, ms = 15000) {
   return data;
 }
 
-export default function SpeakingTest({ test, onDone }) {
+export default function SpeakingTest({ test, onDone, mock }) {
   const [data, setData] = useState(null);
   const [stage, setStage] = useState("intro");
   const [stream, setStream] = useState(null);
@@ -79,11 +79,11 @@ export default function SpeakingTest({ test, onDone }) {
   if (!data) return <div className="loader" />;
   if (stage === "intro") return <Intro items={data.items} stream={stream} setStream={setStream} onStart={() => { unlock(); setStage("exam"); }} />;
   if (stage === "exam") {
-    return <LiveExam test={test} data={data} engine={engine.current} onExit={() => setStage("intro")}
+    return <LiveExam test={test} data={data} engine={engine.current} onExit={mock ? mock.onExit : () => setStage("intro")}
                      onFinish={(a) => { setAnswers(a); setStage("saving"); }} />;
   }
   if (stage === "saving") {
-    return <Saving test={test} answers={answers} onSaved={(r) => { setResult(r); setStage("result"); onDone?.(); }} />;
+    return <Saving test={test} answers={answers} onSaved={(r) => { if (mock) { onDone?.(r); return; } setResult(r); setStage("result"); onDone?.(r); }} />;
   }
   return <Result items={data.items} answers={answers} result={result} onRetry={() => { unlock(); setAnswers(null); setResult(null); setStage("exam"); }} />;
 }

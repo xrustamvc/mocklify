@@ -3,16 +3,17 @@ import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import ExamCheck, { FsGuard, getVol } from "../components/ExamCheck";
-import { Question, Results } from "./ReadingTest";
+import { GroupBox, Question, Results } from "./ReadingTest";
+import PlanMap from "../components/PlanMap";
 
 const fmtTime = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 // IELTS Listening testi: kirish → tinglash + javob berish → natija + transcript
-export default function ListeningTest({ test, onDone }) {
+export default function ListeningTest({ test, onDone, mock }) {
   const { t } = useI18n();
   const { refreshProfile } = useAuth();
   const [section, setSection] = useState(null);
-  const [stage, setStage] = useState("intro");
+  const [stage, setStage] = useState(mock ? "test" : "intro");
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
   const [timeUp, setTimeUp] = useState(false);
@@ -35,14 +36,15 @@ export default function ListeningTest({ test, onDone }) {
   const submit = useCallback(async (auto = false) => {
     const { data, error: e } = await supabase.rpc("submit_practice", { p_exam_id: test.id, p_answers: answers });
     if (e) return setError(e.message);
+    if (mock) { onDone?.(data); return; }
     setTimeUp(auto);
     setResult(data);
     setStage("result");
     refreshProfile();
-    onDone?.();
+    onDone?.(data);
     const { data: tr } = await supabase.rpc("listening_transcript", { p_exam_id: test.id });
     setScript(tr || []);
-  }, [answers, test.id, refreshProfile, onDone]);
+  }, [answers, test.id, refreshProfile, onDone, mock]);
 
   if (error) return <div className="alert error">{error}</div>;
   if (!section) return <div className="loader" />;
@@ -71,7 +73,7 @@ export default function ListeningTest({ test, onDone }) {
   }
 
   return <Player test={test} parts={section.content.parts} questions={questions} answers={answers}
-                 setAnswers={setAnswers} onSubmit={submit} onExit={() => setStage("intro")} />;
+                 setAnswers={setAnswers} onSubmit={submit} onExit={mock ? mock.onExit : () => setStage("intro")} />;
 }
 
 function AudioBar({ parts, onAllEnded }) {
@@ -189,15 +191,33 @@ function Player({ test, parts, questions, answers, setAnswers, onSubmit, onExit 
       <div className="lt-body">
         <div className="lt-inner">
           {audioDone && <div className="alert ok">{t("lt.ended")}</div>}
-          {groups.map((g) => {
+          {groups.map((g, gi) => {
             const part = parts.find((p) => p.part === g.part);
+            const first = gi === 0 || groups[gi - 1].part !== g.part;
             return (
-              <section key={g.id} className="lt-part">
-                <h2>Part {g.part}</h2>
-                <p className="lt-context">{part?.context}</p>
+              <section key={g.id} className={`lt-part${first ? "" : " cont"}`}>
+                {first && <><h2>Part {g.part}</h2><p className="lt-context">{part?.context}</p></>}
                 <h3>{g.title}</h3>
                 <p className="rt-instr">{g.instructions}</p>
-                {g.kind === "form" ? (
+                <GroupBox g={g} />
+                {g.kind === "map" ? (
+                  <div className="lt-map">
+                    <div className="lt-map-fig"><PlanMap spec={g.map} title={g.form || g.title} /></div>
+                    <table className="lt-grid">
+                      <thead><tr><th />{g.letters.map((l) => <th key={l}>{l}</th>)}</tr></thead>
+                      <tbody>
+                        {g.items.map((q) => (
+                          <tr key={q.id} className={answers[q.id] ? "done" : ""}>
+                            <th scope="row"><span className="rt-num">{q.content.number}</span>{q.prompt}</th>
+                            {g.letters.map((l) => (
+                              <td key={l}><label><input type="radio" name={q.id} checked={answers[q.id] === l} onChange={() => set(q.id, l)} aria-label={`${q.content.number} ${l}`} /><i>{l}</i></label></td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : g.kind === "form" ? (
                   <div className="lt-form">
                     <div className="lt-form-title">{g.form}</div>
                     {g.items.map((q) => <FormQuestion key={q.id} q={q} value={answers[q.id]} onChange={(v) => set(q.id, v)} />)}

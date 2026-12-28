@@ -13,11 +13,11 @@ const saveDraft = (id, v) => { try { localStorage.setItem(draftKey(id), JSON.str
 const clearDraft = (id) => { try { localStorage.removeItem(draftKey(id)); } catch { /* e'tiborsiz */ } };
 
 // IELTS Writing testi: kirish → yozish (Task 1 + Task 2, 60 daqiqa) → topshirildi
-export default function WritingTest({ test, onDone }) {
+export default function WritingTest({ test, onDone, mock }) {
   const { t } = useI18n();
   const { refreshProfile } = useAuth();
   const [tasks, setTasks] = useState(null);
-  const [stage, setStage] = useState("intro");
+  const [stage, setStage] = useState(mock ? "test" : "intro");
   const [texts, setTexts] = useState(() => loadDraft(test.id));
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
@@ -38,11 +38,12 @@ export default function WritingTest({ test, onDone }) {
     const { data, error: e } = await supabase.rpc("submit_writing", { p_exam_id: test.id, p_answers: texts });
     if (e) return setError(e.message);
     clearDraft(test.id);
+    if (mock) { onDone?.(data); return; }
     setResult({ ...data, auto });
     setStage("result");
     refreshProfile();
-    onDone?.();
-  }, [texts, test.id, refreshProfile, onDone]);
+    onDone?.(data);
+  }, [texts, test.id, refreshProfile, onDone, mock]);
 
   if (error) return <div className="alert error">{error}</div>;
   if (!tasks) return <div className="loader" />;
@@ -64,7 +65,7 @@ export default function WritingTest({ test, onDone }) {
 
   return <Editor test={test} tasks={tasks} texts={texts}
                  setTexts={(fn) => setTexts((prev) => { const next = fn(prev); saveDraft(test.id, next); return next; })}
-                 onSubmit={submit} onExit={() => setStage("intro")} />;
+                 onSubmit={submit} onExit={mock ? mock.onExit : () => setStage("intro")} />;
 }
 
 function Editor({ test, tasks, texts, setTexts, onSubmit, onExit }) {
