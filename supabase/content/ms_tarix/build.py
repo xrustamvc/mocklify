@@ -1,7 +1,7 @@
 import json, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from importlib import import_module
-mocks = [import_module(f"t{i}").MOCK for i in range(1, 6)]
+mocks = [import_module(f"t{i}").MOCK for i in range(1, 11)]
 from collections import Counter
 for m in mocks:
     c = Counter(m["key"][str(n)]["a"] for n in range(1, 33))
