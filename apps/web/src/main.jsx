@@ -35,7 +35,7 @@ function Protected({ children, allowNotOnboarded = false, allowNoPlacement = fal
   if (!session) return <Navigate to="/auth" replace />;
   if ((!profile.onboarded || !profile.username) && !allowNotOnboarded) return <Navigate to="/onboarding" replace />;
   // Kirish testi ingliz tili uchun; rus va koreys tili kursida kerak emas
-  const noPlacementWs = profile.workspace === "lang-ru" || profile.workspace === "lang-ko";
+  const noPlacementWs = (profile.workspace || "").startsWith("lang-") && profile.workspace !== "lang-en";
   if (profile.onboarded && profile.username && !profile.placement_done_at && !allowNoPlacement && !allowNotOnboarded && !noPlacementWs) return <Navigate to="/placement" replace />;
   return children;
 }

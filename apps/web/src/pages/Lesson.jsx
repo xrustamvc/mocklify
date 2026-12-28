@@ -171,7 +171,7 @@ export default function Lesson() {
   }, [result, next, check, summary, quit]);
 
   if (!queue) return <div className="ls"><div className="loader full" /></div>;
-  if (intro && vocab.length > 0 && queue.length > 0) return <Intro vocab={vocab} gl={gl} title={gl[lesson?.title_k] || (native === "uz" ? lesson?.title : "")} onStart={() => { setIntro(false); setTimeout(() => { if (ex && (ex.type === "listen_write" || ["listen", "meaning", "sense"].includes(ex.content?.mode))) play(ex.audio_url); }, 200); }} onQuit={() => nav("/daily")} />;
+  if (intro && vocab.length > 0 && queue.length > 0) return <Intro vocab={vocab} gl={gl} lang={queue[0]?.content?.L || "en"} title={gl[lesson?.title_k] || (native === "uz" ? lesson?.title : "")} onStart={() => { setIntro(false); setTimeout(() => { if (ex && (ex.type === "listen_write" || ["listen", "meaning", "sense"].includes(ex.content?.mode))) play(ex.audio_url); }, 200); }} onQuit={() => nav("/daily")} />;
   if (!queue.length) return (
     <div className="ls ls-center"><p>{t("ls.empty")}</p><button className="ls-btn" onClick={() => nav("/daily")}>{t("ls.back")}</button></div>
   );
@@ -204,7 +204,7 @@ export default function Lesson() {
               <div>
                 <b>{result.correct ? pickPraise(t) : t("ls.correctIs")}</b>
                 {!result.correct && result.correct_answer != null && <p className="ls-answer" dir="auto">{fmt(result.correct_answer, gl)}</p>}
-                {meaningOf(ex, gl) && <p className="ls-expl" dir="auto">{ex.content?.full && ex.type !== "fill_blank" && !(ex.type === "word_order" && ex.content.mode === "translate") ? <span lang="en">{ex.content.full} — </span> : null}{meaningOf(ex, gl)}</p>}
+                {meaningOf(ex, gl) && <p className="ls-expl" dir="auto">{ex.content?.full && ex.type !== "fill_blank" && !(ex.type === "word_order" && ex.content.mode === "translate") ? <span lang={ex.content?.L || "en"}>{ex.content.full} — </span> : null}{meaningOf(ex, gl)}</p>}
                 {!meaningOf(ex, gl) && result.explanation && <p className="ls-expl">{result.explanation.split(" — ")[1] ? `${t("ls.meaning")}: ${result.explanation.split(" — ")[1]}` : result.explanation}</p>}
                 {ex.type === "speak" && result.heard && <p className="ls-expl">{t("ls.heard")}: “{result.heard}”</p>}
               </div>
@@ -266,7 +266,7 @@ const PRAISE = ["ls.p1", "ls.p2", "ls.p3", "ls.p4"];
 const pickPraise = (t) => t(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
 function fmt(v, gl = {}) {
   const g = (x) => (typeof x === "string" && gl[x]) || x;
-  if (Array.isArray(v)) return Array.isArray(v[0]) ? v.map((p) => `${p[0]} = ${g(p[1])}`).join(", ") : v.join(" ");
+  if (Array.isArray(v)) return Array.isArray(v[0]) ? v.map((p) => `${p[0]} = ${g(p[1])}`).join(", ") : v.join(/[\u3040-\u30ff\u4e00-\u9fff]/.test(v.join("")) ? "" : " ");
   return String(g(v));
 }
 
@@ -283,7 +283,7 @@ function Speaker({ url, big }) {
 }
 
 // Inglizcha matn: darsdagi so'zlar ustiga bosilsa tarjimasi chiqadi (Duolingo'dagi kabi)
-function HintText({ text, vocab, gl, className }) {
+function HintText({ text, vocab, gl, className, lang = "en" }) {
   const [open, setOpen] = useState(null);
   const map = useMemo(() => {
     const m = new Map();
@@ -291,19 +291,21 @@ function HintText({ text, vocab, gl, className }) {
     return m;
   }, [vocab, gl]);
   // ko'p so'zli iboralar (good morning) avval
-  const phrases = [...map.keys()].filter((k) => k.includes(" ")).sort((x, y) => y.length - x.length);
+  // xitoy/yapon tilida so'zlar bo'shliqsiz: har qanday lug'at so'zi joyida moslanadi
+  const cjk = lang === "zh" || lang === "ja";
+  const phrases = [...map.keys()].filter((k) => cjk || k.includes(" ")).sort((x, y) => y.length - x.length);
   const parts = [];
   let rest = text || "";
   while (rest) {
     const low = rest.toLowerCase();
-    const ph = phrases.find((p) => low.startsWith(p) && !/[a-z']/i.test(rest[p.length] || ""));
+    const ph = phrases.find((p) => low.startsWith(p) && (cjk || !/[\p{L}\p{M}']/u.test(rest[p.length] || "")));
     if (ph) { parts.push({ w: rest.slice(0, ph.length), g: map.get(ph) }); rest = rest.slice(ph.length); continue; }
-    const m = rest.match(/^[A-Za-z']+/);
+    const m = cjk ? null : rest.match(/^[\p{L}\p{M}']+/u);
     if (m) { parts.push({ w: m[0], g: map.get(m[0].toLowerCase()) }); rest = rest.slice(m[0].length); continue; }
     parts.push({ w: rest[0] }); rest = rest.slice(1);
   }
   return (
-    <span className={className} lang="en">
+    <span className={className} lang={lang} dir="auto">
       {parts.map((p, i) => p.g
         ? <span key={i} className={`ls-hw ${open === i ? "on" : ""}`} role="button" tabIndex={0}
                 onClick={(e) => { e.stopPropagation(); setOpen(open === i ? null : i); }}
@@ -318,6 +320,8 @@ function HintText({ text, vocab, gl, className }) {
 function Exercise({ ex, gl, vocab, value, onChange, locked, onCantSpeak }) {
   const { t } = useI18n();
   const c = ex.content || {};
+  const L = c.L || "en";
+  const typeIn = L === "en" ? t("ls.typeEn") : t("ls.typeL", { L: t(`lw.lang.${L}`) });
   const T = (x) => tr(gl, x);
   if (ex.type === "multiple_choice" && c.mode === "picture") return (
     <div className="ls-pics">
@@ -325,7 +329,7 @@ function Exercise({ ex, gl, vocab, value, onChange, locked, onCantSpeak }) {
         <button key={o.text} disabled={locked} className={`ls-pic ${value === o.text ? "on" : ""}`}
                 onClick={() => { onChange(o.text); play(o.audio); }}>
           <span className="ls-emoji" aria-hidden="true">{o.emoji}</span>
-          <span className="ls-pic-w" lang="en">{o.text}</span>
+          <span className="ls-pic-w" lang={L} dir="auto">{o.text}</span>
           <span className="ls-num">{i + 1}</span>
         </button>
       ))}
@@ -337,18 +341,18 @@ function Exercise({ ex, gl, vocab, value, onChange, locked, onCantSpeak }) {
     return (
       <div className="ls-stack">
         {c.mode === "listen" && <Speaker url={ex.audio_url} big />}
-        {c.mode === "meaning" && <div className="ls-word"><Speaker url={ex.audio_url} /><b lang="en">{c.word}</b></div>}
+        {c.mode === "meaning" && <div className="ls-word"><Speaker url={ex.audio_url} /><b lang={L} dir="auto">{c.word}</b></div>}
         {c.mode === "sense" && (
           <div className="ls-source">
             <Examiner state="idle" size={64} />
             <div className="ls-bubble"><button className="ls-mini-spk" onClick={() => play(ex.audio_url)} aria-label={t("ls.listen")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-              <HintText text={c.text} vocab={vocab} gl={gl} /></div>
+              <HintText text={c.text} vocab={vocab} gl={gl} lang={L} /></div>
           </div>
         )}
         {c.mode === "blank" && (
           <div className="ls-blank">
-            <p className="ls-sentence" lang="en">{c.text.split("___").map((part, i, arr) => (
-              <span key={i}><HintText text={part} vocab={vocab} gl={gl} />{i < arr.length - 1 && <span className={`ls-slot ${value ? "filled" : ""}`}>{value || " "}</span>}</span>
+            <p className="ls-sentence" lang={L} dir="auto">{c.text.split("___").map((part, i, arr) => (
+              <span key={i}><HintText text={part} vocab={vocab} gl={gl} lang={L} />{i < arr.length - 1 && <span className={`ls-slot ${value ? "filled" : ""}`}>{value || " "}</span>}</span>
             ))}</p>
             {T(c.hint) && <p className="ls-hint" dir="auto">{T(c.hint)}</p>}
           </div>
@@ -368,7 +372,7 @@ function Exercise({ ex, gl, vocab, value, onChange, locked, onCantSpeak }) {
   if (ex.type === "word_order" && c.mode === "listen") return (
     <div className="ls-stack">
       <Speaker url={ex.audio_url} big />
-      <WordBank words={c.words} value={value || []} onChange={onChange} locked={locked} en />
+      <WordBank words={c.words} value={value || []} onChange={onChange} locked={locked} en lang={L} />
     </div>
   );
   if (ex.type === "word_order" && c.mode === "native") {
@@ -379,7 +383,7 @@ function Exercise({ ex, gl, vocab, value, onChange, locked, onCantSpeak }) {
           <Examiner state="idle" size={64} />
           <div className="ls-bubble">
             <button className="ls-mini-spk" onClick={() => play(c.source_audio)} aria-label={t("ls.listen")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-            <HintText text={c.source} vocab={vocab} gl={gl} />
+            <HintText text={c.source} vocab={vocab} gl={gl} lang={L} />
           </div>
         </div>
         <WordBank words={tiles} value={value || []} onChange={onChange} locked={locked} />
@@ -395,14 +399,14 @@ function Exercise({ ex, gl, vocab, value, onChange, locked, onCantSpeak }) {
           {T(c.source)}
         </div>
       </div>
-      <WordBank words={c.words} value={value || []} onChange={onChange} locked={locked} en />
+      <WordBank words={c.words} value={value || []} onChange={onChange} locked={locked} en lang={L} />
     </div>
   );
   if (ex.type === "listen_write") return (
     <div className="ls-stack">
       <Speaker url={ex.audio_url} big />
       <textarea className="ls-input" rows={3} disabled={locked} value={value || ""} onChange={(e) => onChange(e.target.value)}
-                placeholder={t("ls.typeEn")} autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} lang="en" />
+                placeholder={typeIn} autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} lang={L} dir="auto" />
     </div>
   );
   if (ex.type === "fill_blank") return (
@@ -412,7 +416,7 @@ function Exercise({ ex, gl, vocab, value, onChange, locked, onCantSpeak }) {
         <div className="ls-bubble" dir="auto">{T(c.source)}</div>
       </div>
       <textarea className="ls-input" rows={3} disabled={locked} value={value || ""} onChange={(e) => onChange(e.target.value)}
-                placeholder={t("ls.typeEn")} autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} lang="en" />
+                placeholder={typeIn} autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} lang={L} dir="auto" />
     </div>
   );
   if (ex.type === "speak") return <Speak ex={ex} gl={gl} vocab={vocab} onChange={onChange} locked={locked} onCantSpeak={onCantSpeak} />;
@@ -420,7 +424,7 @@ function Exercise({ ex, gl, vocab, value, onChange, locked, onCantSpeak }) {
 }
 
 // Dars boshida: shu darsdagi yangi so'zlar (rasm, ovoz, tarjima)
-function Intro({ vocab, gl, title, onStart, onQuit }) {
+function Intro({ vocab, gl, title, onStart, onQuit, lang = "en" }) {
   const { t } = useI18n();
   const [heard, setHeard] = useState(new Set());
   return (
@@ -440,7 +444,7 @@ function Intro({ vocab, gl, title, onStart, onQuit }) {
             <button key={v.k} className={`ls-card ${heard.has(v.k) ? "heard" : ""}`} style={{ "--i": i }}
                     onClick={() => { play(v.a); setHeard((h) => new Set(h).add(v.k)); }}>
               <span className="ls-card-e" aria-hidden="true">{v.e}</span>
-              <b lang="en">{v.en}</b>
+              <b lang={lang} dir="auto">{v.en}</b>
               <small dir="auto">{gl[v.k] || ""}</small>
               <span className="ls-card-spk" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
             </button>
@@ -457,21 +461,22 @@ function Intro({ vocab, gl, title, onStart, onQuit }) {
   );
 }
 
-function WordBank({ words, value, onChange, locked, en }) {
+function WordBank({ words, value, onChange, locked, en, lang }) {
+  const tl = lang || (en ? "en" : undefined);
   const bank = useMemo(() => shuffle(words.map((w, i) => ({ w, i }))), [words]);
   const used = new Set(value.map((v) => v.i));
   return (
     <div className="ls-wb">
-      <div className="ls-line" aria-label="answer">
+      <div className="ls-line" aria-label="answer" dir={tl === "ar" ? "rtl" : undefined}>
         {value.map((x) => (
-          <button key={x.i} className="ls-tile" lang={en ? "en" : undefined} dir="auto" disabled={locked} onClick={() => onChange(value.filter((v) => v.i !== x.i))}>{x.w}</button>
+          <button key={x.i} className="ls-tile" lang={tl} dir="auto" disabled={locked} onClick={() => onChange(value.filter((v) => v.i !== x.i))}>{x.w}</button>
         ))}
       </div>
       <div className="ls-bank">
         {bank.map((x) => (
           <span key={x.i} className="ls-tile-slot">
             <button className={`ls-tile ${used.has(x.i) ? "used" : ""}`} disabled={locked || used.has(x.i)}
-                    lang={en ? "en" : undefined} dir="auto" onClick={() => onChange([...value, x])}>{x.w}</button>
+                    lang={tl} dir="auto" onClick={() => onChange([...value, x])}>{x.w}</button>
           </span>
         ))}
       </div>
@@ -480,6 +485,7 @@ function WordBank({ words, value, onChange, locked, en }) {
 }
 
 function Matching({ c, gl, value, onChange, locked }) {
+  const lang = c.L || "en";
   // o'ng ustun: tarjima kaliti ({k}) yoki eski formatda matn; juftlik [inglizcha, kalit] ko'rinishida yuboriladi
   const rid = (r) => (r && typeof r === "object" ? r.k : r);
   const label = (r) => (r && typeof r === "object" ? gl[r.k] ?? "" : r);
@@ -499,7 +505,7 @@ function Matching({ c, gl, value, onChange, locked }) {
     <div className="ls-match">
       <div>
         {left.map((l) => (
-          <button key={l} disabled={locked} lang="en" className={`ls-opt ${sel === l ? "on" : ""} ${pairs[l] ? `paired p${pairIdx(l)}` : ""}`}
+          <button key={l} disabled={locked} lang={lang} dir="auto" className={`ls-opt ${sel === l ? "on" : ""} ${pairs[l] ? `paired p${pairIdx(l)}` : ""}`}
                   onClick={() => { if (c.audio?.[l]) play(c.audio[l]); if (pairs[l]) { const n = { ...pairs }; delete n[l]; onChange(order(n)); } else setSel(l); }}>{l}</button>
         ))}
       </div>
@@ -547,7 +553,7 @@ function Speak({ ex, gl, vocab, onChange, locked, onCantSpeak }) {
         <Examiner state={state === "listening" ? "listening" : "idle"} size={64} />
         <div className="ls-bubble">
           <button className="ls-mini-spk" onClick={() => play(ex.audio_url)} aria-label={t("ls.listen")}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-          <HintText className="ls-say" text={c.say} vocab={vocab} gl={gl} />
+          <HintText className="ls-say" text={c.say} vocab={vocab} gl={gl} lang={c.L || "en"} />
           <small dir="auto">{tr(gl, c.hint)}</small>
         </div>
       </div>

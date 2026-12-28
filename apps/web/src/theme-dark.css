@@ -2891,7 +2891,7 @@ html[data-theme="dark"] .lt-grid th, html[data-theme="dark"] .lt-grid td { borde
 html[data-theme="dark"] .lt-grid td input:checked + i { background: var(--acc, rgb(47 91 234)); color: rgb(255 255 255); }
 html[data-theme="dark"] .lt-grid td input:focus-visible + i { outline: 2px solid var(--acc, rgb(47 91 234)); }
 html[data-theme="dark"] .im-big { background: linear-gradient(140deg, rgb(47 91 234), rgb(124 77 219)); color: rgb(255 255 255); }
-html[data-theme="dark"] .dk-langs button { border: 1px solid rgb(255 255 255 / .28); background: rgb(255 255 255 / .1); color: rgb(255 255 255); }
+html[data-theme="dark"] .dk-langs button { border: 1px solid rgb(255 255 255 / .26); background: rgb(255 255 255 / .08); color: rgb(255 255 255); }
 html[data-theme="dark"] .dk-langs button:hover { background: rgb(255 255 255 / .18); }
 html[data-theme="dark"] .dk-langs button.on { background: rgb(255 255 255); color: var(--uc); border-color: rgb(255 255 255); }
 html[data-theme="dark"] .dk-langs button:focus-visible { outline: 2px solid rgb(255 255 255); }

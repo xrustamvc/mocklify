@@ -63,8 +63,8 @@ function DeSide({ t, native, onLang, units, done, firstOpen, doneCount, total, o
         {course.switch && (
           <div className="dk-langs" role="group" aria-label={t("lw.switch")}>
             {Object.entries(LANG_WS).map(([ws, l]) => (
-              <button key={ws} type="button" className={ws === course.ws ? "on" : ""} onClick={() => onCourse(ws)} aria-pressed={ws === course.ws}>
-                <b>{l.code.toUpperCase()}</b><span>{l.native}</span>
+              <button key={ws} type="button" className={ws === course.ws ? "on" : ""} onClick={() => onCourse(ws)} aria-pressed={ws === course.ws} title={t(`lw.title.${l.code}`)}>
+                <b>{l.code.toUpperCase()}</b><span dir="auto">{l.native}</span>
               </button>
             ))}
           </div>

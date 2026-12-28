@@ -41,7 +41,7 @@ RU_A1 = [
        ("семья", "oila", "🏠"), ("это", "bu", "👉"), ("большой", "katta", "🐘")],
      "sents": [("Это моя мама.", "Bu mening onam."), ("Это мой папа.", "Bu mening otam."), ("Я люблю мою семью.", "Men oilamni yaxshi ko'raman."), ("Моя семья большая.", "Mening oilam katta."), ("Это мои родители.", "Bular mening ota-onam."),
        ("Мама дома.", "Onam uyda."), ("Папа на работе.", "Otam ishda."), ("Это большой дом.", "Bu katta uy."), ("Моя мама врач.", "Onam shifokor."), ("Мой папа водитель.", "Otam haydovchi.")]},
-    {"title": "Aka-uka va opa-singil", "words": [("брат", "aka / uka", "👦"), ("сестра", "opa / singil", "👧"), ("сын", "o'g'il", "👶"),
+    {"title": "Aka-uka va opa-singil", "words": [("брат", "aka / uka", "👦"), ("сестра", "opa / singil", "👩‍🦰"), ("сын", "o'g'il", "👶"),
        ("дочь", "qiz (farzand)", "👧"), ("маленький", "kichkina", "🐭"), ("у меня есть", "menda bor", "🤲")],
      "sents": [("У меня есть брат.", "Mening akam bor."), ("У неё есть сестра.", "Uning singlisi bor."), ("Это мой сын.", "Bu mening o'g'lim."), ("Это моя дочь.", "Bu mening qizim."), ("Мой брат маленький.", "Ukam kichkina."),
        ("Моя сестра студентка.", "Singlim talaba."), ("У тебя есть брат?", "Sening akang bormi?"), ("У меня есть сын и дочь.", "Mening o'g'lim va qizim bor."), ("Сестра дома.", "Opam uyda."), ("Мой брат врач.", "Akam shifokor.")]},
@@ -123,7 +123,7 @@ RU_A1 = [
        ("Я часто смотрю фильмы.", "Men tez-tez film ko'raman."), ("Футбол — мой любимый спорт.", "Futbol — sevimli sportim."), ("Они играют в парке.", "Ular bog'da o'ynashyapti."), ("Это хороший фильм.", "Bu yaxshi film."), ("Мы часто играем вместе.", "Biz tez-tez birga o'ynaymiz.")]},
     {"title": "Kechqurun", "words": [("приходить домой", "uyga kelmoq", "🏡"), ("готовить", "ovqat pishirmoq", "🍳"), ("спать", "uxlamoq", "😴"),
        ("вечер", "kechqurun", "🌆"), ("устал", "charchagan", "🥱"), ("никогда", "hech qachon", "🚫")],
-     "sents": [("Я прихожу домой в шесть.", "Men soat oltida uyga kelaman."), ("Мама готовит ужин.", "Onam kechki ovqat pishiryapti."), ("Я устал.", "Men charchadim."), ("Он никогда не спит днём.", "U hech qachon kunduzi uxlamaydi."), ("Мы спим в десять.", "Biz soat o'nda uxlaymiz."),
+     "sents": [("Я прихожу домой в шесть.", "Men soat oltida uyga kelaman."), ("Мама готовит ужин.", "Onam kechki ovqat tayyorlayapti."), ("Я устал.", "Men charchadim."), ("Он никогда не спит днём.", "U hech qachon kunduzi uxlamaydi."), ("Мы спим в десять.", "Biz soat o'nda uxlaymiz."),
        ("Вечером я читаю.", "Kechqurun men kitob o'qiyman."), ("Она устала.", "U charchadi."), ("Я готовлю плов.", "Men palov pishiryapman."), ("Добрый вечер, мама!", "Xayrli kech, onajon!"), ("Я никогда не опаздываю.", "Men hech qachon kechikmayman.")]},
   ]},
   {"unit": "Shaharda", "unit_en": "In the city", "lessons": [

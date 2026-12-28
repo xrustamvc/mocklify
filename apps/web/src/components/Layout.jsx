@@ -29,7 +29,7 @@ function navGroups(ws, t) {
     ["nav.g.tools", [["/explore/ai-talk", "AI Talk", "aiTalk"], ["/explore/shadowing", "Shadowing", "shadowing"]]],
     ["nav.g.community", community],
   ];
-  if (ws === "lang-ru" || ws === "lang-ko") return [
+  if (ws.startsWith("lang-")) return [
     [null, [["/daily", "lw.course", "daily"]]],
     ["nav.g.community", community],
   ];
