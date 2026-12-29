@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { soundOn } from "../lib/prefs";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import Examiner from "../components/Examiner";
@@ -39,6 +40,7 @@ function play(url, slow = false) {
 // Kichik tovushlar (fayl kerak emas)
 let ctx = null;
 function chime(ok) {
+  if (!soundOn()) return;
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     const notes = ok ? [660, 880] : [300, 220];

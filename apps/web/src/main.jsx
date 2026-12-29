@@ -1,3 +1,6 @@
+import "./lib/pwa";
+import { applyPrefs } from "./lib/prefs";
+applyPrefs();
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
@@ -7,6 +10,9 @@ import Dashboard from "./pages/Dashboard";
 import Placement from "./pages/Placement";
 import Layout from "./components/Layout";
 import Auth from "./pages/Auth";
+import Settings from "./pages/Settings";
+import { Help, Docs } from "./pages/HelpDocs";
+import Admin from "./pages/Admin";
 import Onboarding from "./pages/Onboarding";
 import ResetPassword from "./pages/ResetPassword";
 import Vocabulary from "./pages/Vocabulary";
@@ -67,6 +73,10 @@ function App() {
         <Route path="/explore" element={<Explore />} />
         <Route path="/explore/:slug" element={<ExploreFeature />} />
         <Route path="/profile" element={<MyProfile />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/docs" element={<Docs />} />
+        <Route path="/admin" element={<Admin />} />
         <Route path="/u/:username" element={<ProfilePage />} />
         <Route path="/shadowing/v/:id" element={<ShadowPlayer />} />
         <Route path="/shadowing/:id" element={<ShadowPlayer />} />
@@ -87,3 +97,8 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     </BrowserRouter>
   </React.StrictMode>,
 );
+
+// PWA: ilovani o'rnatish imkoniyati uchun service worker (faqat production'da)
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}

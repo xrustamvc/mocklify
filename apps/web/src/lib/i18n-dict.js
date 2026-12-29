@@ -10,6 +10,7 @@ import { SAT } from "./i18n-sat.js";
 import { CF } from "./i18n-cf.js";
 import { MSM } from "./i18n-msm.js";
 import { MSO } from "./i18n-mso.js";
+import { SETTINGS_I18N } from "./i18n-settings.js";
 
 export const DICT = {
   en: {
@@ -720,3 +721,5 @@ Object.assign(DICT.en, MSM.en);
 Object.assign(DICT.uz, MSM.uz);
 Object.assign(DICT.en, MSO.en);
 Object.assign(DICT.uz, MSO.uz);
+Object.assign(DICT.en, SETTINGS_I18N.en);
+Object.assign(DICT.uz, SETTINGS_I18N.uz);

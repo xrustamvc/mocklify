@@ -73,6 +73,33 @@ export default function ProfilePage() {
     </div>
   );
 
+  // Yopiq profil: obuna bo'lmaganlarga faqat qisqa karta
+  if (p.private && !p.is_me && p.created_at === undefined) return (
+    <div className="pp">
+      <header className="pp-head">
+        <div className="pp-avatar"><Avatar user={p} size={150} /></div>
+        <div className="pp-info">
+          <div className="pp-row1">
+            <h1>{p.username}</h1>
+            <button className={`pp-btn ${p.is_following ? "" : "primary"}`} onClick={follow} disabled={busy}>
+              {p.is_following ? t("pf2.following") : p.follows_me ? t("pf2.followBack") : t("pf2.follow")}
+            </button>
+          </div>
+          <ul className="pp-stats">
+            <li><b>{fmtNum(p.followers, locale)}</b> {t("pf2.followers")}</li>
+            <li><b>{fmtNum(p.following, locale)}</b> {t("pf2.followingN")}</li>
+          </ul>
+          <div className="pp-bio"><b>{p.full_name}</b></div>
+        </div>
+      </header>
+      <div className="pp-private">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+        <b>{t("pf2.private")}</b>
+        <p>{t("pf2.privateText")}</p>
+      </div>
+    </div>
+  );
+
   const d = division(p.division);
   const joined = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(new Date(p.created_at));
 

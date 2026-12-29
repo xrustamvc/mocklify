@@ -4,7 +4,7 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { setWorkspace, useWorkspace } from "../lib/workspace";
 
-const OPTS = [
+export const OPTS = [
   { id: "ielts", name: "IELTS", color: "#E5484D", d: "ws.ielts" },
   { id: "cefr", name: "CEFR (Multilevel)", color: "#2F5BEA", d: "ws.cefr" },
   { id: "sat", name: "Digital SAT", color: "#0F766E", d: "ws.sat" },

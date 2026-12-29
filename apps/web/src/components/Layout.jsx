@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Icons } from "./Icons";
 import { useAuth } from "../lib/auth";
-import { LANGUAGES, LangSwitch, hasChosenLang, useI18n } from "../lib/i18n";
-import { ThemeSwitch } from "../lib/theme";
+import { LANGUAGES, hasChosenLang, useI18n } from "../lib/i18n";
 import Avatar from "./Avatar";
 import UserSearch from "./UserSearch";
 import { supabase } from "../lib/supabase";
 import BuddyGreeter from "./BuddyGreeter";
+import AppMenu, { AppMenuList } from "./AppMenu";
 import { isLangWs, useWorkspace } from "../lib/workspace";
 
 export const GemIcon = (p) => (
@@ -136,9 +136,11 @@ export default function Layout() {
             </div>
           ))}
         </nav>
-        <NavLink to="/profile" className="side-link side-profile" data-tip={t("nav.profile")}>
-          <Avatar user={profile} size={28} /><span>{profile?.full_name || t("nav.profile")}</span>
-        </NavLink>
+        <AppMenu place="up" className="side-am">
+          <span className="side-link side-profile" data-tip={t("nav.menu")}>
+            <Avatar user={profile} size={28} /><span>{profile?.full_name || t("nav.profile")}</span>
+          </span>
+        </AppMenu>
       </aside>
 
       <div className="body">
@@ -167,7 +169,7 @@ export default function Layout() {
             <div className="hdr-right">
               <Stats profile={profile} />
               <BuddyGreeter />
-              <MoreMenu profile={profile} />
+              <AppMenu />
             </div>
           </div>
         </header>}
@@ -214,7 +216,7 @@ export default function Layout() {
             {sheet === "more" ? (
               <>
                 <SideLinks withProfile />
-                <div className="sheet-prefs"><LangSwitch /><ThemeSwitch /></div>
+                <div className="sheet-am"><AppMenuList onDone={() => setSheet(false)} /></div>
               </>
             ) : <PracticeOptions />}
           </div>
@@ -354,35 +356,3 @@ function PracticeMenu({ active }) {
   );
 }
 
-function MoreMenu({ profile }) {
-  const { t, lang, setLang } = useI18n();
-  const nav = useNavigate();
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
-  const loc = useLocation();
-  useEffect(() => setOpen(false), [loc.pathname]);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false); };
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, [open]);
-  const links = [["/profile", t("nav.profile")]];
-  return (
-    <div className="more" ref={ref}>
-      <button className="avatar-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={t("nav.menu")}><Avatar user={profile} size={36} /></button>
-      {open && (
-        <div className="more-pop" role="menu">
-          <div className="more-head">
-            <b>{profile?.full_name}</b>
-            {profile?.username && <small>@{profile.username}</small>}
-          </div>
-          {links.map(([to, label]) => <Link key={to} to={to} className="more-item" role="menuitem">{label}</Link>)}
-          <div className="more-item more-lang">{t("nav.lang")}: <LangSwitch /></div>
-          <div className="more-item more-theme"><span>{t("th.label")}</span><ThemeSwitch /></div>
-          <button className="more-item danger" role="menuitem" onClick={async () => { await supabase.auth.signOut(); nav("/auth"); }}>{t("nav.signout")}</button>
-        </div>
-      )}
-    </div>
-  );
-}

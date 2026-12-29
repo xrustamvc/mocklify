@@ -2958,6 +2958,164 @@ html[data-theme="dark"] .s-huquq .mso-pts { color: #1F3A6B; background: #192B48;
 html[data-theme="dark"] .s-huquq .mso-ta:focus { border-color: #1F3A6B; }
 html[data-theme="dark"] .s-huquq .mso-spin { border-color: #2B436E; border-top-color: #1F3A6B; }
 html[data-theme="dark"] .s-huquq .mso-level:not(.none) b { background: linear-gradient(135deg, #3C64A8, #142847); box-shadow: 0 12px 24px -14px #142847; }
+html[data-theme="dark"] .am-trigger { background: none; }
+html[data-theme="dark"] .am-trigger:focus-visible { outline: 2px solid var(--accent); }
+html[data-theme="dark"] .am-pop { background: rgb(243 244 247); border: 1px solid rgb(15 23 42 / .08); box-shadow: 0 24px 60px -18px rgb(15 23 42 / .35), 0 2px 6px rgb(15 23 42 / .06); }
+html[data-theme="dark"] .am-head { color: rgb(15 23 42); }
+html[data-theme="dark"] .am-head:hover { background: rgb(15 23 42 / .04); }
+html[data-theme="dark"] .am-head small { color: rgb(100 116 139); }
+html[data-theme="dark"] .am-card { background: rgb(255 255 255); border: 1px solid rgb(15 23 42 / .05); }
+html[data-theme="dark"] .am-row { background: none; color: rgb(15 23 42); }
+html[data-theme="dark"] .am-row:hover { background: rgb(15 23 42 / .045); }
+html[data-theme="dark"] .am-row:focus-visible { outline: 2px solid var(--accent); }
+html[data-theme="dark"] .am-row.danger { color: rgb(220 38 38); }
+html[data-theme="dark"] .am-ic { color: rgb(255 255 255); }
+html[data-theme="dark"] .am-ic[data-tone="violet"] { background: linear-gradient(140deg, rgb(139 120 255), rgb(108 84 240)); }
+html[data-theme="dark"] .am-ic[data-tone="blue"] { background: linear-gradient(140deg, rgb(86 156 255), rgb(46 116 240)); }
+html[data-theme="dark"] .am-ic[data-tone="purple"] { background: linear-gradient(140deg, rgb(160 120 255), rgb(124 82 236)); }
+html[data-theme="dark"] .am-ic[data-tone="gray"] { background: linear-gradient(140deg, rgb(148 158 176), rgb(108 118 138)); }
+html[data-theme="dark"] .am-ic[data-tone="pink"] { background: linear-gradient(140deg, rgb(255 120 175), rgb(232 72 140)); }
+html[data-theme="dark"] .am-ic[data-tone="orange"] { background: linear-gradient(140deg, rgb(255 160 80), rgb(244 114 38)); }
+html[data-theme="dark"] .am-ic[data-tone="amber"] { background: linear-gradient(140deg, rgb(250 200 70), rgb(230 160 20)); }
+html[data-theme="dark"] .am-ic[data-tone="green"] { background: linear-gradient(140deg, rgb(80 205 120), rgb(34 164 84)); }
+html[data-theme="dark"] .am-ic[data-tone="sky"] { background: linear-gradient(140deg, rgb(90 170 255), rgb(50 120 230)); }
+html[data-theme="dark"] .am-ic[data-tone="indigo"] { background: linear-gradient(140deg, rgb(140 110 250), rgb(98 70 220)); }
+html[data-theme="dark"] .am-ic[data-tone="red"] { background: linear-gradient(140deg, rgb(255 110 100), rgb(232 64 56)); }
+html[data-theme="dark"] .am-val { color: rgb(100 116 139); }
+html[data-theme="dark"] .am-chev { color: rgb(148 163 184); }
+html[data-theme="dark"] .am-back { background: none; color: rgb(71 85 105); }
+html[data-theme="dark"] .am-back:hover { background: rgb(15 23 42 / .05); }
+html[data-theme="dark"] .am-subt { color: rgb(15 23 42); }
+html[data-theme="dark"] .am-opts { background: rgb(255 255 255); border: 1px solid rgb(15 23 42 / .05); }
+html[data-theme="dark"] .am-group { color: rgb(100 116 139); }
+html[data-theme="dark"] .am-opt { background: none; color: rgb(15 23 42); }
+html[data-theme="dark"] .am-opt:hover { background: rgb(15 23 42 / .045); }
+html[data-theme="dark"] .am-opt.on { color: var(--accent, rgb(47 91 234)); }
+html[data-theme="dark"] .am-opt-t small { color: rgb(100 116 139); }
+html[data-theme="dark"] .am-spin { border: 2px solid rgb(148 163 184 / .5); border-top-color: var(--accent, rgb(47 91 234)); }
+html[data-theme="dark"] .am-toast { background: rgb(15 23 42); color: rgb(255 255 255); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-pop { background: rgb(22 24 30); border-color: rgb(255 255 255 / .08); box-shadow: 0 24px 60px -18px rgb(0 0 0 / .7); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-card, html[data-theme="dark"] :root[data-theme="dark"] .am-opts { background: rgb(34 37 45); border-color: rgb(255 255 255 / .04); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-row, html[data-theme="dark"] :root[data-theme="dark"] .am-opt, html[data-theme="dark"] :root[data-theme="dark"] .am-head, html[data-theme="dark"] :root[data-theme="dark"] .am-subt { color: rgb(236 238 243); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-row:hover, html[data-theme="dark"] :root[data-theme="dark"] .am-opt:hover, html[data-theme="dark"] :root[data-theme="dark"] .am-head:hover, html[data-theme="dark"] :root[data-theme="dark"] .am-back:hover { background: rgb(255 255 255 / .06); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-row.danger { color: rgb(248 113 113); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-val, html[data-theme="dark"] :root[data-theme="dark"] .am-head small, html[data-theme="dark"] :root[data-theme="dark"] .am-group, html[data-theme="dark"] :root[data-theme="dark"] .am-opt-t small, html[data-theme="dark"] :root[data-theme="dark"] .am-back { color: rgb(148 156 172); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-opt.on { color: rgb(130 160 255); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-toast { background: rgb(236 238 243); color: rgb(15 17 21); }
+html[data-theme="dark"] .sheet-am .am-card, html[data-theme="dark"] .sheet-am .am-opts { background: rgb(243 244 247); }
+html[data-theme="dark"] :root[data-theme="dark"] .sheet-am .am-card, html[data-theme="dark"] :root[data-theme="dark"] .sheet-am .am-opts { background: rgb(34 37 45); }
+html[data-theme="dark"] .am-modal-bg { background: rgb(15 23 42 / .45); }
+html[data-theme="dark"] .am-modal { background: rgb(255 255 255); color: rgb(15 23 42); box-shadow: 0 30px 80px -20px rgb(15 23 42 / .45); }
+html[data-theme="dark"] .am-msub { color: rgb(100 116 139); }
+html[data-theme="dark"] .am-x { background: rgb(15 23 42 / .05); color: rgb(71 85 105); }
+html[data-theme="dark"] .am-x:hover { background: rgb(15 23 42 / .1); }
+html[data-theme="dark"] .am-kinds button { border: 1px solid rgb(15 23 42 / .12); background: none; color: rgb(51 65 85); }
+html[data-theme="dark"] .am-kinds button.on { background: rgb(15 23 42); border-color: rgb(15 23 42); color: rgb(255 255 255); }
+html[data-theme="dark"] .am-ta { border: 1px solid rgb(15 23 42 / .14); background: rgb(248 250 252); }
+html[data-theme="dark"] .am-ta:focus { outline: none; border-color: var(--accent, rgb(47 91 234)); box-shadow: 0 0 0 3px rgb(47 91 234 / .15); }
+html[data-theme="dark"] .am-count { color: rgb(148 163 184); }
+html[data-theme="dark"] .am-err { color: rgb(220 38 38); }
+html[data-theme="dark"] .am-btn { border: 1px solid rgb(15 23 42 / .12); background: rgb(255 255 255); color: rgb(15 23 42); }
+html[data-theme="dark"] .am-btn.primary { background: var(--accent, rgb(47 91 234)); border-color: transparent; color: rgb(255 255 255); }
+html[data-theme="dark"] .am-done-ic { background: rgb(34 164 84 / .12); color: rgb(22 140 70); }
+html[data-theme="dark"] .am-steps li { background: rgb(248 250 252); color: rgb(71 85 105); }
+html[data-theme="dark"] .am-steps li::before { background: rgb(15 23 42 / .08); color: rgb(15 23 42); }
+html[data-theme="dark"] .am-steps li.cur { background: rgb(47 91 234 / .08); color: rgb(15 23 42); }
+html[data-theme="dark"] .am-steps li.cur::before { background: var(--accent, rgb(47 91 234)); color: rgb(255 255 255); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-modal { background: rgb(26 28 35); color: rgb(236 238 243); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-x { background: rgb(255 255 255 / .07); color: rgb(180 188 204); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-kinds button { border-color: rgb(255 255 255 / .14); color: rgb(200 206 220); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-kinds button.on { background: rgb(236 238 243); color: rgb(15 17 21); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-ta, html[data-theme="dark"] :root[data-theme="dark"] .am-steps li { background: rgb(34 37 45); border-color: rgb(255 255 255 / .1); color: rgb(200 206 220); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-steps li.cur { background: rgb(47 91 234 / .18); color: rgb(236 238 243); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-steps li::before { background: rgb(255 255 255 / .1); color: rgb(236 238 243); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-btn { background: rgb(34 37 45); border-color: rgb(255 255 255 / .12); color: rgb(236 238 243); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-btn.primary { background: rgb(66 110 245); border-color: transparent; color: rgb(255 255 255); }
+html[data-theme="dark"] .st, html[data-theme="dark"] .hd, html[data-theme="dark"] .ad { color: rgb(15 23 42); }
+html[data-theme="dark"] .set-hero p { color: rgb(100 116 139); }
+html[data-theme="dark"] .set-sec > h2 { color: rgb(100 116 139); }
+html[data-theme="dark"] .set-card { background: rgb(255 255 255); border: 1px solid rgb(15 23 42 / .07); }
+html[data-theme="dark"] .set-item + .set-item, html[data-theme="dark"] .set-ws { border-top: 1px solid rgb(15 23 42 / .06); }
+html[data-theme="dark"] .set-txt p { color: rgb(100 116 139); }
+html[data-theme="dark"] .set-val { color: rgb(71 85 105); }
+html[data-theme="dark"] .set-chip { background: rgb(15 23 42 / .05); color: rgb(51 65 85); }
+html[data-theme="dark"] .set-btn { border: 1px solid rgb(15 23 42 / .12); background: rgb(255 255 255); color: rgb(15 23 42); }
+html[data-theme="dark"] .set-btn:hover:not(:disabled) { background: rgb(15 23 42 / .04); }
+html[data-theme="dark"] .set-btn.danger { color: rgb(220 38 38); border-color: rgb(220 38 38 / .3); }
+html[data-theme="dark"] .set-btn.danger.solid { background: rgb(220 38 38); border-color: rgb(220 38 38); color: rgb(255 255 255); }
+html[data-theme="dark"] .set-pw input, html[data-theme="dark"] .set-del input, html[data-theme="dark"] .set-select { border: 1px solid rgb(15 23 42 / .14); background: rgb(248 250 252); }
+html[data-theme="dark"] .set-pw input:focus, html[data-theme="dark"] .set-del input:focus, html[data-theme="dark"] .set-select:focus { outline: none; border-color: var(--accent, rgb(47 91 234)); box-shadow: 0 0 0 3px rgb(47 91 234 / .15); }
+html[data-theme="dark"] .set-note.ok { color: rgb(22 140 70); }
+html[data-theme="dark"] .set-note.bad { color: rgb(220 38 38); }
+html[data-theme="dark"] .set-goals button { border: 1px solid rgb(15 23 42 / .12); background: rgb(255 255 255); color: rgb(51 65 85); }
+html[data-theme="dark"] .set-goals button.on { background: rgb(15 23 42); border-color: rgb(15 23 42); color: rgb(255 255 255); }
+html[data-theme="dark"] .set-seg { background: rgb(15 23 42 / .05); }
+html[data-theme="dark"] .set-seg button { background: none; color: rgb(71 85 105); }
+html[data-theme="dark"] .set-seg button.on { background: rgb(255 255 255); color: rgb(15 23 42); box-shadow: 0 1px 3px rgb(15 23 42 / .12); }
+html[data-theme="dark"] .set-sw { background: rgb(203 213 225); }
+html[data-theme="dark"] .set-sw i { background: rgb(255 255 255); box-shadow: 0 1px 3px rgb(15 23 42 / .25); }
+html[data-theme="dark"] .set-sw.on { background: rgb(34 164 84); }
+html[data-theme="dark"] .set-sw:focus-visible { outline: 2px solid var(--accent, rgb(47 91 234)); }
+html[data-theme="dark"] .set-ws .ws-box { background: none; box-shadow: none; }
+html[data-theme="dark"] .set-del label { color: rgb(71 85 105); }
+html[data-theme="dark"] .set-flash { background: rgb(15 23 42); color: rgb(255 255 255); box-shadow: 0 12px 30px -10px rgb(15 23 42 / .5); }
+html[data-theme="dark"] .set-flash.bad { background: rgb(220 38 38); }
+html[data-theme="dark"] :root[data-theme="dark"] .st, html[data-theme="dark"] :root[data-theme="dark"] .hd, html[data-theme="dark"] :root[data-theme="dark"] .ad { color: rgb(236 238 243); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-card { background: rgb(24 26 33); border-color: rgb(255 255 255 / .07); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-item + .set-item, html[data-theme="dark"] :root[data-theme="dark"] .set-ws { border-top-color: rgb(255 255 255 / .06); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-hero p, html[data-theme="dark"] :root[data-theme="dark"] .set-txt p, html[data-theme="dark"] :root[data-theme="dark"] .set-sec > h2, html[data-theme="dark"] :root[data-theme="dark"] .set-val, html[data-theme="dark"] :root[data-theme="dark"] .set-del label { color: rgb(148 156 172); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-chip { background: rgb(255 255 255 / .07); color: rgb(200 206 220); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-btn, html[data-theme="dark"] :root[data-theme="dark"] .set-goals button { background: rgb(34 37 45); border-color: rgb(255 255 255 / .1); color: rgb(226 230 238); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-btn.danger { color: rgb(248 113 113); border-color: rgb(248 113 113 / .3); background: none; }
+html[data-theme="dark"] :root[data-theme="dark"] .set-btn.danger.solid { background: rgb(220 38 38); color: rgb(255 255 255); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-goals button.on { background: rgb(236 238 243); border-color: rgb(236 238 243); color: rgb(15 17 21); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-pw input, html[data-theme="dark"] :root[data-theme="dark"] .set-del input, html[data-theme="dark"] :root[data-theme="dark"] .set-select { background: rgb(34 37 45); border-color: rgb(255 255 255 / .12); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-seg { background: rgb(255 255 255 / .06); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-seg button { color: rgb(160 168 184); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-seg button.on { background: rgb(48 52 62); color: rgb(236 238 243); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-sw { background: rgb(64 70 84); }
+html[data-theme="dark"] .hd-step { background: rgb(255 255 255); border: 1px solid rgb(15 23 42 / .07); }
+html[data-theme="dark"] .hd-n { background: rgb(15 23 42); color: rgb(255 255 255); }
+html[data-theme="dark"] .hd-step p { color: rgb(71 85 105); }
+html[data-theme="dark"] .hd-more { color: rgb(100 116 139); }
+html[data-theme="dark"] .hd-more a { color: var(--accent, rgb(47 91 234)); }
+html[data-theme="dark"] .hd-toc a { border: 1px solid rgb(15 23 42 / .1); color: rgb(51 65 85); }
+html[data-theme="dark"] .hd-toc a:hover { background: rgb(15 23 42 / .04); }
+html[data-theme="dark"] .hd-card li { color: rgb(51 65 85); }
+html[data-theme="dark"] .hd-card li + li { border-top: 1px solid rgb(15 23 42 / .06); }
+html[data-theme="dark"] :root[data-theme="dark"] .hd-step { background: rgb(24 26 33); border-color: rgb(255 255 255 / .07); }
+html[data-theme="dark"] :root[data-theme="dark"] .hd-n { background: rgb(236 238 243); color: rgb(15 17 21); }
+html[data-theme="dark"] :root[data-theme="dark"] .hd-step p, html[data-theme="dark"] :root[data-theme="dark"] .hd-card li, html[data-theme="dark"] :root[data-theme="dark"] .hd-toc a { color: rgb(190 197 212); }
+html[data-theme="dark"] :root[data-theme="dark"] .hd-toc a { border-color: rgb(255 255 255 / .12); }
+html[data-theme="dark"] :root[data-theme="dark"] .hd-card li + li { border-top-color: rgb(255 255 255 / .06); }
+html[data-theme="dark"] .pp-private { border-top: 1px solid var(--rule); }
+html[data-theme="dark"] .pp-private p { color: var(--slate); }
+html[data-theme="dark"] .ad-stat { background: rgb(255 255 255); border: 1px solid rgb(15 23 42 / .07); }
+html[data-theme="dark"] .ad-stat span { color: rgb(100 116 139); }
+html[data-theme="dark"] .ad-bar i { background: linear-gradient(180deg, rgb(86 130 255), rgb(47 91 234)); }
+html[data-theme="dark"] .ad-bar span { color: rgb(100 116 139); }
+html[data-theme="dark"] .ad-bar small { color: rgb(148 163 184); }
+html[data-theme="dark"] .ad-wsrow i { background: rgb(15 23 42 / .06); }
+html[data-theme="dark"] .ad-wsrow i b { background: rgb(47 91 234); }
+html[data-theme="dark"] .ad-wsrow em { color: rgb(71 85 105); }
+html[data-theme="dark"] .ad-empty { color: rgb(100 116 139); }
+html[data-theme="dark"] .ad-fbi + .ad-fbi { border-top: 1px solid rgb(15 23 42 / .06); }
+html[data-theme="dark"] .ad-fbh { color: rgb(100 116 139); }
+html[data-theme="dark"] .ad-kind { background: rgb(15 23 42 / .06); color: rgb(51 65 85); }
+html[data-theme="dark"] .ad-kind.k-bug { background: rgb(220 38 38 / .1); color: rgb(185 28 28); }
+html[data-theme="dark"] .ad-kind.k-idea { background: rgb(47 91 234 / .1); color: rgb(37 72 200); }
+html[data-theme="dark"] .ad-kind.k-content { background: rgb(230 160 20 / .14); color: rgb(160 100 0); }
+html[data-theme="dark"] .ad-fbf code { color: rgb(100 116 139); }
+html[data-theme="dark"] .ad-user + .ad-user { border-top: 1px solid rgb(15 23 42 / .06); }
+html[data-theme="dark"] .ad-uw, html[data-theme="dark"] .ad-ux, html[data-theme="dark"] .ad-user time { color: rgb(100 116 139); }
+html[data-theme="dark"] :root[data-theme="dark"] .ad-stat { background: rgb(24 26 33); border-color: rgb(255 255 255 / .07); }
+html[data-theme="dark"] :root[data-theme="dark"] .ad-stat span, html[data-theme="dark"] :root[data-theme="dark"] .ad-fbh, html[data-theme="dark"] :root[data-theme="dark"] .ad-uw, html[data-theme="dark"] :root[data-theme="dark"] .ad-ux, html[data-theme="dark"] :root[data-theme="dark"] .ad-user time, html[data-theme="dark"] :root[data-theme="dark"] .ad-wsrow em { color: rgb(148 156 172); }
+html[data-theme="dark"] :root[data-theme="dark"] .ad-fbi + .ad-fbi, html[data-theme="dark"] :root[data-theme="dark"] .ad-user + .ad-user { border-top-color: rgb(255 255 255 / .06); }
+html[data-theme="dark"] :root[data-theme="dark"] .ad-wsrow i { background: rgb(255 255 255 / .07); }
+html[data-theme="dark"] :root[data-theme="dark"] .ad-kind { background: rgb(255 255 255 / .08); color: rgb(200 206 220); }
+html[data-theme="dark"] :root[data-theme="dark"] .ad-kind.k-bug { background: rgb(248 113 113 / .14); color: rgb(252 150 150); }
+html[data-theme="dark"] :root[data-theme="dark"] .ad-kind.k-idea { background: rgb(110 150 255 / .16); color: rgb(160 186 255); }
+html[data-theme="dark"] :root[data-theme="dark"] .ad-kind.k-content { background: rgb(250 200 70 / .14); color: rgb(250 210 110); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
