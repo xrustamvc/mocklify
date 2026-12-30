@@ -53,7 +53,7 @@ function recommendSat(tests, today) {
 
 
 // Har bir yo'nalishning o'z bosh sahifasi
-const MSO_SUBJ = { msona: ["ona", "mso.ws"], mstarix: ["tarix", "mst.ws"], msbio: ["bio", "msb.ws"], mshuquq: ["huquq", "msh.ws"] };
+const MSO_SUBJ = { msona: ["ona", "mso.ws"], mstarix: ["tarix", "mst.ws"], msbio: ["bio", "msb.ws"], mshuquq: ["huquq", "msh.ws"], msfizika: ["fizika", "msf.ws"] };
 export default function Dashboard() {
   const ws = useWorkspace();
   if (isLangWs(ws)) return <LangDashboard ws={ws} />;

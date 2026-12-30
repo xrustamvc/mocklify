@@ -3152,6 +3152,12 @@ html[data-theme="dark"] .dbx-res .pd-sk-n em { background: color-mix(in srgb, va
 html[data-theme="dark"] .dbx-res .pd-sk-bar u { background: rgb(34 164 84); }
 html[data-theme="dark"] .dbl .pd-sk-n .dot.lvl { background: rgb(47 91 234); }
 html[data-theme="dark"] .pd-task.cur .pd-check { border-color: rgb(47 91 234); box-shadow: 0 0 0 4px rgb(47 91 234 / .14); }
+html[data-theme="dark"] .s-fizika .mso-scale b, html[data-theme="dark"] .s-fizika .mso-revpass summary { color: #0E6E8C; }
+html[data-theme="dark"] .s-fizika .mso-ctx { border-left-color: #0E6E8C; }
+html[data-theme="dark"] .s-fizika .mso-pts { color: #0E6E8C; background: #17424E; }
+html[data-theme="dark"] .s-fizika .mso-ta:focus { border-color: #0E6E8C; }
+html[data-theme="dark"] .s-fizika .mso-spin { border-color: #2A5E6F; border-top-color: #0E6E8C; }
+html[data-theme="dark"] .s-fizika .mso-level:not(.none) b { background: linear-gradient(135deg, #1C93B5, #0A4A5E); box-shadow: 0 12px 24px -14px #0A4A5E; }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

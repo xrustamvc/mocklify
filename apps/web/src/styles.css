@@ -6639,6 +6639,7 @@ html[data-theme="dark"] .st .stp-pill.mute { background: rgb(120 92 20); color: 
 .s-ona, .t-ona { --s1: #E0567E; --s2: #8E1D45; --sc: #9F1D4A; --sb: #FDEEF3; }
 .s-bio, .t-bio { --s1: #3FA56B; --s2: #1D5C3A; --sc: #23784A; --sb: #EAF6EF; }
 .s-huquq, .t-huquq { --s1: #3C64A8; --s2: #142847; --sc: #1F3A6B; --sb: #EBF0F8; }
+.s-fizika, .t-fizika { --s1: #1C93B5; --s2: #0A4A5E; --sc: #0E6E8C; --sb: #E6F4F8; }
 .mso-scale { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 .mso-scale li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
 .mso-scale b { font-size: 18px; color: #9F1D4A; letter-spacing: .01em; }
@@ -7158,3 +7159,13 @@ html[data-theme="dark"] .s-bio .mso-mpick button.on { background: rgb(63 165 107
 .pd-task.locked .pd-check { border-style: dashed; }
 .pd-task.cur .pd-check { border-color: rgb(47 91 234); box-shadow: 0 0 0 4px rgb(47 91 234 / .14); }
 @media (max-width: 560px) { .dbx-hero { flex-wrap: wrap; } .dbx-go { width: 100%; justify-content: center; } }
+
+/* Milliy sertifikat · Fizika */
+.s-fizika .mso-scale b, .s-fizika .mso-revpass summary { color: #0E6E8C; }
+.s-fizika .mso-ctx { border-left-color: #0E6E8C; }
+.s-fizika .mso-pts { color: #0E6E8C; background: #E6F4F8; }
+.s-fizika .mso-ta:focus { border-color: #0E6E8C; }
+.s-fizika .mso-spin { border-color: #C3E2EC; border-top-color: #0E6E8C; }
+.s-fizika .mso-level:not(.none) b { background: linear-gradient(135deg, #1C93B5, #0A4A5E); box-shadow: 0 12px 24px -14px #0A4A5E; }
+.dbx.s-fizika { --tone: rgb(14 110 140); --tone-2: rgb(40 170 205); }
+:root[data-theme="dark"] .dbx.s-fizika { --tone: rgb(80 196 230); --tone-2: rgb(140 222 245); }

@@ -76,6 +76,7 @@ export function FullMock() {
   if (ws === "mstarix") return <MsoMockList subject="tarix" />;
   if (ws === "msbio") return <MsoMockList subject="bio" />;
   if (ws === "mshuquq") return <MsoMockList subject="huquq" />;
+  if (ws === "msfizika") return <MsoMockList subject="fizika" />;
   return <IeltsMockList />;
 }
 

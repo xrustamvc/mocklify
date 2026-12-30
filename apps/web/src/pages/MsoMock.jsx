@@ -35,6 +35,8 @@ const SUBJ = {
 };
 SUBJ.huquq = { legend: "mst.legend", ws: "msh.ws", title: "mso.title", lead: "msh.lead", rules: "msh.rules", tone: "huquq", essay: false, note: "msh.note", ai: "mst.aiBusy",
   steps: [["1–32", "msh.f1"], ["33–35", "msh.f2"], ["36–45", "msh.f3"], ["90", "mso.f4"]] };
+SUBJ.fizika = { legend: "mst.legend", ws: "msf.ws", title: "mso.title", lead: "msf.lead", rules: "msf.rules", tone: "fizika", essay: false, note: "msf.note", ai: "mst.aiBusy",
+  steps: [["1–32", "msf.f1"], ["33–35", "msf.f2"], ["36–45", "msf.f3"], ["150", "mso.f4"]] };
 const taskMax = (q) => (q.parts || []).reduce((a, p) => a + Number(p.pts || 0), 0);
 const qMax = (q) => (q.t === "open" ? (q.pts?.[0] || 0) + (q.pts?.[1] || 0) : q.t === "essay" ? 24 : q.t === "task" ? taskMax(q) : q.pt);
 const fmtB = (n) => (n == null ? "—" : String(Math.round(Number(n) * 10) / 10).replace(".", ","));
