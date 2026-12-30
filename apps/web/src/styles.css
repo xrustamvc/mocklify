@@ -6781,7 +6781,7 @@ html[data-theme="dark"] .s-bio .mso-mpick button.on { background: rgb(63 165 107
 @keyframes am-in { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: none; } }
 .am-head { display: flex; align-items: center; gap: 11px; padding: 8px 10px 12px; color: rgb(15 23 42); text-decoration: none; border-radius: 14px; }
 .am-head:hover { background: rgb(15 23 42 / .04); }
-.am-head span { display: flex; flex-direction: column; min-width: 0; }
+.am-head > span:last-child { display: flex; flex-direction: column; min-width: 0; }
 .am-head b { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .am-head small { color: rgb(100 116 139); font-size: 13px; }
 .am-main { display: flex; flex-direction: column; gap: 8px; position: relative; }
@@ -7088,3 +7088,29 @@ html[data-theme="dark"] .s-bio .mso-mpick button.on { background: rgb(63 165 107
   .set-two .set-pw { grid-template-columns: 1fr; }
   .set-two .set-btn { align-self: flex-start; }
 }
+/* Profil menyusi: sarlavhadagi rasm bosilganda pastma-past ochiladi */
+.am-pop { position: fixed; width: min(360px, calc(100vw - 16px)); transform-origin: top right; z-index: 120; }
+.am-pop .am-sub { animation: set-in .2s cubic-bezier(.2,.8,.2,1); gap: 8px; }
+.am-pop .am-main { animation: set-back .2s cubic-bezier(.2,.8,.2,1); }
+.am-pop .am-subt { font-size: 18px; }
+.am-pop .set-card { background: rgb(255 255 255); border: 1px solid rgb(15 23 42 / .05); border-radius: 16px; }
+.am-pop .set-item { padding: 13px 14px; gap: 12px; }
+.am-pop .set-txt b { font-size: 14.5px; }
+.am-pop .set-txt p { font-size: 13px; }
+.am-pop .set-item.stack, .am-pop .set-two .set-item { flex-direction: column; align-items: stretch; gap: 10px; }
+.am-pop .set-two { display: flex; flex-direction: column; gap: 8px; }
+.am-pop .set-two .set-h3 { display: block; margin: 6px 4px 0; }
+.am-pop .set-two .set-ctl, .am-pop .set-chips { justify-content: flex-start; }
+.am-pop .set-pw { grid-template-columns: 1fr; }
+.am-pop .set-btn { align-self: flex-start; }
+.am-pop .set-pw .set-btn { align-self: stretch; }
+.am-pop .set-goals button { min-width: 0; flex: 1 0 calc(25% - 8px); }
+.am-pop .set-del-row { flex-direction: column; }
+.am-pop .am-toast { position: sticky; bottom: 4px; display: block; width: max-content; margin: 8px auto 0; transform: none; left: auto; }
+:root[data-theme="dark"] .am-pop .set-card { background: rgb(34 37 45); border-color: rgb(255 255 255 / .04); }
+:root[data-theme="dark"] .am-pop .set-item + .set-item { border-top-color: rgb(255 255 255 / .06); }
+.set-flash { z-index: 210; }
+@media (max-width: 760px) { .am-pop { width: calc(100vw - 16px); right: 8px !important; } }
+.am-pop { z-index: 400; }
+.am-pop .set-goals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.am-pop .set-goals button { min-width: 0; padding: 0 4px; white-space: nowrap; font-size: 13px; }

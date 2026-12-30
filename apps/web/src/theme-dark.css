@@ -3126,6 +3126,9 @@ html[data-theme="dark"] :root[data-theme="dark"] .set-page, html[data-theme="dar
 html[data-theme="dark"] :root[data-theme="dark"] .set-page .am-card, html[data-theme="dark"] :root[data-theme="dark"] .set-page .am-opts { background: rgb(22 24 30); border-color: rgb(255 255 255 / .07); box-shadow: none; }
 html[data-theme="dark"] :root[data-theme="dark"] .set-h3 { color: rgb(148 156 172); }
 html[data-theme="dark"] :root[data-theme="dark"] .hdr-set:hover { background: rgb(255 255 255 / .08); }
+html[data-theme="dark"] .am-pop .set-card { background: rgb(255 255 255); border: 1px solid rgb(15 23 42 / .05); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-pop .set-card { background: rgb(34 37 45); border-color: rgb(255 255 255 / .04); }
+html[data-theme="dark"] :root[data-theme="dark"] .am-pop .set-item + .set-item { border-top-color: rgb(255 255 255 / .06); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

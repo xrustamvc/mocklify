@@ -7,7 +7,7 @@ import Avatar from "./Avatar";
 import UserSearch from "./UserSearch";
 import { supabase } from "../lib/supabase";
 import BuddyGreeter from "./BuddyGreeter";
-import { SettingsIcon } from "./AppMenu";
+import AppMenu from "./AppMenu";
 import { isLangWs, useWorkspace } from "../lib/workspace";
 
 export const GemIcon = (p) => (
@@ -137,9 +137,6 @@ export default function Layout() {
           ))}
         </nav>
         <div className="side-foot">
-          <NavLink to="/settings" className="side-link side-set" data-tip={t("am.settings")}>
-            <i className="side-ico c-settings" aria-hidden="true"><SettingsIcon /></i><span>{t("am.settings")}</span>
-          </NavLink>
           <NavLink to="/profile" className="side-link side-profile" data-tip={t("nav.profile")}>
             <Avatar user={profile} size={28} /><span>{profile?.full_name || t("nav.profile")}</span>
           </NavLink>
@@ -172,8 +169,7 @@ export default function Layout() {
             <div className="hdr-right">
               <Stats profile={profile} />
               <BuddyGreeter />
-              <Link to="/settings" className="hdr-set" aria-label={t("am.settings")} title={t("am.settings")}><SettingsIcon /></Link>
-              <Link to="/profile" className="hdr-ava" aria-label={t("nav.profile")}><Avatar user={profile} size={36} /></Link>
+              <AppMenu />
             </div>
           </div>
         </header>}
@@ -220,9 +216,6 @@ export default function Layout() {
             {sheet === "more" ? (
               <>
                 <SideLinks withProfile />
-                <NavLink to="/settings" className="side-link sheet-set" onClick={() => setSheet(false)}>
-                  <i className="side-ico c-settings" aria-hidden="true"><SettingsIcon /></i><span>{t("am.settings")}</span>
-                </NavLink>
               </>
             ) : <PracticeOptions />}
           </div>

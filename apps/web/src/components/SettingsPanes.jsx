@@ -1,12 +1,12 @@
-// Sozlamalar: bitta guruhlangan ro'yxat. Til, yo'nalish, ko'rinish, hisob, kunlik maqsad, maxfiylik, animatsiya va ovoz,
-// taklif, yo'riqnoma, fikr, o'rnatish, hujjatlar, admin, chiqish — hammasi shu yerda, bandlar ichkariga ochiladi.
+// Profil menyusining ichki bo'limlari: hisob (email, parol, xavfsizlik), kunlik maqsad, maxfiylik, animatsiya va ovoz.
+// Profil rasmi bosilganda ochiladigan ro'yxatda ko'rinadi va shu ro'yxat ichida ochiladi.
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { usePrefs } from "../lib/prefs";
 import { supabase } from "../lib/supabase";
-import { AppMenuList, MenuIcons } from "../components/AppMenu";
 
 const GOALS = [5, 10, 15, 20, 30, 45, 60];
 
@@ -34,7 +34,7 @@ function Toggle({ on, onChange, label, busy }) {
   );
 }
 
-export default function Settings() {
+export function useSettingsExtras(icons) {
   const { t } = useI18n();
   const { session, profile, refreshProfile } = useAuth();
   const [prefs, setPref] = usePrefs();
@@ -158,17 +158,12 @@ export default function Settings() {
     </div>
   );
   const extras = [
-    { id: "account", tone: "sky", icon: MenuIcons.account, label: t("st.account"), value: user?.email, render: account },
-    { id: "goal", tone: "green", icon: MenuIcons.goal, label: t("st.goal"), value: goal ? t("st.min", { n: goal }) : null, render: goalPane },
-    { id: "privacy", tone: "indigo", icon: MenuIcons.privacy, label: t("st.privacy"), value: t(priv ? "st.closed" : "st.open"), render: privacy },
-    { id: "device", tone: "orange", icon: MenuIcons.device, label: t("st.device"), render: device },
+    { id: "account", tone: "sky", icon: icons.account, label: t("st.account"), value: user?.email, render: account },
+    { id: "goal", tone: "green", icon: icons.goal, label: t("st.goal"), value: goal ? t("st.min", { n: goal }) : null, render: goalPane },
+    { id: "privacy", tone: "indigo", icon: icons.privacy, label: t("st.privacy"), value: t(priv ? "st.closed" : "st.open"), render: privacy },
+    { id: "device", tone: "orange", icon: icons.device, label: t("st.device"), render: device },
   ];
 
-  return (
-    <div className="set-page">
-      <h1 className="set-title">{t("st.title")}</h1>
-      <AppMenuList extras={extras} />
-      {flash && <div className={`set-flash ${flash.ok ? "ok" : "bad"}`} role="status">{flash.text}</div>}
-    </div>
-  );
+  const flashEl = flash ? createPortal(<div className={`set-flash ${flash.ok ? "ok" : "bad"}`} role="status">{flash.text}</div>, document.body) : null;
+  return { extras, flashEl };
 }

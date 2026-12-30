@@ -10,7 +10,6 @@ import Dashboard from "./pages/Dashboard";
 import Placement from "./pages/Placement";
 import Layout from "./components/Layout";
 import Auth from "./pages/Auth";
-import Settings from "./pages/Settings";
 import { Help, Docs } from "./pages/HelpDocs";
 import Admin from "./pages/Admin";
 import Onboarding from "./pages/Onboarding";
@@ -73,7 +72,7 @@ function App() {
         <Route path="/explore" element={<Explore />} />
         <Route path="/explore/:slug" element={<ExploreFeature />} />
         <Route path="/profile" element={<MyProfile />} />
-        <Route path="/settings" element={<Settings />} />
+        <Route path="/settings" element={<Navigate to="/dashboard" replace />} />
         <Route path="/help" element={<Help />} />
         <Route path="/docs" element={<Docs />} />
         <Route path="/admin" element={<Admin />} />

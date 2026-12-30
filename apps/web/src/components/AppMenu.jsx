@@ -1,6 +1,6 @@
-// Sozlamalar ro'yxati: til, yo'nalish, ko'rinish, hisob bo'limlari, taklif, yo'riqnoma, fikr, o'rnatish, hujjatlar, admin, chiqish.
-// Sozlamalar sahifasida ko'rinadi; bandlar shu sahifaning o'zida ichkariga ochiladi.
-import { useEffect, useState } from "react";
+// Profil menyusi: sarlavhadagi profil rasmi bosilganda pastma-past ochiladi.
+// Til, yo'nalish, ko'rinish, hisob bo'limlari, taklif, yo'riqnoma, fikr, o'rnatish, hujjatlar, admin, chiqish.
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
@@ -10,6 +10,8 @@ import { LANG_WS, setWorkspace, useWorkspace } from "../lib/workspace";
 import { platform, usePwaInstall } from "../lib/pwa";
 import { supabase } from "../lib/supabase";
 import { OPTS as EXAM_WS } from "./WorkspaceSwitch";
+import { useSettingsExtras } from "./SettingsPanes";
+import Avatar from "./Avatar";
 
 const sv = (d) => (
   <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
@@ -86,7 +88,7 @@ export function AppMenuList({ onDone, extras = [] }) {
   const nav = useNavigate();
   const pwa = usePwaInstall();
   const [view, setViewRaw] = useState("main");
-  const setView = (v) => { setViewRaw(v); window.scrollTo({ top: 0 }); };
+  const setView = (v) => { setViewRaw(v); document.querySelector(".am-pop")?.scrollTo({ top: 0 }); };
   const [busy, setBusy] = useState(null);
   const [modal, setModal] = useState(null);
   const [toast, setToast] = useState("");
@@ -170,6 +172,55 @@ export function AppMenuList({ onDone, extras = [] }) {
       {toast && <div className="am-toast" role="status">{toast}</div>}
       {modal === "feedback" && <FeedbackModal onClose={() => setModal(null)} />}
       {modal === "install" && <InstallModal onClose={() => setModal(null)} />}
+    </div>
+  );
+}
+
+// Sarlavhadagi profil rasmi + ochiladigan menyu
+export default function AppMenu() {
+  const { t } = useI18n();
+  const { profile } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState(null);
+  const ref = useRef(null);
+  const popRef = useRef(null);
+  const loc = useLocation();
+  const { extras, flashEl } = useSettingsExtras(I);
+  useEffect(() => setOpen(false), [loc.pathname]);
+  const toggle = () => {
+    if (!open) {
+      // Sarlavha yopishqoq bo'lgani uchun ekranga nisbatan joylashtiramiz
+      const r = ref.current.getBoundingClientRect();
+      setPos({ right: Math.max(8, window.innerWidth - r.right), top: r.bottom + 10 });
+    }
+    setOpen((o) => !o);
+  };
+  useEffect(() => {
+    if (!open) return;
+    // Menyu ochiq paytda sahifa aylanmaydi
+    const html = document.documentElement; const prev = html.style.overflow; html.style.overflow = "hidden";
+    const close = (e) => { if (!ref.current?.contains(e.target) && !popRef.current?.contains(e.target) && !e.target.closest?.(".am-modal-bg, .set-flash")) setOpen(false); };
+    const esc = (e) => e.key === "Escape" && !document.querySelector(".am-modal-bg") && setOpen(false);
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", esc);
+    return () => { html.style.overflow = prev; document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  return (
+    <div className="am" ref={ref}>
+      <button type="button" className="am-trigger" onClick={toggle} aria-expanded={open} aria-haspopup="menu" aria-label={t("nav.menu")}>
+        <Avatar user={profile} size={36} />
+      </button>
+ {open && pos && createPortal(
+        <div className="am-pop" ref={popRef} role="menu" style={{ right: pos.right, top: pos.top, maxHeight: `calc(100dvh - ${pos.top + 12}px)` }}>
+          <Link to="/profile" className="am-head" title={t("am.profile")}>
+            <Avatar user={profile} size={40} />
+            <span><b>{profile?.full_name}</b>{profile?.username && <small>@{profile.username}</small>}</span>
+          </Link>
+          <AppMenuList extras={extras} onDone={() => setOpen(false)} />
+        </div>,
+        document.body,
+      )}
+      {flashEl}
     </div>
   );
 }
