@@ -7066,3 +7066,25 @@ html[data-theme="dark"] .s-bio .mso-mpick button.on { background: rgb(63 165 107
 @media (max-width: 640px) { .set-page { padding-top: 4px; } .set-page .am-row { font-size: 15.5px; } }
 .set-page:has(.am-sub) .set-title { display: none; }
 @media (max-width: 760px) { .hdr-set { display: none; } }
+/* Sozlamalar: kompyuterda guruhlar ikki ustunda, yonma-yon va pastga */
+@media (min-width: 900px) {
+  .set-page { max-width: 1080px; padding-left: 8px; padding-right: 8px; }
+  .set-page .am-main { display: block; columns: 2; column-gap: 18px; }
+  .set-page .am-main > .am-card { break-inside: avoid; margin-bottom: 18px; }
+  .set-page .am-main > .am-card:last-of-type { margin-bottom: 0; }
+  .set-page .am-sub { max-width: 760px; }
+  .set-page .am-pane { display: grid; grid-template-columns: 1fr; }
+}
+.set-two { display: flex; flex-direction: column; gap: 10px; }
+.set-col { display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 900px) {
+  .set-page .am-sub { max-width: none; }
+  .set-page .am-pane > .set-card { max-width: 640px; }
+  .set-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .set-two .set-h3 { display: none; }
+  .set-two .set-item { flex-direction: column; align-items: stretch; gap: 10px; }
+  .set-two .set-ctl { justify-content: flex-start; }
+  .set-two .set-chips { justify-content: flex-start; }
+  .set-two .set-pw { grid-template-columns: 1fr; }
+  .set-two .set-btn { align-self: flex-start; }
+}

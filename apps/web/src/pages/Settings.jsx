@@ -85,7 +85,7 @@ export default function Settings() {
   const goal = profile?.daily_minutes || null;
 
   const account = () => (
-    <>
+    <div className="set-two">
       <div className="set-card">
         <Item title={t("st.email")}><span className="set-val">{user?.email || "—"}</span></Item>
         <Item title={t("st.signin")}>
@@ -103,6 +103,7 @@ export default function Settings() {
           {pwMsg && <p className={`set-note ${pwMsg.ok ? "ok" : "bad"}`} role="status">{pwMsg.text}</p>}
         </Item>
       </div>
+      <div className="set-col">
       <h3 className="set-h3">{t("st.security")}</h3>
       <div className="set-card">
         <Item title={t("st.out")} sub={t("st.out.sub")}>
@@ -123,7 +124,8 @@ export default function Settings() {
           )}
         </Item>
       </div>
-    </>
+      </div>
+    </div>
   );
   const goalPane = () => (
     <div className="set-card">
