@@ -7030,3 +7030,39 @@ html[data-theme="dark"] .s-bio .mso-mpick button.on { background: rgb(63 165 107
 :root[data-theme="dark"] .ad-kind.k-idea { background: rgb(110 150 255 / .16); color: rgb(160 186 255); }
 :root[data-theme="dark"] .ad-kind.k-content { background: rgb(250 200 70 / .14); color: rgb(250 210 110); }
 .ad-bar span { position: static; margin-bottom: 4px; }
+
+/* ═══════════ Sozlamalar sahifasi: guruhlangan ro'yxat ═══════════ */
+.set-page { max-width: 620px; margin: 0 auto; padding: 10px 4px 96px; color: rgb(15 23 42); }
+.set-title { margin: 6px 4px 20px; font-size: clamp(28px, 4vw, 34px); font-weight: 750; letter-spacing: -.025em; }
+.set-page .am-main { gap: 14px; }
+.set-page .am-card, .set-page .am-opts { padding: 5px; border-radius: 20px; background: rgb(255 255 255); border: 1px solid rgb(15 23 42 / .07); box-shadow: 0 1px 2px rgb(15 23 42 / .04); }
+.set-page .am-row { min-height: 54px; padding: 8px 12px; border-radius: 15px; font-size: 16px; }
+.set-page .am-ic { width: 32px; height: 32px; border-radius: 10px; }
+.set-page .am-val { max-width: 52%; }
+.set-page .am-opt { min-height: 50px; padding: 8px 14px; border-radius: 14px; font-size: 16px; }
+.set-page .am-sub { gap: 10px; animation: set-in .22s cubic-bezier(.2,.8,.2,1); }
+.set-page .am-main { animation: set-back .22s cubic-bezier(.2,.8,.2,1); }
+@keyframes set-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes set-back { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+.set-page .am-subt { padding: 2px 4px 6px; font-size: clamp(24px, 3.4vw, 28px); font-weight: 750; letter-spacing: -.02em; }
+.set-page .am-back { margin-left: -4px; font-size: 15px; }
+.set-page .am-toast { position: fixed; bottom: 96px; z-index: 90; }
+.am-pane { display: flex; flex-direction: column; gap: 10px; }
+.set-h3 { margin: 14px 4px 0; font-size: 13px; font-weight: 650; color: rgb(100 116 139); }
+.set-card { border-radius: 20px; }
+.side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 2px; }
+.side-foot .side-profile { margin-top: 4px; }
+.side-ico.c-settings { --g1: #A3ADBF; --g2: #5B6577; }
+.sheet-set { margin-top: 2px; }
+.hdr-set { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--slate); transition: background .15s, color .15s, transform .3s; }
+.hdr-set:hover { background: rgb(15 23 42 / .06); color: var(--ink); transform: rotate(40deg); }
+.hdr-set svg { width: 19px; height: 19px; }
+.hdr-ava { display: block; border-radius: 50%; }
+.hdr-ava:focus-visible, .hdr-set:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root[data-theme="dark"] .set-page, :root[data-theme="dark"] .set-title { color: rgb(236 238 243); }
+:root[data-theme="dark"] .set-page .am-card, :root[data-theme="dark"] .set-page .am-opts { background: rgb(22 24 30); border-color: rgb(255 255 255 / .07); box-shadow: none; }
+:root[data-theme="dark"] .set-h3 { color: rgb(148 156 172); }
+:root[data-theme="dark"] .hdr-set:hover { background: rgb(255 255 255 / .08); }
+@media (max-width: 640px) { .set-page { padding-top: 4px; } .set-page .am-row { font-size: 15.5px; } }
+.set-page:has(.am-sub) .set-title { display: none; }
+@media (max-width: 760px) { .hdr-set { display: none; } }

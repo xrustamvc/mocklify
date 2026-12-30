@@ -1,6 +1,6 @@
-// Foydalanuvchi menyusi: til, yo'nalish, ko'rinish, sozlamalar, taklif, yo'riqnoma, fikr, o'rnatish, hujjatlar, admin, chiqish.
-// Chap panel va bosh sahifa sarlavhasidagi avatar orqali ochiladi; "Yana" sahifasida esa ro'yxat sifatida ko'rinadi.
-import { useEffect, useRef, useState } from "react";
+// Sozlamalar ro'yxati: til, yo'nalish, ko'rinish, hisob bo'limlari, taklif, yo'riqnoma, fikr, o'rnatish, hujjatlar, admin, chiqish.
+// Sozlamalar sahifasida ko'rinadi; bandlar shu sahifaning o'zida ichkariga ochiladi.
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
@@ -10,7 +10,6 @@ import { LANG_WS, setWorkspace, useWorkspace } from "../lib/workspace";
 import { platform, usePwaInstall } from "../lib/pwa";
 import { supabase } from "../lib/supabase";
 import { OPTS as EXAM_WS } from "./WorkspaceSwitch";
-import Avatar from "./Avatar";
 
 const sv = (d) => (
   <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
@@ -26,11 +25,18 @@ const I = {
   install: sv(<><rect x="5" y="2" width="14" height="20" rx="2.5" /><path d="M12 7v7M9 11l3 3 3-3" /></>),
   docs: sv(<><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16z" /><path d="M22 5.5A1.5 1.5 0 0 0 20.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5z" /></>),
   admin: sv(<path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z" />),
+  account: sv(<><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>),
+  goal: sv(<><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.2" fill="currentColor" /></>),
+  privacy: sv(<><rect x="4" y="10" width="16" height="11" rx="2.5" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></>),
+  device: sv(<><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></>),
   logout: sv(<><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5M21 12H9" /></>),
   chev: <svg className="am-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>,
   back: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>,
   check: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>,
 };
+
+export const SettingsIcon = () => I.settings;
+export const MenuIcons = I;
 
 export function wsLabel(ws) {
   const e = EXAM_WS.find((o) => o.id === ws);
@@ -71,15 +77,16 @@ function Opt({ on, onClick, children, sub, busy }) {
   );
 }
 
-// Menyu tarkibi: ham ochiladigan oynada, ham "Yana" sahifasida ishlatiladi
-export function AppMenuList({ onDone }) {
+// extras: sozlamalar sahifasining ichki bo'limlari [{ id, tone, icon, label, value, render }]
+export function AppMenuList({ onDone, extras = [] }) {
   const { t, lang, setLang } = useI18n();
   const { profile, refreshProfile } = useAuth();
   const ws = useWorkspace();
   const [mode, setMode] = useTheme();
   const nav = useNavigate();
   const pwa = usePwaInstall();
-  const [view, setView] = useState("main");
+  const [view, setViewRaw] = useState("main");
+  const setView = (v) => { setViewRaw(v); window.scrollTo({ top: 0 }); };
   const [busy, setBusy] = useState(null);
   const [modal, setModal] = useState(null);
   const [toast, setToast] = useState("");
@@ -110,6 +117,14 @@ export function AppMenuList({ onDone }) {
   const logout = async () => { await supabase.auth.signOut(); onDone?.(); nav("/auth"); };
   const curLang = LANGUAGES.find((l) => l.code === lang);
 
+  const ex = extras.find((e) => e.id === view);
+  if (ex) return (
+    <div className="am-sub">
+      <button type="button" className="am-back" onClick={() => setView("main")}>{I.back}<span>{t("am.back")}</span></button>
+      <b className="am-subt">{ex.label}</b>
+      <div className="am-pane">{ex.render()}</div>
+    </div>
+  );
   if (view === "lang") return (
     <Sub title={t("am.lang")} onBack={() => setView("main")}>
       {LANGUAGES.map((l) => <Opt key={l.code} on={l.code === lang} onClick={() => pickLang(l.code)} sub={l.name !== l.en ? l.en : null}>{l.name}</Opt>)}
@@ -135,8 +150,12 @@ export function AppMenuList({ onDone }) {
         <Row tone="violet" icon={I.lang} label={t("am.lang")} value={curLang?.name} onClick={() => setView("lang")} />
         <Row tone="blue" icon={I.ws} label={t("am.ws")} value={wsLabel(ws)} onClick={() => setView("ws")} />
         <Row tone="purple" icon={I.look} label={t("am.look")} chev onClick={() => setView("look")} />
-        <Row tone="gray" icon={I.settings} label={t("am.settings")} to="/settings" />
       </div>
+      {extras.length > 0 && (
+        <div className="am-card">
+          {extras.map((e) => <Row key={e.id} tone={e.tone} icon={e.icon} label={e.label} value={e.value} chev={!e.value} onClick={() => setView(e.id)} />)}
+        </div>
+      )}
       <div className="am-card">
         <Row tone="pink" icon={I.invite} label={t("am.invite")} onClick={invite} />
         <Row tone="orange" icon={I.help} label={t("am.help")} to="/help" />
@@ -151,49 +170,6 @@ export function AppMenuList({ onDone }) {
       {toast && <div className="am-toast" role="status">{toast}</div>}
       {modal === "feedback" && <FeedbackModal onClose={() => setModal(null)} />}
       {modal === "install" && <InstallModal onClose={() => setModal(null)} />}
-    </div>
-  );
-}
-
-// Avatar tugmasi + ochiladigan menyu. place: "down" (sarlavhada) yoki "up" (chap panel pastida)
-export default function AppMenu({ place = "down", children, className = "" }) {
-  const { t } = useI18n();
-  const { profile } = useAuth();
-  const [open, setOpen] = useState(false);
-  const [pos, setPos] = useState(null);
-  const ref = useRef(null);
-  const loc = useLocation();
-  useEffect(() => setOpen(false), [loc.pathname]);
-  const toggle = () => {
-    if (!open && place === "up") {
-      // Chap panel pastidan yuqoriga ochiladi: panel siljiydigan bo'lgani uchun ekranga nisbatan joylashtiramiz
-      const r = ref.current.getBoundingClientRect();
-      setPos({ left: Math.max(8, Math.min(r.left, window.innerWidth - 316)), bottom: window.innerHeight - r.top + 8 });
-    }
-    setOpen((o) => !o);
-  };
-  useEffect(() => {
-    if (!open) return;
-    const close = (e) => { if (!ref.current?.contains(e.target) && !e.target.closest?.(".am-modal-bg")) setOpen(false); };
-    const esc = (e) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", esc); };
-  }, [open]);
-  return (
-    <div className={`am ${className}`} ref={ref}>
-      <button type="button" className="am-trigger" onClick={toggle} aria-expanded={open} aria-haspopup="menu" aria-label={t("nav.menu")}>
-        {children || <Avatar user={profile} size={36} />}
-      </button>
-      {open && (
-        <div className={`am-pop ${place}`} role="menu" style={place === "up" && pos ? { left: pos.left, bottom: pos.bottom } : undefined}>
-          <Link to="/profile" className="am-head" title={t("am.profile")}>
-            <Avatar user={profile} size={38} />
-            <span><b>{profile?.full_name}</b>{profile?.username && <small>@{profile.username}</small>}</span>
-          </Link>
-          <AppMenuList onDone={() => setOpen(false)} />
-        </div>
-      )}
     </div>
   );
 }

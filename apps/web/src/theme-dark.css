@@ -3116,6 +3116,16 @@ html[data-theme="dark"] :root[data-theme="dark"] .ad-kind { background: rgb(255 
 html[data-theme="dark"] :root[data-theme="dark"] .ad-kind.k-bug { background: rgb(248 113 113 / .14); color: rgb(252 150 150); }
 html[data-theme="dark"] :root[data-theme="dark"] .ad-kind.k-idea { background: rgb(110 150 255 / .16); color: rgb(160 186 255); }
 html[data-theme="dark"] :root[data-theme="dark"] .ad-kind.k-content { background: rgb(250 200 70 / .14); color: rgb(250 210 110); }
+html[data-theme="dark"] .set-page { color: rgb(15 23 42); }
+html[data-theme="dark"] .set-page .am-card, html[data-theme="dark"] .set-page .am-opts { background: rgb(255 255 255); border: 1px solid rgb(15 23 42 / .07); box-shadow: 0 1px 2px rgb(15 23 42 / .04); }
+html[data-theme="dark"] .set-h3 { color: rgb(100 116 139); }
+html[data-theme="dark"] .hdr-set { color: var(--slate); }
+html[data-theme="dark"] .hdr-set:hover { background: rgb(15 23 42 / .06); color: var(--ink); }
+html[data-theme="dark"] .hdr-ava:focus-visible, html[data-theme="dark"] .hdr-set:focus-visible { outline: 2px solid var(--accent); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-page, html[data-theme="dark"] :root[data-theme="dark"] .set-title { color: rgb(236 238 243); }
+html[data-theme="dark"] :root[data-theme="dark"] .set-page .am-card, html[data-theme="dark"] :root[data-theme="dark"] .set-page .am-opts { background: rgb(22 24 30); border-color: rgb(255 255 255 / .07); box-shadow: none; }
+html[data-theme="dark"] :root[data-theme="dark"] .set-h3 { color: rgb(148 156 172); }
+html[data-theme="dark"] :root[data-theme="dark"] .hdr-set:hover { background: rgb(255 255 255 / .08); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }

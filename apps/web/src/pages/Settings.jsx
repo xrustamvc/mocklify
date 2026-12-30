@@ -1,12 +1,12 @@
-// Sozlamalar: hisob (email, parol), o'qish (yo'nalish, kunlik maqsad), ko'rinish va til, maxfiylik, xavfsizlik.
+// Sozlamalar: bitta guruhlangan ro'yxat. Til, yo'nalish, ko'rinish, hisob, kunlik maqsad, maxfiylik, animatsiya va ovoz,
+// taklif, yo'riqnoma, fikr, o'rnatish, hujjatlar, admin, chiqish — hammasi shu yerda, bandlar ichkariga ochiladi.
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
-import { LANGUAGES, useI18n } from "../lib/i18n";
-import { useTheme } from "../lib/theme";
+import { useI18n } from "../lib/i18n";
 import { usePrefs } from "../lib/prefs";
 import { supabase } from "../lib/supabase";
-import { WorkspaceSwitch } from "../components/WorkspaceSwitch";
+import { AppMenuList, MenuIcons } from "../components/AppMenu";
 
 const GOALS = [5, 10, 15, 20, 30, 45, 60];
 
@@ -33,20 +33,10 @@ function Toggle({ on, onChange, label, busy }) {
     </button>
   );
 }
-function Seg({ value, options, onChange, label }) {
-  return (
-    <div className="set-seg" role="radiogroup" aria-label={label}>
-      {options.map(([v, l]) => (
-        <button key={v} type="button" role="radio" aria-checked={value === v} className={value === v ? "on" : ""} onClick={() => onChange(v)}>{l}</button>
-      ))}
-    </div>
-  );
-}
 
 export default function Settings() {
-  const { t, lang, setLang } = useI18n();
+  const { t } = useI18n();
   const { session, profile, refreshProfile } = useAuth();
-  const [mode, setMode] = useTheme();
   const [prefs, setPref] = usePrefs();
   const nav = useNavigate();
   const user = session?.user;
@@ -65,7 +55,6 @@ export default function Settings() {
   const [busy, setBusy] = useState("");
   const setGoal = async (m) => { setBusy("goal"); await save({ daily_minutes: m }); setBusy(""); };
   const setPrivate = async (v) => { setBusy("private"); await save({ private: v }); setBusy(""); };
-  const pickLang = (code) => setLang(code);
 
   // Parol
   const [pw, setPw] = useState({ a: "", b: "" });
@@ -95,14 +84,9 @@ export default function Settings() {
   const priv = !!profile?.settings?.private;
   const goal = profile?.daily_minutes || null;
 
-  return (
-    <div className="st">
-      <header className="set-hero">
-        <h1>{t("st.title")}</h1>
-        <p>{t("st.sub")}</p>
-      </header>
-
-      <Section id="account" title={t("st.account")}>
+  const account = () => (
+    <>
+      <div className="set-card">
         <Item title={t("st.email")}><span className="set-val">{user?.email || "—"}</span></Item>
         <Item title={t("st.signin")}>
           <span className="set-chips">
@@ -118,45 +102,9 @@ export default function Settings() {
           </form>
           {pwMsg && <p className={`set-note ${pwMsg.ok ? "ok" : "bad"}`} role="status">{pwMsg.text}</p>}
         </Item>
-      </Section>
-
-      <Section id="study" title={t("st.study")}>
-        <Item title={t("st.goal")} sub={t("st.goal.sub")} stack>
-          <div className="set-goals" role="radiogroup" aria-label={t("st.goal")}>
-            {GOALS.map((m) => (
-              <button key={m} type="button" role="radio" aria-checked={goal === m} className={goal === m ? "on" : ""} disabled={busy === "goal"} onClick={() => setGoal(m)}>
-                {t("st.min", { n: m })}
-              </button>
-            ))}
-          </div>
-        </Item>
-        <div className="set-ws"><WorkspaceSwitch /></div>
-      </Section>
-
-      <Section id="look" title={t("st.look")}>
-        <Item title={t("st.lang")}>
-          <select className="set-select" value={lang} onChange={(e) => pickLang(e.target.value)} aria-label={t("st.lang")}>
-            {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}
-          </select>
-        </Item>
-        <Item title={t("st.theme")}>
-          <Seg label={t("st.theme")} value={mode} onChange={setMode} options={[["light", t("th.light")], ["dark", t("th.dark")], ["system", t("th.system")]]} />
-        </Item>
-        <Item title={t("st.motion")} sub={t("st.motion.sub")}>
-          <Toggle label={t("st.motion")} on={prefs.reduceMotion} onChange={(v) => setPref("reduceMotion", v)} />
-        </Item>
-        <Item title={t("st.sound")} sub={t("st.sound.sub")}>
-          <Toggle label={t("st.sound")} on={prefs.sound} onChange={(v) => setPref("sound", v)} />
-        </Item>
-      </Section>
-
-      <Section id="privacy" title={t("st.privacy")}>
-        <Item title={t("st.private")} sub={t("st.private.sub")}>
-          <Toggle label={t("st.private")} on={priv} busy={busy === "private"} onChange={setPrivate} />
-        </Item>
-      </Section>
-
-      <Section id="security" title={t("st.security")}>
+      </div>
+      <h3 className="set-h3">{t("st.security")}</h3>
+      <div className="set-card">
         <Item title={t("st.out")} sub={t("st.out.sub")}>
           <button type="button" className="set-btn" onClick={outAll} disabled={busy === "out"}>{t("st.out.btn")}</button>
         </Item>
@@ -174,8 +122,50 @@ export default function Settings() {
             </div>
           )}
         </Item>
-      </Section>
+      </div>
+    </>
+  );
+  const goalPane = () => (
+    <div className="set-card">
+      <Item title={t("st.goal")} sub={t("st.goal.sub")} stack>
+        <div className="set-goals" role="radiogroup" aria-label={t("st.goal")}>
+          {GOALS.map((m) => (
+            <button key={m} type="button" role="radio" aria-checked={goal === m} className={goal === m ? "on" : ""} disabled={busy === "goal"} onClick={() => setGoal(m)}>
+              {t("st.min", { n: m })}
+            </button>
+          ))}
+        </div>
+      </Item>
+    </div>
+  );
+  const privacy = () => (
+    <div className="set-card">
+      <Item title={t("st.private")} sub={t("st.private.sub")}>
+        <Toggle label={t("st.private")} on={priv} busy={busy === "private"} onChange={setPrivate} />
+      </Item>
+    </div>
+  );
+  const device = () => (
+    <div className="set-card">
+      <Item title={t("st.motion")} sub={t("st.motion.sub")}>
+        <Toggle label={t("st.motion")} on={prefs.reduceMotion} onChange={(v) => setPref("reduceMotion", v)} />
+      </Item>
+      <Item title={t("st.sound")} sub={t("st.sound.sub")}>
+        <Toggle label={t("st.sound")} on={prefs.sound} onChange={(v) => setPref("sound", v)} />
+      </Item>
+    </div>
+  );
+  const extras = [
+    { id: "account", tone: "sky", icon: MenuIcons.account, label: t("st.account"), value: user?.email, render: account },
+    { id: "goal", tone: "green", icon: MenuIcons.goal, label: t("st.goal"), value: goal ? t("st.min", { n: goal }) : null, render: goalPane },
+    { id: "privacy", tone: "indigo", icon: MenuIcons.privacy, label: t("st.privacy"), value: t(priv ? "st.closed" : "st.open"), render: privacy },
+    { id: "device", tone: "orange", icon: MenuIcons.device, label: t("st.device"), render: device },
+  ];
 
+  return (
+    <div className="set-page">
+      <h1 className="set-title">{t("st.title")}</h1>
+      <AppMenuList extras={extras} />
       {flash && <div className={`set-flash ${flash.ok ? "ok" : "bad"}`} role="status">{flash.text}</div>}
     </div>
   );
