@@ -30,11 +30,11 @@ function navGroups(ws, t) {
     ["nav.g.community", community],
   ];
   if (ws.startsWith("lang-")) return [
-    [null, [["/daily", "lw.course", "daily"]]],
+    [null, [["/dashboard", "nav.dashboard", "home"], ["/daily", "lw.course", "daily"]]],
     ["nav.g.community", community],
   ];
   if (["msona", "mstarix", "msbio", "mshuquq"].includes(ws)) return [
-    [null, [["/mock", "mso.nav.mock", "mock"]]],
+    [null, [["/dashboard", "nav.dashboard", "home"], ["/mock", "mso.nav.mock", "mock"]]],
     ["nav.g.community", community],
   ];
   if (ws === "msmath") return [
@@ -52,6 +52,8 @@ function navGroups(ws, t) {
     ["nav.g.community", community],
   ];
 }
+
+const MSO_WS = ["msona", "mstarix", "msbio", "mshuquq"];
 
 // Ilova qobig'i: chap panel (yig'iladi), tepada qidiruv va profil; telefonda pastki menyu
 export default function Layout() {
@@ -152,7 +154,11 @@ export default function Layout() {
             </Link>
             <nav className="hdr-nav" aria-label="Main">
               <NavLink to="/dashboard" end className="hdr-link">{t("nav.dashboard")}</NavLink>
-              {msm ? (
+              {isLangWs(ws) ? (
+                <NavLink to="/daily" className="hdr-link">{t("lw.course")}</NavLink>
+              ) : MSO_WS.includes(ws) ? (
+                <NavLink to="/mock" className="hdr-link">{t("mso.nav.mock")}</NavLink>
+              ) : msm ? (
                 <>
                   <NavLink to="/topics" className="hdr-link">{t("msm.nav.topics")}</NavLink>
                   <NavLink to="/daily" className="hdr-link">{t("mdl.nav")}</NavLink>
@@ -181,14 +187,16 @@ export default function Layout() {
       <nav className="bnav" aria-label="Main">
         {["msona", "mstarix", "msbio", "mshuquq"].includes(ws) ? (
           <>
+            <NavLink to="/dashboard" className="bnav-link"><HomeIcon /><span>{t("nav.home")}</span></NavLink>
             <NavLink to="/mock" className="bnav-link"><Icons.mock /><span>{t("mso.nav.mock")}</span></NavLink>
             <NavLink to="/explore/leaderboard" className="bnav-link"><Icons.leaderboard /><span>{t("nav.leaderboard")}</span></NavLink>
           </>
         ) : isLangWs(ws) ? (
           <>
+            <NavLink to="/dashboard" className="bnav-link"><HomeIcon /><span>{t("nav.home")}</span></NavLink>
             <NavLink to="/daily" className="bnav-link"><Icons.daily /><span>{t("lw.course")}</span></NavLink>
-            {ws === "lang-en" && <NavLink to="/vocab" className="bnav-link"><Icons.vocab /><span>{t("nav.vocab")}</span></NavLink>}
-            <NavLink to="/explore/leaderboard" className="bnav-link"><Icons.leaderboard /><span>{t("nav.leaderboard")}</span></NavLink>
+            {ws === "lang-en" ? <NavLink to="/vocab" className="bnav-link"><Icons.vocab /><span>{t("nav.vocab")}</span></NavLink>
+              : <NavLink to="/explore/leaderboard" className="bnav-link"><Icons.leaderboard /><span>{t("nav.leaderboard")}</span></NavLink>}
           </>
         ) : <NavLink to="/dashboard" className="bnav-link"><HomeIcon /><span>{t("nav.home")}</span></NavLink>}
         {isLangWs(ws) || ["msona", "mstarix", "msbio", "mshuquq"].includes(ws) ? null : msm ? (

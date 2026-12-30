@@ -1,13 +1,13 @@
 import { loadIndex, loadProgress, flatTopics, passed } from "./Topics";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { Icons } from "../components/Icons";
 import Highlights from "../components/Highlights";
 import { useCountUp } from "../components/MockCards";
-import { isLangWs, useWorkspace } from "../lib/workspace";
+import { isLangWs, LANG_WS, useWorkspace } from "../lib/workspace";
 
 // O'zbekcha sana nomlari (brauzer uz tilini to'liq bilmaydi)
 const UZ_MS = ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"];
@@ -52,11 +52,12 @@ function recommendSat(tests, today) {
 
 
 
-// Til o'rganish yo'nalishida bosh sahifa — kurs yo'li
+// Har bir yo'nalishning o'z bosh sahifasi
+const MSO_SUBJ = { msona: ["ona", "mso.ws"], mstarix: ["tarix", "mst.ws"], msbio: ["bio", "msb.ws"], mshuquq: ["huquq", "msh.ws"] };
 export default function Dashboard() {
   const ws = useWorkspace();
-  if (isLangWs(ws)) return <Navigate to="/daily" replace />;
-  if (["msona", "mstarix", "msbio", "mshuquq"].includes(ws)) return <Navigate to="/mock" replace />;
+  if (isLangWs(ws)) return <LangDashboard ws={ws} />;
+  if (MSO_SUBJ[ws]) return <MsoDashboard ws={ws} />;
   return <DashboardMain />;
 }
 
@@ -580,6 +581,229 @@ function MsDashboard() {
         <aside className="db-rail">
           <StreakCard sum={sum} />
           <BoardCard board={board} me={session.user.id} />
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+// ===== Milliy sertifikat fanlari (Ona tili, Tarix, Biologiya, Huquq): mocklar bo'yicha bosh sahifa =====
+const GRADES = [["A+", 70], ["A", 65], ["B+", 60], ["B", 55], ["C+", 50], ["C", 46]];
+const gradeOf = (p) => (p == null ? null : (GRADES.find(([, min]) => p >= min) || [null])[0]);
+const p75 = (m) => (m.tries > 0 && m.best != null ? (Number(m.best) * 75) / Number(m.max || 100) : null);
+const sx = (p) => Math.max(0, Math.min(100, ((p - 30) / 45) * 100));
+const fmt1 = (v) => (Math.round(v * 10) / 10).toString().replace(".", ",");
+const ArrowR = () => <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+
+function usePulse() {
+  const { session } = useAuth();
+  const [sum, setSum] = useState(null);
+  const [board, setBoard] = useState([]);
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    Promise.all([supabase.rpc("dashboard_summary"), supabase.rpc("weekly_leaderboard", { p_limit: 5 })])
+      .then(([a, b]) => { if (a.error) return setError(a.error.message); setSum(a.data); setBoard(b.data || []); });
+  }, [session.user.id]);
+  return { sum, board, error, me: session.user.id };
+}
+
+function MsoDashboard({ ws }) {
+  const { t, locale } = useI18n();
+  const [subject, wsKey] = MSO_SUBJ[ws];
+  const { sum, board, error, me } = usePulse();
+  const [list, setList] = useState(null);
+  const [err2, setErr2] = useState(null);
+  useEffect(() => {
+    setList(null);
+    supabase.rpc("mso_mocks", { p_subject: subject }).then(({ data, error: e }) => (e ? setErr2(e.message) : setList(data || [])));
+  }, [subject]);
+  if (error || err2) return <div className="alert error">{error || err2}</div>;
+  if (!sum || !list) return <div className="loader" />;
+
+  const scored = list.map((m, i) => ({ ...m, i, p: p75(m) }));
+  const tried = scored.filter((m) => m.p != null);
+  const best = tried.length ? tried.reduce((a, b) => (b.p > a.p ? b : a)) : null;
+  const mean = tried.length ? tried.reduce((s, m) => s + m.p, 0) / tried.length : null;
+  const next = scored.find((m) => m.open) || scored.find((m) => !m.tries) || null;
+  const last = [...scored].filter((m) => m.last).pop();
+  const bestG = best ? gradeOf(best.p) : null;
+
+  return (
+    <div className={`db pd dbx s-${subject}`}>
+      <header className="pd-head">
+        <div>
+          <p className="pd-date"><DateLine locale={locale} /></p>
+          <h1>{t(wsKey)}</h1>
+        </div>
+        <div className="pd-actions">
+          <Link to="/mock" className="pd-btn ghost">{t("dbx.allMocks")}</Link>
+          {next && <Link to={`/mock/mso/${next.number}`} className="pd-btn">{next.open ? t("mmk.resume") : t("db.continue")}<ArrowR /></Link>}
+        </div>
+      </header>
+
+      <section className="pd-kpis">
+        <Kpi i={0} label={t("dbx.kpi.best")} value={bestG || (best ? fmt1(best.p) : "—")} foot={best ? t("dbx.kpi.bestFoot", { p: fmt1(best.p) }) : t("dbx.kpi.none")} good={best ? best.p >= 46 : null} />
+        <Kpi i={1} label={t("dbx.kpi.solved")} num={tried.length} suffix={`/${list.length}`} bar={list.length ? tried.length / list.length : 0}
+          foot={tried.length >= list.length ? t("dbx.kpi.allDone") : t("dbx.kpi.left", { n: list.length - tried.length })} />
+        <Kpi i={2} label={t("stat.streak")} num={sum.current_streak} suffix={` ${t("db.kpi.days")}`} foot={t("db.best", { n: sum.best_streak })}
+          dots={lastDays(sum.activity, 7).map((x) => x.xp > 0)} />
+        <Kpi i={3} label={t("db.kpi.xp30")} num={xp30(sum.activity)} foot={t("db.kpi.active", { n: active30(sum.activity) })} spark={sum.activity} />
+      </section>
+
+      <div className="pd-grid">
+        <div className="pd-col">
+          <section className="pd-card dbx-next">
+            <div className="pd-card-h">
+              <div><h2>{t("dbx.next")}</h2><p>{next ? t("mmk.meta", { q: next.nq || 45, m: next.minutes }) : t("dbx.kpi.allDone")}</p></div>
+              {last && <Link to={`/mock/mso/r/${last.last}`} className="pd-link">{t("mmk.review")}</Link>}
+            </div>
+            {next ? (
+              <Link to={`/mock/mso/${next.number}`} className="dbx-hero">
+                <span className="dbx-num">{next.i + 1}</span>
+                <span className="dbx-ht"><small>{t("dbx.variant", { n: next.i + 1 })}</small><b>{next.title}</b></span>
+                <span className="dbx-go">{next.open ? t("mmk.resume") : t("mmk.start")}<ArrowR /></span>
+              </Link>
+            ) : <p className="pd-note">{t("dbx.againHint")}</p>}
+            <div className="dbx-scale" aria-label={t("mso.scale")}>
+              <div className="dbx-track">
+                {mean != null && <i className="avg" style={{ left: `${sx(mean)}%` }} title={t("dbx.avg")} />}
+                {best && <i className="best" style={{ left: `${sx(best.p)}%` }} title={t("dbx.kpi.best")} />}
+                {GRADES.map(([g, min]) => <u key={g} style={{ left: `${sx(min)}%` }}><em>{g}</em></u>)}
+              </div>
+              <p>{mean != null ? t("dbx.scaleNote", { a: fmt1(mean), b: best ? fmt1(best.p) : "—" }) : t("dbx.scaleEmpty")}</p>
+            </div>
+          </section>
+          <XpChart activity={sum.activity} t={t} locale={locale} />
+          <BoardPanel board={board} me={me} t={t} />
+        </div>
+
+        <aside className="pd-col">
+          <section className="pd-card">
+            <div className="pd-card-h"><div><h2>{t("dbx.results")}</h2><p>{t("dbx.resultsSub")}</p></div><Link to="/mock" className="pd-link">{t("db.all")}</Link></div>
+            <ul className="pd-skills dbx-res">
+              {scored.map((m) => (
+                <li key={m.number} style={{ "--i": m.i }}>
+                  <Link to={m.last ? `/mock/mso/r/${m.last}` : `/mock/mso/${m.number}`} className="pd-sk-n">{t("dbx.variant", { n: m.i + 1 })}{m.open && <em>{t("dbx.open")}</em>}</Link>
+                  <b>{m.p != null ? gradeOf(m.p) || fmt1(m.p) : "—"}</b>
+                  <span className="pd-sk-bar"><i style={{ width: `${m.p != null ? (m.p / 75) * 100 : 0}%` }} /><u style={{ left: `${(46 / 75) * 100}%` }} /></span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <WeekDays activity={sum.activity} locale={locale} t={t} />
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+// ===== Til kurslari: darslar va darajalar bo'yicha bosh sahifa =====
+function LangDashboard({ ws }) {
+  const { t, locale, lang } = useI18n();
+  const { session, profile } = useAuth();
+  const L = LANG_WS[ws];
+  const { sum, board, error, me } = usePulse();
+  const [course, setCourse] = useState(null);
+  const [err2, setErr2] = useState(null);
+  useEffect(() => {
+    setCourse(null);
+    (async () => {
+      const { data: track, error: e1 } = await supabase.from("tracks").select("id").eq("slug", L.track).single();
+      if (e1) return setErr2(e1.message);
+      const [{ data: lv, error: e2 }, { data: prog }, { data: start }] = await Promise.all([
+        supabase.from("levels").select("code, sort_order, units(id, title, title_en, sort_order, lessons(id, title, sort_order, is_published))").eq("track_id", track.id).order("sort_order"),
+        supabase.from("lesson_progress").select("lesson_id, completed_at").eq("user_id", session.user.id),
+        L.code === "en" ? supabase.rpc("daily_start_level") : Promise.resolve({ data: "A1" }),
+      ]);
+      if (e2) return setErr2(e2.message);
+      const done = new Set((prog || []).filter((p) => p.completed_at).map((p) => p.lesson_id));
+      const by = (a, b) => a.sort_order - b.sort_order;
+      const codes = (lv || []).map((l) => l.code);
+      const from = Math.max(0, codes.indexOf(start || "A1"));
+      const levels = (lv || []).slice(from).map((l) => {
+        const units = [...l.units].sort(by).map((u) => ({ ...u, level: l.code, lessons: [...u.lessons].filter((x) => x.is_published !== false).sort(by) })).filter((u) => u.lessons.length);
+        const all = units.flatMap((u) => u.lessons);
+        return { code: l.code, units, total: all.length, done: all.filter((x) => done.has(x.id)).length };
+      }).filter((l) => l.total);
+      setCourse({ levels, done });
+    })();
+  }, [session.user.id, L.track, L.code]);
+  if (error || err2) return <div className="alert error">{error || err2}</div>;
+  if (!sum || !course) return <div className="loader" />;
+
+  const units = course.levels.flatMap((l) => l.units);
+  const lessons = units.flatMap((u, ui) => u.lessons.map((x) => ({ ...x, unit: u, ui })));
+  const total = lessons.length;
+  const doneN = lessons.filter((x) => course.done.has(x.id)).length;
+  const nextIdx = lessons.findIndex((x) => !course.done.has(x.id));
+  const next = nextIdx >= 0 ? lessons[nextIdx] : null;
+  const upcoming = next ? lessons.slice(nextIdx, nextIdx + 5) : [];
+  const native = profile?.native_lang || (lang === "uz" ? "uz" : "en");
+  const unitTitle = (u) => (native === "uz" ? u.title : u.title_en || u.title);
+  const curLevel = next ? next.unit.level : course.levels[course.levels.length - 1]?.code;
+
+  return (
+    <div className="db pd dbl">
+      <header className="pd-head">
+        <div>
+          <p className="pd-date"><DateLine locale={locale} /></p>
+          <h1>{t(`lw.title.${L.code}`)}</h1>
+        </div>
+        <div className="pd-actions">
+          <Link to="/daily" className="pd-btn ghost">{t("dbl.openCourse")}</Link>
+          {next && <Link to={`/daily/lesson/${next.id}`} className="pd-btn">{t("db.continue")}<ArrowR /></Link>}
+        </div>
+      </header>
+
+      <section className="pd-kpis">
+        <Kpi i={0} label={t("dbl.kpi.level")} value={curLevel || "—"} foot={next ? t("dbl.kpi.unit", { n: next.ui + 1, all: units.length }) : t("dbl.allDone")} />
+        <Kpi i={1} label={t("dbl.kpi.lessons")} num={doneN} suffix={`/${total}`} bar={total ? doneN / total : 0}
+          foot={doneN >= total ? t("dbl.allDone") : t("dbl.kpi.left", { n: total - doneN })} />
+        <Kpi i={2} label={t("stat.streak")} num={sum.current_streak} suffix={` ${t("db.kpi.days")}`} foot={t("db.best", { n: sum.best_streak })}
+          dots={lastDays(sum.activity, 7).map((x) => x.xp > 0)} />
+        <Kpi i={3} label={t("db.kpi.xp30")} num={xp30(sum.activity)} foot={t("db.kpi.active", { n: active30(sum.activity) })} spark={sum.activity} />
+      </section>
+
+      <div className="pd-grid">
+        <div className="pd-col">
+          <section className="pd-card">
+            <div className="pd-card-h">
+              <div><h2>{t("dbl.next")}</h2><p>{next ? `${next.unit.level} · ${t("dbl.unit", { n: next.ui + 1 })}. ${unitTitle(next.unit)}` : t("dbl.allDone")}</p></div>
+              <div className="pd-prog"><span><b>{doneN}</b> / {total}</span><i><em style={{ width: `${total ? (doneN / total) * 100 : 0}%` }} /></i></div>
+            </div>
+            {upcoming.length ? (
+              <ol className="pd-plan">
+                {upcoming.map((x, i) => (
+                  <li key={x.id} style={{ "--i": i }}>
+                    <Link to={i === 0 ? `/daily/lesson/${x.id}` : "/daily"} className={`pd-task${i === 0 ? " cur" : " locked"}`}>
+                      <span className="pd-check" aria-hidden="true" />
+                      <span className="pd-ico k-daily"><Icons.daily /></span>
+                      <span className="pd-task-t"><b>{x.title}</b><small>{x.unit.level} · {t("dbl.unit", { n: x.ui + 1 })}</small></span>
+                      <span className="pd-go">{i === 0 ? t("db.start") : t("dbl.soon")}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            ) : <p className="pd-note">{t("dbl.allDone")}</p>}
+          </section>
+          <XpChart activity={sum.activity} t={t} locale={locale} />
+        </div>
+
+        <aside className="pd-col">
+          <section className="pd-card">
+            <div className="pd-card-h"><div><h2>{t("dbl.levels")}</h2><p>{t("dbl.levelsSub")}</p></div><Link to="/daily" className="pd-link">{t("lw.course")}</Link></div>
+            <ul className="pd-skills">
+              {course.levels.map((l, i) => (
+                <li key={l.code} style={{ "--i": i }}>
+                  <span className="pd-sk-n"><i className="dot lvl" />{l.code}{l.code === curLevel && next && <em>{t("dbl.now")}</em>}</span>
+                  <b>{Math.round((l.done / l.total) * 100)}%</b>
+                  <span className="pd-sk-bar"><i style={{ width: `${(l.done / l.total) * 100}%` }} /></span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <BoardPanel board={board} me={me} t={t} />
+          <WeekDays activity={sum.activity} locale={locale} t={t} />
         </aside>
       </div>
     </div>

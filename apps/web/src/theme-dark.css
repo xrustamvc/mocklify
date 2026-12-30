@@ -3129,6 +3129,29 @@ html[data-theme="dark"] :root[data-theme="dark"] .hdr-set:hover { background: rg
 html[data-theme="dark"] .am-pop .set-card { background: rgb(255 255 255); border: 1px solid rgb(15 23 42 / .05); }
 html[data-theme="dark"] :root[data-theme="dark"] .am-pop .set-card { background: rgb(34 37 45); border-color: rgb(255 255 255 / .04); }
 html[data-theme="dark"] :root[data-theme="dark"] .am-pop .set-item + .set-item { border-top-color: rgb(255 255 255 / .06); }
+html[data-theme="dark"] .dbx .pd-btn:not(.ghost) { background: var(--tone); border-color: var(--tone); }
+html[data-theme="dark"] .dbx .pd-kpi-bar i, html[data-theme="dark"] .dbx .pd-sk-bar i { background: linear-gradient(90deg, var(--tone), var(--tone-2)); }
+html[data-theme="dark"] .dbx-hero { color: rgb(255 255 255); background: linear-gradient(120deg, var(--tone), var(--tone-2)); box-shadow: 0 14px 30px -18px var(--tone); }
+html[data-theme="dark"] .dbx-hero::after { background: rgb(255 255 255 / .12); }
+html[data-theme="dark"] .dbx-hero:hover { box-shadow: 0 20px 36px -18px var(--tone); }
+html[data-theme="dark"] .dbx-num { background: rgb(255 255 255 / .18); }
+html[data-theme="dark"] .dbx-go { background: rgb(255 255 255); color: var(--tone); }
+html[data-theme="dark"] :root[data-theme="dark"] .dbx-hero { color: rgb(15 17 21); }
+html[data-theme="dark"] :root[data-theme="dark"] .dbx-num { background: rgb(0 0 0 / .14); }
+html[data-theme="dark"] :root[data-theme="dark"] .dbx-go { background: rgb(15 17 21); }
+html[data-theme="dark"] .dbx-scale p { color: var(--slate); }
+html[data-theme="dark"] .dbx-track { background: linear-gradient(90deg, rgb(148 163 184 / .25) 0 61.3%, rgb(34 164 84 / .25) 61.3% 100%); }
+html[data-theme="dark"] .dbx-track u { background: rgb(100 116 139 / .45); }
+html[data-theme="dark"] .dbx-track u em { color: var(--slate); }
+html[data-theme="dark"] .dbx-track i { border: 3px solid rgb(255 255 255); box-shadow: 0 2px 6px rgb(15 23 42 / .25); }
+html[data-theme="dark"] .dbx-track i.best { background: var(--tone); }
+html[data-theme="dark"] .dbx-track i.avg { background: rgb(100 116 139); }
+html[data-theme="dark"] :root[data-theme="dark"] .dbx-track i { border-color: rgb(15 17 21); }
+html[data-theme="dark"] .dbx-res .pd-sk-n:hover { color: var(--tone); }
+html[data-theme="dark"] .dbx-res .pd-sk-n em { background: color-mix(in srgb, var(--tone) 14%, transparent); color: var(--tone); }
+html[data-theme="dark"] .dbx-res .pd-sk-bar u { background: rgb(34 164 84); }
+html[data-theme="dark"] .dbl .pd-sk-n .dot.lvl { background: rgb(47 91 234); }
+html[data-theme="dark"] .pd-task.cur .pd-check { border-color: rgb(47 91 234); box-shadow: 0 0 0 4px rgb(47 91 234 / .14); }
 
 /* Qo'lda: umumiy fon, rasmlar va manzaralar */
 html[data-theme="dark"] { color-scheme: dark; }
