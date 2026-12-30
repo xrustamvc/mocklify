@@ -6878,7 +6878,7 @@ html[data-theme="dark"] .s-bio .mso-mpick button.on { background: rgb(63 165 107
 :root[data-theme="dark"] .am-btn.primary { background: rgb(66 110 245); border-color: transparent; color: rgb(255 255 255); }
 
 /* ═══════════ Sozlamalar, yo'riqnoma, hujjatlar, admin ═══════════ */
-.st, .hd, .ad { max-width: 780px; margin: 0 auto; padding: 8px 4px 80px; color: rgb(15 23 42); }
+.hd, .ad { max-width: 780px; margin: 0 auto; padding: 8px 4px 80px; color: rgb(15 23 42); }
 .ad { max-width: 1080px; }
 .set-hero { margin: 8px 0 26px; }
 .set-hero h1 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 36px); font-weight: 750; letter-spacing: -.025em; }
@@ -6939,7 +6939,7 @@ html[data-theme="dark"] .s-bio .mso-mpick button.on { background: rgb(63 165 107
   .set-select { max-width: none; width: 100%; }
   .set-seg { display: flex; } .set-seg button { flex: 1; }
 }
-:root[data-theme="dark"] .st, :root[data-theme="dark"] .hd, :root[data-theme="dark"] .ad { color: rgb(236 238 243); }
+:root[data-theme="dark"] .hd, :root[data-theme="dark"] .ad { color: rgb(236 238 243); }
 :root[data-theme="dark"] .set-card { background: rgb(24 26 33); border-color: rgb(255 255 255 / .07); }
 :root[data-theme="dark"] .set-item + .set-item, :root[data-theme="dark"] .set-ws { border-top-color: rgb(255 255 255 / .06); }
 :root[data-theme="dark"] .set-hero p, :root[data-theme="dark"] .set-txt p, :root[data-theme="dark"] .set-sec > h2, :root[data-theme="dark"] .set-val, :root[data-theme="dark"] .set-del label { color: rgb(148 156 172); }

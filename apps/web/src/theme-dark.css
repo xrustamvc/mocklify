@@ -3031,7 +3031,7 @@ html[data-theme="dark"] :root[data-theme="dark"] .am-steps li.cur { background: 
 html[data-theme="dark"] :root[data-theme="dark"] .am-steps li::before { background: rgb(255 255 255 / .1); color: rgb(236 238 243); }
 html[data-theme="dark"] :root[data-theme="dark"] .am-btn { background: rgb(34 37 45); border-color: rgb(255 255 255 / .12); color: rgb(236 238 243); }
 html[data-theme="dark"] :root[data-theme="dark"] .am-btn.primary { background: rgb(66 110 245); border-color: transparent; color: rgb(255 255 255); }
-html[data-theme="dark"] .st, html[data-theme="dark"] .hd, html[data-theme="dark"] .ad { color: rgb(15 23 42); }
+html[data-theme="dark"] .hd, html[data-theme="dark"] .ad { color: rgb(15 23 42); }
 html[data-theme="dark"] .set-hero p { color: rgb(100 116 139); }
 html[data-theme="dark"] .set-sec > h2 { color: rgb(100 116 139); }
 html[data-theme="dark"] .set-card { background: rgb(255 255 255); border: 1px solid rgb(15 23 42 / .07); }
@@ -3060,7 +3060,7 @@ html[data-theme="dark"] .set-ws .ws-box { background: none; box-shadow: none; }
 html[data-theme="dark"] .set-del label { color: rgb(71 85 105); }
 html[data-theme="dark"] .set-flash { background: rgb(15 23 42); color: rgb(255 255 255); box-shadow: 0 12px 30px -10px rgb(15 23 42 / .5); }
 html[data-theme="dark"] .set-flash.bad { background: rgb(220 38 38); }
-html[data-theme="dark"] :root[data-theme="dark"] .st, html[data-theme="dark"] :root[data-theme="dark"] .hd, html[data-theme="dark"] :root[data-theme="dark"] .ad { color: rgb(236 238 243); }
+html[data-theme="dark"] :root[data-theme="dark"] .hd, html[data-theme="dark"] :root[data-theme="dark"] .ad { color: rgb(236 238 243); }
 html[data-theme="dark"] :root[data-theme="dark"] .set-card { background: rgb(24 26 33); border-color: rgb(255 255 255 / .07); }
 html[data-theme="dark"] :root[data-theme="dark"] .set-item + .set-item, html[data-theme="dark"] :root[data-theme="dark"] .set-ws { border-top-color: rgb(255 255 255 / .06); }
 html[data-theme="dark"] :root[data-theme="dark"] .set-hero p, html[data-theme="dark"] :root[data-theme="dark"] .set-txt p, html[data-theme="dark"] :root[data-theme="dark"] .set-sec > h2, html[data-theme="dark"] :root[data-theme="dark"] .set-val, html[data-theme="dark"] :root[data-theme="dark"] .set-del label { color: rgb(148 156 172); }
@@ -3140,7 +3140,7 @@ html[data-theme="dark"] :root[data-theme="dark"] .dbx-hero { color: rgb(15 17 21
 html[data-theme="dark"] :root[data-theme="dark"] .dbx-num { background: rgb(0 0 0 / .14); }
 html[data-theme="dark"] :root[data-theme="dark"] .dbx-go { background: rgb(15 17 21); }
 html[data-theme="dark"] .dbx-scale p { color: var(--slate); }
-html[data-theme="dark"] .dbx-track { background: linear-gradient(90deg, rgb(148 163 184 / .25) 0 61.3%, rgb(34 164 84 / .25) 61.3% 100%); }
+html[data-theme="dark"] .dbx-track { background: linear-gradient(90deg, rgb(148 163 184 / .25) 0 35.6%, rgb(34 164 84 / .25) 35.6% 100%); }
 html[data-theme="dark"] .dbx-track u { background: rgb(100 116 139 / .45); }
 html[data-theme="dark"] .dbx-track u em { color: var(--slate); }
 html[data-theme="dark"] .dbx-track i { border: 3px solid rgb(255 255 255); box-shadow: 0 2px 6px rgb(15 23 42 / .25); }
